@@ -1,0 +1,246 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Patrones y trampas del examen</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Patrones y trampas del examen</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#1-formato-oficial">1. Formato oficial</a></li>
+<li><a href="#2-cómo-son-las-preguntas">2. Cómo son las preguntas</a><ul>
+<li><a href="#21-estilo-y-longitud">2.1 Estilo y longitud</a></li>
+<li><a href="#22-tipologías-de-las-50-preguntas">2.2 Tipologías (de las 50 preguntas)</a></li>
+<li><a href="#23-tipos-de-distractores-por-frecuencia">2.3 Tipos de distractores (por frecuencia)</a></li>
+<li><a href="#24-qué-temas-aparecen-más">2.4 Qué temas aparecen más</a></li>
+<li><a href="#25-origen-de-las-preguntas">2.5 Origen de las preguntas</a></li>
+<li><a href="#26-posibles-erratas-del-material">2.6 Posibles erratas del material</a></li>
+</ul>
+</li>
+<li><a href="#3-estrategias-concretas-para-responder">3. Estrategias concretas para responder</a></li>
+<li><a href="#4-qué-imprimir-y-llevar-al-examen-presencial">4. Qué imprimir y llevar al examen presencial</a></li>
+</ul>
+</div>
+</nav><h1 id="patrones-del-examen-de-hcn-y-estrategias-para-responder">Patrones del examen de HCN y estrategias para responder</h1>
+<p>Basado en las 50 preguntas de ejemplo de la sesión TEX (ver <code>01_preguntas_ejemplo_TEX.md</code>), en las reglas de la presentación (000 PR-INT, 001 PR-ENT) y en los tests y cuadernos de ejercicios de las guías (<code>_raw/pdf/B*T*.md</code>).</p>
+<hr />
+<h2 id="1-formato-oficial">1. Formato oficial</h2>
+<ul>
+<li><strong>Test</strong> + <strong>preguntas abiertas de 1–2 líneas</strong>.</li>
+<li>Preguntas <strong>extraídas de las guías de estudio y de los ejercicios de cada tema</strong>.</li>
+<li><strong>Conceptuales y de diseño</strong>, "características generales de los servicios".</li>
+<li><strong>Nunca</strong> sintaxis de comandos, configuraciones ni código.</li>
+<li><strong>Presencial: solo documentación impresa</strong> (sin ordenador ni documentación digital). Online: documentación digital, pero sin webs ni IA.</li>
+</ul>
+<hr />
+<h2 id="2-cómo-son-las-preguntas">2. Cómo son las preguntas</h2>
+<h3 id="21-estilo-y-longitud">2.1 Estilo y longitud</h3>
+<ul>
+<li><strong>Enunciado largo (3–6 líneas)</strong> con un <strong>escenario de empresa</strong> ("Una organización…", "Un equipo de MLOps necesita…", "Una empresa farmacéutica…") y una pregunta final muy concreta.</li>
+<li><strong>4 opciones (A–D), una correcta.</strong> Las opciones también son largas (1–3 líneas) y casi siempre llevan una <strong>justificación incorporada</strong> ("…, ya que…", "…, porque…"). Hay que evaluar la <strong>afirmación y su porqué</strong>: a veces el servicio es correcto pero el motivo es falso.</li>
+<li>El núcleo de conocimiento que se pide es <strong>pequeño y literal</strong>: una frase o una lista de la guía, envuelta en un caso de negocio.</li>
+<li>Aunque el enunciado cite nombres técnicos (<code>exhaustive: true</code>, <code>face_client.detect()</code>, <code>ML.EVALUATE()</code>, <code>IndexFlatL2</code>), lo que se pregunta es el <strong>significado o la finalidad</strong>, no la sintaxis.</li>
+</ul>
+<h3 id="22-tipologías-de-las-50-preguntas">2.2 Tipologías (de las 50 preguntas)</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ejemplo</th>
+<th>Aprox.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Escenario → elegir servicio/opción</strong> (diseño)</td>
+<td>Transfer Appliance para 500 GB con mala red; Custom Vision + dominio Compacto; Standard con BYO VNet; pull vs push</td>
+<td>~40 %</td>
+</tr>
+<tr>
+<td><strong>Emparejar 3 necesidades con 3 opciones, en orden</strong></td>
+<td>Compute Instance / Cluster / Kubernetes; Real-time / Batch / Serverless endpoints</td>
+<td>~5 % (pero muy típicas)</td>
+</tr>
+<tr>
+<td><strong>Definición/finalidad de un componente</strong></td>
+<td>Environments = reproducibilidad; Knowledge Store; run/thread; Groundedness</td>
+<td>~30 %</td>
+</tr>
+<tr>
+<td><strong>Diferenciar dos conceptos parecidos</strong></td>
+<td>Managed Compute vs Provisioned Throughput; Standard vs Rapid; prebuilt vs custom NER; Question vs Condition; Action vs Knowledge</td>
+<td>~15 %</td>
+</tr>
+<tr>
+<td><strong>"Cuál NO pertenece / cuál es opcional"</strong></td>
+<td>métrica que no es de regresión; parámetro que no va en CREATE MODEL; paso opcional de la búsqueda vectorial</td>
+<td>~10 %</td>
+</tr>
+<tr>
+<td><strong>Mercado/proveedores</strong></td>
+<td>Gartner (AWS = capacidad de ejecución); Google = TPU + BigQuery ML; DeepSeek</td>
+<td>Tema 1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-tipos-de-distractores-por-frecuencia">2.3 Tipos de distractores (por frecuencia)</h3>
+<ol>
+<li><strong>Intercambio de funciones entre piezas del mismo servicio</strong>: Key Vault ↔ ACR ↔ App Insights; Managed Compute ↔ Provisioned Throughput; Question ↔ Condition; Action ↔ Knowledge; push ↔ pull. <em>La opción correcta y la trampa usan los mismos nombres con los papeles cambiados.</em></li>
+<li><strong>Permutaciones de orden</strong> en preguntas de 3 casos (mismos nombres, distinto orden) o con un intruso que no es de la categoría (un "Compute Cluster" en una lista de endpoints; "Provisioned" en una lista de entornos).</li>
+<li><strong>Característica de otro proveedor o de otro servicio</strong>: TPU atribuida a AWS; Office 365 / NCv4 a Google; SageMaker a Google; CDK (AWS) en lugar de Terraform; HealthScribe (AWS) en una pregunta de Azure/Google; servicios de visión en una pregunta de PLN.</li>
+<li><strong>Verdad parcial + absoluto</strong>: "es el <strong>único</strong> formato que…", "<strong>exclusivamente</strong>", "<strong>siempre</strong>", "<strong>elimina completamente</strong>", "<strong>las únicas</strong> funcionalidades", "<strong>independientemente de</strong>…". Casi nunca es correcta una opción con un absoluto que no esté en la guía.</li>
+<li><strong>Una sola pieza cambiada</strong> en una lista de cuatro (workspace: todo correcto salvo "ACR almacena logs").</li>
+<li><strong>Opción razonable "de consultor" pero no respaldada por la guía</strong>: entorno híbrido; nube porque el pago por uso siempre se ajusta. La correcta es la que dice la guía, no la más matizada.</li>
+<li><strong>Otra característica real del mismo servicio pero que no responde a lo pedido</strong>: Document Intelligence "procesamiento de recibos" o "identificación de estructura" (reales) con el modelo equivocado; Content Safety "material protegido" o "jailbreak" en una pregunta de groundedness.</li>
+</ol>
+<h3 id="24-qué-temas-aparecen-más">2.4 Qué temas aparecen más</h3>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Preguntas TEX</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5. Agentes AI Foundry</td>
+<td>8</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>1. Contexto, proveedores, seguridad/privacidad</td>
+<td>7</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>2. Azure Machine Learning</td>
+<td>7</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>6. Azure AI Search y bases vectoriales</td>
+<td>7</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>4. Visión artificial Azure</td>
+<td>6</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>3. Vertex AI / BigQuery ML</td>
+<td>5</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>7. Copilot Studio</td>
+<td>3</td>
+<td>★</td>
+</tr>
+<tr>
+<td>8. Content Safety / Speech / Language</td>
+<td>3</td>
+<td>★</td>
+</tr>
+<tr>
+<td>9. MLOps</td>
+<td>2</td>
+<td>★</td>
+</tr>
+<tr>
+<td>10. Casos sectoriales</td>
+<td>2</td>
+<td>★</td>
+</tr>
+</tbody>
+</table>
+<p>Temas 1, 2, 5 y 6 concentran el 58 % de los ejemplos. Los temas 7–10 tienen pocos ejemplos pero sus tests y cuadernos son igual de "examinables".</p>
+<h3 id="25-origen-de-las-preguntas">2.5 Origen de las preguntas</h3>
+<ul>
+<li>Muchas son <strong>reformulaciones en escenario de preguntas del test del tema</strong> (DeepSeek, minimización de datos, on premise, métricas de AutoML, categóricas en AutoML, CREATE MODEL, knowledge store, pull/push, Standard/Rapid, groundedness, Question/Condition, Temperature/Top K, MedLM, Health Insights).</li>
+<li>Otras salen <strong>literalmente del cuaderno de ejercicios</strong>: Document Intelligence Studio vs AI Foundry (30/11/2024), dominio Compacto de Custom Vision, <code>exhaustive: true</code>, estados de sesión de Copilot Studio (Abandoned…).</li>
+<li>Algunas dependen de <strong>tablas que en los PDF son imágenes</strong> (tipos de entorno de agentes, categorías de herramientas, requisitos de seguridad proveedor/cliente, principios de privacidad, cuotas de mercado, catálogo de servicios por proveedor, proyectos sectoriales). Hay que leerlas en el PDF original, no en el texto extraído.</li>
+</ul>
+<h3 id="26-posibles-erratas-del-material">2.6 Posibles erratas del material</h3>
+<ul>
+<li><strong>PCA en BigQuery ML</strong>: el TEX da como correcta "ML.EVALUATE → coeficiente de determinación", pero la guía (Tema 3, 3.5) dice que para PCA ML.EVALUATE devuelve <code>total_explained_variance_ratio</code>. En el examen, seguir la guía.</li>
+<li><strong>Video Indexer</strong>: la guía lista Personas, Temas, Tono y Transcripciones como exclusivas; el TEX da Temas como única respuesta. Leer el matiz del enunciado.</li>
+</ul>
+<hr />
+<h2 id="3-estrategias-concretas-para-responder">3. Estrategias concretas para responder</h2>
+<ol>
+<li><strong>Localiza el sustantivo clave</strong> del enunciado (servicio + concepto) e ignora el decorado del escenario. Pregúntate: "¿qué frase de la guía están parafraseando?".</li>
+<li><strong>Ve directamente al apartado</strong> de ese concepto en tu material impreso (usa el índice/mapa de conceptos) y <strong>compara palabra por palabra</strong>. La correcta suele reutilizar el vocabulario de la guía ("capa de conexión segura", "reproducibilidad", "lazy", "capacidad reservada de tokens", "plazo máximo fijado").</li>
+<li><strong>Evalúa las dos mitades</strong> de cada opción: el "qué" y el "porque". Descarta si cualquiera de las dos es falsa.</li>
+<li><strong>Tacha absolutos</strong> ("único", "siempre", "exclusivamente", "elimina completamente", "independientemente de") salvo que la guía los use.</li>
+<li><strong>Detecta el intercambio de papeles</strong>: si dos opciones usan los mismos nombres, una tiene los papeles cruzados. Recuerda cuál hace qué con una sola palabra (Key Vault = secretos; ACR = imágenes Docker; App Insights = monitorización; Storage = código/modelos/experimentos).</li>
+<li><strong>En las preguntas de 3 casos en orden</strong>, resuelve primero el caso más inequívoco (p. ej. "coste por petición" = Serverless; "VS Code" = Compute Instance) y elimina todas las opciones que no lo tengan en esa posición.</li>
+<li><strong>Comprueba el proveedor</strong>: si la opción menciona un producto de otro proveedor (SageMaker, CDK, TPU, Office 365, HealthScribe), casi seguro es distractor.</li>
+<li><strong>Prefiere la respuesta "de la guía" a la "de consultor"</strong>: no elijas "híbrido" o "depende" si la guía da una regla clara (uso intensivo + personalización alta → on premise).</li>
+<li><strong>En "cuál NO / cuál es opcional"</strong>, lista mentalmente los elementos que la guía enumera (métricas de regresión: RMSE, MAE, RMSLE; opciones de CREATE MODEL vs salidas de ML.EVALUATE) y busca el intruso de otra categoría.</li>
+<li><strong>Preguntas abiertas (1–2 líneas)</strong>: responde con la definición de la guía + un rasgo diferencial. Plantilla: "<em>X es … ; se usa para … ; a diferencia de Y, …</em>". Ejemplo: "Provisioned Throughput factura una capacidad reservada de tokens (por hora/mes) aunque no se consuma; Managed Compute factura horas de VM dedicada gestionada por el usuario."</li>
+<li><strong>Gestiona el tiempo</strong>: primero las que sabes sin consultar; marca las dudosas y vuelve con el material. No te pierdas buscando en guías completas: por eso conviene llevar un índice propio.</li>
+</ol>
+<hr />
+<h2 id="4-qué-imprimir-y-llevar-al-examen-presencial">4. Qué imprimir y llevar al examen presencial</h2>
+<p>Solo se permite <strong>documentación impresa</strong>. Recomendación, por orden de prioridad:</p>
+<ol>
+<li><strong>Las 10 guías de estudio (PDF originales, no el texto extraído)</strong>, al menos los apartados de "Ideas clave", <strong>cuaderno de ejercicios</strong> y <strong>test</strong> de cada tema. Imprimir el PDF original es imprescindible porque varias tablas clave son imágenes.
+   - Si hay que recortar: priorizar Temas 1, 2, 5 y 6 completos; de los demás, ideas clave + cuaderno + test.</li>
+<li><strong>Pestañas/separadores de colores por tema</strong> y marcador en cada apartado X.2–X.6, en el cuaderno de ejercicios y en el test.</li>
+<li><strong>Un índice de conceptos propio (2–4 páginas)</strong>: término → Tema/apartado/página. Ej.: "Transfer Appliance → T3 3.2 p. 8"; "exhaustive → T6 6.7"; "Abandoned → T7 7.7 p. 37"; "Provisioned Throughput → T5 5.3".</li>
+<li><strong>Una hoja de tablas comparativas</strong> (las parejas que más se confunden):
+   - Workspace Azure ML: Storage / Key Vault / App Insights / ACR.
+   - Compute: Instance / Cluster / Kubernetes / Attached / Serverless.
+   - Endpoints: Real-time / Batch / Serverless.
+   - Despliegues LLM en Foundry: Global Standard / Serverless API / Managed Compute / Provisioned Throughput.
+   - Entornos de agentes: Basic / Standard / Standard con BYO VNet.
+   - Transferencia a GCP: gsutil / BigQuery DTS / Storage Transfer Service / Transfer Appliance.
+   - Métricas AutoML: clasificación vs regresión.
+   - Content Safety: Standard vs Rapid; groundedness / prompt shields / material protegido.
+   - Azure AI Search: push vs pull; etapas de indexación; tipos de búsqueda; knowledge store.
+   - Proveedores: rasgo diferencial de AWS / Azure / Google (Gartner, hardware, analítica).
+   - Copilot Studio: nodos (Trigger, Message, Question, Condition, Action…) y estados de sesión.</li>
+<li><strong>El documento <code>01_preguntas_ejemplo_TEX.md</code> impreso</strong> (50 preguntas resueltas con referencia), útil como modelo del razonamiento esperado.</li>
+<li><strong>Las hojas de respuestas de las 3 actividades</strong> (combinan implementación y diseño, mismo estilo de razonamiento).</li>
+</ol>
+<p>Consejo práctico: en papel no hay Ctrl+F, así que el <strong>índice de conceptos</strong> y las <strong>pestañas</strong> son lo que convierte el "método de consulta" del profesor en algo viable en tiempo de examen.</p></div></body></html>

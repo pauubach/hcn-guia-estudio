@@ -1,0 +1,189 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 05 - PR-GLR</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 05 - PR-GLR</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#1-por-qué-un-servicio-específico-de-tts-lo-que-se-dijo-de-viva-voz">1. Por qué un servicio específico de TTS (lo que se dijo de viva voz)</a></li>
+<li><a href="#2-preparación-del-entorno-lo-extrapolable-a-cualquier-servicio-de-google-cloud">2. Preparación del entorno (lo extrapolable a cualquier servicio de Google Cloud)</a></li>
+<li><a href="#3-generación-de-locuciones">3. Generación de locuciones</a></li>
+<li><a href="#4-configuración-avanzada">4. Configuración avanzada</a></li>
+<li><a href="#5-recapitulación-del-profesor-pr-glr">5. Recapitulación del profesor (PR-GLR)</a></li>
+<li><a href="#6-actividad-1-gemini-developer-api-vs-agent-platform-base-de-la-pregunta-1">6. Actividad 1: Gemini Developer API vs Agent Platform (⚠️ base de la pregunta 1)</a></li>
+<li><a href="#7-recorrido-por-los-casos-de-uso-del-notebook-resultados-en-fotogramas">7. Recorrido por los casos de uso del notebook (resultados en fotogramas)</a></li>
+<li><a href="#8-corrección-de-la-actividad-1-respuestas-canónicas-y-errores-frecuentes-fotograma-06220s-rúbrica-interna">8. Corrección de la Actividad 1: respuestas canónicas y errores frecuentes (fotograma 06220s, "Rúbrica interna")</a></li>
+<li><a href="#9-avisos-logísticos">9. Avisos logísticos</a></li>
+<li><a href="#10-preguntas-posibles-de-examen-salidas-de-esta-clase">10. Preguntas posibles de examen salidas de esta clase</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-05-pr-glr-locuciones-realistas-con-cloud-text-to-speech-repasocorrección-de-la-actividad-1-pln-con-gemini">Clase Semana 05 — PR-GLR (locuciones realistas con Cloud Text-to-Speech) + repaso/corrección de la Actividad 1 (PLN con Gemini)</h1>
+<p><strong>Fecha:</strong> viernes 09/10/2026 (según el log del servidor web en el fotograma 02610s) · <strong>Duración:</strong> 1:54 (clase doble) · Notebooks: <code>006 PR-GLR</code> (ver <code>problemas/006_PR-GLR_text_to_speech.md</code>) y, en la 2.ª hora, el notebook de la Actividad 1, <code>document_processing - commented.ipynb</code> (ver <code>actividades/act1/</code>)
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 82 de 686).</p>
+<p><strong>Estructura:</strong> 1.ª hora = PR-GLR con el lab de Google Skills <strong>GSP222 "It Speaks! Create Synthetic Speech Using Text-to-Speech"</strong> (1 crédito, 10 min según el lab; fotograma 04410s). 2.ª hora (desde 0:59) = recorrido por el notebook de la Actividad 1 y respuestas canónicas.</p>
+<h2 id="1-por-qué-un-servicio-específico-de-tts-lo-que-se-dijo-de-viva-voz">1. Por qué un servicio específico de TTS (lo que se dijo de viva voz)</h2>
+<ul>
+<li>Casos de uso crecientes: vídeos corporativos con voz neutra, <strong>locuciones de atención al cliente</strong> (cada vez con más bifurcaciones), <strong>interfaces de voz</strong> (Siri, Alexa), contenidos web (accesibilidad, captar atención). Las locuciones pueden ser <strong>pregrabadas o dinámicas</strong> (generadas al vuelo según la interacción).</li>
+<li>"¿Por qué implementarlo yo si los asistentes de IA ya son multimodales?" Dos razones:
+  1. <strong>Workflow controlado</strong>: no se quiere toda la libertad del modelo; cada paso está prefijado y solo se personaliza la respuesta.
+  2. <strong>Coste</strong>: los modelos de TTS son <strong>específicos</strong>, no multimodales, y por eso <strong>mucho más baratos</strong>. "La cuestión no es si lo puede hacer [un Gemini], sino cuánto cuesta hacerlo." Ejemplo del coche de ensueño de Homer Simpson: todo problema de negocio debe resolverse <strong>a coste ajustado</strong>; si el consumo se dispara y no se mide la rentabilidad, la empresa acaba cortándolo.</li>
+<li><strong>¿Por qué Google Cloud y no ElevenLabs?</strong> Por la <strong>integración</strong> con el resto de servicios de Google Cloud: textos que vienen de <strong>BigQuery/Bigtable</strong> y locuciones que se dejan en un <strong>bucket de Cloud Storage</strong> para la aplicación que corre en GCP.</li>
+<li>Lo define como un servicio "más de nicho, más amable, menos efecto wow, pero igualmente necesario".</li>
+</ul>
+<h2 id="2-preparación-del-entorno-lo-extrapolable-a-cualquier-servicio-de-google-cloud">2. Preparación del entorno (lo extrapolable a cualquier servicio de Google Cloud)</h2>
+<p>El profesor insistió en que lo importante no es solo la funcionalidad, sino lo que aplica a <strong>todos</strong> los servicios de GCP.
+1. <strong>Credenciales del lab</strong> en ventana de <strong>incógnito</strong>.
+2. <strong>Cloud Shell</strong>: VM con todo instalado para interactuar con GCP, herramientas de desarrollo y <strong>sesión ya autenticada</strong>.
+3. <strong>Comprobaciones iniciales</strong> (fotograma 00640s): <code>gcloud auth list</code> (cuenta activa con asterisco) y <code>gcloud config list project</code> (proyecto correcto; importante al trabajar con varios proyectos).
+4. <strong>Activar la API</strong> (APIs &amp; Services → Library → <em>Cloud Text-to-Speech API</em>, no confundir con Speech-to-Text). Activar = dar permiso al proyecto para acceder a la API. <strong>Es el equivalente en GCP a crear una instancia dedicada en Azure.</strong> Una vez activada aparecen métricas de uso (peticiones, latencia).
+5. <strong>Entorno virtual Python</strong> (<code>apt-get install</code> del paquete venv, <code>python -m venv venv</code>, activar). Buena práctica para evitar conflictos de paquetes y para <strong>reproducir entornos</strong> (desarrollo → preproducción → producción). El código Python es un añadido del profesor; el lab original no lo trae.
+6. <strong>Cuenta de servicio</strong> (<code>gcloud iam service-accounts create tts-qwiklab</code>): "nunca dejamos que una aplicación se autentique como un usuario nominal". Para automatizar y para que la actividad no quede vinculada a nuestro usuario.
+   - Credenciales con <strong>clave asimétrica</strong> (pública/privada), no contraseña: <code>gcloud iam service-accounts keys create tts-qwiklab.json --iam-account tts-qwiklab@[PROJECT_ID].iam.gserviceaccount.com</code>. El JSON contiene la <code>private_key</code> (fotograma 01070s), que se usa para presentar un token que prueba que la petición la envía esa cuenta.
+   - El profesor preguntó en el chat qué <strong>ventaja de seguridad</strong> tiene una cuenta de servicio frente a una nominal (lo retomó en la 2.ª hora: permisos acotados, <strong>mínimo privilegio</strong>, trazabilidad).
+7. <strong>Application Default Credentials (ADC)</strong>: el SDK o <code>curl</code> buscan la variable <code>GOOGLE_APPLICATION_CREDENTIALS</code>, abren el JSON al que apunta y generan las credenciales. "Muy importante conocer este sistema, porque <strong>todos los servicios se basan en este funcionamiento</strong>" para soluciones <em>enterprise class</em>.
+   - Trampa práctica: el terminal del <strong>editor</strong> de Cloud Shell es otro terminal y <strong>pierde el <code>export</code></strong>; hay que volver a definir la variable.</p>
+<h2 id="3-generación-de-locuciones">3. Generación de locuciones</h2>
+<ul>
+<li><strong>Catálogo de voces</strong> con <code>curl</code> al endpoint <code>https://texttospeech.googleapis.com/v1/voices</code> y cabecera <code>Authorization: Bearer $(gcloud auth application-default print-access-token)</code> (fotograma 01260s). Cada voz: nombre, <code>ssmlGender</code> (MALE/FEMALE/NEUTRAL), tono/frecuencia (<code>naturalSampleRateHertz</code> 24000), idiomas. Filtro <code>?language_code=en</code> → solo inglés británico y americano.</li>
+<li>Una voz de otro idioma pronunciaría "muy raro" un texto en castellano; Gemini se adaptaría, pero "buscamos la funcionalidad al menor coste y con el modelo más dirigido".</li>
+<li>Lo mismo en Python: <code>TextToSpeechClient().list_voices()</code>, mismo resultado.</li>
+<li><strong>Primera locución con <code>curl</code></strong> (fotograma 01810s): JSON <code>synthesize-text.json</code> con <code>input.text</code>, <code>voice</code> (<code>languageCode</code> en-gb, <code>name</code> en-GB-Standard-A, <code>ssmlGender</code> FEMALE) y <code>audioConfig.audioEncoding</code> MP3; endpoint <strong><code>v1/text:synthesize</code></strong>. La respuesta (<code>.txt</code>) trae <code>audioContent</code> en <strong>base64</strong>; un script <code>tts_decode.py</code> lo decodifica a MP3.</li>
+<li>Hay que indicar el género aunque se elija el nombre de la voz ("históricamente habría dos declinaciones").</li>
+<li><strong>Web preview</strong> (truco útil en otros servicios): <code>python -m http.server 8080</code> + <em>Web preview</em> publica un servidor temporal accesible desde fuera, p. ej. para pasar ficheros a otro sistema. Con un <code>index.html</code> con controles de audio se comparan locuciones (fotograma 03040s, "Cloud Text-to-Speech Demo").</li>
+<li><strong>Python</strong> (<code>texttospeech2.py</code>): <code>SynthesisInput(text=...)</code>, <code>VoiceSelectionParams</code> (aquí solo NEUTRAL + en-US, actúa como filtro), <code>AudioConfig(MP3)</code>, <code>synthesize_speech</code> y se escribe <code>audio_content</code>. <strong>El SDK ya decodifica el base64.</strong></li>
+<li><strong>Node.js y Java</strong>: misma estructura (cliente → input → voz → audio config → <code>synthesizeSpeech</code> → escribir <code>audioContent</code>). Mensaje: <strong>la similitud de sintaxis entre lenguajes aplica a todos los servicios de Google Cloud.</strong></li>
+</ul>
+<h2 id="4-configuración-avanzada">4. Configuración avanzada</h2>
+<ul>
+<li><strong>SSML</strong> (Speech Synthesis Markup Language, etiquetas tipo HTML) para controlar <strong>palabra a palabra</strong> pronunciación, énfasis y pausas (fotograma 02610s):</li>
+<li><code>&lt;speak&gt;</code> delimita el texto; <code>&lt;s&gt;</code> delimita frases;</li>
+<li><code>&lt;emphasis level="moderate"&gt;</code> enfatiza;</li>
+<li><code>&lt;break strength="x-weak|weak|strong"&gt;</code> introduce una pausa;</li>
+<li><code>&lt;prosody rate|pitch|volume&gt;</code> cambia velocidad, tono o volumen;</li>
+<li><code>&lt;sub alias="..."&gt;</code> sustituye la lectura (p. ej. leer "WAV" como "wave");</li>
+<li><code>&lt;say-as interpret-as="characters"&gt;</code> deletrea.</li>
+<li>En la petición se usa <code>input.ssml</code> (Python: <code>SynthesisInput(ssml=...)</code>).</li>
+<li>Por qué importa: con un modelo genérico "a lo mejor tardamos 25 iteraciones" en que todo se pronuncie bien (salvo que soporte SSML). "De esta forma <strong>controlo el proceso</strong>."</li>
+<li><strong><code>audioConfig</code> global</strong> (fotograma 02970s): <code>speakingRate</code>, <code>pitch</code> (en la demo 0,50 y −10 para que se notara), <code>audioEncoding</code> <strong>OGG_OPUS</strong> y <strong><code>effectsProfileId</code></strong> (<code>headphone-class-device</code>). En el notebook se llama al endpoint <code>v1beta1/text:synthesize</code>.</li>
+<li><strong>Effects profile</strong> = optimizar el audio para el <strong>dispositivo</strong> donde se escuchará: relojes inteligentes, móviles, auriculares, altavoces domésticos, coche, televisión, <strong>sistemas IVR telefónicos</strong>. El profesor dice que no lo ha visto en todos los servicios de TTS y que le parece diferencial.</li>
+<li><strong>Conversación multiturno</strong>: lista de turnos (voz + texto). Por cada turno se llama a <code>synthesize_speech</code> y se <strong>concatenan los segmentos</strong> de audio. También se podría con un modelo Gemini, pero aquí basta con los modelos específicos de TTS.</li>
+</ul>
+<h2 id="5-recapitulación-del-profesor-pr-glr">5. Recapitulación del profesor (PR-GLR)</h2>
+<ul>
+<li>Casos de uso pregrabados o al vuelo → <strong>Cloud Text-to-Speech</strong>, modelos preentrenados especializados.</li>
+<li><strong>API</strong> + <strong>SDK</strong> que la envuelve en varios lenguajes.</li>
+<li>Configuración <strong>sencilla</strong> (texto → audio) o <strong>elaborada</strong> (SSML palabra a palabra, o parámetros globales que modifican la voz por defecto del catálogo).</li>
+<li>Lo que aplica a <strong>cualquier servicio de GCP</strong>: entornos virtuales, <strong>cuentas de servicio</strong> ("fundamental para puestas en producción"), ADC, web preview y editor de Cloud Shell.</li>
+<li>Recomienda repetir el lab siguiendo <strong>su guion</strong> (el del lab es un <em>walkthrough</em> demasiado rápido).</li>
+</ul>
+<h2 id="6-actividad-1-gemini-developer-api-vs-agent-platform-base-de-la-pregunta-1">6. Actividad 1: Gemini Developer API vs Agent Platform (⚠️ base de la pregunta 1)</h2>
+<p>Las dos vías llegan al mismo Gemini, pero <strong>acceder vía Agent Platform (antiguo Vertex AI)</strong> aporta:
+1. <strong>Gestión de identidades (IAM) completa.</strong> Con la Gemini Developer API solo hay una <strong>API key</strong>: "cualquiera que tenga la clave puede utilizar el servicio y <strong>no se sabe quién lo está utilizando</strong>". Con Agent Platform se rodea el acceso de la gestión de identidades de Google Cloud: <strong>cuentas de servicio</strong>, <strong>OAuth 2.0</strong> (trazabilidad y garantía de que quien accede es quien dice ser) y <strong>permisos acotados</strong> por cuenta (<strong>principio de mínimo privilegio</strong>).
+2. <strong>Los datos nunca se usan para entrenamiento</strong> ("más importante todavía"). Ejemplo: investigar un material innovador con un asistente y que luego la competencia obtenga la fórmula. Citó la polémica de OpenAI y unos papers matemáticos que habrían partido del código de un matemático que usaba Codex.
+3. <strong>Control de región y zona</strong>, por regulación: no enviar datos fuera de la región permitida.
+4. <strong>Endpoint privado</strong>: no expuesto en Internet; la aplicación lo consume por <strong>VPN</strong> o red privada.
+5. <strong>Integración nativa con servicios de Google</strong> (Cloud Storage, BigQuery; recordó el concepto de <em>datastore</em> y que en la <strong>Actividad 2 se usa BigQuery</strong>). Fuera de Agent Platform, BigQuery es "un servicio externo más", con toda la complejidad de acceso, lo cual "es paradójico".
+6. <strong>Facturación</strong> (saber cuánto cuesta la funcionalidad).
+7. <strong>SLA y soporte 24/7</strong>, que se dan por hechos en una plataforma empresarial.</p>
+<p><strong>Conclusión:</strong> <strong>Agent Platform para producción; Gemini Developer API para experimentación y pruebas.</strong></p>
+<p>Más detalles del notebook comentados de viva voz:
+- <code>genai.Client(...)</code>: con Agent Platform hay que indicar <strong>project ID y location</strong>; con la Developer API no se fija la ubicación ni se necesita el project ID. El parámetro <strong><code>vertexai=True</code> quedó obsoleto</strong> y ahora es <strong><code>enterprise=True</code></strong> (algunos alumnos lo indicaron y el profesor lo valoró).
+- Modelo <code>gemini-2.5-flash</code>; hay más recientes y el resultado no varía significativamente.
+- <strong>Organization Policies</strong> (IAM &amp; Admin, fotogramas 04410s y 04480s): la restricción <strong><code>vertexai.allowedModels</code></strong> ("Define access to models on Vertex AI") estaba activa y en ese lab denegaba todos los modelos. En la empresa, el administrador debe configurarla o el consumidor reclamarla ("quiero usar Gemini X, asígnalo al proyecto"). Es un ejemplo práctico de mínimo privilegio.
+- <strong>Ficheros en <code>gs://</code></strong>: con Agent Platform se pasa directamente la ruta de Cloud Storage (<code>Part.from_uri</code>). Por fuera habría que subirlo a un servidor web, usar HTTPS y resolver la autenticación. Si el bucket fuera privado, basta con dar acceso a la cuenta que hace las peticiones. "No es solo más seguridad, también <strong>facilita la integración</strong> con servicios nativos."</p>
+<h2 id="7-recorrido-por-los-casos-de-uso-del-notebook-resultados-en-fotogramas">7. Recorrido por los casos de uso del notebook (resultados en fotogramas)</h2>
+<ul>
+<li><strong>Extracción de entidades (NER)</strong>: <em>system instruction</em> + clases <strong>Pydantic</strong> como <code>response_schema</code>, <code>temperature=0</code> y <code>response_mime_type</code> JSON. Se compara con la clase de TTS: aunque el modelo puede hacer más, <strong>los aplicativos de negocio trabajan con reglas estrictas</strong> y la salida debe cumplirlas.</li>
+<li><code>response.parsed</code> es difícil de procesar después; mejor <code>json.loads(response.text)</code> → diccionario.</li>
+<li>Factura (fotograma 04800s): invoice 3222, fecha 02/23/2021, proveedor Amnosh Suppliers, 9291 Proin Road; extracción correcta.</li>
+<li>Nómina (<em>earnings statement</em>, fotograma 05160s): Janet Doe, employee ID 123456, periodo 11/10/17–12/12/17.</li>
+<li><strong>Clasificación</strong> (fotograma 05160s): enum <code>DocumentCategory</code> (1040_2019, w2, w9, invoice, paystub…), <code>response_mime_type="text/x.enum"</code> y URL pública <code>https://storage.googleapis.com/...</code>. Resultado: <code>w9</code> (<code>DocumentCategory.W9</code>). La clase limita las etiquetas para que no use otras categorizaciones aprendidas.</li>
+<li><strong>Clasificar + extraer encadenado</strong> (no se pidió ejecutarlo porque el lab da errores de <strong>cuota/umbral de peticiones</strong>): primero se clasifica y, si la categoría no interesa, se descarta (<code>continue</code>); si interesa, se extrae con el esquema de esa categoría.</li>
+<li>"Perfil de <strong>diseñadores de IA</strong>": descartar el 60 % de documentos ahorra dinero, da velocidad y reduce latencia.</li>
+<li>A quien diga "se lo pido todo a Gemini": "¿a qué coste y con qué garantías de que siga las normas?".</li>
+<li>Errata: usa <code>classification_prompt</code> donde debería usar el de extracción, pero funciona.</li>
+<li><strong>Q&amp;A / chat with your data</strong> sobre "Attention is all you need".</li>
+<li><strong>Resumen</strong> incluyendo imágenes, tablas y gráficos.</li>
+<li><strong>Tabla de PDF → HTML</strong> (tabla de salarios).</li>
+<li><strong>Traducción</strong> al francés y al español.</li>
+<li><strong>Comparación de documentos</strong> (fotograma 05950s): deducción estándar del 1040 de 2013 vs 2023. Gemini la desglosa por perfil de contribuyente sin que se le pida: soltero 6.100 → 13.850; casado conjunto 12.200 → 27.700; cabeza de familia 8.950 → 20.800. "Podemos <strong>fabricar datos nuevos</strong> comparando datos de distintos documentos."</li>
+<li><strong>Extracción de páginas</strong> ("la que más guerra ha dado"): <code>response_schema</code> = <strong>lista de enteros</strong> (índices de páginas). <code>pdf_slice()</code> usa <code>PdfReader</code>/<code>PdfWriter</code> de <strong>pypdf</strong> e incluye cada página relevante <strong>más la siguiente</strong>, por si la información continúa.</li>
+</ul>
+<h2 id="8-corrección-de-la-actividad-1-respuestas-canónicas-y-errores-frecuentes-fotograma-06220s-rúbrica-interna">8. Corrección de la Actividad 1: respuestas canónicas y errores frecuentes (fotograma 06220s, "Rúbrica interna")</h2>
+<ol>
+<li><strong>¿Plataforma con <code>enterprise=False</code>?</strong> → <strong>Google AI Studio / Gemini Developer API</strong> (AI Studio usa la Developer API por debajo). Casi todos acertaron.</li>
+<li><strong>¿Para qué las clases Address, LineItem, VAT, Party, Invoice?</strong> → Para especificar el formato en que Gemini debe presentar la información extraída del PDF.</li>
+<li><strong>(La más polémica) ¿Qué restricción impone <code>json_schema_extra</code> en <code>amount</code>?</strong> → <strong>Ninguna</strong>; solo ayuda a que un humano comprenda el código. Decir "2 decimales" está mal: <strong>Gemini lo ignora por completo</strong> (Pydantic se usa para mucho más que Gemini). Quien puso "no impone restricción, pero Gemini lo usa como referencia" se contradice y perdió medio punto.
+   - ⚠️ "<strong>No pongáis más información de la necesaria</strong>: cuanto más pongáis, más posibilidades de que algo sea incorrecto."</li>
+<li><strong><code>state: str | None = None</code></strong> → El dato es <strong>opcional</strong> (puede estar o no). Repetir el código ("es un str o None") sin interpretarlo <strong>no vale</strong>.</li>
+<li><strong>Contenedor de <code>earnings_statement.pdf</code></strong> → <strong><code>cloud-samples-data</code></strong>. Poner la ruta completa resta puntos porque no es el nombre del contenedor.</li>
+<li><strong>¿Por qué <code>temperature=0</code>?</strong> → Para tener una respuesta <strong>determinista</strong>, ceñida a los datos y al esquema, sin creatividad ni alucinaciones.</li>
+<li><strong>¿Para qué <code>DocumentCategory</code>?</strong> → Para limitar las clases o etiquetas de salida a una lista. Prácticamente nadie falló.</li>
+<li><strong>¿Qué significa <code>[9]</code>?</strong> → Es la <strong>lista de índices</strong> de las páginas relevantes (la rúbrica dice "la página que contiene la información relevante"). Error frecuente: decir "la información está en 9 páginas", porque <strong>son índices, no un número de páginas</strong>.</li>
+<li><strong>¿Función que genera el nuevo PDF?</strong> → <strong><code>pdf_slice()</code></strong>. Errores: poner PdfReader/PdfWriter (que son la pregunta 10) o una función <code>extract_pages</code> <strong>que no existe en el notebook</strong>. Al profesor esto le "maravilló": "<strong>que vosotros controléis al ayudante, no que el ayudante os controle a vosotros</strong>… si pongo una función que no existe, no soy yo el que está al volante".</li>
+<li><strong>Clases de pypdf para leer y escribir</strong> → <strong><code>PdfReader</code>, <code>PdfWriter</code></strong>.</li>
+</ol>
+<h2 id="9-avisos-logísticos">9. Avisos logísticos</h2>
+<ul>
+<li><strong>Actividad 3 (grupal): ya se ha publicado el procedimiento de creación de grupos</strong> (un <strong>formulario</strong>, según un alumno). Hay que formar los grupos <strong>ya</strong>, porque se está con la Actividad 2 y la siguiente es la grupal.</li>
+<li><strong>Actividad 2</strong>: entregarla en plazo (usa <strong>BigQuery</strong>).</li>
+<li>Algunos alumnos ya tenían la nota de la Actividad 1. El profesor discutió la corrección con un alumno por el sistema de comentarios.</li>
+<li>La clase equivalente de PLN con <strong>Azure AI Language</strong> "os va a gustar más": le parece más completa y avanzada.</li>
+<li><strong>Google AI Studio</strong> se verá en una de las últimas clases.</li>
+<li>Próxima semana: <strong>visión artificial de Azure</strong> (PR-AVI), "un salto cuántico, volvemos a Azure".</li>
+</ul>
+<h2 id="10-preguntas-posibles-de-examen-salidas-de-esta-clase">10. Preguntas posibles de examen salidas de esta clase</h2>
+<ul>
+<li>¿Por qué usar Cloud Text-to-Speech y no un modelo multimodal como Gemini? → Menor coste (modelo específico) y workflow controlado.</li>
+<li>¿Por qué Google Cloud TTS y no un servicio externo (ElevenLabs)? → Integración nativa con BigQuery, Cloud Storage y las aplicaciones en GCP.</li>
+<li>¿Qué equivale en GCP a crear una instancia del servicio en Azure? → Habilitar la API del servicio en el proyecto.</li>
+<li>¿Por qué una cuenta de servicio y no la cuenta nominal? → Para separar la actividad de la aplicación de la del usuario y acotar permisos (mínimo privilegio, trazabilidad).</li>
+<li>¿Qué son las ADC? → El mecanismo de autenticación de aplicaciones de GCP: la variable <code>GOOGLE_APPLICATION_CREDENTIALS</code> apunta al JSON con la clave de la cuenta de servicio.</li>
+<li>¿Para qué sirve SSML? → Para controlar la pronunciación, el énfasis, las pausas y la prosodia por palabra o frase.</li>
+<li>¿Qué hace <code>effectsProfileId</code>? → Optimiza el audio para el dispositivo de reproducción (auriculares, IVR, coche…).</li>
+<li>¿Hace falta decodificar base64 al usar el SDK? → No; solo con la llamada REST directa.</li>
+<li>Gemini Developer API vs Agent Platform. → Agent Platform: IAM y cuentas de servicio, datos no usados para entrenar, control de región, endpoint privado, integración nativa, facturación y SLA. Agent Platform para producción; Developer API para pruebas.</li>
+<li>¿Por qué clasificar antes de extraer entidades? → Para descartar documentos irrelevantes y ahorrar coste y latencia.</li>
+<li>¿Qué restricción impone <code>json_schema_extra</code> a Gemini? → Ninguna; es documentación para humanos.</li>
+<li>¿Qué permite <code>vertexai.allowedModels</code> en Organization Policies? → Restringir qué modelos se pueden usar en el proyecto.</li>
+</ul></div></body></html>

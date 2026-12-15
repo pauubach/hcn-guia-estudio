@@ -1,0 +1,34 @@
+KIT DE EXAMEN HCN: sábado 09/01/2027, 16:30, online, 95 min
+=========================================================================
+Solo se permiten PDFs locales: nada de navegador ni IA. Abre los PDFs con ACROBAT, no con Edge ni Chrome.
+
+EL PRINCIPAL: 00_KIT_Indice_Glosario_Guias.pdf (560 págs., todo en un solo PDF)
+  - Índice de localización → Glosario → las 10 guías completas.
+  - Los NÚMEROS DE PÁGINA EN AZUL son enlaces: clic y saltas a esa página de la guía.
+    Para volver: Alt+← (flecha izquierda).
+  - Marcadores (panel izquierdo): Índice › T1..T10 · Glosario › T1..T10 · Guías › T1..T10 › secciones.
+  - Etiquetas de página: «T2-56» = guía del tema 2, página 56 (el número impreso en el pie).
+    Se pueden escribir directamente en la casilla de página de Acrobat.
+
+ORDEN DE USO DURANTE EL EXAMEN
+1. Primera pasada SIN consultar: responde lo que sepas (unos 40 min).
+2. Para cada duda, Ctrl+F con el concepto en 00_KIT: el primer resultado suele ser el índice → clic en la página → guía.
+3. Para buscar en TODO el kit a la vez: Mayús+Ctrl+F (Búsqueda avanzada) → «En todos los documentos PDF de» → Kit_examen.
+4. Respuestas libres: usa el Glosario (una línea por concepto, con el vocabulario de la guía).
+5. Ninguna pregunta de test en blanco: no restan.
+
+EL RESTO
+01_Indice_localizacion.pdf / 02_Glosario_respuesta_libre.pdf  El índice y el glosario sueltos, sin enlaces (para imprimir)
+03_Trampas_y_estrategia.pdf      Tips del profesor (clase S11) y patrones o distractores típicos
+04_TEX_50_preguntas_resueltas.pdf  Las 50 preguntas del profesor con su respuesta y justificación
+05_Resumenes_T01-T10.pdf         Resúmenes por tema
+06_Banco_examenes_2025.pdf       Preguntas de 2025 por tema (otro formato; úsalo solo como lista de conceptos)
+guias/                           Las 10 guías por separado
+
+OJO
+- Muchas TABLAS de las guías son IMÁGENES: el Ctrl+F del PDF de la guía no las encuentra.
+  Su contenido está transcrito en el índice y en el glosario (cada tema lo indica al principio).
+- TEX 3.5 (evaluar PCA): la clave del profesor dice B, pero la guía (T3-36) respalda la A,
+  ML.EVALUATE → total_explained_variance_ratio. En el examen, sigue la guía.
+
+Regenerar: desde HCN/, python _estudio/tools/kit_pdf.py

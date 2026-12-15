@@ -1,0 +1,208 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Resumen T6</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Resumen T6</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#61-introducción-y-objetivos">6.1 Introducción y objetivos</a></li>
+<li><a href="#62-conceptos-clave-del-servicio">6.2 Conceptos clave del servicio</a><ul>
+<li><a href="#características-principales">Características principales</a></li>
+<li><a href="#arquitectura">Arquitectura</a></li>
+<li><a href="#escenarios-de-uso">Escenarios de uso</a></li>
+<li><a href="#funcionalidades">Funcionalidades</a></li>
+</ul>
+</li>
+<li><a href="#63-creación-de-un-servicio-de-búsqueda">6.3 Creación de un servicio de búsqueda</a></li>
+<li><a href="#64-creación-de-índices">6.4 Creación de índices</a></li>
+<li><a href="#65-recuperación-de-información">6.5 Recuperación de información</a></li>
+<li><a href="#66-faiss-y-pinecone">6.6 FAISS y Pinecone</a></li>
+<li><a href="#claves-para-el-examen">⭐ Claves para el examen</a></li>
+<li><a href="#test-del-tema">Test del tema</a></li>
+<li><a href="#ejercicios-del-tema-cuaderno-67">Ejercicios del tema (cuaderno 6.7)</a></li>
+</ul>
+</div>
+</nav><h1 id="tema-6-uso-de-bases-de-datos-vectoriales-con-azure-ai-search">Tema 6 — Uso de bases de datos vectoriales con Azure AI Search</h1>
+<blockquote>
+<p>Fuente: B3T6.pdf (guía de estudio). ⚠️ = contenido que dependía de figuras/tablas no transcritas en el texto extraído.</p>
+</blockquote>
+<h2 id="61-introducción-y-objetivos">6.1 Introducción y objetivos</h2>
+<ul>
+<li><strong>Azure AI Search</strong>: implementa <strong>bases de datos vectoriales</strong> para búsquedas por <strong>palabras clave, semánticas o híbridas</strong>. Las semánticas dan <strong>mayor relevancia</strong>.</li>
+<li>Contenido: características, arquitectura, los dos procesos (<strong>indexación</strong> y <strong>consulta</strong>), escenarios, funcionalidades; práctica (crear recurso, recursos de importación, datos, índice, pruebas); alternativas <strong>FAISS</strong> y <strong>Pinecone</strong>.</li>
+<li>Objetivos: diseñar e implementar una BD vectorial con AI Search; entender su funcionamiento interno para decidir mejor; conocer alternativas para problemas sencillos.</li>
+</ul>
+<h2 id="62-conceptos-clave-del-servicio">6.2 Conceptos clave del servicio</h2>
+<h3 id="características-principales">Características principales</h3>
+<ul>
+<li>Servicio de búsqueda <strong>escalable</strong> que indexa contenido <strong>heterogéneo</strong> (JSON, texto, imágenes) y permite recuperarlo vía <strong>API, aplicaciones y agentes de IA</strong>.</li>
+<li>Integración <strong>nativa</strong> con OpenAI, AI Foundry, Machine Learning; admite <strong>modelos de terceros</strong> (p. ej. HuggingFace) para <strong>embeddings personalizados</strong> (más precisión que los generales).</li>
+<li>Búsqueda tradicional (keywords) o <strong>vectorial en sistemas RAG</strong> (enriquecen el conocimiento de asistentes conversacionales).</li>
+</ul>
+<p><strong>Capacidades</strong>:
+- Motor con múltiples modalidades: <strong>con agentes, vectorial, texto completo, multimodal, híbrida</strong>.
+- <strong>Indexación</strong> con <strong>chunking</strong> (dividir documentos en fragmentos) y <strong>extracción de metadatos</strong>.
+- Transformaciones en indexación: <strong>normalización de texto, extracción de entidades, traducción a idioma común, resúmenes, generación de embeddings</strong> — realizadas por <strong>skills</strong> de IA.
+- <strong>Búsqueda semántica</strong>: identifica la intención aunque no coincidan las palabras.
+- <strong>Personalizar criterios de relevancia</strong> (dar más peso a ciertos resultados).
+- <strong>Consultas parametrizadas</strong> → evitan <strong>ataques de inyección</strong>.</p>
+<h3 id="arquitectura">Arquitectura</h3>
+<ul>
+<li>Conecta información estructurada/no estructurada de sistemas externos con una aplicación de negocio, que envía consultas y recibe lo relevante (⚠️ Figuras 1 y 2).</li>
+<li><strong>Indexación y consulta usan el mismo motor</strong>: indexación en modo <strong>lectura-escritura</strong>; consulta en modo <strong>solo lectura</strong>.</li>
+</ul>
+<p><strong>Indexación</strong> (ingestión y transformación):
+- Texto → <strong>tokens</strong> → cada token mapeado a los documentos donde aparece = <strong>índice invertido</strong> → habilita búsqueda por <strong>palabras clave</strong>.
+- <strong>Chunks</strong> → <strong>embeddings</strong> → <strong>índice vectorial</strong> (embedding ↔ chunk) → habilita búsqueda <strong>semántica</strong> (⚠️ Figura 3).
+- Formato original diverso (texto, imágenes, ficheros de aplicaciones), pero <strong>se convierte a JSON</strong>: el índice solo trabaja con <strong>JSON</strong>.</p>
+<p><strong>Consulta</strong>:
+| Por palabras clave | Vectorial |
+|---|---|
+| La consulta sufre la misma transformación que en indexación (tokens, normalización…) | La consulta se convierte en <strong>embedding</strong> (mismo proceso que en indexación) |
+| Se usa el <strong>índice invertido</strong> para localizar documentos con esos tokens | Se compara con los embeddings del índice para hallar los <strong>más cercanos semánticamente</strong> |
+| <strong>BM25</strong> calcula el scoring de relevancia según <strong>frecuencia de términos</strong> y su distribución | Opcionalmente un <strong>LLM reevalúa</strong> los principales resultados por significado (re-ranking semántico) |</p>
+<h3 id="escenarios-de-uso">Escenarios de uso</h3>
+<p>⚠️ Tabla 1 (escenarios con beneficios de negocio) no transcrita. (El notebook 009 cita: gestión de conocimiento empresarial, e-commerce, asistentes IA, análisis de documentos.)</p>
+<h3 id="funcionalidades">Funcionalidades</h3>
+<p><strong>Importación de datos</strong> (paso previo a la indexación):
+| Modelo <strong>push</strong> | Modelo <strong>pull</strong> |
+|---|---|
+| Vía <strong>API, manual</strong> | Usa <strong>indexadores</strong> que se conectan a una fuente <strong>compatible</strong> (Azure Blob Storage, Azure SQL Database…) y cargan automáticamente |
+| Documentos individuales o en lotes | Único que permite <strong>enriquecimiento con IA</strong> y <strong>vectorización integrada</strong> |
+| Desde <strong>cualquier fuente</strong> | <strong>Seguimiento automático de cambios</strong> y <strong>programación de actualizaciones</strong> |</p>
+<p><strong>Índice de búsqueda</strong>:
+- Estructura que almacena el contenido indexado; compuesto por <strong>documentos de búsqueda en JSON</strong> (unidad buscable).
+- <strong>Esquema</strong> del índice = <strong>campos</strong>, cada uno con <strong>nombre, tipo y atributos</strong> (searchable, filterable, sortable, facetable, key, retrievable…), además de analyzers, normalizer, synonymMaps, <strong>dimensions</strong> (embeddings), vectorSearchProfile. A nivel de índice: suggesters, <strong>scoringProfiles</strong>, analyzers, tokenizers, corsOptions, encryptionKey, <strong>semantic</strong>, <strong>vectorSearch</strong>.
+- La estructura física la gestiona Microsoft; el usuario puede <strong>monitorizar su tamaño</strong>.</p>
+<p><strong>Knowledge store</strong>:
+- Almacenamiento creado <strong>en paralelo</strong> durante la indexación: representación de los datos con <strong>información extra de las skills</strong>: <strong>entidades</strong>, <strong>frases clave</strong>, <strong>análisis de sentimiento</strong>, <strong>OCR</strong>, <strong>embeddings</strong> (texto/imágenes), <strong>procesamientos personalizados</strong> (custom skills).
+- Se <strong>proyecta</strong> como <strong>tablas, objetos o archivos</strong> para otras apps (análisis, <strong>Power BI</strong>).</p>
+<p><strong>Proceso de indexación (etapas secuenciales)</strong> (⚠️ Figura 4):
+1. <strong>Document cracking</strong>: abre archivos y <strong>extrae contenido</strong> (texto, filas, imágenes).
+2. <strong>Field mappings</strong>: mapea campos de origen a campos del índice.
+3. <strong>Skillset execution</strong>: enriquecimiento (<strong>OCR</strong>, <strong>PLN</strong> para frases clave…).
+4. <strong>Output field mappings</strong>: mapea la <strong>salida de los skills</strong> a campos del índice.</p>
+<p><strong>Tipos de búsqueda</strong>: ⚠️ Tabla 2 no transcrita. Según el test, la <strong>híbrida</strong> es la más recomendada para la mayoría de escenarios, incluido RAG; aparecen también geoespacial, con agentes, palabras clave.</p>
+<h2 id="63-creación-de-un-servicio-de-búsqueda">6.3 Creación de un servicio de búsqueda</h2>
+<ul>
+<li>Desde el <strong>portal de Azure</strong> (también Azure PowerShell, Azure CLI, REST API, plantilla <strong>ARM</strong>, <strong>Bicep</strong>, <strong>Terraform</strong>). En Azure Education: <em>Explore all</em> → AI Search → <em>Create</em>.</li>
+<li>Datos: grupo de recursos, nombre, región, <strong>nivel de servicio</strong> (⚠️ Figura 7 con precios 2025 no transcrita).</li>
+</ul>
+<p><strong>Parámetros del nivel de servicio</strong>:
+| Parámetro | Significado |
+|---|---|
+| <strong>Indexes</strong> | Colecciones de documentos de búsqueda |
+| <strong>Indexers</strong> | <strong>Crawler</strong> que automatiza la indexación: extrae de una fuente (Blob Storage, Cosmos DB, SQL Database) y sube al índice |
+| <strong>Vector quota</strong> | Capacidad para embeddings, en <strong>millones de vectores</strong>. Ej.: 100 M de vectores con vectores de 1000 dimensiones → 100 000 documentos |
+| <strong>Total storage</strong> | Disco para índices: texto original, metadatos y embeddings |
+| <strong>Replicas</strong> | Más <strong>volumen de consultas</strong>; cada réplica = <strong>copia completa</strong> del índice. 1 partición + 3 réplicas → triple capacidad de consulta |
+| <strong>Partitions</strong> | Más <strong>documentos / índice más grande</strong>; cada partición = <strong>parte</strong> del índice; indexación más rápida |
+| <strong>Search units</strong> | Unidad de <strong>facturación y capacidad</strong> = partición × réplica. 3 réplicas × 2 particiones = <strong>6 SU</strong> |
+| <strong>Search unit cost</strong> | Coste <strong>mensual</strong> por SU |</p>
+<ul>
+<li>Acceso: <strong>público</strong> (cualquier red, Internet) o limitado a <strong>redes virtuales</strong>; en el ejemplo, Public.</li>
+</ul>
+<h2 id="64-creación-de-índices">6.4 Creación de índices</h2>
+<p>Requisitos: <strong>cuenta de almacenamiento</strong> (datos), <strong>proyecto de AI Foundry</strong> (alberga el modelo de embeddings) y <strong>despliegue</strong> del modelo.</p>
+<ul>
+<li><strong>Cuenta de almacenamiento</strong>: tipo <strong>Azure Blob Storage</strong> (ficheros y carpetas); nivel <strong>Standard</strong> (no hace falta la baja latencia de Premium); redundancia <strong>locally-redundant (LRS)</strong> porque los datos son <strong>temporales</strong> (solo para indexar). Crear <strong>contenedor</strong> (Storage browser → Blob containers → Add container).</li>
+<li><strong>Datos</strong>: CSV <strong>IMDB top 1000</strong> (Kaggle) subido al contenedor.</li>
+<li><strong>Modelo de embeddings</strong>: crear recurso AI Foundry (mismo grupo de recursos, nombre, región, proyecto) → <em>Models + endpoints</em> → <em>Deploy base model</em> → <strong>text-embedding-3-large</strong>.</li>
+<li><strong>Índice</strong>: <em>Import data (new)</em> → escenario <strong>RAG</strong> (campo de texto <strong>Overview</strong> a vectorizar) → fuente <strong>Azure Blob Storage</strong> → cuenta y contenedor (CSV en la raíz) → <strong>Parsing mode: Delimited text</strong> (formato claro, chunking óptimo) → modelo de embeddings (proyecto + despliegue) con autenticación <strong>API key</strong> (evita crear una identidad específica) → activar <strong>semantic ranker</strong> (capa extra de ordenación por relevancia) → <strong>schedule: Once</strong> (hay opciones de reindexación periódica).</li>
+</ul>
+<h2 id="65-recuperación-de-información">6.5 Recuperación de información</h2>
+<ul>
+<li><strong>Create demo app</strong> (en Indexes): elegir campos a mostrar (<strong>Series_Title</strong> y <strong>chunk</strong>) → descargar <strong>HTML</strong> con el frontend.</li>
+<li><strong>Búsqueda por palabras clave</strong>: título de película → aparece esa película.</li>
+<li><strong>Búsqueda semántica</strong>: argumento descrito con otras palabras → devuelve la película correcta.</li>
+</ul>
+<h2 id="66-faiss-y-pinecone">6.6 FAISS y Pinecone</h2>
+<ul>
+<li>AI Search = solución <strong>completa, profesional, totalmente gestionada</strong>; para problemas <strong>sencillos</strong> existen alternativas.</li>
+<li><strong>FAISS</strong>: <strong>librería de Facebook</strong> para <strong>búsqueda de similitud</strong> y <strong>clustering</strong> de embeddings. Ejemplo: embeddings de fragmentos → índice <strong>IndexFlatL2</strong> → búsqueda del fragmento más similar (k=1) → devuelve fragmento + distancia; el resultado se inyecta como <strong>contexto</strong> en el prompt de un LLM.</li>
+<li><strong>Pinecone</strong>: <strong>servicio gestionado en la nube</strong> de BD vectorial (sin provisionar infraestructura, escalable, alto nivel de servicio, seguridad). Índices desplegables en <strong>Azure, AWS o Google Cloud</strong>. Ejemplo: índice serverless en AWS us-east-1, <strong>dimensión 1536</strong> (la de <strong>text-embedding-ada-002</strong>), métrica <strong>coseno</strong>.</li>
+</ul>
+<h2 id="claves-para-el-examen">⭐ Claves para el examen</h2>
+<ol>
+<li>AI Search indexa contenido heterogéneo; búsqueda <strong>keyword, vectorial, híbrida, multimodal, con agentes</strong>; base de <strong>RAG</strong>.</li>
+<li><strong>Mismo motor</strong> para indexar (<strong>lectura-escritura</strong>) y consultar (<strong>solo lectura</strong>).</li>
+<li>Índice <strong>invertido</strong> → keywords; índice <strong>vectorial</strong> (chunks + embeddings) → semántica.</li>
+<li>Todo se convierte a <strong>JSON</strong> antes de indexar.</li>
+<li><strong>BM25</strong> = scoring de relevancia en búsqueda <strong>por palabras clave</strong> (frecuencia de términos). No en vectorial.</li>
+<li>Re-ranking semántico opcional con LLM/modelo sobre los top resultados.</li>
+<li><strong>Push</strong> (API manual, cualquier fuente) vs <strong>pull</strong> (indexadores, fuentes compatibles, enriquecimiento IA, vectorización integrada, change tracking, programación).</li>
+<li>Esquema del índice: campos con <strong>nombre, tipo, atributos</strong> (searchable, filterable, sortable, facetable, key, retrievable).</li>
+<li><strong>Knowledge store</strong>: proyecciones de entidades, frases clave, sentimiento, OCR, embeddings, custom → Power BI. <strong>No</strong> incluye configuración del recurso.</li>
+<li>Etapas de indexación: <strong>document cracking → field mappings → skillset execution → output field mappings</strong>.</li>
+<li><strong>Particiones</strong> = más documentos/índice más grande; <strong>réplicas</strong> = más consultas (QPS).</li>
+<li><strong>Search units = réplicas × particiones</strong>; coste mensual = SU × coste por SU (2 part. × 3 rép. × 75,14 $ = <strong>450,84 $</strong>).</li>
+<li>Vector quota en millones de vectores.</li>
+<li>Storage para staging: <strong>Blob Storage, Standard, LRS</strong> (datos temporales).</li>
+<li>Modelo de embeddings desplegado en <strong>AI Foundry</strong> (text-embedding-3-large); Parsing mode <strong>Delimited text</strong> para CSV.</li>
+<li><strong>Semantic ranker</strong> = capa extra de ordenación por relevancia.</li>
+<li>Híbrida = la <strong>más recomendada</strong> (RAG).</li>
+<li><strong>FAISS</strong> = librería (Facebook) local; <strong>Pinecone</strong> = servicio gestionado multi-cloud.</li>
+<li><code>exhaustive: true</code> → <strong>KNN exacto</strong> en vez de ANN aproximado.</li>
+<li>Consultas <strong>parametrizadas</strong> evitan inyección.</li>
+</ol>
+<h2 id="test-del-tema">Test del tema</h2>
+<ol>
+<li><strong>Diferencia entre indexación y consulta en la arquitectura</strong> — A) indexación a JSON, consulta devuelve formato original; B) indexación crea índice invertido, consulta solo semántica; C) motores distintos e independientes; D) indexación en lectura-escritura, consulta en solo lectura. → <strong>D</strong> (deducida). Es el mismo motor.</li>
+<li><strong>Función de BM25</strong> — A) similitud entre embeddings; B) scoring de relevancia en búsqueda por palabras clave según frecuencia de términos; C) reevalúa resultados semánticos; D) genera embeddings. → <strong>B</strong> (deducida).</li>
+<li><strong>Diferencia push vs pull</strong> — A) pull usa indexadores para automatizar la carga; push manual vía API; B) pull para fuentes no compatibles; C) push único que programa actualizaciones; D) push permite vectorización integrada. → <strong>A</strong> (deducida).</li>
+<li><strong>2 particiones, 3 réplicas, 75,14 $/SU</strong> — A) 225,42; B) 150,28; C) 450,84; D) 75,14. → <strong>C</strong> (deducida): 6 SU × 75,14 $.</li>
+<li><strong>¿Qué NO se proyecta al knowledge store?</strong> — A) parámetros de configuración del recurso; B) embeddings de imágenes; C) frases clave; D) sentimiento. → <strong>A</strong> (deducida).</li>
+<li><strong>Etapa que extrae el contenido de los archivos</strong> — A) Document cracking; B) Field mappings; C) Skillset execution; D) Output field mappings. → <strong>A</strong> (deducida).</li>
+<li><strong>Búsqueda más recomendada para la mayoría de escenarios, incluido RAG</strong> — A) geoespacial; B) híbrida; C) con agentes; D) palabras clave. → <strong>B</strong> (deducida; ⚠️ la Tabla 2 que lo justifica no está transcrita).</li>
+<li><strong>¿Qué es una search unit?</strong> — A) crawler; B) espacio en disco; C) unidad de facturación y capacidad que combina una partición y una réplica; D) colección de documentos JSON. → <strong>C</strong> (deducida). A = indexer, B = storage, D = index.</li>
+<li><strong>Transformación que habilita la búsqueda semántica</strong> — A) normalización; B) extracción de entidades; C) índice invertido; D) generación de embeddings. → <strong>D</strong> (deducida).</li>
+<li><strong>Ajuste para más documentos o índice más grande</strong> — A) más réplicas; B) cambiar región; C) más particiones; D) reducir nivel. → <strong>C</strong> (deducida).</li>
+</ol>
+<h2 id="ejercicios-del-tema-cuaderno-67">Ejercicios del tema (cuaderno 6.7)</h2>
+<ol>
+<li><strong>Atributos de una petición de búsqueda híbrida</strong>: <code>search</code> = texto para la búsqueda <strong>por palabras clave</strong>; <code>vectorQueries</code> = lista de consultas basadas en embeddings (búsqueda vectorial/semántica); <code>fields</code> = campo del índice con el embedding contra el que se compara; <code>kind</code> = indica que es consulta <strong>vectorial</strong>; <code>exhaustive: true</code> = <strong>búsqueda exacta de vecinos más cercanos</strong> (exact NN) en vez de aproximada (ANN). (En el ejemplo, k = 7.)</li>
+<li><strong>Scoring profile "geo"</strong>: <code>weights</code> = factores multiplicativos por campo si coincide con la consulta (x5 si coincide hotelName); <code>functions</code> = funciones que ajustan la relevancia; <code>boost</code> = factor multiplicativo si el hotel está a menos distancia que <code>boostingDistance</code> (10) del usuario; <code>interpolation</code> = cómo decae la puntuación al aumentar la distancia (aquí logarítmica).</li>
+<li><strong>Códigos al actualizar un documento</strong>: <strong>200</strong> = éxito; <strong>404</strong> = el identificador no existe en el índice; <strong>429</strong> = el almacenamiento del índice se agota → borrar documentos antes de añadir más.</li>
+<li><strong>Sección schedule de un indexer</strong> (<code>interval: PT2H</code>, <code>startTime: 2024-01-01T00:00:00Z</code>): ejecutar el indexer <strong>cada 2 horas</strong> desde el 1-ene-2024 a medianoche.</li>
+<li><strong>POST /synonymmaps</strong>: crea un <strong>mapa de sinónimos</strong> (formato solr); al buscar USA / United States / United States of America se <strong>expande la búsqueda</strong> a todos los sinónimos (y Washington, Wash., WA → WA).</li>
+</ol></div></body></html>

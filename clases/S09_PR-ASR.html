@@ -1,0 +1,401 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 09 - PR-ASR</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 09 - PR-ASR</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#1-planteamiento">1. Planteamiento</a></li>
+<li><a href="#2-recurso-de-foundry-y-despliegue-del-modelo-de-embeddings">2. Recurso de Foundry y despliegue del modelo de embeddings</a></li>
+<li><a href="#3-por-qué-en-código-y-parámetros-de-conexión">3. Por qué en código y parámetros de conexión</a></li>
+<li><a href="#4-generar-los-embeddings-uno-mismo-en-vez-de-usar-el-skillset-de-vectorización">4. Generar los embeddings uno mismo en vez de usar el skillset de vectorización</a></li>
+<li><a href="#5-datos-y-generación-de-embeddings">5. Datos y generación de embeddings</a></li>
+<li><a href="#6-creación-del-índice-con-diferencia-lo-más-complicado-de-la-asignatura">6. Creación del índice: "con diferencia lo más complicado de la asignatura"</a></li>
+<li><a href="#7-subida-de-documentos">7. Subida de documentos</a></li>
+<li><a href="#8-cómo-leer-los-resultados-función-print_results-fotograma-03020s">8. Cómo leer los resultados (función print_results, fotograma 03020s)</a></li>
+<li><a href="#9-las-modalidades-de-búsqueda-probadas">9. Las modalidades de búsqueda probadas</a><ul>
+<li><a href="#91-exhaustiva-cuándo-activarla">9.1 Exhaustiva: cuándo activarla</a></li>
+<li><a href="#92-por-qué-querer-perfiles-vectoriales-distintos-por-campo-pista-costes">9.2 ¿Por qué querer perfiles vectoriales distintos por campo? (pista: costes)</a></li>
+<li><a href="#93-pesos-weight">9.3 Pesos (weight)</a></li>
+<li><a href="#94-prefiltro-y-postfiltro-pregunta-al-chat">9.4 Prefiltro y postfiltro (pregunta al chat)</a></li>
+<li><a href="#95-híbrida">9.5 Híbrida</a></li>
+<li><a href="#96-respuestas-semánticas-captions-y-reescritura-de-consulta">9.6 Respuestas semánticas, captions y reescritura de consulta</a></li>
+</ul>
+</li>
+<li><a href="#10-aplicación-de-demostración-create-demo-app">10. Aplicación de demostración (Create demo app)</a></li>
+<li><a href="#11-preguntas-de-la-edición-anterior">11. Preguntas de la edición anterior</a></li>
+<li><a href="#12-costes-y-limpieza">12. Costes y limpieza</a></li>
+<li><a href="#13-presentación-de-la-actividad-3-fotograma-06180s">13. Presentación de la Actividad 3 (fotograma 06180s)</a></li>
+<li><a href="#14-resolución-de-la-actividad-2-bigquery-ml-gsp229">14. Resolución de la Actividad 2 (BigQuery ML, GSP229)</a></li>
+<li><a href="#15-dudas-de-alumnos">15. Dudas de alumnos</a></li>
+<li><a href="#16-para-el-examen">16. Para el examen</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-09-pr-asr-parte-2-azure-ai-search-búsqueda-vectorial-híbrida-y-semántica-resolución-de-la-actividad-2">Clase Semana 09 — PR-ASR, parte 2 (Azure AI Search: búsqueda vectorial, híbrida y semántica) + resolución de la Actividad 2</h1>
+<p><strong>Fecha:</strong> probablemente viernes 06/11/2026 (deducida: el despliegue de embeddings figura creado el 5/11/26 en el fotograma 00550s y dice "ayer impartí esta clase"; habla de "lo que llevamos de noviembre" y se despide con "hasta aquí viernes") · <strong>Duración:</strong> 2:00:46. Primera parte: AI Search, de 0:00 a 1:36. Pausa. Segunda parte: presentación de la Actividad 3 (1:39–1:43) y resolución de la Actividad 2 (1:43–2:00) · Notebook: <code>009 PR-ASR - Cómo construir buscadores basados en IA con Azure AI Search</code>, sección <strong>06 - Búsqueda vectorial</strong> (ver <code>problemas/009_PR-ASR_buscadores_azure_ai_search.md</code>) · Tema: <strong>T6</strong> (<code>teoria/T06_azure_ai_search_bd_vectoriales.md</code>); la Actividad 2 corresponde al <strong>T3, apartado 3.5</strong> (BigQuery ML).
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 18 de 87). Continúa los apuntes de la parte 1 (<code>Semana 08 - PR-ASR - Rafael San Miguel/APUNTES.md</code>); aquí no se repite lo de allí (particiones/réplicas, atributos de campo, Lucene, Search Explorer).</p>
+<p><strong>Estructura del notebook</strong> (fotograma 00100s: secciones 01–05 ya vistas, la 06 con 148 celdas):
+- 06 - Búsqueda vectorial:
+  1. Inicialización (paquetes y parámetros, fotograma 00800s).
+  2. Generación de los embeddings de los documentos (fotograma 01520s).
+  3. Creación del índice (19 celdas).
+  4. Subida de documentos (6 celdas).
+  5. Realización de pruebas (fotograma 03220s): conceptos clave · vectorización manual de la consulta · vectorización automática · multiidioma · exhaustiva · múltiples campos · múltiples campos en paralelo · en paralelo con pesos · filtros · híbrida · híbrida con pesos · híbrida con modelo semántico · híbrida con modelo semántico y reescritura de consulta (fotograma 05050s).
+  6. Aplicación de demostración (<em>Create demo app</em>).</p>
+<h2 id="1-planteamiento">1. Planteamiento</h2>
+<ul>
+<li>Hoy se pasa al buscador "potenciado por IA". La IA "no es algo cosmético o que está de moda": da resultados más relevantes y mejora la experiencia de usuario.</li>
+<li>Gran parte de lo de la clase anterior sigue valiendo; se añaden piezas y se prueban <strong>todas las modalidades de búsqueda</strong> para ver el efecto de cada opción de configuración.</li>
+</ul>
+<h2 id="2-recurso-de-foundry-y-despliegue-del-modelo-de-embeddings">2. Recurso de Foundry y despliegue del modelo de embeddings</h2>
+<ul>
+<li>La IA generativa en Azure obliga a ir a <strong>Microsoft Foundry</strong>. Lo crea desde el portal de Azure (<em>Create Foundry resource</em>); comenta que la pantalla de inicio ha cambiado y que ha actualizado la captura del notebook.</li>
+<li>⚠️ <strong>Región: la misma que el buscador, Central US.</strong> "Todos los recursos que creemos tienen que estar en la misma región, porque si no, no se ven unos a otros." Lo comprueba abriendo AI Search.</li>
+<li>Al final de la clase se ve el grupo de recursos <code>unir-ai-search-clase2</code> (fotograma 05990s): <code>unir-aisearch</code> (tipo <em>Search service (Foundry IQ)</em>), <code>unir-aisearch-foundry</code> (Foundry) y <code>proj-default</code> (Foundry project), los tres en Central US.</li>
+<li><strong>¿Por qué desplegar un modelo?</strong> Para la búsqueda vectorial hacen falta <strong>embeddings</strong> (representación numérica de un texto) <strong>tanto en la indexación como en la búsqueda</strong>: se calcula el embedding de cada documento y, al llegar la consulta, el de la consulta, y se devuelven los documentos cuyos embeddings "se parecen más numéricamente". El elemento que los produce es un <strong>modelo especializado en embeddings</strong>.</li>
+<li>Recuerda que en Azure/Foundry hay que crear un <strong>despliegue</strong> aunque el modelo sea "por así decirlo, un recurso compartido": Azure lo trata "como si fuese algo independiente o estanco para nosotros, pero no lo es".</li>
+<li>Modelo elegido: <strong>text-embedding-3-large</strong> de OpenAI, "de los de más tamaño, por lo tanto de los más precisos". <em>Deploy → Default settings</em> (se salta la personalización: capacidad provisionada, moderador de contenidos, tokens por minuto). Resultado (fotograma 00550s): despliegue <code>text-embedding-3-large</code>, versión 1, <strong>Global Standard</strong>, <em>Succeeded</em>.</li>
+</ul>
+<h2 id="3-por-qué-en-código-y-parámetros-de-conexión">3. Por qué en código y parámetros de conexión</h2>
+<ul>
+<li>Toda la parte vectorial se hace <strong>en Python</strong> y no con clics: "no es una preferencia arbitraria". El código puede ir a un <strong>repositorio Git</strong> con control de versiones y trabajo colaborativo, mientras que "una persona haciendo clic en pantallas es algo que se pierde y no sintetiza el conocimiento". Además hay que integrar la búsqueda en <strong>aplicativos de negocio</strong>. Python por comodidad; el código es replicable en los lenguajes populares.</li>
+<li>Paquetes (fotograma 00800s): <code>azure-search-documents==11.6.0b7</code>, <code>azure-identity</code> y <code>openai</code>. En Colab hay que reinstalarlos; en un Jupyter Lab local no haría falta.</li>
+<li>Parámetros: URL de AI Search (<em>Overview</em>) y clave (<em>Security + networking → Keys</em>), como en la parte 1. De Foundry: <strong>project endpoint</strong> y clave.</li>
+<li>⚠️ Al endpoint de Foundry <strong>hay que quitarle la ruta <code>/api/projects/proj-default</code></strong>: "si la incluimos nos va a salir un error en ejecuciones posteriores".</li>
+<li>Nombre del índice: <code>vectest</code>, distinto del de la clase anterior porque cambian las capacidades y los datos.</li>
+<li><strong>Nombre del despliegue ≠ nombre del modelo.</strong> Aquí coinciden, pero podía haber llamado de otra forma al despliegue. "Son variables diferentes": unas llamadas piden el despliegue y otras el modelo.</li>
+<li><strong>Versión de API</strong>: define características y sintaxis; se consulta en la documentación y, si queda obsoleta, se pasa a la siguiente y se comprueba que el código sigue funcionando.</li>
+<li><strong>Dimensiones del embedding: 1024.</strong> Un embedding es una lista de números; cuantos más, "en principio más precisión o más granularidad" para capturar el significado. Aunque el sistema "debería saberlo" por el modelo, algunas llamadas lo piden igualmente.</li>
+</ul>
+<h2 id="4-generar-los-embeddings-uno-mismo-en-vez-de-usar-el-skillset-de-vectorización">4. Generar los embeddings uno mismo en vez de usar el skillset de vectorización</h2>
+<ul>
+<li>Recuerda que las <strong>skills</strong> hacen preprocesamiento/enriquecimiento (resúmenes, entidades, minúsculas…) y se agrupan en un <strong>skillset</strong>. Existe un <strong>skillset de vectorización</strong> que trocea el texto si hace falta, genera el embedding de cada fragmento y lo almacena <strong>automáticamente</strong> dentro del workflow de indexación.</li>
+<li><strong>No lo usa</strong>: elige la opción "más complicada" que da <strong>mucho más control</strong>: generar él los embeddings, crear una versión nueva de los datos con los vectores incluidos, indexarla y después configurar qué campos están vectorizados.</li>
+<li><strong>Segundo motivo, coste:</strong> si la generación de embeddings sale más barata en otro proveedor o en el propio datacenter (con un modelo descargado), "¿por qué voy a utilizar la capacidad integrada de AI Search?". Con un millón de documentos, esa carga consume tokens y "nos va a llegar una factura".</li>
+<li>"No he usado los skillsets, pero lo que hacen los skillsets es lo que hemos hecho nosotros."</li>
+</ul>
+<h2 id="5-datos-y-generación-de-embeddings">5. Datos y generación de embeddings</h2>
+<ul>
+<li>Dataset más sencillo que el de hoteles, "puesto que el proceso es más complejo": <code>text-sample.json</code> del repositorio de GitHub <code>Azure/azure-search-vector-samples</code> (fotograma 01280s). Es una lista de <strong>servicios de Azure</strong> con <code>id</code>, <code>title</code>, <code>content</code> (descripción) y <code>category</code>. Son <strong>108 documentos</strong>.</li>
+<li><strong>Pregunta al chat: ¿qué campo vectorizar?</strong> Kaiet: <strong><code>content</code></strong>, porque "es el que más información exacta trae" y el usuario buscará por la necesidad que cubre el servicio. "No lo puedo definir mejor." Primero <code>content</code>; <code>title</code>, opcionalmente.</li>
+<li>Código (fotograma 01520s): cliente <code>AzureOpenAI</code> (despliegue, versión de API, endpoint de Foundry y clave) → se leen <code>title</code> y <code>content</code> → <code>client.embeddings.create(input=…, model=…, dimensions=…)</code> → se añaden <code>titleVector</code> y <code>contentVector</code> a cada documento → se guarda <code>output/docVectors.json</code>. "Nos pide el modelo después de haberle pasado el despliegue: es un poco incoherente, pero es como lo han diseñado."</li>
+<li>El fichero resultante "se hace difícil de leer" porque cada vector tiene 1024 números, y eso demuestra que se han generado bien.</li>
+</ul>
+<h2 id="6-creación-del-índice-con-diferencia-lo-más-complicado-de-la-asignatura">6. Creación del índice: "con diferencia lo más complicado de la asignatura"</h2>
+<ul>
+<li>"Si tuviéramos que concentrar el 50 % de la atención en esta asignatura en algún punto, sería en este." Pide atención también a quien lo vea en diferido.</li>
+<li><strong>Esquema del índice</strong> = qué campos tienen los documentos, de qué tipo son y qué atributos tienen. Es lo mismo que el mapa de campos del asistente de la clase anterior, pero en código (fotograma 01850s):</li>
+<li><code>id</code>: clave, <em>sortable</em>, <em>filterable</em>, <em>facetable</em>. <code>category</code>: <em>filterable</em>, <em>facetable</em>.</li>
+<li><code>titleVector</code> y <code>contentVector</code>: tipo <strong><code>Collection(Edm.Single)</code></strong> (una lista de números), <em>searchable</em>, con <strong><code>vector_search_dimensions</code></strong> y <strong><code>vector_search_profile_name="myHnswProfile"</code></strong>.</li>
+<li><strong>Perfil de búsqueda vectorial</strong>: conecta esos campos con dos piezas:
+  1. el <strong>vectorizador</strong>, que genera el embedding de la consulta del usuario;
+  2. el <strong>algoritmo de selección de vecinos</strong>, que compara ese embedding con los del índice.</li>
+<li>Ponerlo en el campo es "opcional ahora", pero si no se pone <strong>hay que indicarlo en cada búsqueda</strong>. Así, cuando una búsqueda incluye <code>titleVector</code> o <code>contentVector</code>, AI Search sabe cómo vectorizar la consulta y con qué algoritmo buscar.</li>
+<li><strong>Algoritmo HNSW</strong> (<em>Hierarchical Navigable Small World</em>): búsqueda de vecinos <strong>aproximada</strong>. No recorre todos los documentos, así que "no es 100 % preciso", pero en un buscador "la rapidez es fundamental" y se necesita <strong>latencia baja</strong>. <code>HnswAlgorithmConfiguration(name="myHnsw")</code> con los parámetros por defecto (fotograma 02140s).</li>
+<li><strong>Perfil</strong>: <code>VectorSearchProfile(name="myHnswProfile", algorithm_configuration_name="myHnsw", vectorizer_name="myVectorizer")</code>.</li>
+<li><strong>Vectorizador</strong> (<code>AzureOpenAIVectorizer</code>: URL de Foundry, despliegue, modelo y clave). ⚠️ <strong>Tiene que usar el mismo modelo que se usó en la indexación</strong>: "si utilizamos modelos diferentes es imposible que haya compatibilidad" y no reconocerá dos textos similares. El notebook subraya que este vectorizador <strong>solo se usa para la consulta</strong>, no para indexar.</li>
+<li><strong>Configuración completa de búsqueda vectorial</strong> = algoritmo + perfil + vectorizador. Critica el SDK: "no hicieron un diseño muy bueno", porque se repite el algoritmo aunque ya está en el perfil.</li>
+<li><strong>Búsqueda semántica (semantic ranking)</strong>: es la casilla <em>Semantic ranker</em> que no marcaron en el asistente. Tras una búsqueda con 10 resultados, <strong>un modelo de transformers</strong> ("la misma arquitectura que los GPT") los reevalúa y propone <strong>otro orden de relevancia</strong> ("a lo mejor el 5 tiene que ir el primero"). Se define <code>SemanticConfiguration("my-semantic-config")</code> con los campos prioritarios: título = <code>title</code>, <em>keywords</em> = <code>category</code> (la que más se parece a una keyword) y contenido = <code>content</code> (fotograma 02600s).</li>
+<li>Se crea con <code>SearchIndexClient.create_or_update_index(...)</code> pasando el esquema, la configuración vectorial y la semántica.</li>
+<li>En directo: primero falló porque el índice ya existía (lo borró). Después dio <code>AttributeError: 'SearchIndex' object has no attribute 'create_or_update_index'</code> (fotograma 02600s), porque llamaba al método sobre <code>index</code> en vez de sobre <code>index_client</code>.</li>
+</ul>
+<h2 id="7-subida-de-documentos">7. Subida de documentos</h2>
+<ul>
+<li>Se usa un <strong><code>SearchClient</code></strong> (no un <code>SearchIndexClient</code>): "misma estructura, diferente propósito". El índice ya existe y ahora se le añaden documentos (endpoint, nombre del índice y credenciales) con los de <code>docVectors.json</code>. Este es el <strong>modelo push</strong>: los documentos se suben por API con los vectores ya calculados.</li>
+<li>⚠️ Al principio el <em>document count</em> sigue en <strong>0</strong>: la indexación "va a llevar un tiempo". Al rato tenía los 108.</li>
+</ul>
+<h2 id="8-cómo-leer-los-resultados-función-print_results-fotograma-03020s">8. Cómo leer los resultados (función <code>print_results</code>, fotograma 03020s)</h2>
+<ul>
+<li><strong>Semantic answers</strong> (antes "respuestas generativas", según él): además de los resultados, una <strong>respuesta directa</strong> a la consulta, como un asistente de IA. Lo compara con Google: busca "capital de España" y sale la vista creada por IA "La capital de España es Madrid" antes de los resultados. Puede haber varias.</li>
+<li>La respuesta puede venir como texto o con <strong>highlights</strong>: el mismo texto con partes marcadas (Madrid en negrita). En realidad devuelve el texto con marcadores (etiqueta <code>&lt;em&gt;</code>).</li>
+<li>Incluye la <strong>confianza</strong> (<em>score</em>) de la respuesta.</li>
+<li>Por resultado: <code>title</code>, <strong><code>@search.score</code></strong> (relevancia <strong>original</strong>) y <strong><code>@search.reranker_score</code></strong> (relevancia <strong>tras el modelo de transformers</strong>), más <code>content</code> y <code>category</code>.</li>
+<li><strong>Captions</strong>: el <strong>fragmento del resultado relevante para la consulta</strong> en lugar del contenido completo, también con highlights. En Google son los fragmentos con "Madrid" resaltado.</li>
+</ul>
+<h2 id="9-las-modalidades-de-búsqueda-probadas">9. Las modalidades de búsqueda probadas</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modalidad</th>
+<th>Qué cambia en el código</th>
+<th>Consulta → resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Vectorización manual</strong></td>
+<td><code>VectorizedQuery</code> con el embedding ya calculado (<code>client.embeddings.create</code>), <code>k_nearest_neighbors=50</code>, <code>fields="contentVector"</code>, <code>search_text=None</code>, <code>top=3</code></td>
+<td>"tools for software development" → <strong>Azure DevOps, Azure DevTest Labs, Azure Service Fabric</strong>. Las dos primeras son de la categoría Developer Tools aunque solo se ha mirado la descripción, "una colección de números", y quizá sin las palabras <em>tools</em> o <em>software</em></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Vectorización automática</strong></td>
+<td><code>VectorizableTextQuery(text=…)</code>: el embedding lo genera AI Search con el vectorizador del índice</td>
+<td><strong>Los mismos resultados</strong>, "necesariamente": mismo modelo, misma instancia, mismo embedding</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Multiidioma</strong></td>
+<td>La misma, con la consulta en español</td>
+<td>"herramienta de datos" → <strong>Data Explorer, Data Box, Data Catalog</strong> con datos en inglés. "En términos de embeddings el idioma no importa": se busca una <strong>representación conceptual</strong>. Depende del entrenamiento del modelo. "Aquí batimos por goleada a la búsqueda de texto completo"</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Exhaustiva</strong></td>
+<td><code>exhaustive=True</code></td>
+<td>Se salta el HNSW aproximado y <strong>recorre todos los documentos</strong> para la máxima precisión. Tarda más</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Varios campos</strong></td>
+<td><code>fields="titleVector, contentVector"</code></td>
+<td>Funciona porque <strong>ambos tienen el mismo perfil</strong>. Mismos resultados</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Varios campos en paralelo</strong></td>
+<td>Una consulta por campo, cada una con su perfil</td>
+<td>Se lanzan por separado y se <strong>fusionan</strong> "de una forma que no conocemos" (una forma sencilla: quedarse con los de mayor score)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>En paralelo con pesos</strong></td>
+<td>Parámetro <strong><code>weight</code></strong> en cada consulta</td>
+<td>Más peso al título que al contenido, por ejemplo. Aquí no cambiaron ni el orden ni los resultados</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Con filtro</strong></td>
+<td><code>filter</code> sobre <code>category</code> = Developer Tools: un filtro de texto completo dentro de una búsqueda vectorial</td>
+<td><strong>Service Fabric</strong> (categoría Compute) desaparece y entra <strong>App Configuration</strong>. Lo lanzó como <em>prefilter</em></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Híbrida</strong></td>
+<td><code>search_text</code> con la consulta <strong>más</strong> la consulta vectorial</td>
+<td>"scalable storage solution" → <strong>Azure Storage</strong> primero. "Lo mejor de cada búsqueda" en términos de score</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Híbrida con pesos</strong></td>
+<td><code>weight</code> menor en la vectorial</td>
+<td>Sale primero <strong>Table Storage</strong>: para él, <strong>peor</strong>, porque es una NoSQL concreta. "Es un poco subjetivo" (se dio cuenta en directo: "ayer impartí esta clase, no me había dado cuenta")</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Híbrida + semántica</strong></td>
+<td><code>query_type</code> semántica, <code>semantic_configuration_name</code>, <code>query_caption</code> <strong>extractivo</strong> y respuestas semánticas</td>
+<td>"what is azure search" → respuesta semántica con <strong>confianza del 97 %</strong>, que es un fragmento de la descripción de <strong>Azure Cognitive Search</strong>. Captions con <code>&lt;em&gt;</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>+ reescritura de consulta</strong> (preview)</td>
+<td><code>query_rewrites="generative\|count-5"</code> en la parte de texto <strong>y</strong> en la vectorial, idioma de la consulta y código de depuración</td>
+<td>Ver §9.6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="91-exhaustiva-cuándo-activarla">9.1 Exhaustiva: cuándo activarla</h3>
+<ul>
+<li>Por defecto el algoritmo es aproximado. Con <code>exhaustive=True</code> se pide "olvídate de las optimizaciones y recorre todos los documentos".</li>
+<li>Implica <strong>más tiempo</strong>, y el impacto depende del número de usuarios.</li>
+<li><strong>Cuándo</strong>: si en tu caso de uso la estimación <strong>no da buenos resultados</strong> después de probar configuraciones y parámetros, prueba la exhaustiva y, si funciona, úsala. "<strong>Es un aspecto de diseño, no de implementación.</strong>" Es una variante "más concienzuda y más pesada en computación".</li>
+</ul>
+<h3 id="92-por-qué-querer-perfiles-vectoriales-distintos-por-campo-pista-costes">9.2 ¿Por qué querer perfiles vectoriales distintos por campo? (pista: <strong>costes</strong>)</h3>
+<ul>
+<li>Si un campo fuera muy largo (el contenido de un libro), quizá necesitaría un <strong>modelo de frontera</strong> para un embedding robusto. Para una descripción corta basta un <strong>modelo barato</strong>.</li>
+<li>Con un millón de documentos y un millón de búsquedas que generan embeddings, usar el modelo barato en los campos sencillos "se va a notar en la factura".</li>
+</ul>
+<h3 id="93-pesos-weight">9.3 Pesos (<code>weight</code>)</h3>
+<ul>
+<li>Sirven para <strong>personalizar el criterio de relevancia</strong>: dar más peso a un campo "porque me funciona", porque las pruebas dan resultados más relevantes o por <strong>conocimiento del negocio</strong> (por ejemplo, un campo con marcas que interesan más).</li>
+<li>En la híbrida, "nuestro cerebro pide" pesos: dar más importancia a la búsqueda de texto o a la vectorial.</li>
+</ul>
+<h3 id="94-prefiltro-y-postfiltro-pregunta-al-chat">9.4 Prefiltro y postfiltro (pregunta al chat)</h3>
+<ul>
+<li><strong>Pre-filter</strong>: el filtro se aplica <strong>antes</strong> de la búsqueda, <strong>sobre todos los documentos del índice</strong>, que pueden ser un millón.</li>
+<li><strong>Post-filter</strong>: la búsqueda vectorial hace su trabajo y el filtro se aplica <strong>sobre sus resultados</strong>, aquí 50.</li>
+<li>¿Cuál es más intensivo? Kaiet respondió "post filter", pero explicó el pre ("la primera respuesta es incorrecta, pero la explicación es correcta"). <strong>Respuesta: el prefiltro</strong>, porque recorre todos los documentos. "Pre quiere decir antes de realizar la búsqueda, sobre todos los documentos."</li>
+</ul>
+<h3 id="95-híbrida">9.5 Híbrida</h3>
+<ul>
+<li>Justifica haber hecho la parte 1: la búsqueda de texto completo <strong>no era solo un paso previo</strong>. También puede dar buenos resultados y <strong>complementar</strong> a la vectorial.</li>
+</ul>
+<h3 id="96-respuestas-semánticas-captions-y-reescritura-de-consulta">9.6 Respuestas semánticas, captions y reescritura de consulta</h3>
+<ul>
+<li><strong>Caption extractivo</strong>: fragmento con palabras que ya estaban en el resultado. La alternativa es el <strong>generativo</strong>, que no extrae sino que <strong>genera un resumen</strong>. Lo mismo vale para la respuesta semántica. Intentó usar el valor "generative" en directo y <strong>falló</strong>; dijo que buscaría la palabra clave en la documentación, pero en la grabación no se ve el resultado.</li>
+<li>En la salida previa a la reescritura se ve el efecto del reranker (fotograma 05050s): <strong>Azure Data Share</strong> tiene un score original de 0,0179 y un reranker de 2,709; <strong>Azure Cognitive Search</strong> tiene un score original <strong>mayor</strong> (0,0246) y un reranker menor (2,561), y queda detrás; después va Azure File Storage (2,296).</li>
+<li><strong>Reescritura de consulta (<em>query rewrite</em>)</strong>: es lo que pasa cuando escribes con erratas o sin signos a un asistente y "mágicamente" te entiende. <strong>Un modelo de IA toma la consulta, entiende la intención y genera varias consultas mejores</strong>; se lanzan y se componen los resultados.</li>
+<li>Está <strong>en preview</strong> (fotograma 05050s: <em>Rewrite queries with semantic ranker in Azure AI Search (Preview)</em>): "si falla, es porque está en preview".</li>
+<li><code>generative</code> + <code>count 5</code> = <strong>5 variantes generativas</strong>, que "pueden inventarse palabras" para captar la intención.</li>
+<li><strong>Hay que ponerlo en dos sitios</strong> (en la parte de texto completo y en la vectorial) porque son <strong>búsquedas distintas, sobre campos distintos y con técnicas distintas</strong>.</li>
+<li>El código de depuración (<code>debug</code>) para ver las reescrituras es "el único fragmento que no os voy a describir en la asignatura": es un <em>workaround</em> oscuro que da Microsoft.</li>
+<li>Variantes de "what is azure search" (la transcripción las recoge de forma aproximada): algo como <em>what azure search do</em>, <em>how azure search work</em>, <em>azure search features and benefits</em>, <em>what azure search offer</em> y <em>guide to azure search</em>. Son <strong>las mismas para la búsqueda de texto y la vectorial</strong>. "Bastante bien tirado." Sale <strong>Azure Cognitive Search</strong> primero; no mejora el caso, pero tampoco lo deteriora, y en otros escenarios (erratas, preguntas mal planteadas) "podría ser la clave".</li>
+</ul>
+<h2 id="10-aplicación-de-demostración-create-demo-app">10. Aplicación de demostración (<em>Create demo app</em>)</h2>
+<ul>
+<li>Desde el índice → <strong>Create demo app</strong>: se eligen los campos del resultado (nombre del servicio y contenido), la <strong>categoría como faceta</strong> para filtrar en el menú lateral y los campos para <strong>sugerencias</strong> al escribir (el <code>id</code> "no tiene sentido"). Se descarga un HTML.</li>
+<li>Resultado (fotograma 05450s): caja de búsqueda, "1 - 50 of 108", facetas <em>Analytics (14)</em>, <em>Management + Governance (12)</em>, <em>Networking (12)</em>, <em>Databases (10)</em>, <em>Storage (10)</em>, y paginación.</li>
+<li>Sirve "para tener una primera visión"; en un entorno profesional está el <strong>equipo de frontend</strong> "o el vibe coding". Anuncia que <strong>una de las últimas clases es de vibe coding</strong> para crear interfaces de servicios en la nube.</li>
+</ul>
+<h2 id="11-preguntas-de-la-edición-anterior">11. Preguntas de la edición anterior</h2>
+<ul>
+<li><strong>¿Y si tengo documentos Word o PDF en vez de JSON?</strong> → Enseña un ejemplo del mismo repositorio con documentos de texto y PDF: se ingestan, se trocean, se generan embeddings y se busca. Lo deja como ampliación opcional ("ya llevamos 2 clases solamente con este tema").</li>
+<li><strong>¿Cómo evitar que un bot haga <em>scraping</em> del buscador?</strong> → <strong>Web Application Firewall</strong> (él viene de ciberseguridad), con un paquete de <strong>protección contra bots</strong>: bloquear <strong>IP conocidas como maliciosas</strong>; <strong>analizar el comportamiento</strong> para detectar scraping; detectar <strong>escaneos de vulnerabilidades</strong> y <strong>consumo excesivo</strong>, "algo parecido a una denegación de servicio".</li>
+</ul>
+<h2 id="12-costes-y-limpieza">12. Costes y limpieza</h2>
+<ul>
+<li>Ha <strong>borrado todos los recursos</strong> y pide hacer lo mismo. Su Azure Education marca <strong>2,18 €</strong> en noviembre (de los 90 de crédito, según dice), y todo viene del servicio de búsqueda. Si se deja provisionado un mes, "empieza a crecer" y se pierden créditos.</li>
+</ul>
+<h2 id="13-presentación-de-la-actividad-3-fotograma-06180s">13. Presentación de la Actividad 3 (fotograma 06180s)</h2>
+<ul>
+<li>Es "un retorno a la Actividad 1": de nuevo el <strong>SDK de Gemini</strong>, que da acceso a toda la IA generativa de Google. La Act. 1 fue de <strong>inteligencia documental</strong>; esta va a "las grandes funcionalidades" de <strong>agentes con Gemini</strong>: "reproducir lo que vimos para Azure Agent Service, pero en Google Cloud con Gemini".</li>
+<li>Contenidos: <strong>chat de múltiples turnos</strong> (las conversaciones de Agent Service), <strong>streaming</strong> de respuestas, <strong>llamadas a funciones</strong>, optimización de costes y <strong>cálculo de tokens</strong>, <strong>caché del contexto</strong> (para ahorrar tokens), <strong>predicciones en modo batch</strong> y <strong>generación de embeddings</strong> ("que hemos visto hoy con AI Search").</li>
+<li>Formato: <strong>laboratorio de Google Cloud con un notebook</strong>; se ejecuta celda a celda, se relaciona lo hecho con el resultado y se responde una batería de preguntas. "No tiene ninguna complicación." Es <strong>en grupo</strong> ("empezaréis hoy con los grupos").</li>
+</ul>
+<h2 id="14-resolución-de-la-actividad-2-bigquery-ml-gsp229">14. Resolución de la Actividad 2 (BigQuery ML, GSP229)</h2>
+<p>Corrige con el guion de Google comentado (fotograma 06270s) y una <strong>rúbrica interna</strong> (fotograma 06370s). Resultados "muy buenos".</p>
+<table>
+<thead>
+<tr>
+<th>P</th>
+<th>Pregunta (resumen)</th>
+<th>Respuesta del profesor</th>
+<th>Lo que recalcó al corregir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Expresión SQL de la proporción de visitantes que compran</td>
+<td><strong><code>total_purchasers / total_visitors</code></strong> (línea <code>… AS conversion_rate</code>). Resultado <strong>2,69 %</strong></td>
+<td><code>COUNT(DISTINCT fullVisitorId)</code> = <strong>visitantes únicos, no visitas</strong>; compradores = misma cuenta con <code>totals.transactions IS NOT NULL</code>. ⚠️ <strong>Pegar la consulta entera no vale</strong>: "no tengo forma de saber si entiendes que el ratio se calcula aquí". "<strong>Muy importante de cara a la actividad 3: si pedimos algo concreto, el fragmento concreto.</strong>" Vale poner la consulta completa si después se indica la línea relevante</td>
+</tr>
+<tr>
+<td>2</td>
+<td>¿A qué se refieren 1 y 2 en <code>GROUP BY 1, 2</code>?</td>
+<td><strong><code>v2ProductName</code></strong> (1) y <strong><code>v2ProductCategory</code></strong> (2): el primer y el segundo campo del SELECT</td>
+<td>Es una forma abreviada. En el GROUP BY van <strong>los campos sin función de agregación</strong> (los otros dos son <code>SUM</code> y <code>ROUND(SUM…)</code>): son los que generan una fila por combinación</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Instrucción que convierte el array de productos en filas</td>
+<td><strong><code>UNNEST(h.product) AS p</code></strong></td>
+<td><code>hits</code> es un array (JSON) con las páginas visitadas; dentro está <code>product</code> con <code>productQuantity</code> y <code>localProductRevenue</code>. Es correcto poner esa línea, o esa línea junto con la anterior (<code>UNNEST(hits) AS h</code>). "Cualquier otra cosa es incorrecta"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>¿Más duración de la visita aumenta la probabilidad de compra?</td>
+<td>Rúbrica: "<strong>No</strong>, porque las visitas con mayor duración prácticamente no registraron compras" (de las 10 con más <code>time_on_site</code>, solo una compra después)</td>
+<td><strong>También vale "sí"</strong> si se argumenta bien: 1 de 10 = 10 %, más que el 2,69 % general. Él lo ve "muy discutible" (son solo 10; con más filas se diluiría). "Ambas respuestas son correctas, siempre que se hayan argumentado correctamente." Un "sí" con argumentos que no corresponden no es válido</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Crear con <code>bq</code> el dataset <code>ecommerce</code> en Europa</td>
+<td><code>bq mk</code> + ubicación <strong>EU</strong> + nombre del dataset. Cualquier variante de la lista de la rúbrica: <code>bq mk --location=EU ecommerce</code>, <code>bq --location=EU mk -d ecommerce</code>, <code>bq --location=EU mk --dataset ecommerce</code>, <code>bq mk -d --data_location=EU ecommerce</code>…</td>
+<td>Se puede anteponer el <code>project_id</code> o no. Ubicación EU "porque es territorio europeo"</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>model_type</code> para importar un modelo en formato interoperable</td>
+<td><strong>ONNX</strong></td>
+<td>Encapsula modelos para llevarlos de un entorno a otro (scikit-learn, PyTorch, TensorFlow, NVIDIA Triton…). ⚠️ <strong>TensorFlow es incorrecto</strong>: solo lleva de TensorFlow a TensorFlow, "no es interoperable porque ya hemos elegido el framework"</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Parte de la consulta que limita el conjunto de entrenamiento</td>
+<td>El filtro de fechas de la consulta de entrenamiento: <code>date BETWEEN '20160801' AND '20170430'</code> (<em>train on first 9 months</em>)</td>
+<td>Se reservan los datos <strong>más recientes</strong> para validación y pruebas. ⚠️ <strong>Hay que poner esa línea</strong>; la consulta entera no demuestra que entiendas cuál es la clave</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cómo se garantiza que <code>bounces</code> tenga siempre un valor numérico</td>
+<td><strong><code>IFNULL(totals.bounces, 0) AS bounces</code></strong> en la consulta de <code>ML.EVALUATE</code></td>
+<td>Asegura que no hay datos ausentes en los datos de evaluación. "Solamente esta línea es la correcta"</td>
+</tr>
+<tr>
+<td>9</td>
+<td>¿Qué representan los ejes de la curva ROC?</td>
+<td><strong>X = tasa de falsos positivos</strong>: proporción de negativos clasificados como positivos por error. <strong>Y = tasa de verdaderos positivos</strong>: proporción de positivos bien identificados</td>
+<td>Se aceptan descripciones diversas. ⚠️ <strong>No vale escribir "false positive rate / true positive rate"</strong>: ya lo pone la gráfica; "no estamos pidiendo que leáis lo que pone en un eje, sino que entendáis qué significa"</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Ahorro si la campaña (5 € por visitante, 1000 visitantes) se centra en el 6 %</td>
+<td><strong>4.700 €</strong></td>
+<td>1000 × 5 = 5000 € frente a 60 × 5 = 300 € → 4700 €. O bien: 940 visitantes sin campaña × 5 € = 4700 €. Casi todos acertaron</td>
+</tr>
+</tbody>
+</table>
+<h2 id="15-dudas-de-alumnos">15. Dudas de alumnos</h2>
+<ul>
+<li><strong>¿Qué campo vectorizar?</strong> (pregunta del profesor) → <code>content</code> (Kaiet), por ser el más rico en información.</li>
+<li><strong>¿Qué filtro es más costoso, pre o post?</strong> (pregunta del profesor) → El prefiltro, porque recorre todos los documentos.</li>
+<li><strong>¿Por qué perfiles distintos por campo?</strong> (pregunta del profesor; nadie contestó y dio la pista "costes") → Modelo caro para campos largos y barato para campos cortos.</li>
+<li>No hubo dudas sobre la Actividad 2.</li>
+</ul>
+<h2 id="16-para-el-examen">16. Para el examen</h2>
+<p><strong>Lo que dijo explícitamente</strong>
+- No hubo ninguna frase de "pregunta de examen". Lo que más recalcó: la <strong>creación del índice</strong> (esquema, perfil vectorial, algoritmo HNSW, vectorizador y configuración semántica) es "con diferencia lo más complicado que vamos a ver en la asignatura", y ahí iría el 50 % de la atención.
+- <code>exhaustive</code> "es un aspecto de <strong>diseño</strong>, no de implementación", y el examen está "orientado a conceptos y diseño".
+- Sobre las actividades: si se pide un fragmento, <strong>el fragmento exacto</strong>; y se pide entender, no copiar (ROC).</p>
+<p><strong>Coincidencias con el TEX</strong> (<code>examen/01_preguntas_ejemplo_TEX.md</code>) y con la guía T6
+- <strong>TEX 6.5 (<code>"exhaustive": true</code>)</strong>: visto en directo. Búsqueda de vecinos <strong>exacta</strong> en lugar de aproximada (HNSW). También es la clave 19 de la guía T6 y el ejercicio 6.7.1.
+- <strong>TEX 6.3 (paso opcional de la búsqueda vectorial)</strong>: el <strong>semantic ranker</strong>, en el que un modelo reevalúa los primeros resultados por significado (<code>@search.reranker_score</code>). La guía lo atribuye a "un modelo LLM"; en clase dijo "modelo de transformers".
+- <strong>TEX 6.4 (push y pull)</strong>: en clase se usó el <strong>modelo push</strong> (embeddings propios + <code>upload_documents</code> por API). El <strong>skillset de vectorización integrada</strong> que no usó pertenece al <strong>modelo pull</strong>, que según la guía es el único que permite enriquecimiento con IA y vectorización integrada.
+- <strong>TEX 6.1 (skillset)</strong>: de nuevo la idea de skills y skillsets; "lo que hacen los skillsets es lo que hemos hecho nosotros".
+- <strong>Test T6</strong>: <strong>pregunta 9</strong> (la transformación que habilita la búsqueda semántica es la <strong>generación de embeddings</strong>) y <strong>pregunta 7</strong> (la <strong>híbrida</strong> es la más recomendada; en clase combinó "lo mejor de cada búsqueda").
+- <strong>Ejercicio 6.7.1</strong> (petición de búsqueda híbrida): <code>search</code> = parte de palabras clave; <code>vectorQueries</code> = consultas vectoriales; <code>fields</code> = campo con el embedding; <code>kind</code>; <code>exhaustive</code>; <code>k</code>. Son los mismos elementos del código de clase (<code>search_text</code>, <code>VectorizableTextQuery</code>, <code>fields="contentVector"</code>, <code>k_nearest_neighbors</code>, <code>exhaustive=True</code>).
+- <strong>Ejercicio 6.7.2</strong> (scoring profile con <code>weights</code>): relacionado con el parámetro <code>weight</code> de las consultas, que en clase llamó "personalizar el criterio de relevancia".
+- <strong>Guía 6.4</strong>: el modelo de embeddings se despliega en <strong>Foundry</strong> (text-embedding-3-large), igual que en clase.
+- <strong>Exámenes anteriores</strong>: C-14 (embedding = representación matemática de un texto para detectar textos similares) y H-7 (ventaja del buscador semántico = mayor precisión).
+- <strong>Actividad 2 → T3 §3.5</strong>: <strong>ONNX</strong> (y TensorFlow, XGBoost) se importan con <strong><code>MODEL_TYPE</code>/<code>MODEL_PATH</code></strong> (examen anterior F-06); <strong><code>ML.EVALUATE</code></strong> devuelve métricas (TEX 3.3 y 3.5; la <code>roc_auc</code> de la actividad es una de ellas); <strong><code>ML.PREDICT</code></strong> para inferir (F-04); <strong>TEX 1.5</strong>: BigQuery ML lleva el ML "a donde residen los datos".</p>
+<p><strong>Posibles preguntas de respuesta libre</strong>
+- ¿Qué hace <code>exhaustive: true</code> en una búsqueda vectorial? → Hace una búsqueda de vecinos exacta, recorriendo todos los documentos en vez del algoritmo aproximado (HNSW); es más precisa y más lenta.
+- ¿Qué aporta el semantic ranker? → Un modelo reevalúa los primeros resultados según su significado y los reordena con una nueva puntuación (<em>reranker score</em>).
+- ¿Por qué el vectorizador de la consulta debe usar el mismo modelo que la indexación? → Porque los embeddings de modelos distintos no son comparables entre sí.
+- ¿Qué es una búsqueda híbrida? → La que combina en una sola consulta la búsqueda por palabras clave y la vectorial y fusiona sus resultados.
+- ¿Qué diferencia hay entre prefiltro y postfiltro? → El prefiltro filtra todos los documentos antes de buscar (más costoso); el postfiltro filtra solo los resultados de la búsqueda.
+- ¿Por qué la búsqueda vectorial funciona en varios idiomas? → Porque el embedding representa el concepto, no las palabras, así que una consulta en español encuentra documentos en inglés.</p></div></body></html>

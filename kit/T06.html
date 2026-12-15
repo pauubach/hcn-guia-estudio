@@ -1,0 +1,661 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Kit T6: índice, glosario, TEX → página y pares</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Kit T6: índice, glosario, TEX → página y pares</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#secciones">Secciones</a></li>
+<li><a href="#índice-de-localización">Índice de localización</a></li>
+<li><a href="#glosario-para-respuesta-libre">Glosario para respuesta libre</a></li>
+<li><a href="#preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</a></li>
+<li><a href="#pares-que-se-confunden">Pares que se confunden</a></li>
+</ul>
+</div>
+</nav><h1 id="t6-uso-de-bases-de-datos-vectoriales-con-azure-ai-search">T6 — Uso de bases de datos vectoriales con Azure AI Search</h1>
+<h2 id="secciones">Secciones</h2>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1. Introducción y objetivos</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6.2. Conceptos clave del servicio</td>
+<td>6</td>
+</tr>
+<tr>
+<td>› Características principales</td>
+<td>6</td>
+</tr>
+<tr>
+<td>› Arquitectura del servicio</td>
+<td>7</td>
+</tr>
+<tr>
+<td>›› Indexación</td>
+<td>8</td>
+</tr>
+<tr>
+<td>›› Consulta</td>
+<td>10</td>
+</tr>
+<tr>
+<td>› Escenarios de uso (Tabla 1 en p. 12)</td>
+<td>11</td>
+</tr>
+<tr>
+<td>› Funcionalidades</td>
+<td>12</td>
+</tr>
+<tr>
+<td>›› Importación de datos</td>
+<td>12</td>
+</tr>
+<tr>
+<td>›› Índice de búsqueda</td>
+<td>13</td>
+</tr>
+<tr>
+<td>›› Knowledge store</td>
+<td>15</td>
+</tr>
+<tr>
+<td>›› Proceso de indexación</td>
+<td>16</td>
+</tr>
+<tr>
+<td>›› Tipos de búsqueda (Tabla 2 en p. 19)</td>
+<td>18</td>
+</tr>
+<tr>
+<td>6.3. Creación de un servicio de búsqueda</td>
+<td>20</td>
+</tr>
+<tr>
+<td>6.4. Creación de índices</td>
+<td>25</td>
+</tr>
+<tr>
+<td>› Introducción</td>
+<td>25</td>
+</tr>
+<tr>
+<td>› Creación de cuenta de almacenamiento</td>
+<td>25</td>
+</tr>
+<tr>
+<td>› Transferencia de datos</td>
+<td>27</td>
+</tr>
+<tr>
+<td>› Despliegue del modelo de embeddings</td>
+<td>29</td>
+</tr>
+<tr>
+<td>› Creación del índice</td>
+<td>31</td>
+</tr>
+<tr>
+<td>6.5. Recuperación de información</td>
+<td>35</td>
+</tr>
+<tr>
+<td>› Creación de sitio web demostrativo</td>
+<td>35</td>
+</tr>
+<tr>
+<td>› Búsqueda por palabras clave</td>
+<td>35</td>
+</tr>
+<tr>
+<td>› Búsqueda semántica</td>
+<td>36</td>
+</tr>
+<tr>
+<td>6.6. Uso de FAISS y Pinecone</td>
+<td>37</td>
+</tr>
+<tr>
+<td>› Conceptos generales</td>
+<td>37</td>
+</tr>
+<tr>
+<td>› Uso de FAISS</td>
+<td>37</td>
+</tr>
+<tr>
+<td>› Uso de Pinecone</td>
+<td>38</td>
+</tr>
+<tr>
+<td>6.7. Cuaderno de ejercicios</td>
+<td>40</td>
+</tr>
+<tr>
+<td>6.8. Referencias bibliográficas</td>
+<td>46</td>
+</tr>
+</tbody>
+</table>
+<h2 id="índice-de-localización">Índice de localización</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Pág.</th>
+<th>Qué dice la guía (≤ 15 palabras)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceso público frente a redes virtuales</td>
+<td>23</td>
+<td>Público desde cualquier red, incluida Internet, o limitado a redes virtuales de Azure.</td>
+</tr>
+<tr>
+<td>Agentes, búsqueda con</td>
+<td>19</td>
+<td>Un agente planifica pasos: divide la pregunta, consulta cada parte y combina resultados.</td>
+</tr>
+<tr>
+<td>Análisis de sentimiento</td>
+<td>16</td>
+<td>Dato del knowledge store: scoring positivo, negativo o neutral.</td>
+</tr>
+<tr>
+<td>Análisis y exploración de documentos (escenario)</td>
+<td>12</td>
+<td>OCR, entidades y resúmenes de grandes volúmenes; útil en sectores legal y financiero.</td>
+</tr>
+<tr>
+<td>API key (autenticación con AI Foundry)</td>
+<td>33</td>
+<td>Evita crear una identidad específica para conectar AI Search con AI Foundry.</td>
+</tr>
+<tr>
+<td>Arquitectura del servicio</td>
+<td>7, 8</td>
+<td>Conecta información de sistemas externos con una aplicación de negocio que lanza consultas.</td>
+</tr>
+<tr>
+<td>Asistentes basados en IA (escenario)</td>
+<td>12</td>
+<td>Recuperación para agentes y chatbots vía RAG; reduce alucinaciones.</td>
+</tr>
+<tr>
+<td>Azure Blob Storage</td>
+<td>26, 32</td>
+<td>Almacenamiento elegido, con ficheros y carpetas; fuente de la importación de datos.</td>
+</tr>
+<tr>
+<td>BM25</td>
+<td>10</td>
+<td>Scoring de relevancia por frecuencia y distribución de términos (búsqueda por palabras clave).</td>
+</tr>
+<tr>
+<td>boost / boostingDistance</td>
+<td>43</td>
+<td>Factor multiplicativo si el hotel está a menos distancia que boostingDistance.</td>
+</tr>
+<tr>
+<td>Búsqueda geoespacial</td>
+<td>19</td>
+<td>Busca documentos por coordenadas geográficas: «hoteles cerca de mí».</td>
+</tr>
+<tr>
+<td>Búsqueda híbrida</td>
+<td>19</td>
+<td>Texto completo + vectorial en paralelo; recomendada para la mayoría, incluido RAG.</td>
+</tr>
+<tr>
+<td>Búsqueda por palabras clave</td>
+<td>19, 10, 35</td>
+<td>Índice invertido; coincidencias exactas o parciales; rápida en grandes volúmenes.</td>
+</tr>
+<tr>
+<td>Búsqueda semántica</td>
+<td>7, 9, 36</td>
+<td>Identifica la intención aunque no coincidan las palabras exactas de la consulta.</td>
+</tr>
+<tr>
+<td>Búsqueda vectorial</td>
+<td>19, 11</td>
+<td>Convierte contenido y consultas en embeddings y compara su similitud.</td>
+</tr>
+<tr>
+<td>Capacidades de Azure AI Search</td>
+<td>6, 7</td>
+<td>Motor multimodal, chunking, skills, búsqueda semántica, relevancia personalizada, consultas parametrizadas.</td>
+</tr>
+<tr>
+<td>Chunking (chunks)</td>
+<td>6, 9</td>
+<td>División de un documento en fragmentos durante la indexación.</td>
+</tr>
+<tr>
+<td>Códigos 200 / 404 / 429</td>
+<td>43, 44</td>
+<td>200 éxito; 404 identificador inexistente; 429 almacenamiento del índice agotándose.</td>
+</tr>
+<tr>
+<td>Comercio electrónico y aplicaciones web (escenario)</td>
+<td>12</td>
+<td>Búsqueda híbrida de productos, filtros y scoring profiles para priorizar productos.</td>
+</tr>
+<tr>
+<td>Consulta (proceso)</td>
+<td>10, 11</td>
+<td>Tras indexar; el proceso varía entre búsqueda por palabras clave y vectorial.</td>
+</tr>
+<tr>
+<td>Consultas parametrizadas</td>
+<td>7</td>
+<td>Evitan ataques de inyección para recuperar información no autorizada.</td>
+</tr>
+<tr>
+<td>Create demo app</td>
+<td>35</td>
+<td>En Indexes: elegir campos y descargar el HTML con el frontend del buscador.</td>
+</tr>
+<tr>
+<td>Cuenta de almacenamiento</td>
+<td>25, 26</td>
+<td>Blob Storage, nivel Standard, redundancia locally-redundant (datos temporales).</td>
+</tr>
+<tr>
+<td>Delimited text (Parsing mode)</td>
+<td>32</td>
+<td>Especifica el formato del CSV para que el chunking se realice de forma óptima.</td>
+</tr>
+<tr>
+<td>Document cracking</td>
+<td>17</td>
+<td>Abre los archivos originales y extrae texto, filas de una tabla o imágenes.</td>
+</tr>
+<tr>
+<td>Embeddings</td>
+<td>9</td>
+<td>Representaciones vectoriales de cada fragmento de texto.</td>
+</tr>
+<tr>
+<td>Enriched document</td>
+<td>17</td>
+<td>Salida de Document cracking; entrada del Skillset (Figura 4).</td>
+</tr>
+<tr>
+<td>Escenarios de uso (Tabla 1)</td>
+<td>12</td>
+<td>Conocimiento empresarial, comercio electrónico, asistentes IA, análisis de documentos.</td>
+</tr>
+<tr>
+<td>Esquema del índice (campos y atributos)</td>
+<td>13, 14</td>
+<td>Campos con nombre, tipo y atributos: searchable, filterable, sortable, facetable, key…</td>
+</tr>
+<tr>
+<td>exhaustive</td>
+<td>41</td>
+<td>true: búsqueda exacta de vecinos más cercanos, no aproximada.</td>
+</tr>
+<tr>
+<td>FAISS</td>
+<td>37, 38</td>
+<td>Librería de Facebook para búsqueda de información similar y clustering de embeddings.</td>
+</tr>
+<tr>
+<td>Field mappings</td>
+<td>17</td>
+<td>Mapea nombres de campos de origen con los campos del índice.</td>
+</tr>
+<tr>
+<td>fields / kind / search / vectorQueries</td>
+<td>41</td>
+<td>Campo con embedding; consulta vectorial; texto por palabras clave; consultas con embeddings.</td>
+</tr>
+<tr>
+<td>Gestión de conocimiento empresarial (escenario)</td>
+<td>12</td>
+<td>Consolida contenido heterogéneo (Word, PDF, correos) en un único índice.</td>
+</tr>
+<tr>
+<td>Herramientas para crear el recurso</td>
+<td>20</td>
+<td>Portal, Azure PowerShell, Azure CLI, REST API, plantilla ARM, Bicep o Terraform.</td>
+</tr>
+<tr>
+<td>Import data (new)</td>
+<td>31</td>
+<td>Wizard de importación; escenario RAG para indexar el campo Overview con embeddings.</td>
+</tr>
+<tr>
+<td>Indexación</td>
+<td>8, 9</td>
+<td>Proceso de ingestión; transforma los datos para que sean consultables.</td>
+</tr>
+<tr>
+<td>Indexación frente a consulta (modo)</td>
+<td>8</td>
+<td>Mismo motor: lectura-escritura al indexar, solo lectura al consultar.</td>
+</tr>
+<tr>
+<td>Indexers</td>
+<td>21</td>
+<td>Crawler que extrae datos de una fuente externa y los sube al índice.</td>
+</tr>
+<tr>
+<td>Indexes</td>
+<td>21</td>
+<td>Cada índice es una colección de documentos de búsqueda.</td>
+</tr>
+<tr>
+<td>IndexFlatL2</td>
+<td>37, 38</td>
+<td>Índice de FAISS creado para agilizar el retrieval.</td>
+</tr>
+<tr>
+<td>Índice de búsqueda</td>
+<td>13</td>
+<td>Documentos JSON buscables con esquema de campos; estructura física gestionada por Microsoft.</td>
+</tr>
+<tr>
+<td>Índice invertido</td>
+<td>9</td>
+<td>Cada token mapeado a los documentos donde aparece; permite búsqueda por palabras clave.</td>
+</tr>
+<tr>
+<td>Índice vectorial</td>
+<td>9</td>
+<td>Mapea embeddings con chunks; habilita la búsqueda semántica.</td>
+</tr>
+<tr>
+<td>interpolation</td>
+<td>43</td>
+<td>Cómo se reduce la puntuación al aumentar la distancia al punto de referencia.</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>10</td>
+<td>Único formato del índice; todo se convierte a JSON antes de indexar.</td>
+</tr>
+<tr>
+<td>Knowledge store</td>
+<td>15, 16</td>
+<td>Almacenamiento paralelo con datos enriquecidos por skills; tablas, objetos o archivos (Power BI).</td>
+</tr>
+<tr>
+<td>locally-redundant</td>
+<td>26</td>
+<td>Redundancia elegida porque los datos solo se necesitan para la indexación.</td>
+</tr>
+<tr>
+<td>Modelo pull</td>
+<td>13</td>
+<td>Indexadores y fuente compatible; enriquecimiento IA, vectorización integrada, cambios y programación.</td>
+</tr>
+<tr>
+<td>Modelo push</td>
+<td>13</td>
+<td>Vía API, manual; documentos individuales o en lotes; desde cualquier fuente.</td>
+</tr>
+<tr>
+<td>Modelos de terceros (HuggingFace)</td>
+<td>6</td>
+<td>Embeddings personalizados con mayor precisión que los modelos generales.</td>
+</tr>
+<tr>
+<td>Niveles de servicio (Figura 7)</td>
+<td>22</td>
+<td>Free, Basic (75,14 $), Standard S/S2/S3, High-density, Storage Optimized.</td>
+</tr>
+<tr>
+<td>Output field mappings</td>
+<td>17</td>
+<td>Mapea la salida de los skills a los campos de destino del índice.</td>
+</tr>
+<tr>
+<td>Partitions</td>
+<td>22</td>
+<td>Más documentos o índice mayor; cada partición contiene una parte del índice.</td>
+</tr>
+<tr>
+<td>Pinecone</td>
+<td>38, 39</td>
+<td>Servicio gestionado de BD vectorial; índices en Azure, AWS o Google Cloud.</td>
+</tr>
+<tr>
+<td>Proceso de indexación (etapas)</td>
+<td>17</td>
+<td>Document cracking → Field mappings → Skillset execution → Output field mappings.</td>
+</tr>
+<tr>
+<td>RAG (Retrieval Augmented Generation)</td>
+<td>6, 31</td>
+<td>Búsqueda vectorial que enriquece el conocimiento de asistentes conversacionales.</td>
+</tr>
+<tr>
+<td>Reevaluación con LLM (búsqueda vectorial)</td>
+<td>11</td>
+<td>Opcional: un LLM repuntúa los resultados principales por significado semántico.</td>
+</tr>
+<tr>
+<td>Replicas</td>
+<td>22</td>
+<td>Más volumen de consultas; cada réplica es una copia completa del índice.</td>
+</tr>
+<tr>
+<td>schedule</td>
+<td>34, 44</td>
+<td>Once en el ejemplo; interval PT2H ejecuta el indexer cada 2 horas.</td>
+</tr>
+<tr>
+<td>Scoring profiles</td>
+<td>43, 41, 12</td>
+<td>weights y functions para ajustar la relevancia de los resultados.</td>
+</tr>
+<tr>
+<td>Search unit cost</td>
+<td>22</td>
+<td>Coste mensual del servicio por cada search unit provisionada.</td>
+</tr>
+<tr>
+<td>Search units</td>
+<td>22</td>
+<td>Unidad de facturación y capacidad: nº réplicas × nº particiones.</td>
+</tr>
+<tr>
+<td>Semantic ranker</td>
+<td>34</td>
+<td>Capa adicional de ordenación por relevancia para obtener resultados más precisos.</td>
+</tr>
+<tr>
+<td>Skills (habilidades de IA)</td>
+<td>7, 16</td>
+<td>Transformaciones: normalización, entidades, traducción, resúmenes y embeddings.</td>
+</tr>
+<tr>
+<td>Skillset execution</td>
+<td>17</td>
+<td>Enriquece el contenido: OCR para imágenes, PLN para frases clave.</td>
+</tr>
+<tr>
+<td>Standard frente a Premium (cuenta de almacenamiento)</td>
+<td>26</td>
+<td>Standard: la indexación no requiere las mejoras de latencia de Premium.</td>
+</tr>
+<tr>
+<td>Synonym maps</td>
+<td>45, 44</td>
+<td>Al buscar una palabra, el motor expande la búsqueda a todos sus sinónimos.</td>
+</tr>
+<tr>
+<td>text-embedding-3-large</td>
+<td>30</td>
+<td>Modelo de embeddings de OpenAI desplegado en AI Foundry.</td>
+</tr>
+<tr>
+<td>text-embedding-ada-002 (dimensión 1536)</td>
+<td>39</td>
+<td>Su dimensión, 1536, es la de los vectores del índice Pinecone.</td>
+</tr>
+<tr>
+<td>Tipos de búsqueda (Tabla 2)</td>
+<td>19</td>
+<td>Por palabras clave, vectorial, híbrida, con agentes y geoespacial.</td>
+</tr>
+<tr>
+<td>Total storage</td>
+<td>21</td>
+<td>Espacio en disco del índice: texto original, metadatos y embeddings.</td>
+</tr>
+<tr>
+<td>Transformaciones en la indexación</td>
+<td>7</td>
+<td>Normalización de texto, entidades, traducción, resúmenes y generación de embeddings.</td>
+</tr>
+<tr>
+<td>Vector quota</td>
+<td>21</td>
+<td>Capacidad para embeddings, medida en millones de vectores.</td>
+</tr>
+<tr>
+<td>weights</td>
+<td>43</td>
+<td>Factor multiplicativo por campo si su valor coincide con la consulta.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glosario-para-respuesta-libre">Glosario para respuesta libre</h2>
+<ul>
+<li><strong>Azure AI Search</strong>: servicio de búsqueda escalable que indexa contenido heterogéneo (JSON, texto, imágenes) y lo recupera vía API, aplicaciones y agentes de IA. <em>(p. 6)</em></li>
+<li><strong>Indexación</strong>: proceso de ingestión de los datos que los transforma para que puedan ser consultables (índice invertido, chunks, embeddings). <em>(p. 8)</em></li>
+<li><strong>Índice invertido</strong>: mapea cada token con los documentos en los que aparece; permite la búsqueda por palabras clave. <em>(p. 9)</em></li>
+<li><strong>Embedding</strong>: representación vectorial de cada fragmento de texto; el índice vectorial los mapea con los chunks para la búsqueda semántica. <em>(p. 9)</em></li>
+<li><strong>Chunking</strong>: división de un documento en fragmentos durante la indexación para facilitar las búsquedas posteriores. <em>(p. 6)</em></li>
+<li><strong>Búsqueda semántica</strong>: identifica la intención de la consulta y recupera información relacionada aunque no contenga las palabras exactas. <em>(p. 7)</em></li>
+<li><strong>BM25</strong>: algoritmo que calcula el scoring de relevancia en la búsqueda por palabras clave según frecuencia y distribución de los términos. <em>(p. 10)</em></li>
+<li><strong>Búsqueda híbrida</strong>: combina texto completo y vectorial en una sola consulta, en paralelo, y fusiona los resultados; recomendada para la mayoría, incluido RAG. <em>(p. 19)</em></li>
+<li><strong>Búsqueda con agentes</strong>: un agente de IA recibe una pregunta compleja y, en lugar de buscar en un índice, planifica una serie de pasos. <em>(p. 19)</em></li>
+<li><strong>Modelo push</strong>: importación manual vía API de documentos individuales o en lotes, desde cualquier fuente. <em>(p. 13)</em></li>
+<li><strong>Modelo pull</strong>: importación con indexadores desde fuentes compatibles; permite enriquecimiento con IA, vectorización integrada, seguimiento de cambios y programación. <em>(p. 13)</em></li>
+<li><strong>Indexer</strong>: crawler que automatiza la indexación extrayendo datos de una fuente externa (Blob Storage, Cosmos DB, SQL Database) hacia el índice. <em>(p. 21)</em></li>
+<li><strong>Índice de búsqueda</strong>: estructura que almacena el contenido indexado como documentos JSON buscables, definidos por un esquema de campos. <em>(p. 13)</em></li>
+<li><strong>Knowledge store</strong>: almacenamiento creado en paralelo a la indexación con datos enriquecidos por las skills, proyectados como tablas, objetos o archivos (Power BI). <em>(p. 15, 16)</em></li>
+<li><strong>Skills</strong>: habilidades de IA de Azure AI Search que transforman los datos al indexar: normalización, entidades, traducción, resúmenes y embeddings. <em>(p. 7)</em></li>
+<li><strong>Document cracking</strong>: primera etapa de la indexación; abre los archivos originales y extrae su contenido (texto, filas de una tabla o imágenes). <em>(p. 17)</em></li>
+<li><strong>Output field mappings</strong>: etapa que mapea la salida de los skills a los campos de destino en el índice. <em>(p. 17)</em></li>
+<li><strong>Réplica</strong>: copia completa del índice para gestionar un mayor volumen de consultas, que se distribuyen entre las réplicas. <em>(p. 22)</em></li>
+<li><strong>Partición</strong>: contiene una parte del índice; permite más documentos, un índice más grande e indexación más rápida. <em>(p. 22)</em></li>
+<li><strong>Search unit</strong>: unidad de facturación y capacidad que combina una partición y una réplica; su número es réplicas × particiones. <em>(p. 22)</em></li>
+<li><strong>Semantic ranker</strong>: capa adicional de ordenación de los resultados por relevancia para obtener resultados más precisos. <em>(p. 34)</em></li>
+<li><strong>Scoring profile</strong>: ajusta la relevancia de los resultados con weights por campo y functions (p. ej. boost por distancia). <em>(p. 43)</em></li>
+<li><strong>Synonym map</strong>: mapa de sinónimos; al buscar una de las palabras, el motor expande la búsqueda a todos los sinónimos de la lista. <em>(p. 45)</em></li>
+<li><strong>FAISS</strong>: librería desarrollada por Facebook para realizar búsquedas de información similar y agrupación (clustering) de embeddings. <em>(p. 37)</em></li>
+<li><strong>Pinecone</strong>: servicio gestionado en la nube de base de datos vectorial, sin infraestructura que mantener, desplegable en Azure, AWS o Google Cloud. <em>(p. 38)</em></li>
+</ul>
+<h2 id="preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</h2>
+<table>
+<thead>
+<tr>
+<th>TEX</th>
+<th>Respuesta correcta (≤ 12 palabras)</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1 Secuencia de enriquecimiento (skills)</td>
+<td>Document cracking → Enriched document → Skillset → Skill outputs</td>
+<td>17</td>
+</tr>
+<tr>
+<td>6.2 Datos enriquecidos para Power BI sin consultar el índice</td>
+<td>Knowledge store: proyecta datos enriquecidos en tablas, objetos o archivos</td>
+<td>16, 15</td>
+</tr>
+<tr>
+<td>6.3 Paso opcional en la búsqueda vectorial</td>
+<td>Un LLM reevalúa y repuntúa los resultados principales por significado</td>
+<td>11</td>
+</tr>
+<tr>
+<td>6.4 Millones de documentos en Blob Storage con enriquecimiento</td>
+<td>Modelo pull con indexadores: seguimiento de cambios y programación</td>
+<td>13</td>
+</tr>
+<tr>
+<td>6.5 <code>"exhaustive": true</code></td>
+<td>Búsqueda exacta de vecinos más cercanos, no aproximada</td>
+<td>41</td>
+</tr>
+<tr>
+<td>6.6 FAISS IndexFlatL2</td>
+<td>Índice para agilizar el retrieval (L2 euclídea: fuera de la guía)</td>
+<td>38, 37</td>
+</tr>
+<tr>
+<td>6.7 Pinecone frente a Azure AI Search</td>
+<td>Servicio gestionado, desplegable en Azure, AWS o Google Cloud</td>
+<td>38</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pares-que-se-confunden">Pares que se confunden</h2>
+<ul>
+<li><strong>Réplicas ↔ particiones</strong>: réplicas = más consultas (copia completa del índice); particiones = más documentos o índice mayor (parte del índice). <em>(p. 22)</em></li>
+<li><strong>Modelo push ↔ modelo pull</strong>: push = API manual, cualquier fuente; pull = indexadores, fuentes compatibles, enriquecimiento IA y programación. <em>(p. 13)</em></li>
+<li><strong>Índice invertido ↔ índice vectorial</strong>: tokens → documentos (palabras clave) / embeddings → chunks (semántica). <em>(p. 9)</em></li>
+<li><strong>BM25 ↔ reevaluación con LLM</strong>: BM25 puntúa la búsqueda por palabras clave; el LLM repuntúa opcionalmente la vectorial. <em>(p. 10, 11)</em></li>
+<li><strong>Palabras clave ↔ vectorial ↔ híbrida</strong>: coincidencias exactas / intención por similitud de vectores / ambas en paralelo (recomendada, RAG). <em>(p. 19)</em></li>
+<li><strong>Field mappings ↔ Output field mappings</strong>: campos de origen → índice / salida de los skills → índice. <em>(p. 17)</em></li>
+<li><strong>Indexer ↔ Index</strong>: indexer = crawler que extrae y sube datos; index = colección de documentos de búsqueda. <em>(p. 21)</em></li>
+<li><strong>Índice de búsqueda ↔ Knowledge store</strong>: índice = documentos JSON para consultar; knowledge store = proyecciones enriquecidas para otras aplicaciones (Power BI). <em>(p. 13, 15)</em></li>
+<li><strong>Indexación ↔ consulta</strong>: mismo motor; indexación en modo lectura-escritura, consulta en solo lectura. <em>(p. 8)</em></li>
+<li><strong>FAISS ↔ Pinecone</strong>: librería de Facebook / servicio gestionado en la nube (Azure, AWS, Google Cloud). <em>(p. 37, 38)</em></li>
+</ul></div></body></html>

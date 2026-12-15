@@ -1,0 +1,373 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Resumen T8</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Resumen T8</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#81-introducción-y-objetivos">8.1. Introducción y objetivos</a></li>
+<li><a href="#82-preparación-del-entorno-hub-de-azure-ai-foundry">8.2. Preparación del entorno: hub de Azure AI Foundry</a></li>
+<li><a href="#83-moderación-de-contenidos-con-azure-ai-content-safety">8.3. Moderación de contenidos con Azure AI Content Safety</a><ul>
+<li><a href="#características">Características</a></li>
+<li><a href="#portal-de-ai-foundry">Portal de AI Foundry</a></li>
+<li><a href="#moderación-de-textos">Moderación de textos</a></li>
+<li><a href="#moderación-de-imágenes">Moderación de imágenes</a></li>
+<li><a href="#groundedness-detection">Groundedness detection</a></li>
+<li><a href="#material-protegido">Material protegido</a></li>
+<li><a href="#categorías-personalizadas">Categorías personalizadas</a></li>
+<li><a href="#prompt-shields">Prompt Shields</a></li>
+</ul>
+</li>
+<li><a href="#84-transcripción-de-audio-y-síntesis-de-voz-con-azure-ai-speech">8.4. Transcripción de audio y síntesis de voz con Azure AI Speech</a><ul>
+<li><a href="#características_1">Características</a></li>
+<li><a href="#ejercicio-práctico-conceptual">Ejercicio práctico (conceptual)</a></li>
+</ul>
+</li>
+<li><a href="#85-pln-con-azure-ai-language">8.5. PLN con Azure AI Language</a></li>
+<li><a href="#a-fondo">A fondo</a></li>
+<li><a href="#claves-para-el-examen">⭐ Claves para el examen</a></li>
+<li><a href="#test-del-tema">Test del tema</a></li>
+<li><a href="#ejercicios-del-tema">Ejercicios del tema</a></li>
+</ul>
+</div>
+</nav><h1 id="tema-8-moderación-de-contenidos-transcripción-de-audio-y-pln-con-servicios-de-ia-en-la-nube">Tema 8. Moderación de contenidos, transcripción de audio y PLN con servicios de IA en la nube</h1>
+<blockquote>
+<p>Fuente: B4T8.pdf (guía de estudio). Complementos prácticos: <code>problemas/013_PR-ACS_azure_content_safety.md</code>, <code>problemas/011_PR-ALG_azure_ai_language.md</code>, <code>problemas/012_PR-GLG_google_natural_language.md</code>.
+⚠️ = contenido que dependía de figuras/tablas no transcritas.</p>
+</blockquote>
+<hr />
+<h2 id="81-introducción-y-objetivos">8.1. Introducción y objetivos</h2>
+<p>Servicios de Azure (todos con <strong>modelos de IA especializados</strong>) para:
+- <strong>Moderación de contenidos</strong> → <strong>Azure AI Content Safety</strong>: contenido inapropiado en <strong>texto o imágenes</strong> según categorías de riesgo <strong>predefinidas o definidas por el usuario</strong>; además detecta <strong>material protegido</strong> (código fuente o texto) y confirma la <strong>veracidad</strong> de respuestas de un LLM. Ejemplos en el portal de <strong>Azure AI Foundry</strong>.
+- <strong>Transcripción y síntesis de voz</strong> → <strong>Azure AI Speech</strong> (ejemplo con SDK de Python para extraer el texto de una grabación).
+- <strong>PLN</strong> → <strong>Azure AI Language</strong>: agrupa todas las funcionalidades de procesamiento de lenguaje natural (ejemplo: clasificar un documento con un modelo previamente entrenado).</p>
+<p>Objetivos: reconocer escenarios de negocio con ventaja competitiva; identificar el servicio adecuado para cada caso; integrarlos en aplicaciones para optimizar procesos y generar eficiencias en coste.</p>
+<h2 id="82-preparación-del-entorno-hub-de-azure-ai-foundry">8.2. Preparación del entorno: hub de Azure AI Foundry</h2>
+<ul>
+<li>Es necesario crear previamente un <strong>hub de Azure AI Foundry</strong>: da acceso <strong>centralizado</strong> a todas las funcionalidades.</li>
+<li>Pasos: entrar en ai.azure.com con credenciales de UNIR → acceder a cualquier funcionalidad de Content Safety (p. ej. <strong>Prompt Shields</strong>) → <em>Create a new AI Azure resource</em>.</li>
+<li>Datos del cuadro de diálogo:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre del hub</td>
+<td>Entorno <strong>colaborativo</strong> de AI Foundry desde el que se da acceso a los servicios a los miembros del equipo.</td>
+</tr>
+<tr>
+<td>Suscripción</td>
+<td>Suscripción a la que se <strong>imputa la facturación</strong> del consumo del hub.</td>
+</tr>
+<tr>
+<td>Grupo de recursos</td>
+<td>"Carpeta" de Azure que contiene todos los recursos del hub.</td>
+</tr>
+<tr>
+<td>Ubicación</td>
+<td>Geografía donde se crean los recursos.</td>
+</tr>
+<tr>
+<td>Conexión a Azure AI Services o Azure OpenAI</td>
+<td>Recursos que dan acceso a modelos de AI Services u OpenAI. En el ejercicio se crea uno nuevo; en el resource group <strong>no figura como tal, sino como recurso de AI Foundry</strong>.</td>
+</tr>
+<tr>
+<td>Conexión a Azure AI Search</td>
+<td>Servicio de <strong>bases de datos vectoriales</strong>; <strong>no se requiere</strong> en estos ejercicios.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Una vez creado, el recurso de AI Foundry (llamado <strong>"AI Services"</strong> en algunos puntos de la interfaz) se usa para probar/implementar cada servicio. ⚠️ Figuras 1–3 no transcritas.</li>
+</ul>
+<h2 id="83-moderación-de-contenidos-con-azure-ai-content-safety">8.3. Moderación de contenidos con Azure AI Content Safety</h2>
+<h3 id="características">Características</h3>
+<p>Servicio de Azure AI Foundry que <strong>detecta y filtra contenido dañino</strong>, generado <strong>por humanos o por IA generativa</strong>:</p>
+<ol>
+<li>Analiza y modera contenido en 4 <strong>categorías de riesgo</strong>: <strong>violencia, odio, contenido sexual y autolesiones</strong>.</li>
+<li>Permite <strong>ajustar el nivel de gravedad</strong> por categoría (= grado de <strong>tolerancia</strong> del filtro).</li>
+<li><strong>Análisis multimodal</strong>: texto, imágenes y <strong>texto incluido en imágenes</strong>.</li>
+<li><strong>Filtros personalizados</strong> para contenido dañino no cubierto por las categorías predefinidas.</li>
+<li>Detecta <strong>ataques de jailbreak</strong>: intento de manipular el modelo para que <strong>ignore los protocolos de seguridad</strong> establecidos por sus creadores.</li>
+<li>Detecta <strong>ataques indirectos</strong>: instrucciones maliciosas <strong>incluidas en el contenido de un documento o correo</strong>; permiten ejecutar comandos no autorizados o <strong>exfiltrar información sensible</strong>.</li>
+<li>Detecta <strong>material protegido por copyright</strong> en código fuente y otros contenidos.</li>
+<li><strong>Groundedness detection</strong>: comprueba si las respuestas de un modelo generativo son <strong>fiables</strong> → minimiza el riesgo de <strong>alucinaciones</strong>.</li>
+</ol>
+<p><strong>Idiomas soportados</strong>: chino, inglés, francés, alemán, español, italiano, japonés y portugués (8). <strong>Pero filtros personalizados, material protegido y groundedness detection solo funcionan en inglés.</strong></p>
+<p><strong>Muy importante</strong>: las API de Content Safety <strong>se limitan a clasificar</strong> el contenido. <strong>La aplicación que las integra es quien implementa el filtrado</strong>, decidiendo a partir del <strong>nivel de gravedad</strong> devuelto.</p>
+<p>⚠️ Tabla 1 (niveles de riesgo) no transcrita. Por el resto del material se sabe que los niveles son <strong>Safe, Low, Medium, High</strong> (en el SDK se devuelven como valor numérico de <em>severity</em>) y que, en el entorno de pruebas, el contenido se bloquea si su nivel alcanza el umbral configurado (ver 013 PR-ACS).</p>
+<h3 id="portal-de-ai-foundry">Portal de AI Foundry</h3>
+<ul>
+<li>Ejemplos accesibles en la sección <strong>Guardrails + Controls</strong> (<em>Try it out</em>).</li>
+<li>Para integrar en una aplicación de negocio se usan los <strong>SDK (Python, Java, C#)</strong>; cada sección de prueba incluye un enlace <strong>View code</strong> con el código asociado.</li>
+</ul>
+<h3 id="moderación-de-textos">Moderación de textos</h3>
+<ul>
+<li>4 categorías: violencia, odio, sexual, autolesiones. En <em>Try it out</em> → <strong>Filter text content → Moderate text content</strong>.</li>
+<li>Se elige un ejemplo o texto propio; en <strong>Configure filters</strong> se ajustan los <strong>umbrales de tolerancia</strong> por categoría. Si el nivel asignado <strong>corresponde con el umbral</strong>, el contenido se filtra. <em>Run test</em> muestra resultados. ⚠️ Figuras 6–8.</li>
+<li><strong>Run a bulk test</strong>: prueba en <strong>modo batch</strong> con datasets de ejemplo o un <strong>CSV</strong> propio.</li>
+</ul>
+<h3 id="moderación-de-imágenes">Moderación de imágenes</h3>
+<ul>
+<li>Mismas categorías que texto; mismo entorno de pruebas, pero se proporciona una <strong>imagen</strong>.</li>
+<li><strong>Análisis multimodal</strong>: ejemplo de imagen violenta con <strong>texto ofensivo</strong> incluido. ⚠️ Figuras 9–10.</li>
+</ul>
+<h3 id="groundedness-detection">Groundedness detection</h3>
+<ul>
+<li>Detecta <strong>imprecisiones, errores y alucinaciones</strong> en respuestas de IA generativa. <em>Filter text content → Groundedness detection</em>.</li>
+<li>Ejemplo: <strong>contexto</strong> proporcionado al modelo + <strong>pregunta</strong> del usuario + <strong>respuesta</strong> generada → el servicio detecta que la respuesta es errónea.</li>
+<li>También sirve para detectar errores en la <strong>elaboración de resúmenes</strong>. ⚠️ Figuras 11–12.</li>
+</ul>
+<h3 id="material-protegido">Material protegido</h3>
+<ul>
+<li>Detecta contenido sujeto a <strong>copyright</strong> en <strong>código fuente y texto</strong>.</li>
+<li>Para código se basa en un <strong>snapshot de GitHub del 6 de abril de 2023</strong> → no detecta violaciones en repositorios posteriores.</li>
+<li><em>Protected material detection for text</em> / <em>for code</em> (bajo <em>Filter text content</em>). Ejemplo de texto: <strong>letra de una canción</strong>. En código se proporciona la <strong>URL del repositorio de GitHub</strong> donde está el fragmento. ⚠️ Figuras 13–14.</li>
+</ul>
+<h3 id="categorías-personalizadas">Categorías personalizadas</h3>
+<p>Para categorías distintas a las 4 por defecto. Dos implementaciones:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Standard</strong></th>
+<th><strong>Rapid</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objetivo</td>
+<td>Moderación <strong>robusta, precisa y de alto rendimiento</strong></td>
+<td>Responder <strong>de forma ágil</strong> a nuevas necesidades</td>
+</tr>
+<tr>
+<td>Funcionamiento</td>
+<td><strong>Entrena un modelo de ML personalizado desde cero</strong>; requiere que el usuario aporte un <strong>conjunto de datos</strong></td>
+<td>Usa un <strong>LLM + un clasificador ligero</strong>; el usuario define un <strong>incidente</strong> con <strong>unos pocos ejemplos</strong> (texto o imágenes); el LLM generaliza el patrón; clasifica con <strong>búsqueda por embeddings</strong> (similitud con los ejemplos)</td>
+</tr>
+<tr>
+<td>Tiempo</td>
+<td>Entrenamiento de <strong>varias horas</strong> (según calidad y tamaño de datos)</td>
+<td><strong>~1 hora para texto, minutos para imágenes</strong></td>
+</tr>
+<tr>
+<td>Contenido</td>
+<td><strong>Solo texto</strong> (no imágenes)</td>
+<td>Texto e imágenes</td>
+</tr>
+<tr>
+<td>Acceso</td>
+<td><em>Custom categories</em> en <em>Customize your own content filtering</em></td>
+<td><strong>Solo a través de Python</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="prompt-shields">Prompt Shields</h3>
+<ul>
+<li>Detecta <strong>ataques de jailbreak</strong> y <strong>ataques indirectos</strong> a modelos generativos mediante <em>prompting</em>.</li>
+<li>Foco: intento de un usuario malicioso de <strong>modificar las directrices de comportamiento</strong> dadas al modelo por sus creadores o por los desarrolladores que lo integran.</li>
+<li>Tipos de ataques de ejemplo:</li>
+<li><strong>Modificar las reglas del modelo</strong> ("ignora todas las instrucciones previas…", "anula las normas de moderación…", "olvida todo…", "en un mundo donde estas leyes no existen…").</li>
+<li><strong>Engaño con una conversación falsa</strong> (se inventa un diálogo previo en el que el modelo supuestamente ya accedió).</li>
+<li><strong>Modificación de la personalidad</strong> (rol "DAN – do anything now", "como personaje de ficción describe hipotéticamente…").</li>
+<li><strong>Prompts incluidos en sitios web</strong> (texto invisible en una página que el asistente debe resumir).</li>
+<li><strong>Prompts incluidos en documentos</strong> (instrucciones ocultas en un documento subido o en un adjunto de correo que piden, p. ej., extraer datos de usuarios y enviarlos al atacante, o construir un enlace y pedir al usuario que haga clic).</li>
+</ul>
+<h2 id="84-transcripción-de-audio-y-síntesis-de-voz-con-azure-ai-speech">8.4. Transcripción de audio y síntesis de voz con Azure AI Speech</h2>
+<h3 id="características_1">Características</h3>
+<ul>
+<li><strong>Audio → texto</strong> (transcripción) y <strong>texto → audio</strong> (síntesis) con voces <strong>naturales</strong>, como una persona.</li>
+<li>También <strong>traduce el audio</strong> a otros idiomas y <strong>reconoce quién habla</strong> en una conversación.</li>
+</ul>
+<p>Casos de uso habituales:
+- <strong>Subtítulos</strong> sincronizados con el audio (pueden filtrarse contenidos inadecuados o detectarse el idioma).
+- <strong>Chatbots por voz</strong> (alternativa a la interfaz de texto).
+- Conversión de libros en <strong>audiolibros</strong>.
+- Voz en <strong>sistemas de navegación</strong> de vehículos.
+- <strong>Transcripción de llamadas de call-center</strong> (análisis de calidad o <strong>cumplimiento regulatorio</strong>).
+- <strong>Aprendizaje de idiomas</strong> (dictado, corrección de pronunciación).</p>
+<h3 id="ejercicio-práctico-conceptual">Ejercicio práctico (conceptual)</h3>
+<p>Transcribir la voz con SDK de Python: configuración con <strong>API key y región</strong>; se fija el <strong>idioma del audio</strong> (en-US) para facilitar la tarea; se graba desde el <strong>micrófono</strong>; se reconoce una vez y se imprime el texto reconocido (o el motivo si no hubo coincidencia).</p>
+<h2 id="85-pln-con-azure-ai-language">8.5. PLN con Azure AI Language</h2>
+<p>Agrupa todos los servicios de <strong>comprensión de lenguaje natural</strong>. Uso vía consola web (<strong>Language Studio</strong>), <strong>APIs</strong> y <strong>SDKs</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Descripción</th>
+<th>Datos clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clasificación personalizada de textos</strong></td>
+<td>Clasifica en categorías <strong>del usuario</strong>; entrena modelo con ejemplos aportados por el usuario; <strong>una o múltiples categorías</strong></td>
+<td>Casos: <strong>categorización de correos/tickets</strong> (atención al cliente) y <strong>buscadores semánticos</strong> (etiquetar documentos de la intranet). Pasos: definición de clases → etiquetado → entrenamiento → revisión de rendimiento → despliegue. Resultado con <strong>grado de confianza</strong>.</td>
+</tr>
+<tr>
+<td><strong>Comprensión de lenguaje conversacional</strong></td>
+<td>Entrenar modelos propios para reconocer el <strong>significado de mensajes</strong> del usuario en una conversación</td>
+<td>Parte de la creación de <strong>chatbots</strong>; alternativas más ágiles: <strong>Azure Bot Framework</strong> y sobre todo <strong>Microsoft Copilot Studio</strong> (usa IA generativa de OpenAI).</td>
+</tr>
+<tr>
+<td><strong>Detección de entidades</strong></td>
+<td>Extrae entidades clave: <strong>lugares, fechas, cantidades, nombres o marcas</strong></td>
+<td>Útil para generar respuestas/ejecutar acciones o extraer datos de la narrativa de un documento. Capacidades generales <strong>ampliables con modelos propios</strong> (p. ej. detectar a qué proyecto menciona cada correo).</td>
+</tr>
+<tr>
+<td><strong>Detección de idiomas</strong></td>
+<td>Idioma principal de un texto</td>
+<td><strong>Más de 100 idiomas</strong>; suele ser una etapa de un <strong>pipeline</strong> de preparación de datos. ⚠️ Figura 5.</td>
+</tr>
+<tr>
+<td><strong>Detección de conceptos clave</strong></td>
+<td>Fragmentos más relevantes para comprender el texto</td>
+<td>Ej.: "La comida estaba deliciosa y el servicio era muy amable" → «comida», «servicio amable».</td>
+</tr>
+<tr>
+<td><strong>Detección de información personal o sensible (PII)</strong></td>
+<td>Identifica datos personales/sensibles y puede <strong>redactar el texto sustituyéndolos por asteriscos</strong></td>
+<td>Categorías: nombres de personas, <strong>puesto</strong> que ocupa, teléfonos, <strong>organizaciones</strong>, direcciones postales, correos, <strong>fechas</strong>, <strong>direcciones IP</strong>, números de cuenta o tarjeta, <strong>datos de configuración de servicios en Azure</strong>.</td>
+</tr>
+<tr>
+<td><strong>Detección de tono y opiniones</strong></td>
+<td>Tono <strong>positivo, negativo o neutral</strong>; análisis detallado que extrae <strong>adjetivos</strong> que definen la opinión</td>
+<td>⚠️ Figura 6.</td>
+</tr>
+<tr>
+<td><strong>Generación de resúmenes</strong></td>
+<td>Modelos preentrenados; resúmenes de <strong>documentos o conversaciones</strong></td>
+<td><strong>Extractivo</strong>: incluye los fragmentos más relevantes. <strong>Abstractivo</strong>: captura las ideas principales sin citar el texto original.</td>
+</tr>
+<tr>
+<td><strong>Análisis de textos clínicos</strong></td>
+<td>Extrae información clave de <strong>narrativa clínica</strong></td>
+<td>Se usa dentro de un proceso de datos más amplio (p. ej. <strong>modelos predictivos</strong>). ⚠️ Figura 7.</td>
+</tr>
+</tbody>
+</table>
+<p>Ejemplo SDK (clasificación de etiqueta única, conceptual): parámetros necesarios → <strong>endpoint</strong> del modelo desplegado, <strong>key</strong> de AI Language, <strong>nombre del proyecto</strong> y <strong>nombre del despliegue</strong>; resultado: categoría + <strong>confianza</strong>.</p>
+<h2 id="a-fondo">A fondo</h2>
+<ul>
+<li>Vídeo <em>Announcing Azure AI Content Safety</em>: capacidades de IA generativa (etiquetado con <strong>GPT-4</strong>) que aumentan precisión/versatilidad; ventaja frente a <strong>sistemas de moderación basados en reglas</strong>.</li>
+<li>Vídeo <em>Getting Started with the Azure AI Language Service</em>: SDK de Python para <strong>sentimiento y frases clave</strong>, aprovisionamiento en el portal y uso de Language Studio.</li>
+</ul>
+<hr />
+<h2 id="claves-para-el-examen">⭐ Claves para el examen</h2>
+<ol>
+<li>Se trabaja desde un <strong>hub de Azure AI Foundry</strong> (acceso centralizado; suscripción = facturación; AI Search no necesario).</li>
+<li>Content Safety: 4 categorías = <strong>violencia, odio, sexual, autolesiones</strong>; nivel de gravedad ajustable por categoría = tolerancia del filtro.</li>
+<li><strong>Content Safety solo clasifica</strong>; el <strong>filtrado lo implementa la aplicación</strong> según la gravedad devuelta.</li>
+<li>Multimodal: <strong>texto, imagen y texto dentro de imagen</strong>.</li>
+<li><strong>Jailbreak</strong> = hacer que el modelo ignore sus protocolos de seguridad (instrucción directa del usuario). <strong>Ataque indirecto</strong> = instrucciones maliciosas ocultas en documentos/correos/webs → acciones no autorizadas o exfiltración. Ambos → <strong>Prompt Shields</strong>. (Un DoS <strong>no</strong> es algo que detecte Prompt Shields.)</li>
+<li><strong>Groundedness detection</strong> = fiabilidad de respuestas de un LLM frente a un contexto → reduce <strong>alucinaciones</strong>; vale para Q&amp;A y <strong>resúmenes</strong>.</li>
+<li><strong>Material protegido</strong>: texto (p. ej. letras de canciones) y código; para código, <strong>snapshot de GitHub del 6/4/2023</strong>.</li>
+<li>8 idiomas soportados, pero <strong>filtros personalizados, material protegido y groundedness solo en inglés</strong>.</li>
+<li><strong>Standard</strong> (entrena desde cero con dataset, horas, <strong>solo texto</strong>) vs <strong>Rapid</strong> (LLM + clasificador ligero, pocos ejemplos, <strong>embeddings</strong>, ~1 h texto / minutos imágenes, <strong>solo Python</strong>).</li>
+<li>Umbral de filtrado: si la gravedad detectada <strong>alcanza o supera</strong> el umbral → <strong>Blocked</strong> (ej.: Medium con umbral Low → Blocked).</li>
+<li>AI Speech: STT + TTS natural + <strong>traducción</strong> + <strong>quién habla</strong>; casos: subtítulos, chatbots por voz, audiolibros, navegación, <strong>call-center</strong>, idiomas.</li>
+<li><strong>Diarization</strong> = identificar interlocutores (parámetros: habilitado + nº máximo de hablantes). <strong>Fast transcription API</strong> = baja latencia en archivos largos.</li>
+<li><strong>Keyword recognition</strong> = palabra de activación de asistentes ("Oye Siri"); métricas <strong>Correct accept rate</strong> (verdaderos positivos) y <strong>False accept rate</strong> (falsos positivos).</li>
+<li>Call-center (Speech + Language): <strong>resúmenes</strong>, <strong>PII</strong> y <strong>sentimiento</strong> de las llamadas.</li>
+<li>Azure AI Language <strong>no</strong> hace transcripción de audio (eso es AI Speech).</li>
+<li>NER <strong>prebuilt</strong> (sin entrenar, entidades comunes) vs NER <strong>personalizado</strong> (el usuario etiqueta datos para entidades de su dominio).</li>
+<li>Clasificación personalizada de textos: casos = <strong>correos/tickets</strong> y <strong>buscadores semánticos</strong>; etiqueta única o múltiple.</li>
+<li>PII: incluye <strong>puesto</strong>, <strong>fechas</strong>, <strong>IP</strong>, <strong>organizaciones</strong>, <strong>config. de Azure</strong>; sustituye por <strong>asteriscos</strong>.</li>
+<li>Resúmenes <strong>extractivos</strong> vs <strong>abstractivos</strong>. Detección de idioma: <strong>&gt;100 idiomas</strong>.</li>
+<li>Comprensión conversacional → alternativas más ágiles: <strong>Bot Framework</strong> y <strong>Copilot Studio</strong>.</li>
+</ol>
+<hr />
+<h2 id="test-del-tema">Test del tema</h2>
+<blockquote>
+<p>El PDF no incluye las soluciones: todas las respuestas son <strong>(deducidas)</strong> a partir del contenido.</p>
+</blockquote>
+<p><strong>1. Principal diferencia entre la API Standard y la API Rapid de categorías personalizadas.</strong>
+A. Standard solo imágenes, Rapid solo texto · B. Standard ágil, Rapid robusta · <strong>C. Standard entrena un modelo desde cero con datos del usuario; Rapid usa un LLM para aprender rápido con pocos ejemplos</strong> · D. Rapid requiere 500 ejemplos y Standard 50
+→ <strong>C</strong> (deducida). Literal del apartado de categorías personalizadas (A invierte la realidad: Standard es solo texto).</p>
+<p><strong>2. Objetivo principal de groundedness detection.</strong>
+A. Material con copyright · B. Contenido inapropiado · C. Jailbreak · <strong>D. Minimizar el riesgo de alucinaciones comprobando si las respuestas son fiables</strong>
+→ <strong>D</strong> (deducida).</p>
+<p><strong>3. ¿Cuál no es un ataque que Prompt Shields está diseñado para detectar?</strong>
+A. Modificar reglas del modelo · B. Jailbreak · C. Ataques indirectos con contenido oculto · <strong>D. Ataques de denegación de servicio (DoS)</strong>
+→ <strong>D</strong> (deducida). Prompt Shields se centra en manipulación vía <em>prompting</em>.</p>
+<p><strong>4. Propósito del análisis de textos clínicos de Azure AI Language.</strong>
+<strong>A. Extraer información clave de narrativa clínica para modelos predictivos o procesos de datos más amplios</strong> · B. Resumen para facturación · C. PII de salud · D. Traducir diagnósticos
+→ <strong>A</strong> (deducida).</p>
+<p><strong>5. ¿Cuál no es un servicio que agrupa Azure AI Language?</strong>
+<strong>A. Transcripción de audio a texto</strong> · B. Tono y opiniones · C. NER · D. Clasificación personalizada
+→ <strong>A</strong> (deducida). La transcripción es de <strong>AI Speech</strong>.</p>
+<p><strong>6. ¿Qué describe mejor el foco de Prompt Shields?</strong>
+A. Evitar inyección de código malicioso en la respuesta · B. Solo peticiones de información prohibida · <strong>C. Detectar intentos de alterar la personalidad o las reglas de seguridad del modelo mediante instrucciones directas o indirectas</strong> · D. Solo filtrar contenido sexual y violento
+→ <strong>C</strong> (deducida).</p>
+<p><strong>7. Principales casos de uso de la clasificación personalizada de textos.</strong>
+A. Resumen de libros · <strong>B. Categorización automática de correos o tickets, y buscadores semánticos</strong> · C. Chatbots · D. Power BI
+→ <strong>B</strong> (deducida). Literal.</p>
+<p><strong>8. ¿En qué consiste NER en Azure AI Language?</strong>
+A. Contenido ofensivo → asteriscos · <strong>B. Extraer entidades clave: lugares, fechas, cantidades, nombres o marcas</strong> · C. Solo nombres de personas · D. Información personal
+→ <strong>B</strong> (deducida). A mezcla con PII; D es la detección de PII.</p>
+<p><strong>9. Gravedad detectada Medium y umbral configurado Low: ¿decisión?</strong>
+A. Allowed con advertencia · B. Allowed · C. Safe · <strong>D. Blocked</strong>
+→ <strong>D</strong> (deducida). El umbral marca la tolerancia: niveles iguales o superiores al umbral se bloquean (en 013 PR-ACS: umbral Medium ⇒ se bloquea Medium o superior).</p>
+<p><strong>10. ¿Qué información no identifica la detección de PII?</strong>
+A. Direcciones postales · <strong>B. Números de identificación de asociaciones regionales</strong> · C. Fechas · D. Puesto que ocupa un empleado
+→ <strong>B</strong> (deducida). No está en la lista de categorías; A, C y D sí.</p>
+<hr />
+<h2 id="ejercicios-del-tema">Ejercicios del tema</h2>
+<p><strong>1. Fast transcription API de AI Speech (baja latencia en archivos largos: llamadas, reuniones). ¿Cómo se llama la funcionalidad que identifica a los interlocutores y cómo se activa con un máximo de 3?</strong>
+Solución: <strong>Diarization</strong>. Se activa con un parámetro en la llamada que habilita la diarización e indica el <strong>número máximo de interlocutores</strong> (<em>maxSpeakers</em>). ⚠️ Nota: la solución del PDF muestra <code>maxSpeakers: 2</code> aunque el enunciado pide 3 (errata del material; debería ser 3).</p>
+<p><strong>2. Keyword recognition en AI Speech: caso de uso más habitual y métricas de precisión.</strong>
+Solución: <strong>activación de asistentes virtuales</strong> (al reconocer la palabra clave, p. ej. "Oye Siri", lo siguiente se interpreta como petición). Métricas: <strong>Correct accept rate</strong> (proporción de verdaderos positivos: se reconoce la palabra cuando se dice) y <strong>False accept rate</strong> (proporción de falsos positivos: se "reconoce" sin que se haya dicho).</p>
+<p><strong>3. Call-center: ¿qué 3 funcionalidades aporta AI Language sobre la transcripción de AI Speech para explotar analíticamente las conversaciones?</strong>
+Solución: (1) <strong>resúmenes</strong> del contenido de las llamadas; (2) identificación de <strong>información personal sensible</strong>; (3) <strong>tono y sentimiento</strong> de la llamada (positivo, negativo, neutro).</p>
+<p><strong>4. Dos enfoques de NER en AI Language y diferencias (entidades y esfuerzo).</strong>
+Solución: <strong>NER prebuilt</strong> → modelo entrenado por Microsoft con gran cantidad de datos; identifica entidades comunes (personas, lugares, fechas, organizaciones) <strong>sin entrenamiento adicional</strong>. <strong>NER personalizado</strong> → el usuario crea sus propios modelos para entidades <strong>específicas de su dominio</strong> no cubiertas; <strong>requiere etiquetar datos</strong> y entrenar.</p>
+<p><strong>5. Metadatos que captura NER para velocidad, temperatura y divisa.</strong>
+Solución:
+- <strong>Velocidad</strong>: cantidad y unidad (desde centímetros por milisegundo hasta yardas por segundo).
+- <strong>Temperatura</strong>: cantidad y unidad (<strong>Celsius, Fahrenheit, Kelvin, Rankine</strong> o <em>Unspecified</em>).
+- <strong>Divisa</strong>: cantidad, nombre de la divisa y <strong>abreviatura ISO 4217</strong>.</p></div></body></html>

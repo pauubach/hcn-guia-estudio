@@ -1,0 +1,225 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 12 - PR-GLG</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 12 - PR-GLG</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#1-avisos-iniciales">1. Avisos iniciales</a></li>
+<li><a href="#2-problema-de-negocio-de-viva-voz">2. Problema de negocio (de viva voz)</a></li>
+<li><a href="#3-preparación-del-entorno-google-skills">3. Preparación del entorno (Google Skills)</a></li>
+<li><a href="#4-extracción-de-entidades-analyzeentities">4. Extracción de entidades (analyzeEntities)</a></li>
+<li><a href="#5-análisis-de-sentimiento-analyzesentiment">5. Análisis de sentimiento (analyzeSentiment)</a></li>
+<li><a href="#6-entidades-sentimiento-analyzeentitysentiment">6. Entidades + sentimiento (analyzeEntitySentiment)</a></li>
+<li><a href="#7-análisis-sintáctico-analyzesyntax">7. Análisis sintáctico (analyzeSyntax)</a></li>
+<li><a href="#8-entidades-multiidioma">8. Entidades multiidioma</a></li>
+<li><a href="#9-integración-con-python-sdk">9. Integración con Python (SDK)</a></li>
+<li><a href="#10-cierre">10. Cierre</a></li>
+<li><a href="#para-el-examen">Para el examen</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-12-pr-glg-api-de-lenguaje-natural-de-google-cloud-cloud-natural-language">Clase Semana 12 — PR-GLG (API de lenguaje natural de Google Cloud: Cloud Natural Language)</h1>
+<p><strong>Fecha:</strong> viernes 27/11/2026 (la API key creada en directo figura con <em>Creation date</em> "Nov 27, 2026" en el fotograma 00750s, y al final desea "buen fin de semana") · <strong>Duración:</strong> 0:59 · Notebook: <code>011 PR-GLG - Cómo utilizar la API de procesamiento de lenguaje natural de Google Cloud</code> (así aparece en Colab, fotograma 00140s; la ficha está en <code>problemas/012_PR-GLG_google_natural_language.md</code>) · Tema: <strong>T8</strong> (<code>teoria/T08_moderacion_transcripcion_pln.md</code>)
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 14 de 52).</p>
+<blockquote>
+<p>⚠️ <strong>Fuera de la guía:</strong> la guía del T8 solo trata servicios de <strong>Azure</strong> (Content Safety, AI Speech y AI Language). <strong>Nada de Google Cloud Natural Language está en la guía.</strong> Lo que sí conecta con ella son los <strong>conceptos</strong> (entidades, sentimiento, idioma, textos clínicos), que la guía explica con <strong>Azure AI Language</strong> (apartado 8.5). En cada sección se indica qué queda fuera.</p>
+</blockquote>
+<p><strong>Estructura del notebook</strong> (fotogramas 00140s y 00750s):
+1. Descripción del problema.
+2. Preparación del entorno (arranque del laboratorio, creación de la API key, acceso a Cloud Shell).
+3. Extracción de entidades.
+4. Análisis de sentimiento.
+5. Extracción de entidades y análisis de sentimiento.
+6. Análisis sintáctico.
+7. Extracción de entidades multiidioma.
+8. Uso de Python SDK (primeros pasos, clasificación de texto en categorías, análisis de sentimiento, análisis sintáctico, extracción de entidades).</p>
+<h2 id="1-avisos-iniciales">1. Avisos iniciales</h2>
+<ul>
+<li><strong>Actividad 3 (grupal) corregida y con notas publicadas.</strong> El profesor corrige los grupos <strong>4, 9, 13, 5, 6, 10, 11 y 17</strong>. Es la actividad con mejores notas de las tres y <strong>cierra la evaluación continua</strong>. La resolución se verá "creo que la semana que viene".</li>
+<li>El notebook <strong>se ha actualizado</strong> respecto al inicial, pero solo con cambios estéticos y de narrativa; el contenido coincide.</li>
+<li>Dos partes, como siempre: (1) el alcance del laboratorio de Google Skills, con más profundidad; (2) la <strong>implementación en Python</strong>, que no forma parte del laboratorio, para integrarlo en aplicativos de negocio.</li>
+<li>Es la <strong>misma temática que la semana anterior</strong> (PLN con Azure AI Language), ahora en Google Cloud. Hace muchos <em>flashbacks</em> a esa clase para comparar.</li>
+<li>Los que ven la grabación <strong>no ven el chat</strong>: el profesor pide leer en voz alta las preguntas. Había 8 conectados.</li>
+</ul>
+<h2 id="2-problema-de-negocio-de-viva-voz">2. Problema de negocio (de viva voz)</h2>
+<ul>
+<li>Mismos casos de uso que con Azure: <strong>reseñas de clientes</strong>, comentarios de prescriptores en redes, <strong>encuestas masivas</strong> y <strong>tickets de soporte</strong>, para conocer la percepción del cliente sobre marca, producto o servicio y actuar.</li>
+<li><strong>Informes y noticias</strong>, sobre todo de <strong>competidores</strong> ("a veces es incluso más importante que las noticias propias"): marcan puntos fuertes y débiles frente a ellos.</li>
+<li><strong>Selección de personal</strong>: con el volumen de CV y la rotación actual, sin automatización es muy difícil encontrar a los candidatos idóneos.</li>
+<li><strong>Fraude</strong> (su área favorita): fijar una <strong>línea base</strong> de lo que debe contener, p. ej., la reclamación a un seguro o un documento legal o financiero, y detectar <strong>anomalías o desviaciones</strong>.</li>
+<li>El servicio es <strong>Cloud Natural Language</strong>, equivalente al servicio de PLN de Azure, que "se llamaba simplemente Language".</li>
+<li>Funcionalidades del notebook (fotograma 00140s): análisis de entidades, sentimiento de entidades, análisis sintáctico, clasificación de contenido (<code>classifyText</code>) y moderación de texto (<code>moderateText</code>). La moderación <strong>no se practica</strong>: se deja para la clase de moderación con Azure (semana 13).</li>
+</ul>
+<h2 id="3-preparación-del-entorno-google-skills">3. Preparación del entorno (Google Skills)</h2>
+<ul>
+<li>Laboratorio de <strong>Google Skills</strong>: <em>Start</em> consume <strong>5 créditos</strong>. Se abre en <strong>ventana de incógnito</strong> en pantalla partida.</li>
+<li>Si ya hay una cuenta iniciada, <strong>cambiarla</strong> por la que da el laboratorio, porque la anterior puede no tener permisos.</li>
+<li>Fuera de Google Skills habría que (1) <strong>crear un proyecto</strong>, (2) <strong>activar la API</strong> en <em>Library</em> (botón <em>Enable</em>; si ya está activa, aparece <em>Manage</em>) y (3) <strong>crear credenciales</strong>. En el laboratorio, (1) y (2) ya están hechos.</li>
+<li><strong>API key</strong> (<em>APIs &amp; Services → Credentials → Create credentials → API key</em>, fotograma 00610s):</li>
+<li>Hace falta en todas las peticiones a la API y en el SDK de Python.</li>
+<li><strong>Restricción de API obligatoria</strong>: hay que elegir a qué APIs da acceso (aquí, <em>Cloud Natural Language API</em>). Antes una clave podía dar acceso a todo por defecto; <strong>lo corrigieron por seguridad</strong>.</li>
+<li><strong>Application restrictions</strong> (reducción de riesgo adicional): limitar el <strong>origen</strong> de las peticiones a <em>websites</em>, <strong>direcciones IP</strong> o apps <strong>Android/iOS</strong>. Aunque la clave sea correcta, si el origen no encaja, no se permite el uso. En clase se deja en <em>None</em> porque solo dura una hora.</li>
+<li>En Google Cloud <strong>la clave se puede volver a mostrar</strong> después de crearla. En otros entornos hay que anotarla al momento, o borrarla y crear otra.</li>
+<li><strong>Cloud Shell</strong>: la máquina virtual en la nube para interactuar con Google Cloud y con herramientas de desarrollo (Docker, Git…). Desde ahí se lanzan las peticiones HTTP con <code>curl</code>. Se define y exporta la variable <code>API_KEY</code> (fotograma 00750s).</li>
+</ul>
+<h2 id="4-extracción-de-entidades-analyzeentities">4. Extracción de entidades (<code>analyzeEntities</code>)</h2>
+<ul>
+<li>Google ofrece <strong>más categorías que Azure</strong>: productos, títulos de películas, libros y canciones, que en Azure no vieron.</li>
+<li><strong>Workflow que se repite en todos los ejemplos</strong>:
+  1. <strong>payload</strong> en un fichero JSON con el texto (<code>content</code>), la codificación (<code>encodingType: UTF8</code>) y el tipo (<code>PLAIN_TEXT</code>; la alternativa es <strong>HTML</strong>);
+  2. <code>curl</code> <strong>POST</strong> a <code>language.googleapis.com/v1/documents:&lt;endpoint&gt;?key=${API_KEY}</code>, con la API key como <strong>parámetro GET</strong> de la URL, <code>Content-Type: application/json</code>, <code>--data-binary @request.json</code> y la salida en <code>result.json</code>. El <code>-s</code> quita la información de depuración.</li>
+<li><strong>Resultado</strong> (texto: "Joanne Rowling, who writes under the pen names J. K. Rowling and Robert Galbraith…", fotograma 01280s):</li>
+<li><em>Joanne Rowling</em> → <strong>PERSON</strong>, <em>salience</em> <strong>0,798</strong>, con <strong>enlace a Wikipedia</strong> y un identificador "críptico" (<code>mid</code>) que es su ID en la <strong>base de conocimiento de Google</strong>. Es la <strong>vinculación de entidades a bases de conocimiento</strong> de la semana pasada, la que usan los <strong>buscadores</strong> para devolver documentos que hablan de la misma entidad aunque no usen las mismas palabras (su ejemplo de Barack Obama).</li>
+<li><strong>salience</strong> = importancia de la entidad en el texto.</li>
+<li><strong>mentions</strong>: agrupa en la misma entidad "Rowling", "novelist" y el seudónimo "Robert Galbraith", aunque "no tienen nada que ver en términos de cadena de texto". "Solamente un <strong>modelo de IA</strong> puede reconocer esas conexiones".</li>
+<li><em>British</em> → LOCATION; <em>fantasy series</em> y <em>Harry Potter</em> → <strong>WORK_OF_ART</strong>, con Wikipedia y <code>mid</code>.</li>
+</ul>
+<h2 id="5-análisis-de-sentimiento-analyzesentiment">5. Análisis de sentimiento (<code>analyzeSentiment</code>)</h2>
+<ul>
+<li>Mismo workflow; solo cambian el texto ("Harry Potter is the best book. I think everyone should read it.", elegido porque el anterior era neutro) y el endpoint.</li>
+<li>Hay <strong>dos valores</strong>, no uno (fotograma 01460s):</li>
+<li><strong>score</strong>: entre <strong>-1 y 1</strong> (1 muy positivo, -1 muy negativo, 0 neutro). Aquí <strong>0,9</strong>.</li>
+<li><strong>magnitude</strong>: la <strong>intensidad</strong>, de <strong>0 a infinito</strong>. Siempre es positiva; <strong>el signo lo da el score</strong>. Aquí <strong>1,9</strong>. "Un atributo un poco extraño".</li>
+<li>Da el idioma (<code>en</code>) y el análisis <strong>frase a frase</strong>, "exactamente lo mismo que en Azure". Cada frase tiene 0,9 / 0,9.</li>
+<li><strong>Pesquisa del profesor, no documentada</strong>: el score del documento parece un <strong>promedio</strong> del de las frases, y la magnitude una <strong>suma</strong> (0,9 + 0,9 ≈ 1,9). La magnitude cuantificaría el <strong>efecto acumulativo</strong> de varias frases.</li>
+</ul>
+<h2 id="6-entidades-sentimiento-analyzeentitysentiment">6. Entidades + sentimiento (<code>analyzeEntitySentiment</code>)</h2>
+<ul>
+<li>Recuerda el ejemplo de Azure del pantalón (cremallera difícil, color y material bonitos), que daba el sentimiento <strong>por atributo</strong> ("una pasada de funcionalidad").</li>
+<li>Aquí se logra algo parecido pero <strong>"peor implementado" que en Azure</strong>.</li>
+<li>Texto: "I liked the sushi but the service was terrible." (fotograma 01660s). Resultado:</li>
+<li><em>sushi</em>: salience ≈ 0,51, score <strong>0</strong> y magnitude <strong>0</strong> → <strong>neutro</strong>;</li>
+<li><em>service</em>: salience ≈ 0,49, score <strong>-0,7</strong> y magnitude <strong>0,7</strong> → negativo. Con una sola mención, la entidad <strong>hereda</strong> las métricas de la mención.</li>
+<li>¿Por qué "liked the sushi" sale neutro? En inglés, acompañado de "but the service was terrible", se traduce más bien por "el sushi <strong>no estaba mal</strong>, pasable". Desde esa perspectiva la asignación es <strong>correcta</strong>.</li>
+<li><strong>Lo que echa en falta</strong>: que asocie a <em>service</em> el atributo <strong>"terrible"</strong>, como hacía Azure. Daría más granularidad al procesamiento de reseñas.</li>
+</ul>
+<h2 id="7-análisis-sintáctico-analyzesyntax">7. Análisis sintáctico (<code>analyzeSyntax</code>)</h2>
+<ul>
+<li>"Una <strong>navaja suiza</strong>": parece demasiado complejo y cuesta verle la utilidad, pero permite construir escenarios <strong>muy personalizados</strong> para detectar lo que se quiera en un texto. Hay que recordar la <strong>gramática del colegio</strong>.</li>
+<li>Texto: "Joanne Rowling is a British novelist, screenwriter and film producer." Salida muy densa (fotogramas 02050s y 02180s).</li>
+<li>Divide el texto en <strong>tokens</strong> ("al mismo nivel que los modelos de IA generativa") y analiza cada uno:</li>
+<li><strong>partOfSpeech</strong>: <em>tag</em> (nombre, adjetivo, verbo, adverbio…), <em>aspect</em> (perfecto/imperfecto: "terminé" / "he terminado"), <em>case</em> (sujeto, complemento directo o indirecto), <em>form</em> (infinitivo, gerundio, participio, superlativo), <em>gender</em>, <em>number</em>, <em>mood</em> (indicativo, subjuntivo, imperativo), <em>person</em>, <em>proper</em> (propio/común), <em>reciprocity</em> ("alguien mira a otra persona" vs "se miran"), <em>tense</em> y <em>voice</em> (activa "él crea" / pasiva "él fue creado").</li>
+<li><strong>lemma</strong> (raíz): <em>is</em> → <em>be</em>.</li>
+<li><strong>dependencyEdge</strong>: un <strong>árbol implícito</strong> a través de <code>headTokenIndex</code> (índice desde 0) y una etiqueta. <em>British</em> apunta al token 5, <em>novelist</em>, con etiqueta <strong>AMOD</strong> (adjetivo que modifica a un nombre) (fotograma 02280s).</li>
+<li><strong>Casos de uso</strong> (fotograma 02280s):</li>
+<li><strong>Inteligencia competitiva</strong> (<em>social analytics</em>, <em>competitive</em> o <em>marketing intelligence</em>), "un caso de uso hiperpopular". En fusiones y adquisiciones, saber <strong>quién compra a quién</strong> ("Iberdrola compra la compañía X", o al revés). No basta con extraer entidades: hay que ver las <strong>conexiones</strong>, y eso lo da el análisis sintáctico.</li>
+<li><strong>Gestión de contratos</strong>: cláusulas, obligaciones de cada parte, un <strong>checklist</strong> para que no se cuele ninguna <strong>cláusula abusiva</strong>.</li>
+<li>Las necesidades de una empresa pueden no tener nada que ver con las de otra.</li>
+<li><strong>Argumento de coste (lo recalca):</strong> "Esto ya está superado por los LLM", pero hay que pensar en el <strong>procesamiento a escala</strong>. Con una necesidad bien definida, "no quiero el modelo caro, quiero el modelo barato", el que acota lo que necesito y no el que "potencialmente inventa". Uno de los grandes retos de las empresas es crear un <strong>presupuesto de tokens</strong> para que la IA "no sea un agujero negro de gasto".</li>
+</ul>
+<h2 id="8-entidades-multiidioma">8. Entidades multiidioma</h2>
+<ul>
+<li>Texto en <strong>japonés</strong> ("Las oficinas de Google en Japón están en Roppongi Hills, Tokio"), con el mismo <code>analyzeEntities</code> (fotograma 02560s).</li>
+<li>Resultado: Japón (LOCATION), Google, <strong>Roppongi Hills como PERSON</strong> (error: el enlace de Wikipedia muestra que es un barrio; supone que hay alguien con ese nombre), Tokio (LOCATION) y "oficinas" (OTHER, COMMON). Idioma detectado <code>ja</code>.</li>
+<li>Único propósito: ver que los modelos son <strong>multiidioma por defecto</strong>.</li>
+</ul>
+<h2 id="9-integración-con-python-sdk">9. Integración con Python (SDK)</h2>
+<ul>
+<li><strong>Fuera de Google Skills</strong>: crear proyecto, <strong>activar la API</strong> y crear credenciales. Se puede usar la <strong>capa gratuita</strong>, pero hace falta una <strong>billing account</strong> (medio de pago asociado) aunque no se consuma.</li>
+<li>Patrón común: importar el módulo (<code>from google.cloud import language_v1</code>) → crear el cliente <code>LanguageServiceClient(client_options={"api_key": API_KEY})</code> → construir la petición → llamar al método (fotograma 03230s).</li>
+<li><strong>Clasificación de texto en categorías</strong> (<code>classify_text</code>), la funcionalidad nueva respecto a la primera parte:</li>
+<li>Documento con contenido, tipo <code>PLAIN_TEXT</code> e idioma. La codificación es <strong>opcional</strong>.</li>
+<li><code>ClassificationModelOptions</code> → <strong>V2Model</strong> (modelo versión 2, "mejor rendimiento y más preciso") + <strong>ContentCategoriesVersion.V2</strong> (taxonomía más reciente, con más categorías y granularidad). "Última versión del modelo y última versión de la taxonomía".</li>
+<li>Texto: "That actor on TV makes movies in Hollywood and also stars in a variety of popular new TV shows." Categoría con mayor confianza: <strong>TV Shows &amp; Programs</strong>. El resto (películas, <em>celebrities</em>, industria del entretenimiento) también es correcto. Según el notebook: <code>/Arts &amp; Entertainment/TV &amp; Video/TV Shows &amp; Programs</code> con 0,54.</li>
+<li><strong>Sentimiento en Python</strong> (clase <code>Document</code> en lugar del diccionario JSON, con los mismos argumentos; <code>analyze_sentiment</code>). Texto "trampa": la sinopsis en español de <em>Freddy contra Jason</em> (fotograma 03230s):</li>
+<li>frase 0: score <strong>0,4</strong> / magnitude 0,4; frase 1: score <strong>-0,5</strong> / magnitude 0,5; global: <strong>score 0,0</strong>, magnitude <strong>1,0</strong>. Cuadra con su hipótesis: <strong>la magnitude se suma y el score se promedia</strong>.</li>
+<li>¿Por qué la primera frase es positiva? Tiene expresiones positivas ("recuperar su poder", "dejado de temerle", "resucita", "le permita volver a actuar") junto a negativas ("desesperado", "miedo"), y pesan algo más las positivas. La segunda es claramente negativa ("se descontrola", "imparable asesino", "amenaza", "brutal enfrentamiento").</li>
+<li><strong>Lección</strong>: el análisis se hace por las <strong>expresiones</strong> del texto. <strong>No entra en cuestiones éticas o morales</strong>. Según el tipo de contenido, puede hacer falta un análisis más profundo.</li>
+<li><strong>Sintaxis en Python</strong> (<code>analyze_syntax</code>): "OpenAI se declara en bancarrota y arrastra a sus principales proveedores". Idioma castellano. "Declara" y "arrastra" salen en presente y voz activa, y el arco de dependencia apunta al token 3 ("bancarrota"): "parece que cuadra todo".</li>
+<li><strong>Entidades en Python</strong> (<code>analyze_entities</code>): texto médico "Tras la biopsia, la estenosis reveló un carcinoma in situ avanzado". <em>Biopsia</em> → <strong>EVENT</strong>; <em>carcinoma</em> y <em>estenosis</em> → <strong>OTHER</strong>. "<strong>No es tan bueno</strong> como el servicio de Text Analytics que vimos la semana pasada, o <strong>Text Analytics for Health</strong>", aunque es correcto y coherente.</li>
+</ul>
+<h2 id="10-cierre">10. Cierre</h2>
+<ul>
+<li>De las funcionalidades listadas solo se ha dejado la <strong>moderación de texto</strong>, porque la semana siguiente hay una clase entera de <strong>moderación de contenidos con Azure</strong>, "mucho más completo que el de Google Cloud".</li>
+<li>No hubo dudas de alumnos.</li>
+</ul>
+<h2 id="para-el-examen">Para el examen</h2>
+<p><strong>Lo que dijo explícitamente.</strong> En esta clase no habló del examen. Lo que más recalcó:
+- el <strong>argumento de coste</strong>: un servicio de PLN especializado es un <strong>modelo barato</strong> para procesar a escala con un propósito acotado, frente a un LLM caro que "potencialmente inventa" (presupuesto de tokens);
+- la comparación con <strong>Azure AI Language</strong>: Azure es mejor en el sentimiento por atributo (opiniones) y en los textos clínicos (Text Analytics for Health);
+- que los modelos son <strong>multiidioma por defecto</strong> y que el sentimiento <strong>no hace juicios morales</strong>.</p>
+<p><strong>Relación con la guía (T8) y con el TEX:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Concepto de la clase</th>
+<th>En la guía</th>
+<th>TEX / test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extracción de entidades (persona, lugar, obra…)</td>
+<td>8.5 "Detección de entidades" de <strong>Azure AI Language</strong> (lugares, fechas, cantidades, nombres o marcas)</td>
+<td><strong>TEX 8.3</strong> (NER <em>prebuilt</em> vs personalizado). Lo de Google es NER preentrenado, sin entrenar; test T8 p. 8</td>
+</tr>
+<tr>
+<td>Sentimiento por entidad y lo que le falta ("terrible")</td>
+<td>8.5 "Detección de tono y opiniones": Azure extrae los <strong>adjetivos</strong> que definen la opinión</td>
+<td>No hay pregunta TEX</td>
+</tr>
+<tr>
+<td>Detección automática de idioma (<code>ja</code>, castellano)</td>
+<td>8.5 "Detección de idiomas" (&gt;100 idiomas, etapa de un <em>pipeline</em>)</td>
+<td>Distractor de <strong>TEX 8.3</strong> (el dato "&gt;100 idiomas")</td>
+</tr>
+<tr>
+<td>Texto médico y Text Analytics for Health</td>
+<td>8.5 "Análisis de textos clínicos"</td>
+<td>Test T8 p. 4</td>
+</tr>
+<tr>
+<td>PLN especializado = eficiencia en coste</td>
+<td>8.1, objetivo "generar eficiencias en coste"</td>
+<td>No hay pregunta TEX</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fuera de la guía (solo Google):</strong> Cloud Natural Language y sus endpoints (<code>analyzeEntities</code>, <code>analyzeSentiment</code>, <code>analyzeEntitySentiment</code>, <code>analyzeSyntax</code>, <code>classifyText</code>), <strong>score/magnitude</strong>, <strong>salience</strong>, <code>mid</code> y Wikipedia, el árbol de dependencias (AMOD, <code>headTokenIndex</code>), la clasificación con V2Model/taxonomía V2, Google Skills, Cloud Shell y las restricciones de la API key. La guía <strong>no tiene análisis sintáctico</strong> ni <strong>clasificación con taxonomía predefinida</strong> (la de Azure es <em>personalizada</em>, entrenada por el usuario). Como el examen sale de las guías y es conceptual ("nunca sintaxis de comandos, configuraciones o código", según la presentación 000 PR-INT), esta clase sirve sobre todo para entender los conceptos de 8.5.</p>
+<p><strong>Posibles preguntas de respuesta libre:</strong>
+- ¿Qué diferencia hay entre <em>score</em> y <em>magnitude</em> en el sentimiento de Google? → <em>Score</em> es la polaridad (-1 a 1); <em>magnitude</em> es la intensidad (0 a infinito, sin signo).
+- ¿Qué aporta el sentimiento por entidad frente al sentimiento global? → Saber qué atributos del producto o servicio generan opinión positiva o negativa (sushi neutro, servicio negativo).
+- ¿Para qué sirve el análisis sintáctico si existen los LLM? → Para extraer relaciones concretas (quién compra a quién, obligaciones de un contrato) a escala y con un modelo barato y acotado.
+- ¿Qué servicio de Azure equivale a Cloud Natural Language? → <strong>Azure AI Language</strong> (entidades, idioma, sentimiento y opiniones, textos clínicos…).
+- ¿Por qué el sentimiento de una sinopsis de terror puede salir positivo? → Porque puntúa las expresiones del texto y no hace juicios morales sobre lo narrado.
+- ¿Qué es la vinculación de entidades a una base de conocimiento? → Asociar la entidad a un identificador único (Wikipedia o <code>mid</code>) para reconocerla aunque se nombre de otra forma.</p></div></body></html>

@@ -1,0 +1,468 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Resumen T10</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Resumen T10</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#101-introducción-y-objetivos">10.1. Introducción y objetivos</a></li>
+<li><a href="#102-ia-en-la-nube-en-el-sector-salud">10.2. IA en la nube en el sector salud</a><ul>
+<li><a href="#casos-de-uso-por-categoría">Casos de uso por categoría</a></li>
+<li><a href="#beneficios-de-la-implantación-en-cloud-salud">Beneficios de la implantación en cloud (salud)</a></li>
+<li><a href="#proyectos-de-proveedores-cloud-en-salud">Proyectos de proveedores cloud en salud</a></li>
+<li><a href="#portfolio-de-aws-para-salud">Portfolio de AWS para salud</a></li>
+</ul>
+</li>
+<li><a href="#103-ia-en-la-nube-en-el-sector-energía">10.3. IA en la nube en el sector energía</a><ul>
+<li><a href="#casos-de-uso">Casos de uso</a></li>
+<li><a href="#beneficios-de-la-implantación-en-cloud-energía">Beneficios de la implantación en cloud (energía)</a></li>
+<li><a href="#proyectos-todos-con-azure">Proyectos (todos con Azure)</a></li>
+</ul>
+</li>
+<li><a href="#104-ia-en-la-nube-en-el-sector-agrotech">10.4. IA en la nube en el sector agrotech</a><ul>
+<li><a href="#casos-de-uso_1">Casos de uso</a></li>
+<li><a href="#beneficios-de-la-implantación-en-cloud-agrotech">Beneficios de la implantación en cloud (agrotech)</a></li>
+</ul>
+</li>
+<li><a href="#105-otras-aplicaciones-sector-financiero">10.5. Otras aplicaciones: sector financiero</a></li>
+<li><a href="#síntesis-proveedor-por-proyecto">Síntesis: proveedor por proyecto</a></li>
+<li><a href="#lecturas-a-fondo">Lecturas "A fondo"</a></li>
+<li><a href="#claves-para-el-examen">⭐ Claves para el examen</a></li>
+<li><a href="#test-del-tema">Test del tema</a></li>
+<li><a href="#ejercicios-del-tema-106-cuaderno-de-ejercicios">Ejercicios del tema (10.6 Cuaderno de ejercicios)</a></li>
+</ul>
+</div>
+</nav><h1 id="tema-10-casos-de-uso-de-ia-en-entornos-de-computación-en-la-nube">Tema 10 — Casos de uso de IA en entornos de computación en la nube</h1>
+<blockquote>
+<p>Fuente: <code>_raw/pdf/B5T10.md</code> (39 págs.). Bloque 5 de HCN. El examen pregunta conceptos, diseño y características de servicios; <strong>no</strong> sintaxis de comandos.</p>
+<p>⚠️ <strong>No transcritas</strong>: <strong>Tabla 1</strong> (proyectos de los proveedores cloud en salud; de ella salen las preguntas 5 y 6 del test) y las figuras 1–9 (ADA Health, NuMedii, Inbenta, HealthLake + QuickSight, monitorización nuclear, edificio inteligente, CCUS, forecasting eólico, agricultura de precisión).</p>
+</blockquote>
+<hr />
+<h2 id="101-introducción-y-objetivos">10.1. Introducción y objetivos</h2>
+<ul>
+<li>Recorrido por los <strong>casos de uso más notables de IA por sector</strong>, destacando la <strong>contribución de la nube</strong> al éxito de su implantación.</li>
+<li>Casos agrupados por <strong>categorías</strong> ligadas a problemáticas de negocio de cada sector, con ejemplos, compañías y proyectos en producción.</li>
+<li>Sectores: <strong>salud</strong>, <strong>energía</strong>, <strong>agrotech</strong> y <strong>financiero</strong>.</li>
+<li><strong>Objetivos</strong>:
+  1. <strong>Conectar las capacidades de IA con las problemáticas de cada sector</strong>.
+  2. Entender las <strong>necesidades de distintos tipos de clientes</strong> para diseñar la solución óptima.
+  3. Descubrir cómo la IA aumenta la competitividad, mejora la salud, contribuye al medio ambiente y racionaliza la producción y consumo de recursos naturales.</li>
+</ul>
+<hr />
+<h2 id="102-ia-en-la-nube-en-el-sector-salud">10.2. IA en la nube en el sector salud</h2>
+<h3 id="casos-de-uso-por-categoría">Casos de uso por categoría</h3>
+<p><strong>Cuidado del paciente</strong>
+- <strong>Chatbots</strong> para <strong>automatizar el diagnóstico</strong> o <strong>asistir a los médicos</strong> en la toma de decisiones.
+- <strong>Sistemas de auditoría</strong> con IA: detectar <strong>errores/malas prácticas en la prescripción</strong> de medicamentos y <strong>eficientar costes de farmacia</strong>.
+- <strong>Gestión del embarazo</strong>: monitorizar la evolución del feto frente a patrones de normalidad y detectar problemas pronto.
+- <strong>Priorización en urgencias</strong> (automatización del <strong>triaje</strong>).
+- <strong>Medicina personalizada</strong>: tratamientos según el historial clínico → <strong>más eficacia y menor coste</strong>.
+- <strong>Análisis de grandes volúmenes de datos clínicos</strong>: uso eficiente de recursos y gestión de la población atendida.
+- <strong>Robots de cirugía</strong>: identificar <strong>patrones del procedimiento que producen mejores resultados</strong> e <strong>incrementar la precisión</strong>.
+- <strong>Diagnóstico precoz</strong> analizando pruebas e historial.
+- Ejemplos:
+  - <strong>ADA Health</strong>: chatbot de <strong>evaluación de síntomas</strong> para un diagnóstico inicial sin ir al médico. Usa <strong>Google Cloud</strong>.
+  - <strong>Wellframe</strong>: app de gestión integral de salud en el móvil: <strong>+29 %</strong> uso de medicina preventiva, <strong>−17 %</strong> ingresos hospitalarios, <strong>−9 %</strong> visitas a urgencias. Usa <strong>Google Cloud</strong>.</p>
+<p><strong>Análisis de imágenes médicas</strong>
+- Anomalías <strong>cardiovasculares</strong>.
+- Anomalías <strong>neurológicas</strong> (demencia, Alzheimer, Parkinson): el análisis con IA de una <strong>conversación</strong> con el paciente da <strong>95 % de precisión</strong> en el diagnóstico de Alzheimer.
+- <strong>Cáncer</strong>: más precisión que los radiólogos; <strong>reevaluación del tratamiento</strong> (eficacia en la evolución del tumor).
+- <strong>Fracturas óseas</strong> invisibles al ojo humano (eliminación de ruido + patrones comunes sobre muchas imágenes del mismo tipo de fractura).
+- <strong>Procedimiento quirúrgico óptimo</strong> a partir de imágenes (menos tiempo de intervención).
+- Ejemplos:
+  - <strong>Arterys</strong>: resonancia magnética para análisis del <strong>flujo sanguíneo</strong> con deep learning en la nube → <strong>−70 % errores</strong> de detección.
+  - <strong>Enlitic</strong>: lectura de imágenes <strong>21 % más rápida</strong> para radiólogos.
+  - <strong>RetinAI</strong>: datos clínicos del <strong>ojo</strong>: detecta <strong>glaucoma</strong>, <strong>degeneración macular (AMD)</strong>, <strong>retinopatía diabética</strong>. Usa servicios en la nube.</p>
+<p><strong>Investigación y desarrollo</strong>
+- <strong>Descubrimiento de fármacos</strong>: detección del <strong>target</strong> (mecanismo bioquímico de la enfermedad), acelerar ensayos clínicos, formulación óptima, simplificar la aprobación regulatoria.
+- <strong>Análisis y edición de genes</strong>.
+- <strong>Comparación de eficacia</strong> de dispositivos médicos y fármacos.
+- Ejemplo: <strong>NuMedii</strong>: plataforma analítica <strong>en la nube</strong> para terapéutica, diagnóstico de precisión y medicina personalizada.</p>
+<p><strong>Gestión de procesos</strong>
+- <strong>RPA</strong> para tareas administrativas repetitivas (p. ej. pasar un <strong>formulario manuscrito</strong> al historial con reconocimiento de texto).
+- <strong>Chatbots</strong> de atención (facturación, recetas, citas).
+- <strong>Detección de fraude</strong> a seguros médicos.
+- <strong>Investigación de mercado</strong>.
+- Optimización de <strong>ensayos clínicos</strong> (adquisición/limpieza de datos + ML).
+- Ejemplos:
+  - <strong>Healint</strong>: <strong>descentraliza estudios clínicos</strong>; recopila datos de pacientes y la IA detecta patrones (p. ej. <strong>migraña</strong>).
+  - <strong>Inbenta</strong>: chatbot hospitalario: <strong>agendar citas, resolver dudas, automatizar pago de facturas</strong>.</p>
+<h3 id="beneficios-de-la-implantación-en-cloud-salud">Beneficios de la implantación en cloud (salud)</h3>
+<ol>
+<li><strong>Capacidad para escalar</strong>: de un experimento con pocos pacientes a producción para <strong>una población entera</strong>.</li>
+<li><strong>Garantías de seguridad</strong>: los proveedores cumplen los <strong>más altos estándares</strong> (clave en un sector sensible).</li>
+<li><strong>Cumplimiento regulatorio embebido</strong> de forma transparente: registro y análisis de <strong>trazas</strong>, <strong>monitorización</strong>, <strong>segregación de privilegios</strong>, <strong>backups</strong> (comunes a todos los portfolios).</li>
+<li><strong>Reutilización de modelos preentrenados mediante fine-tuning</strong>: modelos entrenados con millones de registros, especializables con <strong>muy poco esfuerzo de reentrenamiento</strong>.</li>
+</ol>
+<blockquote>
+<p>Nota: "acceso a los servicios mediante consola web" <strong>no</strong> figura entre estos beneficios (pregunta 4 del test).</p>
+</blockquote>
+<h3 id="proyectos-de-proveedores-cloud-en-salud">Proyectos de proveedores cloud en salud</h3>
+<p>⚠️ <strong>Tabla 1 no transcrita</strong>. Lo recuperable (del test y de las preguntas de ejemplo del profesor, <code>_raw/notebooks/TEX...</code>):
+- <strong>Azure Project Health Insights</strong>: usa <strong>dos modelos preentrenados</strong>, para <strong>detección del cáncer</strong> y para <strong>asignación de pacientes a ensayos clínicos</strong> (modelo <strong>Clinical Trial Matches</strong>).
+- <strong>Google MedLM</strong>: familia de <strong>LLMs especializada en responder preguntas de carácter médico</strong>.</p>
+<h3 id="portfolio-de-aws-para-salud">Portfolio de AWS para salud</h3>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AWS HealthLake</strong></td>
+<td><strong>Data lake</strong> con información individual y agregada de pacientes (se combina con <strong>QuickSight</strong>, la BI de AWS, para análisis poblacional)</td>
+</tr>
+<tr>
+<td><strong>AWS HealthOmics</strong></td>
+<td>Información de datos <strong>genómicos</strong></td>
+</tr>
+<tr>
+<td><strong>AWS HealthImaging</strong></td>
+<td>Almacenar y analizar <strong>imágenes médicas a escala de petabytes</strong></td>
+</tr>
+<tr>
+<td><strong>AWS HealthScribe</strong></td>
+<td>Extraer automáticamente la información clave de una <strong>conversación médico–paciente</strong></td>
+</tr>
+<tr>
+<td><strong>Amazon Comprehend Medical</strong></td>
+<td><strong>Extracción de entidades</strong> según la <strong>ontología clínica</strong> en texto escrito por un médico</td>
+</tr>
+<tr>
+<td><strong>Amazon Transcribe Medical</strong></td>
+<td><strong>Transcribir audios</strong> del médico a texto</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="103-ia-en-la-nube-en-el-sector-energía">10.3. IA en la nube en el sector energía</h2>
+<h3 id="casos-de-uso">Casos de uso</h3>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Uso de la IA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Monitorización de plantas nucleares</strong></td>
+<td>Monitorización automática de <strong>sensores</strong> y detección de <strong>anomalías</strong> (anticipar/prevenir incidentes que pasarían desapercibidos manualmente); más barato que desplazar a un empleado al sensor. También <strong>evaluar condición física y mental de los empleados</strong> (fatiga → menos error humano).</td>
+</tr>
+<tr>
+<td><strong>Extracción de crudo y gas</strong></td>
+<td>Calcular la <strong>probabilidad de encontrar yacimientos</strong> analizando <strong>información geológica</strong> (ondas sísmicas) → evita trabajo de campo y reduce perforaciones fallidas. <strong>Robots</strong> con IA para analizar <strong>fondos marinos</strong> (menor impacto ambiental). <strong>Modelos predictivos</strong> del comportamiento del yacimiento para planificar la producción.</td>
+</tr>
+<tr>
+<td><strong>Edificios y viviendas inteligentes</strong></td>
+<td>Analizar <strong>consumo energético</strong>, identificar patrones y oportunidades de ahorro.</td>
+</tr>
+<tr>
+<td><strong>Trading de energía</strong></td>
+<td>Predecir la evolución de <strong>precios</strong> para comprar en el periodo óptimo.</td>
+</tr>
+<tr>
+<td><strong>CCUS</strong> (captura, uso y almacenamiento de carbono)</td>
+<td>Analizar la <strong>viabilidad geológica de una ubicación</strong> para almacenar el CO₂ capturado.</td>
+</tr>
+<tr>
+<td><strong>Almacenamiento de energía</strong></td>
+<td>Con oferta, demanda, precios y estado de la red: decidir <strong>cuándo almacenar o volcar a la red</strong> y en qué cantidades.</td>
+</tr>
+<tr>
+<td><strong>Predicción en renovables</strong></td>
+<td><strong>Equilibrar oferta y demanda</strong> e identificar el <strong>momento idóneo para generar</strong> energía. Dato: según <strong>VTT (Finlandia)</strong>, <strong>1 % de error</strong> en la predicción eólica de una turbina cuesta <strong>≈300.000 €</strong>.</td>
+</tr>
+<tr>
+<td><strong>Mantenimiento predictivo</strong></td>
+<td>Anticipar fallos de equipos → menos tiempo de parada y menores costes de reparación.</td>
+</tr>
+<tr>
+<td><strong>Gestión de respuesta a la demanda (DRM)</strong></td>
+<td>Analizar en <strong>tiempo real</strong> fluctuaciones de demanda y ajustar la producción → sin despilfarro. Relevante en <strong>smart grids</strong> (intercambio de información <strong>bidireccional</strong> compañía–consumidor → más datos).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="beneficios-de-la-implantación-en-cloud-energía">Beneficios de la implantación en cloud (energía)</h3>
+<p>Requisitos del sector: <strong>datos en tiempo real</strong> de ubicaciones <strong>dispersas</strong>, <strong>escalar rápido</strong> para añadir ubicaciones y procesar <strong>grandes volúmenes</strong> de mediciones. La nube los satisface porque:
+1. <strong>Captura de información en tiempo real</strong> con servicios especializados: <strong>Azure Stream Analytics</strong> (cargas críticas; IA para <strong>detectar anomalías en el propio flujo</strong> entrante).
+2. <strong>Infraestructura en todas las geografías</strong> → menor <strong>latencia</strong> de captura.
+3. <strong>Escalabilidad en minutos</strong> de un sistema en producción usando la capacidad sobrante de sus datacenters.
+4. <strong>Análisis de grandes volúmenes</strong>: <strong>Azure Data Lake Analytics</strong> (transformaciones masivas en paralelo a <strong>escala de petabytes</strong>).</p>
+<h3 id="proyectos-todos-con-azure">Proyectos (todos con Azure)</h3>
+<table>
+<thead>
+<tr>
+<th>Empresa</th>
+<th>Servicio</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Axpo</strong> (mayor proveedor de renovables de Suiza)</td>
+<td><strong>Azure Cognitive Search</strong> (buscador con IA)</td>
+<td>Información actualizada de cada elemento de la red → <strong>−99 %</strong> tiempo para detectar una incidencia</td>
+</tr>
+<tr>
+<td><strong>BP</strong></td>
+<td><strong>Azure IoT Hub</strong></td>
+<td>Ingesta de <strong>250 billones de mediciones al mes</strong>; modelado predictivo para reducir emisiones de carbono</td>
+</tr>
+<tr>
+<td><strong>Techem</strong></td>
+<td><strong>Azure Databricks</strong></td>
+<td>Tratamiento masivo de datos para identificar reducción de emisiones; aprovecha la <strong>escalabilidad</strong> ante volumen <strong>fluctuante</strong> a lo largo del año</td>
+</tr>
+<tr>
+<td><strong>Equinor</strong></td>
+<td><strong>Azure Data Manager for Energy</strong></td>
+<td>Plataforma de datos <strong>OSDU</strong> (estándar de interoperabilidad del sector): compartir datos entre departamentos (p. ej. datos sísmicos reutilizados para ubicar almacenamiento de carbono)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="104-ia-en-la-nube-en-el-sector-agrotech">10.4. IA en la nube en el sector agrotech</h2>
+<h3 id="casos-de-uso_1">Casos de uso</h3>
+<ul>
+<li><strong>Optimización de la producción</strong> (función similar a energía): <strong>agricultura de precisión</strong> → cantidades óptimas de <strong>agua, fertilizante, pesticidas</strong>; condiciones climáticas y nutrientes del suelo; fluctuaciones de <strong>precios</strong> para producir lo que la demanda requiere (rentabilidad + <strong>responsabilidad medioambiental</strong>, evitando descartar alimentos). Base: <strong>modelado predictivo</strong> sobre datos históricos.</li>
+<li><strong>Control de plagas</strong>: tradicionalmente pesticidas continuos en toda la superficie (exceso, riesgo ambiental y humano). Ahora: <strong>visión artificial sobre imágenes satelitales de temperatura del suelo</strong> para anticipar plagas en <strong>zonas focalizadas</strong> → <strong>se reduce</strong> (no se elimina) el consumo de pesticidas: solo <strong>cuándo y dónde</strong> son necesarios.</li>
+<li><strong>Bots conversacionales</strong>:</li>
+<li><strong>Ministerio de Electrónica e IT de India</strong>: <strong>Azure OpenAI + WhatsApp</strong> para informar a granjeros de <strong>programas de ayuda</strong>.</li>
+<li><strong>Ama KrushAI</strong>: buenas prácticas agronómicas, ayudas del gobierno y productos de financiación de <strong>40 bancos cooperativos</strong> (India).</li>
+<li><strong>Kissan</strong> (fabricante de mermeladas): <strong>call-center con IA generativa</strong> para dudas de granjeros.</li>
+<li><strong>FARMER.Chat</strong>: información en tiempo real frente al <strong>cambio climático</strong>; base de conocimiento a partir de <strong>transcripción automática de llamadas</strong> y <strong>vídeos formativos</strong>.</li>
+</ul>
+<h3 id="beneficios-de-la-implantación-en-cloud-agrotech">Beneficios de la implantación en cloud (agrotech)</h3>
+<ul>
+<li>Soluciones específicas: <strong>recolección de datos en tiempo real</strong> desde ubicaciones distantes, <strong>almacenamiento masivo</strong>, <strong>consulta interactiva</strong> de grandes volúmenes, <strong>algoritmos analíticos</strong>. Ejemplo: <strong>Azure Data Manager for Agriculture</strong>.</li>
+<li>Proyectos patrocinados por <strong>Google</strong>:</li>
+<li><strong>Wadhwani AI</strong>: detección temprana de plagas → <strong>+20 % beneficios</strong> para granjeros.</li>
+<li><strong>PlantVillage Warrior View</strong>: ubicaciones idóneas para el <strong>pastoreo</strong>.</li>
+<li><strong>IRRI</strong> (International Rice Research Institute): variedades de <strong>arroz resistentes al clima</strong>.</li>
+</ul>
+<hr />
+<h2 id="105-otras-aplicaciones-sector-financiero">10.5. Otras aplicaciones: sector financiero</h2>
+<ul>
+<li><strong>85 %</strong> de las organizaciones financieras usan IA en sus procesos; <strong>52 %</strong> ya comercializa productos con IA.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Caso de uso</th>
+<th>Descripción</th>
+<th>Ejemplo (proveedor)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prevención del fraude</strong></td>
+<td>Analizar millones de transacciones diarias: cargos fraudulentos, <strong>blanqueo de capitales</strong></td>
+<td><strong>Mastercard</strong> con ML de <strong>AWS</strong>: detecta <strong>el triple</strong> que con sistemas tradicionales</td>
+</tr>
+<tr>
+<td><strong>Algoritmos de trading</strong></td>
+<td>Analizar mercado más rápido que un humano; patrones no triviales</td>
+<td><strong>Trumid</strong> con <strong>AWS Machine Learning Solutions Lab</strong> (trading de <strong>bonos</strong>)</td>
+</tr>
+<tr>
+<td><strong>Gestión del riesgo</strong></td>
+<td>Histórico crediticio → probabilidad de devolución → menos <strong>morosidad</strong></td>
+<td><strong>Moody's</strong> + <strong>Azure</strong> (tecnología <strong>OpenAI</strong>)</td>
+</tr>
+<tr>
+<td><strong>Atención al cliente con chatbots</strong></td>
+<td>Resolver dudas y <strong>captar clientes</strong></td>
+<td><strong>Max Life Insurance</strong> con <strong>Dialogflow</strong> (Google Cloud): leads y peticiones</td>
+</tr>
+<tr>
+<td><strong>Robo-advisors</strong></td>
+<td>Perfil inversor + mercado → recomendaciones automáticas</td>
+<td><strong>Finnomena</strong> (fintech tailandesa) con Google Cloud: <strong>GKE, Cloud SQL, Cloud Dataflow, Cloud Dataproc, Cloud GPU</strong> (esta última para acelerar la IA)</td>
+</tr>
+<tr>
+<td><strong>Cumplimiento regulatorio</strong></td>
+<td>Detectar desviaciones respecto a regulaciones bancarias</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Automatización de procesos</strong></td>
+<td>Ej.: <strong>visión artificial</strong> cloud para <strong>verificar documentos de identidad</strong> en la contratación</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="síntesis-proveedor-por-proyecto">Síntesis: proveedor por proyecto</h2>
+<table>
+<thead>
+<tr>
+<th>Proveedor</th>
+<th>Proyectos/servicios citados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Cloud</strong></td>
+<td>ADA Health, Wellframe, MedLM, Wadhwani AI, PlantVillage, IRRI, Max Life (Dialogflow), Finnomena</td>
+</tr>
+<tr>
+<td><strong>Azure</strong></td>
+<td>Project Health Insights, Stream Analytics, Data Lake Analytics, Axpo (Cognitive Search), BP (IoT Hub), Techem (Databricks), Equinor (Data Manager for Energy), Data Manager for Agriculture, India (Azure OpenAI + WhatsApp), Moody's</td>
+</tr>
+<tr>
+<td><strong>AWS</strong></td>
+<td>HealthLake, HealthOmics, HealthImaging, HealthScribe, Comprehend Medical, Transcribe Medical, QuickSight, Mastercard, Trumid</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="lecturas-a-fondo">Lecturas "A fondo"</h2>
+<ul>
+<li><strong>Coursera – AI applications in marketing and finance</strong> (Wharton): hábitos de clientes y recomendaciones personalizadas, fraude y riesgo crediticio.</li>
+<li><strong>NIHR – Artificial intelligence: 10 promising interventions for healthcare</strong>: escenarios de IA para problemas del sistema sanitario británico (<strong>NHS</strong>).</li>
+</ul>
+<hr />
+<h2 id="claves-para-el-examen">⭐ Claves para el examen</h2>
+<ol>
+<li>Sectores del tema: <strong>salud, energía, agrotech, financiero</strong>.</li>
+<li>Salud – categorías: <strong>cuidado del paciente, imágenes médicas, I+D, gestión de procesos</strong>. "Elección de proveedores de dispositivos médicos" <strong>no</strong> es un caso de uso.</li>
+<li><strong>Robots quirúrgicos</strong>: identificar patrones que dan mejores resultados + <strong>aumentar precisión</strong>.</li>
+<li>Imágenes médicas: <strong>cardiovasculares, neurológicas, oncológicas</strong> (+ fracturas). Alzheimer por conversación: <strong>95 %</strong>.</li>
+<li><strong>4 beneficios cloud en salud</strong>: <strong>escalar</strong>, <strong>seguridad</strong>, <strong>cumplimiento regulatorio embebido</strong> (trazas, monitorización, segregación de privilegios, backups), <strong>modelos preentrenados + fine-tuning</strong>. La consola web <strong>no</strong> es uno.</li>
+<li><strong>Project Health Insights (Azure)</strong>: 2 modelos preentrenados → <strong>cáncer</strong> y <strong>asignación a ensayos clínicos</strong> (Clinical Trial Matches). <strong>MedLM (Google)</strong>: LLM para <strong>preguntas médicas</strong>. ⚠️</li>
+<li>AWS salud: <strong>HealthLake</strong> (data lake de pacientes), <strong>HealthOmics</strong> (genómica), <strong>HealthImaging</strong> (imágenes, petabytes), <strong>HealthScribe</strong> (conversación médico–paciente), <strong>Comprehend Medical</strong> (entidades clínicas), <strong>Transcribe Medical</strong> (audio→texto).</li>
+<li>Cifras salud: Wellframe +29 % preventiva / −17 % ingresos / −9 % urgencias; Arterys −70 % errores; Enlitic +21 % velocidad.</li>
+<li>Crudo y gas: IA para <strong>localizar yacimientos</strong> con datos <strong>geológicos/sísmicos</strong>.</li>
+<li>Renovables: <strong>equilibrar oferta y demanda</strong> y <strong>momento idóneo para generar</strong>; 1 % de error eólico ≈ <strong>300.000 €</strong>.</li>
+<li><strong>4 ventajas cloud en energía</strong>: <strong>tiempo real</strong> (Stream Analytics), <strong>presencia en todas las geografías</strong> (latencia), <strong>escalabilidad en minutos</strong>, <strong>análisis masivo</strong> (Data Lake Analytics).</li>
+<li>Proyectos energía: Axpo (Cognitive Search, −99 %), BP (IoT Hub, 250 billones/mes), Techem (Databricks), Equinor (Data Manager for Energy, <strong>OSDU</strong>).</li>
+<li>DRM y <strong>smart grids</strong> (información bidireccional). CCUS: IA para viabilidad geológica del almacenamiento.</li>
+<li><strong>Control de plagas</strong>: visión artificial sobre imágenes satelitales de temperatura del suelo → <strong>reduce</strong> pesticidas.</li>
+<li>Agrotech: agricultura de precisión; <strong>Azure Data Manager for Agriculture</strong>; Google: <strong>Wadhwani AI (+20 %)</strong>, PlantVillage, IRRI.</li>
+<li>Finanzas: <strong>85 %</strong> usa IA, <strong>52 %</strong> comercializa productos con IA; Mastercard (AWS, ×3 fraude), Trumid (AWS ML Solutions Lab), Moody's (Azure/OpenAI), Max Life (<strong>Dialogflow</strong>), Finnomena (GKE, Cloud SQL, Dataflow, Dataproc, <strong>Cloud GPU</strong>).</li>
+<li>Ejercicios: inconvenientes IA en imagen cardiovascular = <strong>sesgo, falta de interpretabilidad, responsabilidad</strong>; DL para eólica = <strong>DBN, CNN, RNN, LSTM</strong>.</li>
+</ol>
+<hr />
+<h2 id="test-del-tema">Test del tema</h2>
+<blockquote>
+<p>El PDF <strong>no incluye soluciones</strong>; todas las respuestas son <strong>(deducida)</strong> del texto.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>¿Cuál NO es un caso de uso de IA en el sector sanitario?</strong>
+   <strong>A. Elección de proveedores de dispositivos médicos</strong> · B. Chatbots para diagnóstico o asistencia · C. Sistemas de auditoría · D. Gestión del embarazo
+   ✅ <strong>A</strong> (deducida). B, C y D aparecen en "Cuidado del paciente"; A no se menciona.</p>
+</li>
+<li>
+<p><strong>¿Para qué se utiliza la IA en los robots quirúrgicos?</strong>
+   A. Identificar pacientes óptimos · B. Evaluar fatiga de los médicos · C. Información de posición al robot · <strong>D. Identificar qué patrones del procedimiento producen mejores resultados e incrementar la precisión</strong>
+   ✅ <strong>D</strong> (deducida). Literal del texto. (La evaluación de fatiga aparece en plantas nucleares, no aquí.)</p>
+</li>
+<li>
+<p><strong>¿Qué enfermedades puede detectar la IA mediante imágenes médicas?</strong>
+   A. Solo cardiovasculares · B. Solo neurológicas · <strong>C. Cardiovasculares, neurológicas, oncológicas</strong> · D. Oncológicas, cardiovasculares o víricas
+   ✅ <strong>C</strong> (deducida). Las tres categorías listadas en "Análisis de imágenes médicas"; no se mencionan víricas.</p>
+</li>
+<li>
+<p><strong>¿Cuál NO es un beneficio del cloud para implantar IA en salud?</strong>
+   A. Capacidad para escalar · B. Garantías de seguridad · C. Reutilización de modelos preentrenados · <strong>D. Acceso a los servicios a través de una consola web</strong>
+   ✅ <strong>D</strong> (deducida). No figura entre los beneficios listados.</p>
+</li>
+<li>
+<p><strong>¿En qué consiste Project Health Insights de Microsoft Azure?</strong>
+   A. Detecta cáncer de mama · B. Chat conversacional · <strong>C. Utiliza dos modelos preentrenados para detección del cáncer y asignación de pacientes a ensayos clínicos</strong> · D. Base de datos de tratamientos creada por un agente
+   ✅ <strong>C</strong> (deducida). ⚠️ Depende de la Tabla 1 (no transcrita); coherente con la pregunta de ejemplo del profesor (Clinical Trial Matches).</p>
+</li>
+<li>
+<p><strong>¿Qué diferencia a MedLM de un LLM convencional?</strong>
+   A. Descubrir fármacos · B. Modelos predictivos de demanda sanitaria · <strong>C. Se utiliza para responder preguntas de carácter médico</strong> · D. Sistema de entrenamiento de chats
+   ✅ <strong>C</strong> (deducida). ⚠️ Depende de la Tabla 1; la pregunta de ejemplo del profesor lo describe como "familia de LLMs especializada en preguntas de carácter médico".</p>
+</li>
+<li>
+<p><strong>¿Cómo se utiliza la IA para mejorar la extracción de crudo y gas?</strong>
+   A. Mejores técnicas de extracción · <strong>B. Identificar dónde están los yacimientos analizando datos geológicos</strong> · C. Determinar la calidad de la extracción · D. No se usa
+   ✅ <strong>B</strong> (deducida). "Calcular la probabilidad de encontrar gas y petróleo... analizan la información geológica, incluyendo ondas sísmicas".</p>
+</li>
+<li>
+<p><strong>Principales aplicaciones de la IA en energías renovables:</strong>
+   A. Identificar nuevas renovables · <strong>B. Equilibrar oferta y demanda e identificar el momento idóneo para generar energía</strong> · C. Ajustar precios · D. No se usa
+   ✅ <strong>B</strong> (deducida). Literal del apartado "Predicción en energías renovables".</p>
+</li>
+<li>
+<p><strong>¿Qué aspectos de los proveedores cloud se capitalizan en el sector energético?</strong>
+   <strong>A. Captura en tiempo real, infraestructura en todas las geografías, escalabilidad y servicios de análisis de datos</strong> · B. Consola web y API · C. Multiidioma y SDK Python · D. Análisis con modelos preentrenados
+   ✅ <strong>A</strong> (deducida). Son exactamente los 4 motivos del apartado de beneficios en energía.</p>
+</li>
+<li>
+<p><strong>La aplicación de IA para el control de plagas permite:</strong>
+    A. Aumentar pesticidas · B. Descubrir nuevas plagas · <strong>C. Reducir el consumo de pesticidas</strong> · D. Evitar el consumo de pesticidas
+    ✅ <strong>C</strong> (deducida). "Se racionaliza el consumo de pesticidas, utilizándolos exclusivamente cuándo y dónde son necesarios" (reduce, no elimina).</p>
+</li>
+</ol>
+<hr />
+<h2 id="ejercicios-del-tema-106-cuaderno-de-ejercicios">Ejercicios del tema (10.6 Cuaderno de ejercicios)</h2>
+<ol>
+<li>
+<p><strong>Artículo (Frontiers) sobre IA en imágenes cardiovasculares: principales inconvenientes.</strong>
+   → <strong>Sesgo</strong> hacia determinados grupos de población; <strong>falta de interpretabilidad</strong> (el médico no sabe cómo decidió la IA); criterios para determinar <strong>en quién recae la responsabilidad</strong> de una decisión errónea.</p>
+</li>
+<li>
+<p><strong>Artículo (MDPI) sobre forecasting de energía eólica: principales arquitecturas de Deep Learning.</strong>
+   → <strong>Deep Belief Network</strong> (DBN; en el PDF aparece como "DBF"), <strong>CNN</strong>, <strong>RNN</strong>, <strong>LSTM</strong>.</p>
+</li>
+<li>
+<p><strong>Artículo de Inbenta sobre chatbots en salud: casos de uso.</strong>
+   → (9) Gestión de <strong>citas</strong>; <strong>análisis inicial de síntomas</strong>; gestión administrativa de <strong>pólizas</strong> (cobertura y pagos); ayuda para la <strong>salud mental</strong>; recogida de información de pacientes para <strong>personalizar</strong> servicios; <strong>recordatorios de vacunas</strong>; <strong>renovación de recetas</strong>; <strong>localización de centros</strong> sanitarios cercanos; información sobre <strong>salud pública</strong>.</p>
+</li>
+<li>
+<p><strong>Artículo (MIT Technology Review) sobre IA en la red eléctrica: aplicaciones.</strong>
+   → Predecir la <strong>electricidad que la red necesitará al día siguiente</strong> y la forma más eficiente en coste de producirla; identificar <strong>necesidades individuales de cada hogar</strong> (ahorro y mejor planificación global); <strong>intervalos óptimos de carga de vehículos eléctricos</strong>; <strong>detección temprana de desastres</strong> en transformadores y líneas de alta tensión.</p>
+</li>
+<li>
+<p><strong>Artículo (LinkedIn) sobre IA en fintech: tecnologías del ejemplo de Bank of America.</strong>
+   → <strong>PLN</strong> (comprender peticiones del usuario); <strong>analítica predictiva y machine learning</strong> (patrones de interacción para mejor asesoramiento); <strong>reconocimiento de voz</strong> (peticiones por voz); <strong>análisis de datos</strong> (tendencias y anticipar necesidades según el histórico).</p>
+</li>
+</ol></div></body></html>

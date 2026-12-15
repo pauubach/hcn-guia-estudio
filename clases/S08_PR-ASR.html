@@ -1,0 +1,218 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 08 - PR-ASR</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 08 - PR-ASR</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#0-planteamiento-por-qué-empezar-por-el-buscador-decepcionante">0. Planteamiento: por qué empezar por el buscador "decepcionante"</a></li>
+<li><a href="#1-por-qué-ia-en-un-buscador">1. Por qué IA en un buscador</a></li>
+<li><a href="#2-características-diferenciales-de-azure-ai-search">2. Características diferenciales de Azure AI Search</a></li>
+<li><a href="#3-crear-la-instancia-de-ai-search">3. Crear la instancia de AI Search</a></li>
+<li><a href="#4-conexión-desde-python">4. Conexión desde Python</a></li>
+<li><a href="#5-pestaña-usage-lo-que-hay-que-mirar-antes-de-indexar-fotograma-01350s">5. Pestaña Usage: lo que hay que mirar antes de indexar (fotograma 01350s)</a></li>
+<li><a href="#6-datos-cuenta-de-almacenamiento-y-contenedor-fotogramas-01510s-y-01740s">6. Datos: cuenta de almacenamiento y contenedor (fotogramas 01510s y 01740s)</a></li>
+<li><a href="#7-indexación-con-el-asistente-import-data-fotogramas-01930s-y-02240s">7. Indexación con el asistente Import data (fotogramas 01930s y 02240s)</a></li>
+<li><a href="#8-pruebas-en-search-explorer-fotogramas-02480s-02660s-y-02750s">8. Pruebas en Search Explorer (fotogramas 02480s, 02660s y 02750s)</a></li>
+<li><a href="#9-personalizar-los-criterios-de-relevancia-respuesta-a-la-pregunta-abierta">9. Personalizar los criterios de relevancia (respuesta a la pregunta abierta)</a></li>
+<li><a href="#10-aplicaciones-dejadas-expresamente-para-el-final">10. Aplicaciones (dejadas "expresamente para el final")</a></li>
+<li><a href="#11-cierre-y-avisos">11. Cierre y avisos</a></li>
+<li><a href="#12-para-el-examen">12. Para el examen</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-08-pr-asr-parte-1-azure-ai-search-buscador-tradicional">Clase Semana 08 — PR-ASR, parte 1 (Azure AI Search: buscador tradicional)</h1>
+<p><strong>Fecha:</strong> viernes (lo dice al despedirse). Es probablemente el 30/10/2026: la instancia de AI Search figura creada el 28/10/2026 (fotograma 01350s) y la clase anterior fue el 23/10 · <strong>Duración:</strong> 0:55:02 · Notebook: <code>009 PR-ASR - Cómo construir buscadores basados en IA con Azure AI Search</code> (ver <code>problemas/009_PR-ASR_buscadores_azure_ai_search.md</code>). Solo se vio hasta la sección 05; la búsqueda vectorial quedó para la clase siguiente (Semana 09) · Tema: <strong>T6</strong> (<code>teoria/T06_azure_ai_search_bd_vectoriales.md</code>)
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 12 de 30). La pantalla de precios (<em>pricing tier</em>) no quedó capturada en ningún fotograma.</p>
+<p><strong>Estructura del notebook</strong> (fotograma 00180s):
+1. Introducción a la búsqueda semántica.
+2. Descripción del problema.
+3. Preparación del entorno.
+4. Conexión a Azure AI Search.
+5. Búsqueda de texto. ← <strong>esta clase</strong>
+6. Búsqueda vectorial (139 celdas). ← clase siguiente</p>
+<h2 id="0-planteamiento-por-qué-empezar-por-el-buscador-decepcionante">0. Planteamiento: por qué empezar por el buscador "decepcionante"</h2>
+<ul>
+<li>Es <strong>la única clase en la que un servicio no se cierra en una sesión</strong>: AI Search ocupa dos.</li>
+<li>Hoy se monta <strong>un buscador tradicional</strong>, "la más decepcionante", para ver después la <strong>diferencia efectiva</strong> con el buscador potenciado por IA. Si se implementa directamente el de IA, "tenemos muchas más dificultades para identificar dónde está la ventaja".</li>
+<li>No es tiempo perdido:
+  1. <strong>gran parte del proceso coincide</strong> en ambos enfoques;
+  2. hay escenarios en los que la <strong>búsqueda híbrida</strong> (tradicional + IA) da los mejores resultados.</li>
+<li>Muy poca asistencia en directo ("siempre se nota cuando avanza el curso").</li>
+</ul>
+<h2 id="1-por-qué-ia-en-un-buscador">1. Por qué IA en un buscador</h2>
+<ul>
+<li>Tiene "todo el sentido" porque da <strong>resultados más relevantes</strong>.</li>
+<li>La búsqueda tradicional devuelve los contenidos con <strong>coincidencia parcial o total</strong> de las palabras de la consulta.</li>
+<li>Ejemplo de e-commerce: "zapatillas de running" busca esas dos palabras en nombre, descripción y tags. Con "<strong>calzado cómodo para correr</strong>" puede que no salga nada si no aparece "calzado". Depende de que el administrador meta <strong>sinónimos</strong>, inviable con catálogos de miles o cientos de miles de productos.</li>
+</ul>
+<h2 id="2-características-diferenciales-de-azure-ai-search">2. Características diferenciales de Azure AI Search</h2>
+<ul>
+<li><strong>Multimodalidad</strong>: admite contenido heterogéneo. El formato <strong>nativo</strong> son <strong>objetos JSON</strong>; también admite texto en lenguaje natural, documentos e <strong>imágenes</strong>.</li>
+<li><strong>Recuperación</strong> desde una interfaz de usuario, desde un <strong>aplicativo</strong> o incluso <strong>desde un agente</strong>. El propio buscador incorporará agentes, lo que se verá "justo al final" del bloque.</li>
+<li><strong>Modalidades de búsqueda</strong> ("de estas vamos a implementar todas"):</li>
+<li><strong>texto completo</strong> (palabras clave);</li>
+<li><strong>vectorial</strong>, con embeddings; la usaron los agentes de Agent Service;</li>
+<li><strong>híbrida</strong>, que combina las dos anteriores;</li>
+<li><strong>multimodal</strong>: de texto a imágenes que cumplen la descripción, o de una imagen a imágenes similares.</li>
+<li><strong>Elementos clave</strong>:</li>
+<li><strong>Indexación</strong>: transformar los datos originales al formato que necesita el buscador para recuperar rápido. En texto: <strong>trocear, calcular embeddings, subirlos</strong> y recuperar por similitud.</li>
+<li><strong>Skills de IA</strong> = <strong>preprocesamiento o enriquecimiento</strong> de los datos: normalizar texto, <strong>extraer entidades como metadatos</strong>, <strong>traducir a un idioma común</strong>, <strong>resumir</strong> (para una búsqueda más fina y más rápida) y <strong>generar embeddings</strong>.</li>
+<li><strong>Personalizar los criterios de relevancia</strong>: dejó la pregunta abierta en el chat y la respondió al final (sección 10).</li>
+</ul>
+<h2 id="3-crear-la-instancia-de-ai-search">3. Crear la instancia de AI Search</h2>
+<ul>
+<li>Se llega por <em>Explore</em> en el catálogo o buscando "Azure AI Search" → <strong>Create</strong>.</li>
+<li><strong>"Foundry IQ"</strong> aparece entre paréntesis junto al nombre (fotograma 01230s: "Search service (Foundry IQ)"). Es un <strong>envoltorio moderno de AI Search para consumirlo desde Foundry</strong>. Por debajo hay un AI Search.</li>
+<li>¿Por qué no se usa, si "siempre nos cuenta lo más moderno"? → Porque supone <strong>perder control sobre los parámetros</strong> de AI Search. "Si pulsamos el botón y nos indexa todo y no sabemos qué está pasando, no tenemos capacidad de diseño… Están bien los automatismos, pero nosotros tenemos que jugar un papel."</li>
+<li>⚠️ <strong>Región</strong>: hay que <strong>mantener la misma en todo el ejercicio</strong>, preferiblemente <strong>Central US</strong>. Si hay discrepancias, puede que los recursos "no se vean" entre sí: almacenamiento de datos, buscador y modelos de IA.</li>
+<li><strong>Capa de precios</strong> ("la parte más compleja y diferente"), por columnas:</li>
+<li><strong>Indexes</strong>: los índices son "como bases de datos donde se almacenan documentos" que luego salen como resultados (3, 15, 50… según el nivel).</li>
+<li><strong>Indexers</strong>: el <strong>indexador es el proceso que indexa</strong>. Es distinto del índice, aunque las cantidades suelen ir parejas.</li>
+<li><strong>Vector quota</strong>: se ve más adelante.</li>
+<li><strong>Total storage</strong>: almacenamiento para documentos, <strong>por partición</strong>.</li>
+<li><strong>Particiones</strong>: "un bloque de hardware específico". Reparten los documentos entre varios bloques, así que <strong>se puede indexar en paralelo</strong> (tres particiones = tres indexaciones simultáneas).</li>
+<li><strong>Réplicas</strong>: <strong>cuántas veces están replicados los datos</strong>. Cada consulta nueva puede ir a otra réplica sin esperar cola, con <strong>menor latencia</strong> en la recuperación.</li>
+<li>⚠️ <strong>"Esto sería tranquilamente una pregunta de examen": particiones = acelerar la indexación; réplicas = acelerar la recuperación (bajar la latencia).</strong></li>
+<li><strong>Search units</strong>: "cuánto de potente es el buscador", la medida de capacidad resultante. Se cobra <strong>por search unit</strong> (dijo "75 dólares por cada search unit, pues por 9"; no se ve en pantalla a qué nivel se refería). Es un servicio que <strong>puede ser caro</strong>, así que necesita una <strong>justificación de negocio clara</strong>.</li>
+<li>La <strong>capa gratuita (Free) nunca cobra</strong>. Él elige <strong>Basic</strong>: 75 $ prorrateados en una hora de clase son céntimos contra el crédito.</li>
+<li>Instancia resultante (fotograma 01350s): <code>unir-aisearch</code>, <strong>Central US</strong>, <strong>Basic</strong>, <strong>Replicas 1 (No SLA)</strong>, <strong>Partitions 1</strong>, <strong>Search units 1</strong>.</li>
+</ul>
+<h2 id="4-conexión-desde-python">4. Conexión desde Python</h2>
+<ul>
+<li>Paquetes: el <strong>SDK de AI Search</strong>, la autenticación de Azure y <strong>OpenAI</strong>, que se adelanta para la "capa de inteligencia artificial" de la clase siguiente.</li>
+<li>Datos de conexión:</li>
+<li>la <strong>URL</strong>, en el <em>Overview</em>;</li>
+<li>la <strong>clave</strong>, "un poco más escondida", en <strong>Security + networking → Keys</strong> (fotograma 01230s). Ahí está el control de acceso a la API (<em>API keys</em> / <em>Role-based access control</em> / <em>Both</em>), las <strong>admin keys</strong> primaria y secundaria y las <strong>query keys</strong>.</li>
+<li>Cliente de la API con endpoint y credenciales "envueltas por la clase correspondiente".</li>
+<li>Ejercicio básico: <strong>listar los índices</strong>. La primera vez no aparece ninguno; él ya tiene <code>hotels-sample</code>.</li>
+</ul>
+<h2 id="5-pestaña-usage-lo-que-hay-que-mirar-antes-de-indexar-fotograma-01350s">5. Pestaña Usage: lo que hay que mirar antes de indexar (fotograma 01350s)</h2>
+<ul>
+<li>Recoge los parámetros de la provisión: almacenamiento total (455,96 KB de 15 GB), <strong>Vector index quota usage</strong> (0 de 5 GB), índices (1/15), indexadores (1/15), <strong>data sources</strong> (1/15; las fuentes que llevan datos al indexador), aliases, skillsets, knowledge bases y knowledge sources.</li>
+<li><strong>Aliases</strong>: un alias <strong>apunta a un índice</strong>. Al actualizar, se apunta el alias a una copia mientras se actualiza el índice y luego se devuelve (o se alterna entre dos réplicas del índice). Así se consigue <strong>zero downtime</strong>: no hay que parar el servicio mientras se indexa.</li>
+<li><strong>Vector index quota usage</strong>: algunos algoritmos de búsqueda de vecinos necesitan <strong>los vectores en memoria</strong>. Por ejemplo, <strong>HNSW</strong>, que usa <strong>un grafo</strong>. El indicador dice <strong>cuánta RAM</strong> hay para vectores y el porcentaje ocupado. Sirve para saber "qué recursos tengo" antes de arrancar.</li>
+</ul>
+<h2 id="6-datos-cuenta-de-almacenamiento-y-contenedor-fotogramas-01510s-y-01740s">6. Datos: cuenta de almacenamiento y contenedor (fotogramas 01510s y 01740s)</h2>
+<ul>
+<li>"Lo primero siempre que trabajamos con IA son los datos." <em>Storage account → Create</em>: suscripción, grupo de recursos, nombre y región.</li>
+<li><strong>Azure Blob Storage</strong>: orientado a <strong>consumo programático</strong>, desde un workflow, etc. <strong>Azure Files</strong> está pensado para el <strong>usuario final</strong> (carpeta compartida o unidad de red). Como lo va a consumir el indexador, <strong>Blob</strong>.</li>
+<li><em>Primary workload</em>: es una opción nueva ("puede tener algún efecto en cuanto a optimización"), pero ninguna está pensada para este uso → <strong>general purpose</strong>.</li>
+<li><strong>Performance Standard</strong>: tiene que ver con la latencia, y esto es solo un <strong>entorno de staging</strong> para que el indexador lleve los datos al índice; es un proceso batch, "nuestra producción no va a estar ahí".</li>
+<li>Redundancia: "a diferentes niveles, igual que en cualquier servicio".</li>
+<li>Creada en <strong>la misma región que el buscador</strong>, "que es fundamental": <code>uniraisearchstorage</code>, StorageV2, Central US.</li>
+<li><strong>Contenedor</strong> (<em>Storage browser → Blob containers → Add container</em>): <code>hotels-sample</code>. Se sube <code>HotelsData_toAzureBlobs.json</code>.</li>
+<li><strong>Dataset</strong>: una <strong>lista de objetos JSON</strong> con hoteles (características y habitaciones disponibles) para un buscador "tipo Booking o TripAdvisor". El foco es la búsqueda, no la contratación. Con cambios mínimos encaja en el formato nativo de AI Search.</li>
+</ul>
+<h2 id="7-indexación-con-el-asistente-import-data-fotogramas-01930s-y-02240s">7. Indexación con el asistente <em>Import data</em> (fotogramas 01930s y 02240s)</h2>
+<ul>
+<li><strong>Fuentes posibles</strong>: Blob Storage, <strong>Data Lake</strong>, <strong>OneLake</strong> (basado en Data Lake), <strong>Cosmos DB</strong> ("si no recuerdo mal, la NoSQL de Azure"), <strong>Azure SQL</strong> ("el antiguo SQL Server en la nube") y, "muy importante", <strong>SharePoint</strong>, para <strong>indexar directamente el repositorio corporativo</strong>.</li>
+<li>Escenario elegido: <strong>Keyword search</strong>, "la búsqueda más elemental", a la que luego se añade la IA.</li>
+<li>Cuenta de almacenamiento y contenedor; sin ruta, porque el fichero está en la raíz. <strong>Parsing mode: JSON array</strong>, porque es una lista de objetos JSON. Para imágenes se usaría <em>Default</em>, con otro proceso de configuración.</li>
+<li><strong>Skills que ofrece</strong> en este escenario: <strong>extraer frases clave</strong>, <strong>dividir el texto en fragmentos</strong> y <strong>extraer entidades</strong>. Las relaciona con visión artificial y con el servicio de PLN que se verá más adelante. Sirven para añadir metadatos a los JSON. "Hay muchas más."</li>
+<li><strong>Mapa de campos</strong> ("la parte pantanosa"; fotograma 01930s): por cada campo de origen se puede cambiar <strong>nombre y tipo</strong> en el índice (Edm.String, Collection(Edm.String), Edm.Boolean, Edm.DateTimeOffset, Edm.Double, Edm.ComplexType para Address y Rooms, <strong>Edm.GeographyPoint</strong> para Location…). Con <em>Configure field</em> se fijan los <strong>atributos</strong>:</li>
+<li><strong>Key</strong>: <strong>clave primaria</strong>, que identifica de forma unívoca cada documento;</li>
+<li><strong>Retrievable</strong>: el campo <strong>puede aparecer en los resultados</strong>. Si no lo es, aunque se pida en la consulta, <strong>no se devuelve</strong>;</li>
+<li><strong>Filterable</strong>: se puede filtrar por un valor, varios valores o un rango;</li>
+<li><strong>Sortable</strong>: se pueden ordenar los resultados por ese campo;</li>
+<li><strong>Searchable</strong>: el usuario puede buscar en ese campo concreto;</li>
+<li><strong>Facetable</strong>: para <strong>cuadros de mando</strong>, calcula <strong>agregados</strong> (número de hoteles por estrellas, cuántos de cada categoría tienen parking…).</li>
+<li><strong>¿Por qué marcarlos?</strong> Son <strong>pistas para que AI Search optimice</strong>. Con <em>facetable</em>, por ejemplo, <strong>precalcula los agregados</strong> "igual que un data warehouse".</li>
+<li>Hay que configurar campo a campo; el notebook trae un mapa de referencia, "no grabado a fuego" (fotograma 02240s).</li>
+<li><strong>Analizador</strong>: al marcar <em>Searchable</em> aparece el analizador. El estándar es <strong>Lucene</strong>, proyecto de <strong>Apache</strong> y <strong>estándar de facto</strong> en búsqueda de texto completo. Aparte de la coincidencia de keywords, aporta <strong>quitar tildes</strong>, <strong>lematización</strong>, <strong>minúsculas</strong> y <strong>eliminar stop words</strong> (fotograma 02240s: tokenización, stopwords, normalización de mayúsculas, <em>stemming</em>).</li>
+<li>Resto del asistente: <strong>Semantic ranker</strong> (se ve la semana siguiente; aquí desactivado), <strong>planificación</strong> (cada cuánto reindexar para tener siempre los datos nuevos) y <strong>cifrado</strong> (claves de Microsoft o propias).</li>
+<li><strong>Resultado: se crean 3 elementos</strong>: un <strong>índice</strong> (<code>hotels-sample</code>), un <strong>indexador</strong> (la pieza que indexa) y un <strong>data source</strong> (apunta a la cuenta y al contenedor). El indexador se ejecuta sobre el data source y deja <strong>50 documentos</strong>.</li>
+</ul>
+<h2 id="8-pruebas-en-search-explorer-fotogramas-02480s-02660s-y-02750s">8. Pruebas en Search Explorer (fotogramas 02480s, 02660s y 02750s)</h2>
+<ul>
+<li>Dos vistas:</li>
+<li><strong>Query view</strong>: la caja de texto de buscador que todos conocemos;</li>
+<li><strong>JSON view</strong>: <strong>lo que usa el aplicativo</strong>. La interfaz web traduce los filtros o campos que elige el usuario a un JSON que se envía al servicio.</li>
+<li>Con una búsqueda vacía salen todos (<em>count</em> 50). Avisa: "alguna consulta os puede fallar; la repetís y funciona".</li>
+<li><strong>Consulta 1</strong>: <code>"search": "beach OR spa"</code>, <code>"select": "HotelId, HotelName, Description, Rating"</code>, <code>"count": true</code>, <code>"top": 10</code>, <code>"filter": "Rating gt 4"</code>. Todos los resultados tienen rating &gt; 4 y contienen spa o beach. Cada resultado trae <strong><code>@search.score</code></strong> (relevancia).</li>
+<li>De viva voz dijo que los campos de <code>select</code> "tienen que ser <em>searchable</em> para poder mostrarse". Según su propia explicación anterior, el atributo que permite mostrarlos es <strong>retrievable</strong>.</li>
+<li><strong>Pregunta del profesor: ¿por qué existe <code>count=false</code>?</strong> Koldo admitió no saberlo ("la sinceridad es importante"). → <strong>Calcular el total de documentos es muy costoso computacionalmente.</strong> Lo lógico es <code>count=false</code> y <strong>paginar</strong> (recuperar 10 y seguir) salvo que la experiencia de usuario lo exija. Así funciona Google, que ya no muestra el total.</li>
+<li><strong>Consulta 2</strong>: filtro <strong>booleano</strong> <code>ParkingIncluded</code> (9 resultados).</li>
+<li><strong>Consulta 3, geoespacial</strong>: <code>"search": "*"</code>, <code>"filter": "geo.distance(Location, geography'POINT(-122.12 47.67)') le 5"</code> → 2 hoteles a menos de 5 millas, ambos en <strong>Redmond, WA</strong> (Lion's Den Inn y Economy Universe Motel). Caso Booking ("cerca de mi ubicación"): basta con almacenar latitud y longitud en un campo de tipo punto.</li>
+<li><strong>Consulta 4, <code>queryType: full</code></strong>: aplica todo Lucene. <strong>Tokeniza, pasa a minúsculas y quita acentos y stop words</strong> para ampliar el rango y que no falle por poner "playas" en vez de "playa".</li>
+<li>Seattle escrito con un solo "t" y el símbolo <code>~</code> (la transcripción dice "el símbolo de la ñ"): es la <strong>búsqueda difusa</strong> de Lucene, basada en la <strong>distancia de Levenshtein</strong>. Encuentra palabras cambiando o añadiendo una letra, así que <strong>corrige la errata</strong> del usuario y devuelve los hoteles de Seattle.</li>
+<li><strong>Duda de Koldo: ¿cuánto más tarda corregir?</strong> → El incremento es <strong>residual</strong>, por la optimización de Lucene. Y aunque tardara más, "más carbón a la hoguera": <strong>por experiencia de usuario siempre debería estar activado</strong>, porque el usuario se equivoca en un porcentaje elevadísimo de las búsquedas.</li>
+<li>Anticipo: la semana siguiente se ve cómo <strong>la IA reescribe la consulta</strong> para optimizarla y de paso corrige errores. También tarda más, "pero nos interesa, es fundamental".</li>
+</ul>
+<h2 id="9-personalizar-los-criterios-de-relevancia-respuesta-a-la-pregunta-abierta">9. Personalizar los criterios de relevancia (respuesta a la pregunta abierta)</h2>
+<ul>
+<li>A veces interesa que salgan resultados que no son los óptimos para la consulta, pero sí para el negocio:</li>
+<li><strong>Liquidar saldos</strong>: los productos del año pasado. Un campo "es producto de saldo" = true con <strong>más peso</strong> los mete en las búsquedas donde tenga sentido, contra el deterioro de inventario.</li>
+<li><strong>Resultados patrocinados</strong>: el usuario nunca los buscaría, así que hay que poder influir en el orden.</li>
+<li>"Hay métricas de negocio que están por encima de los resultados estrictamente más relevantes." Es una <strong>característica diferencial clave</strong> en cualquier negocio.</li>
+</ul>
+<h2 id="10-aplicaciones-dejadas-expresamente-para-el-final">10. Aplicaciones (dejadas "expresamente para el final")</h2>
+<ul>
+<li><strong>Gestión del conocimiento empresarial</strong>: buscadores sobre documentos. Conecta con SharePoint; "en lugar de manejarme en el infierno de SharePoint", se usa el buscador.</li>
+<li><strong>Comercio electrónico y aplicaciones web</strong>, como el ejemplo de la clase.</li>
+<li><strong>Asistentes basados en IA</strong>: en Agent Service ya se usó un buscador (el vector store) con capacidades parecidas de embeddings.</li>
+<li><strong>Exploración de documentos</strong> en sectores <strong>intensivos en documentación</strong>, como el legal y el financiero: leyes relevantes, jurisprudencia aplicable.</li>
+</ul>
+<h2 id="11-cierre-y-avisos">11. Cierre y avisos</h2>
+<ul>
+<li>La clase siguiente cierra el bloque con la <strong>búsqueda vectorial</strong>: creación de recursos de IA, generación de embeddings, subida de documentos y una larga serie de búsquedas que combinan texto e IA ("puede ser muy ilustrativo o hasta cansino").</li>
+<li><strong>Actividad 2</strong>: corregida en sus grupos, con resultados "muy buenos". La resolución se hace la semana siguiente.</li>
+<li>Los foros están "más parados": invita a usarlos y a probar el notebook.</li>
+</ul>
+<h2 id="12-para-el-examen">12. Para el examen</h2>
+<p><strong>Lo que dijo explícitamente que entra</strong>
+- <strong>"Tranquilamente una pregunta de examen": diferencia entre particiones y réplicas.</strong> Particiones → indexación (paralelizar, más documentos). Réplicas → consultas (menor latencia, más volumen).</p>
+<p><strong>Coincidencias con el TEX</strong> (<code>examen/01_preguntas_ejemplo_TEX.md</code>) y con la guía T6
+- <strong>TEX 6.4</strong> (modelo <em>pull</em> con indexadores): el asistente <em>Import data</em> crea <strong>data source + indexador + índice</strong> y permite <strong>programar</strong> la reindexación. Es el modelo pull de la guía (fuente compatible: Blob Storage).
+- <strong>TEX 6.1</strong> (etapas de indexación): en clase se vio el paso de <strong>field mappings</strong> (mapa de campos) y la oferta de <strong>skills</strong> (frases clave, troceado, entidades), que corresponde a la ejecución del <em>skillset</em>.
+- <strong>TEX 6.3</strong> (búsqueda por palabras clave frente a vectorial): hoy solo palabras clave (Lucene). La guía asocia esta modalidad al <strong>índice invertido</strong> y a <strong>BM25</strong>; en clase no se nombraron.
+- <strong>TEX 6.2</strong> (knowledge store) y <strong>TEX 6.5</strong> (<code>exhaustive</code>): no se vieron en esta clase.
+- Test T6: <strong>pregunta 8</strong> (search unit = unidad de facturación y capacidad), <strong>pregunta 10</strong> (más particiones para más documentos) y <strong>pregunta 4</strong> (SU = réplicas × particiones; 2 × 3 × 75,14 $ = 450,84 $). En clase el precio rondaba <strong>75 $ por SU</strong>.
+- Guía 6.4: almacenamiento de staging en <strong>Blob Storage, Standard</strong> (la guía añade <strong>LRS</strong>; en clase no concretó la redundancia).
+- Ejercicios 6.7: <strong>scoring profile</strong> (pesos y <em>boost</em> por distancia) = la "personalización de relevancia" de la clase; <strong>sinónimos</strong> (<code>synonymmaps</code>) = el problema de "calzado/zapatillas"; <strong>schedule</strong> del indexer = la planificación del asistente.</p>
+<p><strong>Preguntas posibles de respuesta libre</strong>
+- ¿Qué diferencia hay entre particiones y réplicas? → Las particiones reparten el índice para indexar en paralelo y admitir más documentos; las réplicas copian el índice para atender más consultas con menor latencia.
+- ¿Qué tres elementos crea el asistente <em>Import data</em>? → Un data source (dónde están los datos), un indexador (el proceso que indexa) y un índice (donde quedan los documentos buscables).
+- ¿Para qué sirve el atributo <em>facetable</em>? → Para calcular agregados por ese campo (cuadros de mando); AI Search los precalcula.
+- ¿Por qué conviene <code>count=false</code>? → Calcular el total de coincidencias es muy costoso; se pagina sin total.
+- ¿Para qué sirve un alias de índice? → Para redirigir las consultas a otra copia mientras se reindexa, sin cortar el servicio (zero downtime).
+- ¿Por qué personalizar la relevancia? → Para priorizar resultados por criterios de negocio (saldos, patrocinados) por encima de la relevancia estricta.</p></div></body></html>

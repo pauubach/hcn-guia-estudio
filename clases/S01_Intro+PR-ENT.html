@@ -1,0 +1,155 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 01 - Intro + PR-ENT</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 01 - Intro + PR-ENT</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#1-logística-y-evaluación-lo-que-se-dijo-de-viva-voz">1. Logística y evaluación (lo que se dijo de viva voz)</a><ul>
+<li><a href="#cómo-responder-en-las-actividades-muy-importante">⚠️ Cómo responder en las actividades (muy importante)</a></li>
+</ul>
+</li>
+<li><a href="#2-examen-final">2. Examen final</a></li>
+<li><a href="#3-motivación-temario-de-viva-voz">3. Motivación (temario de viva voz)</a></li>
+<li><a href="#4-cuentas">4. Cuentas</a></li>
+<li><a href="#5-demo-pr-ent-automated-ml-en-azure-ml-flujo-completo">5. Demo PR-ENT: Automated ML en Azure ML (flujo completo)</a></li>
+<li><a href="#6-preguntas-que-el-profesor-lanzó-en-clase-posibles-de-examen">6. Preguntas que el profesor lanzó en clase (posibles de examen)</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-01-presentación-pr-ent-automated-ml-en-azure-ml">Clase Semana 01 — Presentación + PR-ENT (Automated ML en Azure ML)</h1>
+<p><strong>Duración:</strong> 2:03 · Profesor: Rafael San Miguel · Notebooks: <code>000 PR-INT</code>, <code>001 PR-ENT</code>, <code>002 PR-ENT</code> (ver <code>problemas/000_…</code>, <code>001_…</code>, <code>002_…</code>)
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 130 de 742).</p>
+<h2 id="1-logística-y-evaluación-lo-que-se-dijo-de-viva-voz">1. Logística y evaluación (lo que se dijo de viva voz)</h2>
+<ul>
+<li><strong>15 semanas + semana 16 de exámenes.</strong> 20 clases: 15 de problemas, 3 de actividades, 1 de tips de examen y 1 de repaso, que el profesor suele usar para meter temas nuevos.</li>
+<li>La asignatura <strong>cambia a mitad de curso</strong> porque los proveedores renombran o quitan servicios. Ejemplo: Vertex AI pasó a llamarse <strong>Agent Platform</strong> "de una semana para otra".</li>
+<li>Recursos: 10 guías, <strong>esquemas</strong> en el campus ("de cara al examen, bastante interesante"), 18 vídeos, foro (con un hilo por problema en "dinamización de clases" y un hilo de dudas del examen).</li>
+<li><strong>Evaluación continua:</strong> Act1 = 5 puntos, Act2 = 5 puntos (ambas individuales), Act3 = 3,5 puntos (<strong>obligatoriamente grupal</strong>: si se entrega individual, suspensa). Tests 0,1 × 10 (según grupo pueden no contar) y 0,5 por asistir a 2 clases en directo. Total 15, con <strong>máximo 10</strong>, así que hay un "colchón" de 5.</li>
+<li>Los <strong>ejercicios de las guías traen solución</strong>, y esa solución puede caer en el examen. Los <strong>tests se resuelven con la propia guía</strong>.</li>
+<li><strong>Actividades:</strong> siempre en laboratorios de Google Cloud (Google Skills). El guion "es una excusa": las preguntas van sobre <strong>por qué</strong> se usa un parámetro, qué significa una línea o por qué se hace algo antes que otra cosa. Combinan bajo nivel con visión de conjunto.</li>
+<li><strong>El enunciado bueno está en Campus → Documentación</strong>, no en el que se descarga desde la actividad (el de Documentación se mantiene actualizado).</li>
+<li><strong>Hoja de respuestas en Excel</strong>: rellenar solo las celdas grises, sin mover filas. El profesor la corrige con cierta automatización, comparando entre alumnos.</li>
+</ul>
+<h3 id="cómo-responder-en-las-actividades-muy-importante">⚠️ Cómo responder en las actividades (muy importante)</h3>
+<ul>
+<li>"<strong>La narrativa penaliza muy fuertemente</strong>: hasta la mitad" de la puntuación de la pregunta (una pregunta de 1 punto se queda en 0,5 si se contesta con tres párrafos).</li>
+<li><strong>Ninguna pregunta de las 3 actividades necesita más de una o dos líneas.</strong></li>
+<li>"Responde a lo que se pregunta": si preguntan por qué ese valor en ese método, no hay que describir el método, el resto de parámetros ni poner un ejemplo, que "es lo que suele dar la IA generativa".</li>
+<li>Sobre la IA generativa: le parece bien para entender o profundizar, pero no para redactar la respuesta.</li>
+</ul>
+<h2 id="2-examen-final">2. Examen final</h2>
+<ul>
+<li><strong>Presencial:</strong> todo en papel, sin ordenador (ni propio ni proporcionado). Solo se puede llevar documentación impresa.</li>
+<li><strong>Online:</strong> se permite documentación digital (PDFs: guías, esquemas, apuntes, notebooks pasados a PDF). No se permiten webs ni asistentes de IA.</li>
+<li><strong>Formato:</strong> entre 10 y 15 preguntas tipo test, más preguntas de <strong>respuesta corta</strong> (una línea), que son "como preguntas de test pero la respuesta la redactas tú".</li>
+<li><strong>Fuente:</strong> guías de estudio y ejercicios de cada tema.</li>
+<li><strong>No se pregunta</strong> sintaxis, configuraciones ni escritura de código. Sí puede darse código y preguntar qué hace o dónde se hace algo.</li>
+<li>Tipo de pregunta: de <strong>razonamiento/diseño</strong>. Por ejemplo, "un equipo baraja varios servicios, ¿cuál es el adecuado y por qué?" o "¿qué configuración es la idónea para este escenario?".</li>
+</ul>
+<h2 id="3-motivación-temario-de-viva-voz">3. Motivación (temario de viva voz)</h2>
+<ul>
+<li><strong>3 megatendencias tecnológicas:</strong> nube, IA y <strong>ciberseguridad</strong> (no la computación cuántica, que es "nicho de nicho").</li>
+<li>Por qué juntar IA y nube: la infraestructura de la IA (sobre todo después de 2022, con la IA generativa) no está al alcance de la mayoría; los proveedores especializados invierten miles de millones; los servicios se <strong>industrializan</strong> sin perder personalización; hay <strong>AutoML</strong>; y está la <strong>integración</strong> ("palabra que repetiré hasta la saciedad": los modelos alimentan aplicaciones de negocio).</li>
+<li>Gartner: la parte de la nube dedicada a IA pasará de &lt;10 % a <strong>50 % en 2029</strong>.</li>
+<li>Perfil buscado: un especialista en IA que sabe diseñar soluciones de negocio con las piezas (building blocks) de la nube (Git, control de experimentos, DevOps/MLOps, infraestructura, <strong>consumo de APIs</strong>, almacén de claves en lugar de contraseñas en el notebook).</li>
+<li><strong>Temas 1, 9 y 10 no se ven en clase</strong>, hay que leerlos. El resto sí se ve.</li>
+<li><strong>Bibliografía:</strong> ningún libro (quedan obsoletos). Se usa la documentación oficial de Google y Azure.</li>
+<li><strong>Gartner Magic Quadrant 2025</strong> (AI Application Development Platforms): <strong>Microsoft arriba en <em>completeness of vision</em></strong>, <strong>Google arriba en <em>ability to execute</em></strong>. AWS se quitó de la asignatura porque perdió relevancia y porque tres proveedores eran demasiados.</li>
+<li>Eje X = completitud de visión (funcionalidades, innovación). Eje Y = capacidad de ejecución (calidad con que esa visión se traslada a servicios).</li>
+</ul>
+<h2 id="4-cuentas">4. Cuentas</h2>
+<ul>
+<li><strong>Azure for Students:</strong> 100 USD, registrarse <strong>con la cuenta de UNIR y en incógnito</strong> (si no, redirige a la versión de pago). Llega una "factura" mensual de 0 €. El profesor gasta unos 3 USD por curso. Problemas frecuentes: <strong>regiones</strong> (cuentas de estudiante limitadas a una región, servicios no disponibles, regiones saturadas). El error suele aparecer al <strong>crear el recurso</strong>.</li>
+<li><strong>Google:</strong> cuenta personal de Gmail → programa <strong>GEAR</strong> → <strong>Google Skills</strong> → suscripción "no cost", con <strong>35 créditos al mes</strong> (unas 50 h). Cada laboratorio da un entorno <strong>real</strong> de GCP durante 1,5 h, gratis.</li>
+<li>Recomendación del profesor: <strong>practicar con Google Cloud</strong> (laboratorios probados cada semana y sin problemas de región).</li>
+</ul>
+<h2 id="5-demo-pr-ent-automated-ml-en-azure-ml-flujo-completo">5. Demo PR-ENT: Automated ML en Azure ML (flujo completo)</h2>
+<p>Problema: un banco quiere predecir quién contratará un <strong>depósito a plazo fijo</strong> (dataset Bank Marketing, objetivo <code>y</code> = yes/no). Es <strong>clasificación binaria</strong> y el objetivo de negocio es campañas dirigidas: menos coste, más conversión y más satisfacción del cliente.</p>
+<ol>
+<li><strong>Resource providers</strong>: en Azure hay que registrar expresamente los proveedores de recursos en la suscripción (Settings → Resource providers, p. ej. <code>Microsoft.MachineLearningServices</code>). Motivo: <strong>mínimo privilegio</strong> y evitar facturas inesperadas.</li>
+<li><strong>Instancia = workspace.</strong> En Azure, cada servicio necesita crear antes una instancia (esto <strong>no pasa en Google Cloud</strong>).
+   - <strong>Grupo de recursos</strong> = "carpeta" de recursos. Al borrarlo se borra todo y se deja de consumir.
+   - Región: Spain Central.
+   - <strong>Recursos asociados</strong> al workspace:<ul>
+<li><strong>Storage account</strong> (scripts, logs, YAML, JSON y datos).</li>
+<li><strong>Key Vault</strong> (secretos y certificados).</li>
+<li><strong>Application Insights</strong> (logs, auditoría y trazabilidad, sobre Log Analytics).</li>
+<li><strong>Container Registry</strong> (imágenes Docker de entrenamiento e inferencia). Es opcional: se puede usar el de Microsoft o uno propio para no compartir las imágenes.</li>
+<li><strong>Cuota</strong>: un workspace borrado sigue contando hasta que se hace <em>Permanently delete</em> desde <em>Recently deleted</em>.</li>
+</ul>
+</li>
+<li><strong>Azure ML Studio</strong> (casi todas las herramientas de Azure acaban en "Studio"): Notebooks, Automated ML, Designer, Prompt flow, Data, Jobs…</li>
+<li><strong>Data asset</strong> = abstracción que <strong>da acceso</strong> a los datos, independiente del formato y del origen (CSV, Parquet, S3, Blob, BD, web). Tipo <strong>Tabular</strong> (v1). En v2 el equivalente es <strong>MLTable</strong>, pero exige un YAML y el profesor prefiere Tabular porque detecta el esquema solo. El asset <strong>tiene versiones</strong> (<code>bank_marketing_train_data:1</code>).
+   <strong>Datastore</strong> = <strong>conexión</strong> al repositorio donde están los datos (un contenedor de la storage account, <code>workspaceblobstore</code>). Si subes "From local files", el fichero se sube a ese datastore.
+   Autodetección: separador <code>;</code>, UTF-8, cabecera. Después se pueden quitar columnas o cambiar tipos.</li>
+<li><strong>Preprocesamiento automático:</strong> codificación de categóricas, normalización de numéricas, extracción de componentes de fechas e <strong>imputación con la moda (categóricas) y la media (numéricas)</strong>. Para algo a medida están los <strong>Pipelines/Designer</strong> (arrastrar bloques, <em>Execute Python script</em>), pero el profesor lo ve como "último recurso": <strong>Designer se va a retirar</strong> y en empresa se usaría Microsoft Fabric, AWS Data Wrangler o BigQuery. Frase suya: "Microsoft tiene una herramienta para todo; otra cosa es que sea recomendable".</li>
+<li><strong>Job y experimento:</strong> el entrenamiento se lanza como <strong>job</strong>. Un <strong>experimento</strong> agrupa jobs relacionados con el criterio que uno quiera, para conocer el <strong>linaje</strong> (datos, hiperparámetros, resultados) y comparar jobs.</li>
+<li><strong>Configuración de AutoML:</strong>
+   - Tareas posibles: clasificación, regresión, forecasting, NLP y visión.
+   - <strong>Métrica primaria: AUC weighted.</strong> Se usa la ponderada por el <strong>desbalanceo de clases</strong> (pocos "yes").
+   - AutoML <strong>entrena muchos modelos</strong> (algoritmos × hiperparámetros) y opcionalmente <em>ensemble/stacking</em>.
+   - Se pueden <strong>bloquear algoritmos</strong> (SVM, SGD, LogReg, árboles, RF, XGBoost, LightGBM, KNN…).
+   - <strong>Clase positiva = "yes"</strong>, necesaria para calcular precision y recall (TP).
+   - <em>Featurization</em>: se puede cambiar la imputación y los tipos.
+   - <strong>Limits:</strong> <em>Max trials</em> = 4 (para acabar pronto), trials concurrentes y nodos (con un solo nodo, paralelizar no ayuda).
+   - Validación automática o <em>train/validation split</em>, y test data opcional.
+   - <strong>Compute serverless</strong>: se crea y se borra dinámicamente, aunque aun así se elige CPU/GPU, número de nodos y tamaño de VM.
+   - <strong>Enable deep learning</strong> da modelos mejores, pero con más coste y tiempo, y condiciona la infraestructura.</li>
+<li><strong>Resultado</strong> (fotograma 06400s): job completado en <strong>9 min 25 s</strong>. El mejor modelo es un <strong>VotingEnsemble (LightGBM + XGBoost)</strong> con <strong>AUC weighted = 0,94554</strong>. Pestañas del job: Data guardrails, Models + child jobs, Outputs + logs.</li>
+<li><strong>Registrar el modelo</strong>: <strong>solo se puede desplegar un modelo registrado</strong> (no un job ni un experimento). Se registran solo los buenos. Tipo <strong>MLflow</strong> o <strong>Triton</strong>: al registrar con MLflow se prepara el empaquetado (imagen con SO, MLflow, librerías y modelo). <strong>Todo tiene versiones</strong> (datos, modelos, despliegues).</li>
+<li><strong>Endpoint vs deployment:</strong>
+   - El <strong>endpoint</strong> es la parte de red (la URL a la que se piden predicciones).
+   - El <strong>deployment</strong> es el modelo desplegado detrás, con sus VMs (en la demo, 3 instancias).
+   - <strong>Un endpoint puede tener varios deployments con reparto de tráfico</strong> (1 % → 10 % → 50 % → 100 %, canary). Se cambia con <em>Update traffic</em>.
+   - Automatizar el reparto de tráfico no se puede hacer desde la interfaz, pero sí desde la API (con un trigger de DevOps).</li>
+<li><strong>Environment</strong> ≈ imagen Docker (Linux con las librerías de AutoML) usada en el entrenamiento.</li>
+<li><strong>Probar el modelo</strong>: la pestaña <em>Test</em> del deployment (una instancia devuelve "no"). En <em>Consume</em> aparecen la URL, la <strong>clave de autenticación</strong> (sin clave, <em>Forbidden</em>) y fragmentos de código para JS, Python y C#. <strong>Ahí termina el trabajo del científico de datos y empieza la integración</strong> por parte de ingeniería de software.</li>
+</ol>
+<h2 id="6-preguntas-que-el-profesor-lanzó-en-clase-posibles-de-examen">6. Preguntas que el profesor lanzó en clase (posibles de examen)</h2>
+<ul>
+<li>¿Por qué AUC <strong>ponderada</strong> en clasificación? → Por el desbalanceo de clases.</li>
+<li>¿Por qué indicar la <strong>clase positiva</strong>? → Para calcular métricas que dependen de los TP (precision, recall).</li>
+<li>¿Tiene sentido <strong>más de un deployment en un endpoint</strong>? → Sí, para un despliegue progresivo o canary.</li>
+<li>¿Dónde se sube el CSV al elegir "From local files"? → A la storage account asociada, que actúa como datastore del workspace.</li>
+<li>¿Qué pasa por debajo al registrar el modelo con MLflow? → Se prepara el empaquetado o imagen para la inferencia.</li>
+</ul></div></body></html>

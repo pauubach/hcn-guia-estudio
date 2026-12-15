@@ -1,0 +1,292 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Resumen T7</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Resumen T7</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#71-introducción-y-objetivos">7.1 Introducción y objetivos</a></li>
+<li><a href="#72-capacidades-de-la-plataforma">7.2 Capacidades de la plataforma</a><ul>
+<li><a href="#orquestación-clásica-vs-generativa">Orquestación clásica vs generativa</a></li>
+</ul>
+</li>
+<li><a href="#73-creación-de-un-agente-con-copilot-studio">7.3 Creación de un agente con Copilot Studio</a></li>
+<li><a href="#74-conceptos-clave-de-diseño-de-agentes">7.4 Conceptos clave de diseño de agentes</a><ul>
+<li><a href="#topics">Topics</a></li>
+<li><a href="#canvas-de-autor">Canvas de autor</a></li>
+<li><a href="#respuestas-generativas">Respuestas generativas</a></li>
+<li><a href="#knowledge">Knowledge</a></li>
+<li><a href="#tools-acciones">Tools (acciones)</a></li>
+<li><a href="#agentes-delegados">Agentes delegados</a></li>
+<li><a href="#activity">Activity</a></li>
+<li><a href="#analytics">Analytics</a></li>
+<li><a href="#channels">Channels</a></li>
+<li><a href="#prompts-sugeridos">Prompts sugeridos</a></li>
+</ul>
+</li>
+<li><a href="#75-publicación-de-agentes">7.5 Publicación de agentes</a></li>
+<li><a href="#76-beneficios-y-casos-de-uso">7.6 Beneficios y casos de uso</a></li>
+<li><a href="#claves-para-el-examen">⭐ Claves para el examen</a></li>
+<li><a href="#test-del-tema">Test del tema</a></li>
+<li><a href="#ejercicios-del-tema-cuaderno-77">Ejercicios del tema (cuaderno 7.7)</a></li>
+</ul>
+</div>
+</nav><h1 id="tema-7-diseño-de-agentes-basados-en-ia-con-microsoft-copilot-studio">Tema 7 — Diseño de agentes basados en IA con Microsoft Copilot Studio</h1>
+<blockquote>
+<p>Fuente: B3T7.pdf (guía de estudio). ⚠️ = contenido que dependía de figuras/tablas no transcritas en el texto extraído.</p>
+</blockquote>
+<h2 id="71-introducción-y-objetivos">7.1 Introducción y objetivos</h2>
+<ul>
+<li>Agentes IA en negocio: captar clientes, soporte, eficiencia de empleados, información ágil, automatización.</li>
+<li><strong>Microsoft Copilot Studio</strong>: plataforma de creación de agentes con IA generativa (paradigma iniciado por OpenAI e imitado por Meta, Google, AWS) + funcionalidades para <strong>personalizar</strong> y ajustar a <strong>flujos de trabajo</strong> de negocio.</li>
+<li>Recorrido: capacidades (personalización, IA generativa, integración, escalabilidad, analítica) → creación → conceptos de diseño → publicación y canales → beneficios y casos de uso.</li>
+<li>Objetivos: capacidades diferenciales de una plataforma cloud <strong>frente a on-premise</strong>; diseñar y construir agentes; identificar qué funcionalidades necesita un escenario.</li>
+</ul>
+<h2 id="72-capacidades-de-la-plataforma">7.2 Capacidades de la plataforma</h2>
+<ul>
+<li>Crear y personalizar agentes con IA generativa para <strong>clientes y empleados</strong>, <strong>sin conocimientos avanzados de programación</strong>; automatizan procesos, responden preguntas, ejecutan tareas de forma autónoma.</li>
+<li><strong>Alternativa a AI Foundry Agent Service</strong>: <strong>mayor facilidad de uso</strong> a costa de <strong>menor control</strong> del workflow de creación. (⚠️ Figura 1: esquema de tecnologías IA de Microsoft.)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Capacidad</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Integración</strong></td>
+<td>Nativa con <strong>Teams, SharePoint, Outlook, Dynamics 365</strong>; <strong>1.500 conectores</strong> adicionales: Azure (AI Search, Azure SQL, Microsoft Fabric…) y terceros (Salesforce, ServiceNow, Confluence, Google, SAP…)</td>
+</tr>
+<tr>
+<td><strong>IA generativa</strong></td>
+<td>Respuestas basadas en <strong>fuentes de conocimiento</strong> (sitios web, archivos); <strong>crear agentes desde una descripción en lenguaje natural</strong> (atractivo para no técnicos); <strong>orquestación generativa</strong></td>
+</tr>
+<tr>
+<td><strong>Personalización</strong></td>
+<td>Propósito, <strong>tono</strong>, fuentes de datos; accesos controlados por <strong>permisos y políticas de cumplimiento</strong></td>
+</tr>
+<tr>
+<td><strong>Analítica y escalabilidad</strong></td>
+<td>Información en <strong>tiempo real</strong> de funcionamiento y uso; informes de rendimiento; escala de pruebas a <strong>millones de interacciones diarias</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="orquestación-clásica-vs-generativa">Orquestación clásica vs generativa</h3>
+<ul>
+<li><strong>Clásica</strong>: identifica la intención con <strong>frases creadas manualmente</strong> por el desarrollador; si no coincide, el agente no sabe proceder.</li>
+<li><strong>Generativa</strong>: analiza la consulta y usa la <strong>descripción de tools y topics</strong> para decidir. Permite:</li>
+<li>Entender <strong>múltiples intenciones</strong> en una frase.</li>
+<li><strong>Generar preguntas</strong> para obtener información faltante.</li>
+<li><strong>Combinar</strong> varias fuentes (topics, tools, respuestas generativas).</li>
+<li>Responder consultas <strong>no programadas</strong> en un topic.</li>
+</ul>
+<h2 id="73-creación-de-un-agente-con-copilot-studio">7.3 Creación de un agente con Copilot Studio</h2>
+<ul>
+<li>https://copilotstudio.microsoft.com/ (trial con cuenta UNIR). Objetivo del ejemplo: agente que ayuda a aprender Copilot Studio a partir de su documentación oficial.</li>
+<li>Se describe el propósito en lenguaje natural ("Help users learn how to create agents with Copilot Studio").</li>
+<li>Dos paneles: <strong>izquierdo = configurar</strong> (mediante conversación con un agente especializado en configurar agentes), <strong>derecho = probar</strong> → iterar y validar a la vez.</li>
+<li>Parámetros básicos: <strong>Nombre</strong>, <strong>Instrucciones</strong> (propósito y <strong>tono</strong>; se puede modificar la descripción original), <strong>Fuentes de conocimiento</strong> (URL, p. ej. https://learn.microsoft.com/microsoft-copilot-studio). Revisables en <strong>Configure</strong>.</li>
+<li>Idioma: menú de puntos suspensivos → <strong>Update agent language</strong>.</li>
+<li><strong>Create</strong> → aparece en la lista <strong>Agents</strong>. Para operativizarlo en un canal hay que <strong>publicarlo</strong>.</li>
+<li>Vídeo: ingeniería de prompts para personalizar chatbots (OpenAI).</li>
+</ul>
+<h2 id="74-conceptos-clave-de-diseño-de-agentes">7.4 Conceptos clave de diseño de agentes</h2>
+<p>(⚠️ Figura 10: secciones de personalización y análisis.)</p>
+<h3 id="topics">Topics</h3>
+<ul>
+<li>Implementan un <strong>flujo determinado de interacción</strong>; escenarios de la conversación.</li>
+<li>Elementos: <strong>Triggers</strong> (palabras/frases que dirigen a un topic, p. ej. "horario de la tienda") y <strong>nodos de conversación</strong> (bloques del flujo).</li>
+<li>⚠️ Tabla 1 (categorías de nodos) no transcrita. Nodos mencionados en el texto: <strong>Trigger, Message, Question, Condition, Create generative answers</strong>; en el test aparecen <strong>End of conversation</strong> y <strong>Action</strong>.</li>
+<li>Ejemplo: topic <em>Inicio de conversación</em> = nodo Trigger + nodo Message de bienvenida.</li>
+<li>Tipos: <strong>de sistema</strong> (eventos estándar: inicio/fin de conversación, <strong>escalado a humano</strong>, errores) y <strong>personalizados</strong> (propósito específico del agente).</li>
+</ul>
+<h3 id="canvas-de-autor">Canvas de autor</h3>
+<ul>
+<li>Herramienta para <strong>implementar o modificar topics</strong>. Elementos: <strong>nodos</strong> y <strong>líneas de conexión</strong> (flechas del flujo lógico).</li>
+<li>Ejemplo: nodos <strong>Question</strong> (pide un dato) y <strong>Condition</strong> (bifurca según ese dato).</li>
+</ul>
+<h3 id="respuestas-generativas">Respuestas generativas</h3>
+<ul>
+<li>El agente responde <strong>buscando y resumiendo</strong> las fuentes de conocimiento <strong>sin crear topics</strong> manualmente.</li>
+<li>Si la consulta <strong>no activa ningún topic</strong> → respuestas generativas como <strong>fallback</strong>.</li>
+<li>Acelera la creación (agentes funcionales de inmediato). Forman parte de la <strong>orquestación generativa</strong>, que se activa/desactiva en <strong>Settings</strong>.</li>
+<li>Se pueden limitar a un topic con el nodo <strong>Create generative answers</strong>.</li>
+</ul>
+<h3 id="knowledge">Knowledge</h3>
+<ul>
+<li>Conjunto de <strong>datos y documentación</strong> que usa el agente para responder con precisión; fuentes <strong>internas o externas</strong>.</li>
+<li>Evita programar topics para cada pregunta.</li>
+<li>Escenarios: <strong>FAQ</strong>; preguntas de empleados sobre <strong>políticas, beneficios, procesos</strong>; detalles técnicos, <strong>precio o disponibilidad</strong> de productos.</li>
+<li>⚠️ Figura 13: ejemplos de fuentes.</li>
+</ul>
+<h3 id="tools-acciones">Tools (acciones)</h3>
+<ul>
+<li>Funcionalidades que el agente ejecuta para generar una respuesta o resolver la petición.</li>
+<li><strong>Predefinidas</strong> (catálogo) o <strong>personalizadas en Python</strong>. <strong>No necesitan incorporarse a un topic</strong>: el agente decide cuándo usarlas. (Ej.: tools de Microsoft Excel.)</li>
+</ul>
+<h3 id="agentes-delegados">Agentes delegados</h3>
+<ul>
+<li><strong>Subagentes especializados</strong> que manejan una tarea delegada por el <strong>agente principal</strong> → división y especialización.</li>
+<li>Se añaden desde la sección <strong>Agents</strong> de la configuración.</li>
+<li>El principal identifica la intención, reparte (p. ej. estado del vuelo a un agente y clima a otro), recibe resultados y <strong>sintetiza</strong> la respuesta.</li>
+<li>Ventajas: trabajan <strong>en paralelo</strong> (menor tiempo de respuesta) y son <strong>más mantenibles</strong> (p. ej. el de pedidos no necesita saber la política de devoluciones).</li>
+</ul>
+<h3 id="activity">Activity</h3>
+<ul>
+<li><strong>Mapa visual</strong> de la conversación con un usuario: secuencia de <strong>entradas, decisiones y resultados</strong> → detectar anomalías, entender cómo llegó a la respuesta, mejorar.</li>
+</ul>
+<h3 id="analytics">Analytics</h3>
+<ul>
+<li>Patrones de uso y rendimiento → efectividad respecto al caso de uso.</li>
+<li>Internamente un <strong>LLM</strong> analiza conversaciones y <strong>agrupa consultas sin respuesta</strong>.</li>
+<li>⚠️ Tabla 2 (métricas clave) no transcrita. Por el test y ejercicios: <strong>tasa de escalado</strong> (transferencias a humano), tasa de abandono, tasa de resolución, tasa de participación (engagement).</li>
+<li>Exportar transcripciones a <strong>Dataverse</strong> o <strong>Power BI</strong>.</li>
+</ul>
+<h3 id="channels">Channels</h3>
+<ul>
+<li>Entornos de publicación: <strong>Teams</strong>, sitios web, apps personalizadas (⚠️ Figura 17: catálogo).</li>
+</ul>
+<h3 id="prompts-sugeridos">Prompts sugeridos</h3>
+<ul>
+<li><strong>Preguntas predefinidas</strong> para iniciar la conversación; aparecen en la bienvenida en <strong>Teams o Copilot Chat</strong>; pueden <strong>generarse automáticamente</strong> desde descripción e instrucciones. Finalidad: guiar y simplificar la interacción inicial (no son obligatorios).</li>
+</ul>
+<h2 id="75-publicación-de-agentes">7.5 Publicación de agentes</h2>
+<ul>
+<li>En <strong>aplicación web</strong> o en <strong>Teams</strong>. <strong>Cada actualización requiere volver a publicar.</strong></li>
+<li>Autenticación (app web):</li>
+<li><strong>Sin autenticación</strong> (cualquiera).</li>
+<li><strong>Solo Teams y Power Apps</strong> (reutiliza la sesión del usuario).</li>
+<li><strong>Manual</strong>: <strong>Azure Active Directory</strong> u <strong>OAuth2</strong>.</li>
+<li><strong>Publish</strong> → por defecto en un <strong>sitio web de pruebas</strong>.</li>
+<li>Canales (Settings → Channels): <strong>Microsoft Teams</strong>; <strong>sitio web de pruebas</strong> (activado por defecto con autenticación manual o sin autenticación); <strong>sitio web personalizado</strong> (integrar en la web de la organización); <strong>app móvil</strong>; <strong>Facebook</strong>; otros: Skype, Slack, Telegram, Twilio, Line, Kik, GroupMe, Direct Line speech, correo electrónico.</li>
+</ul>
+<h2 id="76-beneficios-y-casos-de-uso">7.6 Beneficios y casos de uso</h2>
+<table>
+<thead>
+<tr>
+<th>Beneficio</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disponibilidad</strong></td>
+<td>Atención inmediata; menos carga para humanos; más satisfacción</td>
+</tr>
+<tr>
+<td><strong>Gestión de la capacidad</strong></td>
+<td>Múltiples usuarios simultáneos</td>
+</tr>
+<tr>
+<td><strong>Flexibilidad</strong></td>
+<td>Se programa <strong>una vez</strong> (vs formar a cada humano)</td>
+</tr>
+<tr>
+<td><strong>Mejora de la experiencia</strong></td>
+<td>Respuestas <strong>consistentes y precisas</strong></td>
+</tr>
+<tr>
+<td><strong>Bajo coste</strong></td>
+<td>Menor a medio/largo plazo que un equipo humano</td>
+</tr>
+<tr>
+<td><strong>Automatización de tareas</strong></td>
+<td>Tareas repetitivas sin errores; humano solo para lo no automatizable</td>
+</tr>
+<tr>
+<td><strong>Canal de venta</strong></td>
+<td><strong>24x7</strong> sin supervisión</td>
+</tr>
+<tr>
+<td><strong>Asistente personal</strong></td>
+<td>Tareas diarias, recomendaciones (viajes, ropa, contenidos)</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ Tabla 3 (casos de uso por sector) no transcrita.</p>
+<h2 id="claves-para-el-examen">⭐ Claves para el examen</h2>
+<ol>
+<li>Copilot Studio = <strong>low-code</strong>, más fácil que Agent Service pero <strong>menos control</strong>.</li>
+<li><strong>1.500 conectores</strong>; integración nativa con Teams, SharePoint, Outlook, Dynamics 365.</li>
+<li>Crear agente <strong>desde descripción en lenguaje natural</strong>.</li>
+<li><strong>Orquestación clásica</strong> (frases de trigger manuales) vs <strong>generativa</strong> (usa descripciones de tools/topics; múltiples intenciones, pregunta lo que falta, combina fuentes, responde lo no programado).</li>
+<li><strong>Topic</strong> = flujo predefinido activado por <strong>trigger</strong>; formado por <strong>nodos</strong>.</li>
+<li>Topics <strong>de sistema</strong> (eventos estándar: inicio, fin, escalado, error) vs <strong>personalizados</strong> (propósito de negocio).</li>
+<li><strong>Canvas de autor</strong> = nodos + líneas de conexión para editar topics.</li>
+<li><strong>Question</strong> pide información; <strong>Condition</strong> bifurca el flujo.</li>
+<li><strong>Respuestas generativas</strong> = <strong>fallback</strong> si ningún topic se activa; nodo <em>Create generative answers</em> para limitarlas a un topic; orquestación generativa se activa en Settings.</li>
+<li><strong>Knowledge</strong> = datos/documentación del agente (FAQ, políticas, productos).</li>
+<li><strong>Tools</strong> = acciones predefinidas o en Python; <strong>no requieren topic</strong>, las elige el agente.</li>
+<li><strong>Agentes delegados</strong>: modularidad, <strong>paralelismo</strong>, mantenimiento.</li>
+<li><strong>Activity</strong> = mapa visual de una conversación; <strong>Analytics</strong> = métricas agregadas (LLM agrupa consultas sin respuesta; exportación a Dataverse/Power BI).</li>
+<li><strong>Tasa de escalado</strong> = proporción de conversaciones transferidas a humano.</li>
+<li>Estados de sesión: <strong>Unengaged, Engaged, Escalated, Resolved, Abandoned</strong>.</li>
+<li>Publicación: repetir tras cada cambio; auth: ninguna / solo Teams y Power Apps / manual (AAD u OAuth2); por defecto sitio web de pruebas.</li>
+<li>Prompts sugeridos: no obligatorios; autogenerables; en bienvenida de Teams/Copilot Chat.</li>
+<li>REST API como tool: la <strong>descripción</strong> guía al LLM; auth <strong>ninguna, API key u OAuth 2.0</strong>.</li>
+<li>Ficheros de usuario: CSV, PDF, TXT, JPG, PNG, WebP, GIF sin animación; PDF máx. <strong>40 páginas</strong>.</li>
+<li>Voz: <strong>Silence detection and timeouts</strong> (detecta fin de habla) y <strong>Barge-in</strong> (el usuario interrumpe al agente).</li>
+</ol>
+<h2 id="test-del-tema">Test del tema</h2>
+<ol>
+<li><strong>Capacidad que genera respuestas desde fuentes de conocimiento sin programar cada respuesta</strong> — A) analítica y escalabilidad; B) orquestación clásica; C) integración nativa; D) orquestación generativa. → <strong>D</strong> (deducida). Las respuestas generativas forman parte de la orquestación generativa.</li>
+<li><strong>Función de un topic</strong> — A) agente especializado delegado; B) métrica; C) flujo de interacción predefinido que se sigue cuando el usuario activa un trigger; D) herramienta de búsqueda. → <strong>C</strong> (deducida).</li>
+<li><strong>Métrica de proporción de transferencias a humano</strong> — A) tasa de escalado; B) abandono; C) resolución; D) participación. → <strong>A</strong> (deducida; ⚠️ Tabla 2 no transcrita).</li>
+<li><strong>Conjunto de datos y documentación para responder</strong> — A) agentes delegados; B) tools; C) Knowledge; D) topics. → <strong>C</strong> (deducida).</li>
+<li><strong>Herramienta para implementar/modificar flujos de topics con nodos y líneas</strong> — A) Activity map; B) Canvas de autor; C) agentes delegados; D) conectores. → <strong>B</strong> (deducida).</li>
+<li><strong>Principal ventaja de agentes delegados</strong> — A) el principal se especializa en una sola tarea; B) responder sin topic; C) arquitectura modular que acelera la respuesta y simplifica el mantenimiento; D) reemplazan topics y tools. → <strong>C</strong> (deducida).</li>
+<li><strong>Nodo Condition vs Question</strong> — A) Condition pide info y Question bifurca; B) Condition bifurca según la información, Question la solicita; C) orden fijo tras Message/Trigger; D) Condition guarda en variable. → <strong>B</strong> (deducida).</li>
+<li><strong>Afirmación INCORRECTA sobre prompts sugeridos</strong> — A) son obligatorios para iniciar la conversación; B) preguntas predefinidas; C) autogenerados desde la descripción; D) aparecen en bienvenida de Teams. → <strong>A</strong> (deducida).</li>
+<li><strong>Topic de sistema vs personalizado</strong> — A) sistema con canvas y personalizados no; B) sistema = eventos estándar (inicio de conversación…), personalizados = propósito de negocio; C) solo administradores; D) triggers vs comando. → <strong>B</strong> (deducida).</li>
+<li><strong>Nodo para transferir a humano o finalizar la sesión</strong> — A) Message; B) Condition; C) End of conversation; D) Action. → <strong>C</strong> (deducida; ⚠️ depende de la Tabla 1 de nodos, no transcrita).</li>
+</ol>
+<h2 id="ejercicios-del-tema-cuaderno-77">Ejercicios del tema (cuaderno 7.7)</h2>
+<ol>
+<li><strong>Publicar en Facebook Messenger</strong>: configurar la app de Facebook asociada → activar acceso por API → añadir Messenger a la app → configurar las páginas de Facebook → configurar el canal Facebook en Copilot Studio → conectar la app con Copilot Studio → enviar la app a <strong>revisión de Facebook</strong> → publicar app y página.</li>
+<li><strong>Estados de una sesión (analítica)</strong>: <strong>Unengaged</strong> (inicio; el copilot envió mensaje proactivo); <strong>Engaged</strong> (se activa un topic); <strong>Escalated</strong> (topic <em>Escalate</em> o nodo <em>Transfer to agent</em>); <strong>Resolved</strong> (topics <em>Confirmed success</em> o <em>End of conversation</em>, con confirmación del usuario en el segundo caso); <strong>Abandoned</strong> (no se llega a resolved/escalated en el tiempo máximo).</li>
+<li><strong>Voz (IVR)</strong>: <strong>Silence detection and timeouts</strong> detecta cuándo el usuario deja de hablar; <strong>Barge-in</strong> permite al usuario <strong>interrumpir</strong> al agente mientras habla.</li>
+<li><strong>REST API como tool</strong>: la <strong>descripción</strong> ayuda al LLM a entender el propósito y <strong>cuándo usarla</strong>; autenticación: <strong>sin autenticación, API key, OAuth 2.0</strong>.</li>
+<li><strong>Ficheros aceptados</strong>: CSV, PDF, TXT, JPG, PNG, WebP, GIF no animado; PDF máximo <strong>40 páginas</strong>.</li>
+</ol></div></body></html>

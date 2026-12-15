@@ -1,0 +1,339 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 08 - Laboratorio</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 08 - Laboratorio</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#1-planteamiento-de-la-sesión">1. Planteamiento de la sesión</a></li>
+<li><a href="#2-lab01-agent-platform-y-agent-studio">2. LAB01 — Agent Platform y Agent Studio</a></li>
+<li><a href="#3-interfaz-de-agent-studio-y-jerga-fotogramas-00910s-01040s-y-01490s">3. Interfaz de Agent Studio y jerga (fotogramas 00910s, 01040s y 01490s)</a></li>
+<li><a href="#4-asistente-de-análisis-de-riesgos-y-su-despliegue">4. Asistente de análisis de riesgos y su despliegue</a></li>
+<li><a href="#5-qué-hay-detrás-de-la-app-cloud-run-gradio-y-código-fotogramas-02510s-02670s-y-02840s">5. Qué hay detrás de la app: Cloud Run, Gradio y código (fotogramas 02510s, 02670s y 02840s)</a></li>
+<li><a href="#6-extracción-de-información-zero-shot-y-few-shot">6. Extracción de información: zero-shot y few-shot</a></li>
+<li><a href="#7-ajuste-de-parámetros-insurance-story">7. Ajuste de parámetros ("Insurance Story")</a></li>
+<li><a href="#8-comparación-de-prompts-compare">8. Comparación de prompts (Compare)</a></li>
+<li><a href="#9-prompts-multimodales-y-generación-de-imágenes">9. Prompts multimodales y generación de imágenes</a></li>
+<li><a href="#10-valoración-del-profesor-sobre-agent-studio">10. Valoración del profesor sobre Agent Studio</a></li>
+<li><a href="#11-lab02-document-ai-problema-de-negocio">11. LAB02 — Document AI: problema de negocio</a></li>
+<li><a href="#12-preparación-del-entorno-lab02">12. Preparación del entorno (LAB02)</a></li>
+<li><a href="#13-consola-de-document-ai-processors-fotogramas-05240s-05410s-y-05500s">13. Consola de Document AI: processors (fotogramas 05240s, 05410s y 05500s)</a></li>
+<li><a href="#14-sdk-de-python-formularios">14. SDK de Python: formularios</a></li>
+<li><a href="#15-sdk-de-python-tablas-fotograma-06530s">15. SDK de Python: tablas (fotograma 06530s)</a></li>
+<li><a href="#16-cierre-y-debate-web-frente-a-código">16. Cierre y debate web frente a código</a></li>
+<li><a href="#17-dudas-e-intervenciones-de-alumnos">17. Dudas e intervenciones de alumnos</a></li>
+<li><a href="#18-para-el-examen">18. Para el examen</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-08-laboratorio-de-google-cloud-lab01-agent-studio-lab02-document-ai">Clase Semana 08 — Laboratorio de Google Cloud: LAB01 (Agent Studio) + LAB02 (Document AI)</h1>
+<p><strong>Fecha:</strong> lunes 26/10/2026 (deducida: la app web se despliega el "Oct 26, 2026, 5:30:34 PM" en el fotograma 02340s y el processor se crea el "Oct 26, 2026, 6:28:43 PM" en el fotograma 05410s; al final dice "nos vemos el viernes") · <strong>Duración:</strong> 1:55 (clase doble de laboratorio, con una pausa de 2 min a 1:16) · Notebooks: <code>LAB01 - Uso de Agent Studio para construir agentes conversacionales</code> y <code>LAB02 - Procesamiento automatizado de formularios con Google Cloud Document AI</code> (ver <code>problemas/LAB01_agent_studio.md</code> y <code>problemas/LAB02_document_ai.md</code>)
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 21 de 184).</p>
+<p>⚠️ La ficha <code>problemas/LAB01_agent_studio.md</code> describe una versión anterior del notebook (gemini-2.5, temperatura, Top-P, <em>thinking budget</em>). En clase se usó la versión actualizada: <strong>gemini-3.8-flash</strong> y <strong><em>thinking level</em></strong> (Low / Medium / High). El profesor <strong>no tocó la temperatura ni el Top-P</strong>.</p>
+<p><strong>Estructura del LAB01</strong> (<code>_raw/notebooks/LAB01…md</code>):
+1. Descripción del problema.
+2. Preparación del entorno.
+3. Identificación de factores de riesgo: primeros pasos, configuración del <em>prompt</em>, despliegue del <em>prompt</em> como aplicación web, análisis del código fuente (Dockerfile, app.py).
+4. Extracción de información clave: <em>zero-shot</em> y <em>few-shot prompting</em>.
+5. Generación de descripciones de partes (ajuste de parámetros).
+6. Comparación de <em>prompts</em>: factores de riesgo.
+7. <em>Prompts</em> multimodales.
+8. Generación de imágenes.</p>
+<p><strong>Estructura del LAB02</strong> (fotograma 04830s): 02.01 Descripción del problema · 02.02 Enlaces al laboratorio · 02.03 Arranque · 02.04 Preparación del entorno · 02.05 Uso de la consola de Document AI · 02.06 SDK de Python: formularios · 02.07 SDK de Python: tablas.</p>
+<h2 id="1-planteamiento-de-la-sesión">1. Planteamiento de la sesión</h2>
+<ul>
+<li>En esta asignatura el laboratorio "no es un laboratorio": sigue el esquema habitual, pero <strong>más pausado</strong> para que los alumnos hagan los ejercicios a la vez. Eran <strong>6 asistentes</strong>.</li>
+<li>Son dos labs de Google Skills "vitaminados" con explicaciones del profesor. Cada uno tiene <strong>un equivalente en Azure</strong> visto antes:</li>
+<li><strong>Agent Studio</strong> ≈ <strong>Agent Service</strong> de Azure (vista "la semana pasada").</li>
+<li><strong>Document AI</strong> ≈ <strong>Document Intelligence</strong> de Azure.</li>
+<li>Objetivo de la asignatura: ver la misma funcionalidad <strong>en dos proveedores</strong> para conocer ambos, ver las diferencias y elegir el que encaje mejor.</li>
+<li>Recordatorio de Google Skills: se lanza con 1 crédito, en <strong>ventana de incógnito</strong>, con el usuario y la contraseña dinámicos del lab. Antes hay que cerrar el lab que estuviera abierto.</li>
+<li><strong>Cloud Shell</strong>: una <em>shell</em> en una VM con software preinstalado y, "lo que más me gusta", <strong>la sesión ya autenticada</strong>, sin tener que lidiar con la autenticación y la autorización explícitas.</li>
+</ul>
+<h2 id="2-lab01-agent-platform-y-agent-studio">2. LAB01 — Agent Platform y Agent Studio</h2>
+<ul>
+<li><strong>Contexto:</strong> en <strong>abril de 2026</strong>, en su evento anual <strong>Next</strong>, Google anunció <strong>Agent Platform</strong> como plataforma unificada de IA predictiva y generativa. En la práctica fue sobre todo <strong>un cambio de nombre de Vertex AI</strong>.</li>
+<li>Al profesor el nombre le parece confuso, porque la plataforma sirve para mucho más que agentes.</li>
+<li>En el menú, <strong>Agent Platform → Models</strong> contiene lo predictivo ya visto: Datasets, Model Registry, Training, Experiments, Endpoints. <strong>Agent Platform → Studio</strong> es la parte de IA generativa con Gemini ("también es predictiva, pero la diferenciamos en jerga").</li>
+<li><strong>Funcionamiento</strong> (similar a Agent Service): se parte de <strong>modelos preentrenados</strong> y se <strong>personalizan</strong> con opciones de configuración hasta conseguir el comportamiento deseado.</li>
+<li><strong>Diferencia con clases anteriores:</strong> no se usan SDK ni APIs directamente, sino <strong>una interfaz web</strong>. "A mí personalmente no me gusta mucho este método", porque tiene carencias, pero sirve para <strong>prototipar rápido</strong> y después pasar a la integración.</li>
+<li>Caso de uso: <strong>sector asegurador, análisis de riesgos</strong> (informes y comparación de salidas largas, "con un poco de acto de fe").</li>
+<li>⚠️ Al entrar sale un aviso para <strong>activar APIs adicionales</strong>. Se ignora: es un defecto de configuración del lab y no afecta.</li>
+</ul>
+<h2 id="3-interfaz-de-agent-studio-y-jerga-fotogramas-00910s-01040s-y-01490s">3. Interfaz de Agent Studio y jerga (fotogramas 00910s, 01040s y 01490s)</h2>
+<ul>
+<li><strong>+ → Chat</strong> es la sección en la que se trabaja el 90 % de la clase. En el centro se lanzan los <em>prompts</em>; a la derecha (Expand) está la configuración.</li>
+<li>⚠️ <strong>Problema de jerga:</strong> lo que el profesor llamaría <strong>agente</strong>, Agent Studio lo llama <strong><em>prompt</em></strong> (por defecto, "Untitled prompt"). "Crear un nuevo <em>prompt</em>" = <strong>New chat</strong>. "No es una elección muy acertada", pero hay que adaptarse.</li>
+<li><strong>Panel de configuración:</strong></li>
+<li><strong>System instructions</strong>: el comportamiento del asistente ("la ya mítica sección").</li>
+<li><strong>Model settings</strong>: modelo, <strong>thinking level</strong> (nivel de razonamiento: bajo, medio o alto), <em>media resolution</em>.</li>
+<li>⚠️ <strong>Región Global siempre</strong>. Con una región concreta, algunas funcionalidades pueden no aparecer o no estar disponibles. "Quienes habéis hecho pruebas con Azure ya habéis descubierto que esto puede ser un inconveniente."</li>
+<li><strong>Grounding</strong>: Google Search y Maps, <em>Partners</em> y <strong><em>Your data</em></strong> (RAG Engine, Agent Search o Elasticsearch).</li>
+<li><strong>Tools</strong>: <strong>function calling</strong> y <strong>code execution</strong>, que en Azure se llamaba <strong>Code Interpreter</strong>; también URL context. "Son muy parejos los servicios de uno y otro proveedor."</li>
+<li>Output token limit, <em>seed</em>, <em>stream model responses</em>, <em>stop sequence</em> y <em>safety filter settings</em> (fotograma 01970s).</li>
+<li><strong>Gallery</strong>: colección de <em>prompts</em> predefinidos (p. ej., generar documentación de código Python) que se guardan y se usan <strong>como plantilla</strong>.</li>
+<li><strong>Recents</strong>: el histórico de <em>prompts</em> (agentes) creados.</li>
+</ul>
+<h2 id="4-asistente-de-análisis-de-riesgos-y-su-despliegue">4. Asistente de análisis de riesgos y su despliegue</h2>
+<ul>
+<li><strong>System instructions</strong>: ayudante del sector asegurador que resume la información del cliente y los <em>claims</em> (peticiones para cobrar el seguro) e identifica factores de riesgo. Que se centre solo en la información del <em>prompt</em> y <strong>que no invente detalles</strong>, "porque esto no lo queremos en el sector asegurador".</li>
+<li>⚠️ <strong>Modelo: gemini-3.8-flash.</strong> No usar <strong>Gemini 4 Argon</strong>, que da error porque es muy reciente y aún no está disponible en el lab. Los Flash "responden más rápido y van a ser igual de precisos".</li>
+<li>El <em>prompt</em> es la descripción del negocio de un cliente (almacén SafeHarbor) que pide una oferta. Devuelve los detalles del negocio y los riesgos.</li>
+<li><strong>Guardar (Save)</strong> (fotograma 01490s): nombre "Insurance Risk Summary - Prototype", región us-central1, opción de <strong>CMEK</strong> y <em>Autosave prompts</em>.</li>
+<li>Se guarda <strong>la elección del modelo, las <em>system instructions</em>, el histórico de mensajes y un nombre</strong>.</li>
+<li>⚠️ El diálogo dice que el <em>prompt</em> irá a la sección <strong><em>Prompt management</em></strong>, pero el profesor <strong>no la encontró</strong> ni en la interfaz ni en la documentación ("prompt management no existe").</li>
+<li>⚠️ <strong>El primer guardado tarda un par de minutos</strong> y sale un aviso de que tarda más de lo habitual. Es normal: probablemente se está <strong>provisionando infraestructura</strong> por debajo.</li>
+<li><strong>Despliegue como app web</strong> (icono del cohete → <em>Deploy as app</em>, fotograma 01710s): "Create a web app from the current prompt", alojada en <strong>Cloud Run</strong>.</li>
+<li>Se elige la <strong>región</strong> y el <strong>control de acceso</strong>: <em>Require authentication</em> (vía Identity Aware Proxy) o <strong><em>Allow public access</em></strong>. En clase se eligió el acceso público para simplificar; con autenticación habría que provisionar un servicio de gestión de identidades. Pide confirmar que se despliega algo público y sin autenticación.</li>
+<li>Se dispara un <em>workflow</em> con plantillas y mecanismos de despliegue <strong>transparentes</strong> para el usuario. El diálogo indica <strong>3–5 minutos</strong>.</li>
+<li>⚠️ Por la propagación de configuraciones entre servicios, si la app da error (mensajes sobre una <strong>clave de API</strong> o sobre lanzar la URL desde Vertex AI Studio) hay que pulsar <strong>Update app</strong>.</li>
+<li><strong>Update app</strong> también sirve para <strong>trasladar cambios</strong> del <em>prompt</em> a la app ya desplegada (Deploy → Cloud Run → Manage). La ventana <em>Manage web app</em> (fotograma 02340s) muestra el nombre, Open, Last Deployed, Status <em>Ready</em>, Access Control <em>Allow unauthenticated</em> y una <em>Secret key</em>.</li>
+<li>Al probarla con otro cliente, la app responde con el nivel de detalle pedido en las <em>system instructions</em>. Los alumnos confirmaron que podían abrir el enlace.</li>
+</ul>
+<h2 id="5-qué-hay-detrás-de-la-app-cloud-run-gradio-y-código-fotogramas-02510s-02670s-y-02840s">5. Qué hay detrás de la app: Cloud Run, Gradio y código (fotogramas 02510s, 02670s y 02840s)</h2>
+<ul>
+<li>En <strong>Cloud Run → Services</strong> aparece el servicio (<code>genai-app-insurancerisksummary-prot-1-…</code>), región us-central1, autenticación <strong>Public access</strong>.</li>
+<li><strong>Gradio</strong>: librería para construir rápidamente <strong>interfaces web para servicios de ML/IA</strong> (un campo de entrada y un botón "inferir"; texto e imagen generada; transcripciones…). "Se ve mucho en los TFM basados en IA generativa."</li>
+<li>"Más allá del icono, esto es un acto de fe": en <strong>Source</strong> se ve el código (hay un <strong>repositorio Git</strong>):</li>
+<li><strong>Dockerfile</strong>: <code>FROM python:3.11-slim</code>, instala los requisitos, <code>EXPOSE 8080</code>, <code>CMD ["python", "app.py"]</code>. La app es un <strong>contenedor</strong> que escucha en el puerto 8080.</li>
+<li><code>requirements.txt</code>, <code>base-tooling-requirements.txt</code>, <code>utils.py</code> y <strong><code>app.py</code></strong>.</li>
+<li><code>app.py</code> define la interfaz (<code>gr.Blocks</code>: fila de bienvenida "Welcome to Vertex AI GenAI App", columna con <strong><code>gr.ChatInterface</code></strong>) y la arranca con <code>utils.create_app</code>.</li>
+<li>Arriba, la <strong>configuración del <em>prompt</em></strong>: <code>model = "gemini-3.8-flash"</code>, <code>contents</code> con el histórico de mensajes, las <em>system instructions</em>, <code>tools = [types.Tool(google_search=…)]</code> y <code>GenerateContentConfig</code> con <code>max_output_tokens=65535</code> y <code>safety_settings</code> de las 4 categorías (<code>threshold="OFF"</code>).</li>
+<li>La inicialización del cliente es <strong>la misma que en la Actividad 1</strong> (proyecto y ubicación, o API key con la API Developer). El método de generación "envuelve" la llamada al modelo con todos los parámetros.</li>
+<li>Conclusión del profesor: <strong>"esto nos confirma que lo que estamos generando en el fondo son agentes"</strong> (la misma sintaxis del SDK). Es un <strong><em>boilerplate</em></strong> operativo y modificable: da control a nivel de implementación. Lo valora porque tocar solo la web le da "sensación de indefensión". Dijo que pegaría ese código en el notebook.</li>
+</ul>
+<h2 id="6-extracción-de-información-zero-shot-y-few-shot">6. Extracción de información: zero-shot y few-shot</h2>
+<ul>
+<li><strong>Zero-shot</strong>: se pide la tarea <strong>sin ejemplos</strong>.</li>
+<li><em>System instructions</em>: extraer datos de un <em>claim</em> en pares <strong>clave: valor</strong>, uno por línea, y poner "Not found" si falta un dato.</li>
+<li><strong>Output token limit = 2048</strong>, para que las respuestas no sean muy largas. Región Global.</li>
+<li>Resultado correcto: número de póliza, nombre del reclamante (Eleanor Vance), etc.</li>
+<li><strong>Few-shot</strong>: se da <strong>un ejemplo previo</strong> para que las respuestas siguientes se ajusten a él.</li>
+<li>Botón <strong>+ → Examples</strong> (fotograma 02160s): tabla <strong>INPUT</strong> (izquierda) / <strong>OUTPUT</strong> (derecha) → <em>Add examples</em>. "Cuando me pidan esto de la izquierda, tengo que hacer esto de la derecha."</li>
+<li>El <em>prompt</em> se separa en 2 partes: el <strong>input</strong> (la información sobre la que trabajar) y la <strong>instrucción</strong> de lo que hay que generar.</li>
+<li>El resultado es igual porque la tarea es sencilla, pero la técnica sirve "para ejercicios más complicados".</li>
+<li>Recuerda: con el autoguardado activado ya no hace falta pulsar Save.</li>
+</ul>
+<h2 id="7-ajuste-de-parámetros-insurance-story">7. Ajuste de parámetros ("Insurance Story")</h2>
+<ul>
+<li>Tarea: <strong>generar</strong> un <em>claim</em> inventado sobre un incidente <strong>bizarro</strong> (para una base de datos de muestras, un dataset para un modelo predictivo, contenido web o formación).</li>
+<li><strong>Thinking level</strong>:</li>
+<li><strong>Medium</strong> (por defecto): historia surrealista.</li>
+<li><strong>Low</strong>: responde antes, con una versión más simple (aunque "a priori es difícil determinarlo").</li>
+<li><strong>High</strong>: muestra los pasos de razonamiento (antes no aparecían) y da algo <strong>más largo y elaborado</strong>.</li>
+<li>Moraleja: probar opciones y ver cuál se ajusta más a lo esperado.</li>
+<li><strong>Output token limit</strong>: con 500 y 300 la respuesta sale más corta; con <strong>100 da error</strong> (fotograma 03540s: "The response was truncated because it reached the token limit…"). Hay que tenerlo en cuenta al fijar límites.</li>
+<li>¿Por qué no dejarlo sin límite? <strong>Por la facturación</strong>: se paga por token y se quiere resolver la petición con el menor número posible.</li>
+<li><strong>Stream model responses</strong>: los tokens aparecen en pantalla a medida que se generan (marcado por defecto).</li>
+<li><strong>Stop sequence</strong>: también <strong>ahorra tokens</strong>. La generación se para al encontrar la secuencia:</li>
+<li>doble salto de línea → un solo párrafo;</li>
+<li>en código, solo la primera función Python (la siguiente empieza tras un doble salto);</li>
+<li>en JSON, un solo objeto (cortando en la coma o la llave que abre el siguiente).</li>
+<li><strong>Safety filter settings</strong> (fotograma 03450s): <strong>4 categorías</strong> que filtran tanto el <em>prompt</em> como la respuesta. En clase estaban todas en <strong>Off</strong>:</li>
+<li><strong>discurso de odio</strong>;</li>
+<li><strong>contenido peligroso</strong> ("fabricar una bomba");</li>
+<li><strong>contenido sexual explícito</strong>;</li>
+<li><strong><em>harassment</em></strong> = <strong>acoso</strong>. El profesor lo asoció primero a insultos o discurso racista y Francisco Javier le corrigió en el chat.</li>
+<li><strong>Structured output</strong>: lo mismo que los <strong>modelos Pydantic de la Actividad 1</strong> o la salida con estructura de Document Intelligence.</li>
+<li><strong>Grounding</strong>:</li>
+<li>Google Search activado (aparecía en el código).</li>
+<li><strong>RAG</strong> (el equivalente en Agent Service se vio la semana anterior).</li>
+<li><strong>Agent Search</strong>: un <strong>buscador interno</strong>, como los antiguos buscadores de un sitio web, para usar la intranet o un repositorio de la empresa.</li>
+<li><strong>Elasticsearch</strong> como fuente adicional.</li>
+<li>"Hay pocas funcionalidades adicionales y las que hay ya las conocíamos": es trasladar lo conocido a la nomenclatura de Google Cloud.</li>
+</ul>
+<h2 id="8-comparación-de-prompts-compare">8. Comparación de prompts (Compare)</h2>
+<ul>
+<li>Iterar comparando configuraciones es algo que "se hace muy frecuentemente", y <strong>Compare</strong> lo facilita: divide la pantalla en dos paneles con configuraciones independientes.</li>
+<li>Tarea: identificar factores de riesgo de un cliente (una pizzería), con thinking level Low.
+  1. Cambiando las <strong><em>system instructions</em></strong> del panel derecho para que añada una <strong>estrategia de mitigación</strong>: responden ambos, pero el derecho incluye "Mitigation Strategy" en cada factor de riesgo.
+  2. Mismas instrucciones, <strong>thinking level Low vs High</strong>: Low escribe enseguida; High razona más y da una salida "más específica o mejor alineada" con el texto del cliente.
+  3. <strong>Flash vs Pro</strong> (en el selector solo salen 3 modelos, pero se tiene acceso a toda la <em>suite</em> de Gemini): el Pro tarda más. Si no es mejor, <strong>se ahorra usando Flash</strong>.</li>
+<li>A veces el modelo <strong>Pro</strong> muestra las <strong><em>grounding sources</em></strong> (las webs en las que se basa) para comprobar su fiabilidad. Puede ser un motivo para elegirlo si el caso de uso lo necesita. En clase no salieron.</li>
+</ul>
+<h2 id="9-prompts-multimodales-y-generación-de-imágenes">9. Prompts multimodales y generación de imágenes</h2>
+<ul>
+<li><strong>Imagen desde Cloud Storage</strong> (bucket del proyecto) y tres peticiones: un título, una descripción en un par de frases y <strong>todo el texto visible</strong>. El profesor la presentó como horarios de tren, pero es un <strong>panel de salidas de un aeropuerto</strong>.</li>
+<li>Resultado (fotograma 04200s): "Airport Flight Departure Board", descripción y la tabla Time/City (Moscú, Edimburgo, Londres…).</li>
+<li><strong>Cálculos sobre los datos</strong>: "¿qué porcentaje de vuelos sale antes de las 11:30?" → lista los vuelos que cumplen y da 4 de 13 ≈ 30 %.</li>
+<li>Con un <em>thinking level</em> mayor tarda más y da lo mismo. Como el <em>prompt</em> estaba en español, respondió en español.</li>
+<li><strong>Generación de imágenes</strong> con <strong>Nano Banana</strong> (el notebook pide una abeja sobre lavanda, fotograma 04370s). Los parámetros cambian respecto a los de texto:</li>
+<li>salida <strong>solo imagen o imagen + texto</strong>;</li>
+<li><strong><em>thinking level</em></strong>, que aquí afecta a <strong>la precisión o calidad de la imagen</strong>;</li>
+<li><em>aspect ratio</em>, resolución y formato (PNG, JPG);</li>
+<li><strong><em>person generation</em></strong>: no generar personas, solo adultos o cualquiera, porque <strong>algunas regulaciones</strong> no permiten generar con IA imágenes de personas.</li>
+<li>⚠️ Aquí <strong>se agotó el tiempo del lab</strong> (la sesión pidió verificar la cuenta), así que la imagen no se generó en directo.</li>
+</ul>
+<h2 id="10-valoración-del-profesor-sobre-agent-studio">10. Valoración del profesor sobre Agent Studio</h2>
+<ul>
+<li>"Lo que podemos hacer con Gemini es lo que podemos hacer con Gemini": no hay un modelo con capacidades distintas a las del Gemini de consumo.</li>
+<li><strong>El reto</strong> es una configuración con <strong>buenos <em>prompts</em></strong> y una <strong>selección de modelos óptima en calidad y en presupuesto</strong>.</li>
+<li><strong>El valor</strong> está en <strong>desplegarlo como app web</strong> de forma automática y transparente: ya no es "el Gemini que usamos", sino <strong>un servicio de la empresa</strong> vinculado a sus activos y a su información y adaptado a un problema de negocio. "Nadie se queda impresionado por generar una imagen", pero eso es lo que hacen hoy muchas empresas.</li>
+<li>La parte clave de la herramienta: <strong>publicar como aplicación y hacer el <em>tuning</em></strong>.</li>
+</ul>
+<h2 id="11-lab02-document-ai-problema-de-negocio">11. LAB02 — Document AI: problema de negocio</h2>
+<ul>
+<li>Procesar formularios es útil en todos los sectores:</li>
+<li><strong>financiero</strong>: préstamos, hipotecas, cuentas, tarjetas, reclamaciones de seguros;</li>
+<li><strong>público</strong>: impuestos, subvenciones, padrón;</li>
+<li><strong>salud</strong>: admisión, ensayos clínicos, facturación;</li>
+<li><strong>educación</strong> y <strong>RR. HH.</strong></li>
+<li>"Decidme qué <em>workflow</em> no arranca pidiendo unos datos de partida." Es una tarea <strong>omnipresente, repetitiva y tediosa</strong> que hay que hacer rápida, barata y de calidad.</li>
+<li>Donde había X personas habrá "X menos Y", pero <strong>quedan libres para otras tareas</strong>: "¿en qué empresa no faltan manos?". Siempre hay que enfocarlo así.</li>
+<li>"Volvemos al universo que me gusta, que es el de Python."</li>
+<li>⚠️ El lab dice <strong>10 min, pero son 60</strong>: es una errata.</li>
+</ul>
+<h2 id="12-preparación-del-entorno-lab02">12. Preparación del entorno (LAB02)</h2>
+<ul>
+<li>Cloud Shell: autorizar que la sesión use las credenciales de la cuenta <em>student</em>. Los 2 comandos "de rigor": comprobar <strong>la cuenta</strong> y que <strong>el proyecto</strong> es el de la sesión.</li>
+<li><strong>Activar la API de Document AI</strong> (en Google Cloud, siempre antes de usar un servicio; el LAB01 ya las traía activadas). Hay <strong>2 formas</strong>:</li>
+<li><code>gcloud services enable …</code>;</li>
+<li><strong>APIs &amp; Services → Library</strong>, que ya la muestra activada.</li>
+<li><code>pip install</code> de <strong>pandas</strong> y del <strong>SDK de Document AI</strong>.</li>
+</ul>
+<h2 id="13-consola-de-document-ai-processors-fotogramas-05240s-05410s-y-05500s">13. Consola de Document AI: processors (fotogramas 05240s, 05410s y 05500s)</h2>
+<ul>
+<li>Ruta: <strong>View all products → Artificial Intelligence → Document AI</strong>.</li>
+<li><strong>Processor = modelo preentrenado para procesar documentos.</strong> Para formularios se usa uno especializado en <strong>extraer pares clave-valor</strong>.</li>
+<li><strong>Processor personalizado</strong>: los pasos son los mismos sea cual sea la tarea.
+  1. Cargar documentos en un <strong>bucket de Cloud Storage</strong>.
+  2. <strong>Etiquetarlos</strong> (clasificación o extracción).
+  3. <strong>Entrenar</strong> para que un modelo preentrenado se ajuste a esos datos, con una de dos técnicas:<ul>
+<li><strong>few-shot</strong>: unos ejemplos y ya, para hacerlo "muy, muy rápido";</li>
+<li><strong>fine-tuning</strong>: se ajustan <strong>solo los pesos de las últimas capas</strong>. Es rápido y evita el <strong><em>catastrophic forgetting</em></strong> (perder las capacidades originales).</li>
+</ul>
+</li>
+<li>En pantalla: <em>Custom Extractor</em>, <em>Custom Classifier</em> y <em>Custom Splitter</em>, marcados como IA generativa.</li>
+<li><strong>Explore processors → Form Parser</strong> (categoría General).</li>
+<li><strong>Crear el processor</strong> "es muy parecido a crear una instancia en Azure" o a un despliegue en Foundry: <strong>una instancia independiente y estanca</strong> para el cliente.</li>
+<li>Se indica <strong>nombre</strong> y <strong>región</strong>. La región "tiene sus implicaciones legales y regulatorias", y por eso esta opción es muy interesante.</li>
+<li>⚠️ En la demo el nombre no coincidía con el del notebook. Hay que usar el mismo para no perderse.</li>
+<li><strong>Processor details</strong> (fotograma 05410s): tipo Form Parser, región <code>us</code>, <strong>prediction endpoint</strong>, <strong><em>encryption type</em> Google-managed</strong> (o <em>customer-managed</em>, "esto ya lo sabéis").</li>
+<li><strong>Manage versions</strong> confirma que detrás hay <strong>un modelo preentrenado</strong>:</li>
+<li>Se usa la <strong>última versión estable</strong>, de 2022–2023: "poco ha cambiado el panorama, porque estos modelos funcionan bastante bien" (igual que en Azure).</li>
+<li>La versión más reciente "se quedó eternamente en <em>release candidate</em>", y no se quiere usar una <em>release candidate</em> sino un modelo estable.</li>
+<li><strong>Upload test document</strong>: formulario médico en PNG, <strong>parcialmente impreso y parcialmente manuscrito</strong> (fotograma 05500s).</li>
+<li>A la derecha, las detecciones; a la izquierda, los pares clave-valor (Name: Sally Walker, DOB, Phone, medicación…).</li>
+<li>"Una detección muy, muy precisa." Pestañas <em>Key value pair</em>, <em>Table</em> y <em>Entity</em>.</li>
+</ul>
+<h2 id="14-sdk-de-python-formularios">14. SDK de Python: formularios</h2>
+<ul>
+<li>Se copia <code>intake-form.pdf</code> (el mismo formulario, en PDF) desde un <strong>bucket público de Cloud Storage</strong> a Cloud Shell y se abre el <strong>Cloud Shell Editor</strong> (Open editor, parecido a VS Code; trae Gemini Code Assist, que no se usa).</li>
+<li><code>form_parser.py</code> ("parece muy largo pero es muy sencillo"):</li>
+<li>Importa <strong>pandas</strong> y el <strong>SDK de Document AI</strong>.</li>
+<li><strong><code>online_process()</code></strong>:<ol>
+<li>fija el endpoint <code>{location}-documentai.googleapis.com</code>;</li>
+<li>crea el cliente con esas opciones;</li>
+<li>arma la <strong>ruta del processor</strong> (project ID, ubicación e ID del processor);</li>
+<li>abre el fichero (aunque sea PDF se lee en bytes) con su <strong>contenido y su formato</strong> (MIME type);</li>
+<li>construye la petición (<em>resource name</em> del processor + documento), la envía y <strong>devuelve el documento</strong>: una colección de páginas, cada una con sus pares clave-valor.</li>
+</ol>
+</li>
+<li>Bloque principal: recorre <strong>páginas → campos</strong> y acumula <strong>nombre, valor y confianza</strong> de cada uno ("cómo de seguro está el modelo") en un <strong>DataFrame de pandas</strong>.</li>
+<li><strong>Parámetros:</strong></li>
+<li><strong>PROJECT_ID</strong>: del selector de proyecto de arriba.</li>
+<li><strong>LOCATION</strong>: aunque el código dice "your project location", es <strong>la ubicación del processor</strong> (<code>us</code>), que se ve en la lista de processors.</li>
+<li><strong>PROCESSOR_ID</strong>: el ID del processor.</li>
+<li>⚠️ <strong>Error típico</strong>: dejar sin actualizar el <strong>nombre del fichero</strong>. "Nos enfocamos en la primera parte de los parámetros y la segunda nos vuelve locos."</li>
+<li>Resultado: primero solo se veían nombres y confianzas. Para ver los valores hay que seleccionar la columna o imprimir las listas. Encajan con el formulario: Vyvanse 25 mg diario, email, dirección. En la práctica se volcaría al formato que necesite el paso siguiente.</li>
+</ul>
+<h2 id="15-sdk-de-python-tablas-fotograma-06530s">15. SDK de Python: tablas (fotograma 06530s)</h2>
+<ul>
+<li><code>form_with_tables.pdf</code> (también desde un bucket público). Solo cambia el <strong>nombre del fichero</strong>; <code>online_process()</code> es igual.</li>
+<li>Cambia el procesamiento: por cada página se recorren <strong>las tablas</strong> en lugar de los campos. <strong><code>get_table_data()</code></strong> saca la cabecera (<em>header rows</em>) y las celdas (<em>body rows</em>) → DataFrame → se imprime y <strong>se guarda como CSV</strong>.</li>
+<li><strong><code>text_anchor_to_text()</code></strong> es "un poco oscuro" y "muy parecido al de Document Intelligence":</li>
+<li>El documento guarda <strong>todo el texto como un <em>stream</em> continuo</strong>.</li>
+<li>Cada celda no contiene texto, sino <strong>índices de inicio y fin</strong> (<em>text segments</em>, offsets).</li>
+<li>Hay que recortar el texto con esos índices para recuperar cada celda.</li>
+<li>Resultado: tabla 0 con Form Number, Form Date, Name y Address, y tabla 1 <strong>Item / Description</strong> (Item 1–3), que cuadra con el documento.</li>
+<li>"La parte complicada es entender cómo se almacena el texto en la estructura de datos."</li>
+</ul>
+<h2 id="16-cierre-y-debate-web-frente-a-código">16. Cierre y debate web frente a código</h2>
+<ul>
+<li>Para casos reales hay que mirar atrás a todos los servicios de los hiperescaladores y ver <strong>cómo encadenarlos</strong> para resolver cada paso de un <em>workflow</em> de negocio, "tan sencillo como cada una de las piezas".</li>
+<li>Recomendación: <strong>hacer los labs por cuenta propia</strong>. Como los servicios se acumulan, elegir los que más gusten o encajen con la empresa o el TFM.</li>
+<li><strong>Debate: ¿agentes con web o con código?</strong></li>
+<li>Andrés prefiere el código, como el profesor.</li>
+<li>Un alumno apuntó que la web "lo puede hacer cualquiera". El profesor: <strong>a nivel de prototipo, sí</strong>, "pero la cuestión no es empezar, es terminar".</li>
+<li>Koldo: hay que probar ambos a fondo, y la web tiene una entrada más fácil.</li>
+<li><strong>Tesis del profesor</strong>: "Al final esto es un software." No es "un juguetito que hace una cosa", sino el <strong>diseño automatizado de un proceso de negocio</strong>. Eso exige:<ul>
+<li>un <strong>repositorio</strong>;</li>
+<li><strong>provisión de infraestructura como código</strong> (API, YAML o comando);</li>
+<li><strong>control estricto de cambios y versiones</strong>;</li>
+<li><strong>orquestación de principio a fin</strong>.</li>
+</ul>
+</li>
+<li>Ahí se produce <strong>el salto al SDK</strong>. La web sirve para prototipar; hay que distinguir qué sirve para un prototipo y qué hace falta para terminar un producto.</li>
+</ul>
+<h2 id="17-dudas-e-intervenciones-de-alumnos">17. Dudas e intervenciones de alumnos</h2>
+<ul>
+<li><strong>Koldo, ¿por qué no puede seguir el lab?</strong> → Por sus circunstancias del momento, no por un fallo; lo hará con la grabación.</li>
+<li><strong>Andrés</strong> → está trabajando a la vez ("buen uso de tu tiempo de trabajo").</li>
+<li><strong>Francisco Javier</strong> → <em>harassment</em> es <strong>acoso</strong>, no insultos.</li>
+<li><strong>Alumnos, ¿podéis abrir la app desplegada?</strong> → Sí, confirmaron que se veía el asistente.</li>
+</ul>
+<h2 id="18-para-el-examen">18. Para el examen</h2>
+<p><strong>Lo que dijo el profesor que es importante.</strong> En esta clase no marcó nada como "pregunta de examen". Lo que más recalcó:
+- la <strong>equivalencia entre proveedores</strong>: Agent Studio ≈ Agent Service; Document AI ≈ Document Intelligence; <em>code execution</em> ≈ Code Interpreter;
+- trabajar con la <strong>región Global</strong> (disponibilidad de funcionalidades);
+- el <strong>coste por token</strong> como motivo para fijar el <em>output token limit</em> y las <em>stop sequences</em>;
+- que un <em>processor</em> es <strong>un modelo preentrenado</strong> instanciado con nombre y <strong>región</strong>, por motivos regulatorios;
+- la diferencia <strong>prototipo web / producto con código</strong>.</p>
+<p><strong>Relación con las guías.</strong> Los labs son material de Google y no están en ninguna guía como tal (ver la nota de <code>teoria/T03_vertex_ai_google_cloud.md</code>, apartado "Relación con la Actividad 1"). Los conceptos sí están en los temas de Azure:
+- <strong>T05</strong> (Agent Service): parámetros del modelo, <em>tools</em> y <em>grounding</em>;
+- <strong>T04</strong> (Document Intelligence): modelos <em>prebuilt</em>, extracción de campos y tablas;
+- <strong>T08</strong> (Content Safety): categorías de filtrado.</p>
+<p><strong>Coincidencias con preguntas TEX</strong> (<code>examen/01_preguntas_ejemplo_TEX.md</code>):
+- <strong>TEX 5.7</strong> (temperature ≈ 0 y Top K ≈ 1 para respuestas deterministas): el mismo tipo de ajuste. En clase se usó el <em>thinking level</em>: High razona más; Low es más rápido y más simple.
+- <strong>TEX 5.5</strong> (Code Interpreter): es el equivalente de <em>code execution</em> de Agent Studio.
+- <strong>TEX 5.8</strong> (AI Search frente a Grounding with Bing): el equivalente en Google es <strong><em>Your data</em></strong> (RAG, Agent Search, Elasticsearch) frente a <strong>Google Search</strong>.
+- <strong>TEX 5.4</strong> (herramientas de acción frente a conocimiento): <em>function calling</em> es acción; el <em>grounding</em> es conocimiento.
+- <strong>TEX 4.2</strong> (Document Intelligence: extracción personalizada de texto, tablas y campos; <code>prebuilt-read</code>): Form Parser es su equivalente en Google.
+- <strong>TEX 4.4</strong> (requisito común: crear una instancia del recurso): crear un <em>processor</em> "es muy parecido a crear una instancia en Azure".
+- Contraste útil con <strong>T08</strong>: los filtros de Agent Studio son <strong>odio, peligroso, sexual y acoso</strong>; las categorías de Content Safety son <strong>violencia, odio, sexual y autolesiones</strong>. No hay que mezclarlas.</p>
+<p><strong>Posibles preguntas de respuesta libre:</strong>
+- <em>¿Diferencia entre zero-shot y few-shot prompting?</em> → Zero-shot pide la tarea sin ejemplos; few-shot añade ejemplos de entrada y salida para que la respuesta se ajuste a ellos.
+- <em>¿Para qué sirve una stop sequence?</em> → Para cortar la generación al encontrar una secuencia (p. ej. doble salto de línea = un párrafo), lo que acota la respuesta y ahorra tokens.
+- <em>¿Qué ocurre si el output token limit es demasiado bajo y por qué se fija?</em> → La respuesta se trunca o da error; se fija porque se paga por token.
+- <em>¿Qué es un processor de Document AI?</em> → Un modelo preentrenado para un tipo de documento (p. ej. Form Parser) que se instancia con nombre y región.
+- <em>¿Cómo se personaliza un processor?</em> → Se suben y etiquetan documentos en Cloud Storage y se entrena con few-shot o con fine-tuning de las últimas capas, que evita el <em>catastrophic forgetting</em>.
+- <em>¿Qué ventaja tiene desplegar un prompt de Agent Studio en Cloud Run?</em> → Lo convierte en una aplicación web propia de la empresa (contenedor con Gradio y código editable) de forma automática.</p></div></body></html>

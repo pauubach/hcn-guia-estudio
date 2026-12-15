@@ -1,0 +1,445 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Resumen T4</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Resumen T4</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#41-introducción-y-objetivos">4.1. Introducción y objetivos</a></li>
+<li><a href="#42-catálogo-de-servicios-de-visión-artificial-en-azure">4.2. Catálogo de servicios de visión artificial en Azure</a></li>
+<li><a href="#43-azure-ai-vision">4.3. Azure AI Vision</a><ul>
+<li><a href="#características">Características</a></li>
+<li><a href="#implementación-en-vision-studio">Implementación en Vision Studio</a></li>
+<li><a href="#análisis-con-python-sdk-conceptual">Análisis con Python SDK (conceptual)</a></li>
+</ul>
+</li>
+<li><a href="#44-azure-ai-custom-vision">4.4. Azure AI Custom Vision</a><ul>
+<li><a href="#características_1">Características</a></li>
+<li><a href="#creación-de-un-modelo-en-custom-vision-portal-ejemplo-distinguir-2-tipos-de-árbol">Creación de un modelo en Custom Vision Portal (ejemplo: distinguir 2 tipos de árbol)</a></li>
+</ul>
+</li>
+<li><a href="#45-azure-ai-face">4.5. Azure AI Face</a><ul>
+<li><a href="#características_2">Características</a></li>
+<li><a href="#detección-de-caras-en-vision-studio-portal">Detección de caras en Vision Studio Portal</a></li>
+<li><a href="#detección-con-python-sdk-conceptual">Detección con Python SDK (conceptual)</a></li>
+</ul>
+</li>
+<li><a href="#46-azure-ai-document-intelligence">4.6. Azure AI Document Intelligence</a><ul>
+<li><a href="#características_3">Características</a></li>
+<li><a href="#document-intelligence-studio">Document Intelligence Studio</a></li>
+<li><a href="#extracción-con-python-sdk-conceptual">Extracción con Python SDK (conceptual)</a></li>
+</ul>
+</li>
+<li><a href="#47-azure-video-indexer">4.7. Azure Video Indexer</a></li>
+<li><a href="#48-cuaderno-de-ejercicios-ver-sección-ejercicios-del-tema">4.8. Cuaderno de ejercicios → ver sección "Ejercicios del tema".</a></li>
+<li><a href="#a-fondo">A fondo</a></li>
+<li><a href="#claves-para-el-examen">⭐ Claves para el examen</a></li>
+<li><a href="#test-del-tema">Test del tema</a></li>
+<li><a href="#ejercicios-del-tema">Ejercicios del tema</a></li>
+</ul>
+</div>
+</nav><h1 id="tema-4-capacidades-de-visión-artificial-con-microsoft-azure">Tema 4. Capacidades de visión artificial con Microsoft Azure</h1>
+<blockquote>
+<p>Fuente: B2T4.pdf (guía de estudio). Complemento práctico: <code>problemas/007_PR-AVI_vision_artificial_azure.md</code>.
+⚠️ = contenido que dependía de figuras/tablas no transcritas.</p>
+</blockquote>
+<hr />
+<h2 id="41-introducción-y-objetivos">4.1. Introducción y objetivos</h2>
+<p>Componentes clave de la plataforma de visión artificial de Azure AI:</p>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Para qué sirve (idea fuerza)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI Vision</strong></td>
+<td>Extraer información detallada de imágenes → reduce esfuerzo y coste de procesos manuales con equipos humanos.</td>
+</tr>
+<tr>
+<td><strong>AI Custom Vision</strong></td>
+<td>Modelos <strong>personalizados</strong>: <em>fine-tuning</em> de modelos preentrenados de Azure para una tarea específica (mucho menos esfuerzo que entrenar desde cero).</td>
+</tr>
+<tr>
+<td><strong>AI Face</strong></td>
+<td>Identificar caras en imágenes; caso de uso principal: <strong>verificación automática de identidades</strong>.</td>
+</tr>
+<tr>
+<td><strong>AI Document Intelligence</strong></td>
+<td>Procesamiento automatizado de <strong>formularios</strong> / documentos.</td>
+</tr>
+<tr>
+<td><strong>Video Indexer</strong></td>
+<td>Análisis de <strong>vídeo</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objetivos del tema</strong>: reconocer escenarios de negocio donde la visión artificial en la nube genera ventaja competitiva; identificar qué servicio es el adecuado para cada caso de uso; integrar estos servicios en aplicaciones para optimizar procesos y generar eficiencias en coste.</p>
+<h2 id="42-catálogo-de-servicios-de-visión-artificial-en-azure">4.2. Catálogo de servicios de visión artificial en Azure</h2>
+<ul>
+<li>Los servicios analizan <strong>imágenes o vídeos</strong> subidos a Azure <strong>desde el PC del usuario o a través de una URL</strong>.</li>
+<li><strong>Cada servicio está especializado en un caso de uso</strong> (Tabla 1 del PDF: resumen de servicios). ⚠️ La Tabla 1 no está transcrita; su contenido equivale a la tabla de 4.1.</li>
+<li>Para cada servicio el tema describe: características, herramienta web para probarlo y ejemplo con <strong>SDK de Python</strong> para integrarlo en una aplicación de negocio.</li>
+</ul>
+<h2 id="43-azure-ai-vision">4.3. Azure AI Vision</h2>
+<h3 id="características">Características</h3>
+<p>Extrae características de una colección de imágenes para <strong>etiquetarlas y clasificarlas</strong> correctamente. Capacidades:</p>
+<table>
+<thead>
+<tr>
+<th>Capacidad</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Etiquetas de contenido</td>
+<td>Conceptos o características presentes (p. ej. <em>paisaje</em>, <em>exteriores</em>).</td>
+</tr>
+<tr>
+<td>Detección de objetos</td>
+<td>Objetos + <strong>coordenadas de posición</strong>.</td>
+</tr>
+<tr>
+<td>Detección de marcas</td>
+<td><strong>Logotipos</strong> de marcas.</td>
+</tr>
+<tr>
+<td>Categorización de imágenes</td>
+<td>Asigna categoría de una colección <strong>predefinida</strong> de categorías/subcategorías.</td>
+</tr>
+<tr>
+<td>Descripciones de imágenes</td>
+<td>Una o varias <strong>frases</strong> que describen el contenido.</td>
+</tr>
+<tr>
+<td>Detección de caras</td>
+<td>Rectángulo de la cara, <strong>sexo y edad</strong>; también pose e identificación por rasgos faciales.</td>
+</tr>
+<tr>
+<td>Estilo de imagen</td>
+<td>Fotografía, ilustración, pintura.</td>
+</tr>
+<tr>
+<td>Dominios específicos</td>
+<td>Clasificación por dominio; <strong>solo dos soportados: puntos destacados (landmarks) y celebridades</strong>.</td>
+</tr>
+<tr>
+<td>Paleta de colores</td>
+<td>Colores presentes.</td>
+</tr>
+<tr>
+<td>Generación de miniaturas</td>
+<td>Recorta el área clave → miniatura óptima.</td>
+</tr>
+<tr>
+<td>Áreas de interés</td>
+<td>Coordenadas de los rectángulos con las áreas más relevantes.</td>
+</tr>
+<tr>
+<td>Reconocimiento de texto</td>
+<td>Texto <strong>manuscrito e impreso</strong> (OCR).</td>
+</tr>
+<tr>
+<td>Contenidos inadecuados</td>
+<td>Contenido violento, sexual o racista.</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ Figura 1: ejemplos de imágenes analizadas (Luo, 2021) — no transcrita.</p>
+<h3 id="implementación-en-vision-studio">Implementación en Vision Studio</h3>
+<ul>
+<li>Requisito previo: <strong>crear una instancia del servicio</strong> en la cuenta de Azure (lista de servicios → <em>Create</em> en Azure AI Vision).</li>
+<li>Parámetros de la instancia: <strong>grupo de recursos</strong>, <strong>nombre</strong> y <strong>región</strong>. Tras crearla, se accede a ella desde el grupo de recursos.</li>
+<li><strong>Vision Studio</strong>: herramienta web de Azure para <strong>probar las capacidades antes de integrarlas</strong> vía SDK. Se accede desde la instancia.</li>
+<li>Sección <strong>Image analysis</strong> de Vision Studio – entornos de prueba:</li>
+<li><em>Search photos with image retrieval</em>: buscar imágenes en una colección a partir de un <strong>texto descriptivo</strong>.</li>
+<li><em>Add dense captions to images</em>: <strong>colección de frases</strong>, cada una referida a objetos/situaciones de la imagen.</li>
+<li><em>Add captions to images</em>: descripción en <strong>una única frase</strong>.</li>
+<li><em>Detect common objects in images</em>: lista de objetos detectados.</li>
+<li><em>Extract common tags from images</em>: lista de <em>tags</em> (objetos, atributos, situaciones…).</li>
+<li><em>Create smart-cropped images</em>: versión recortada centrada en los elementos más importantes.</li>
+<li><strong>El uso de los entornos de prueba puede incurrir en costes</strong>: antes hay que <strong>seleccionar la instancia</strong> a la que se imputarán.</li>
+</ul>
+<h3 id="análisis-con-python-sdk-conceptual">Análisis con Python SDK (conceptual)</h3>
+<ol>
+<li>Crear un <strong>cliente</strong> de la API (endpoint + credencial con API key).</li>
+<li>Leer la imagen (por URL o fichero local).</li>
+<li>Indicar las <strong>características visuales</strong> de interés: <em>tags, objects, caption, dense captions, read (texto), smart crops, people</em>.</li>
+<li>Invocar el análisis (se pueden indicar <em>aspect ratios</em> de recorte, <em>caption</em> neutra en género, idioma) y recoger resultados (p. ej. objetos con <em>bounding box</em> y confianza).</li>
+</ol>
+<p>Vídeo del tema: servicios cognitivos de visión con Computer Vision y Face API (detección de objetos, descripciones en lenguaje natural, transcripción de texto, reconocimiento de caras, movimiento de personas en vídeo).</p>
+<h2 id="44-azure-ai-custom-vision">4.4. Azure AI Custom Vision</h2>
+<h3 id="características_1">Características</h3>
+<ul>
+<li><strong>Diferencia con AI Vision</strong>: el usuario proporciona <strong>imágenes propias para reentrenar</strong> los modelos y obtener clasificación/análisis <strong>personalizados</strong> para un caso de uso específico.</li>
+<li>Proceso dividido en <strong>entrenamiento</strong> y <strong>predicción</strong>.</li>
+</ul>
+<p><strong>Fase de entrenamiento</strong>:
+1. Crear el <strong>proyecto</strong> con las imágenes de entrenamiento (en ellas aparecen los objetos a identificar). Deben contemplar <strong>diferentes iluminaciones, ángulos y fondos</strong> para que la detección sea precisa.
+2. <strong>Etiquetar</strong> las imágenes.
+3. <strong>Entrenar</strong> el modelo.
+4. <strong>Exportar</strong> el modelo: <strong>TensorFlow (Android)</strong>, <strong>Core ML (iOS)</strong>, <strong>ONNX (Windows)</strong> o <strong>contenedor Docker</strong>.</p>
+<p><strong>Fase de predicción</strong>:
+- <strong>Clasificar</strong> el objeto de una imagen según lo aprendido.
+- <strong>Detectar la posición</strong> del objeto (coordenadas del rectángulo que lo enmarca).</p>
+<h3 id="creación-de-un-modelo-en-custom-vision-portal-ejemplo-distinguir-2-tipos-de-árbol">Creación de un modelo en Custom Vision Portal (ejemplo: distinguir 2 tipos de árbol)</h3>
+<ol>
+<li>Portal <strong>customvision.ai</strong> → <em>New Project</em>.</li>
+<li>Crear previamente una <strong>instancia de Custom Vision</strong> (donde se imputan costes): nombre, grupo de recursos, ubicación y <strong>Kind = CustomVision.Training</strong> (porque el objetivo es entrenar).</li>
+<li>Configurar el proyecto: nombre, instancia asociada, <strong>objetivo = Classification</strong>, <strong>una o varias etiquetas</strong> y <strong>modelo base</strong> para el <em>fine-tuning</em>. En el ejemplo: <strong>Multiclass</strong> (una sola etiqueta por imagen: el tipo de árbol) y <strong>General [A2]</strong> (propósito general, válido para la tarea).</li>
+<li>Subir imágenes: repositorio de GitHub con <strong>una carpeta por tipo de árbol, 10 imágenes cada una</strong>. El <strong>etiquetado</strong> se hace durante la subida.</li>
+<li><strong>Train</strong>: dos opciones → <strong>Quick Training</strong> o <strong>Advanced Training</strong> (más tiempo y más coste). Para tareas sencillas basta el entrenamiento rápido.</li>
+<li>Se muestran las <strong>métricas de rendimiento</strong> y se puede <strong>publicar</strong> el modelo → disponible a través de la <strong>Prediction API</strong> de Azure para clasificar imágenes nuevas. ⚠️ Figura 16 (métricas concretas) no transcrita.</li>
+</ol>
+<h2 id="45-azure-ai-face">4.5. Azure AI Face</h2>
+<h3 id="características_2">Características</h3>
+<p>Identifica caras junto con atributos faciales: <strong>pose, sexo, edad, emociones, vello facial y gafas</strong>. Sirve como mecanismo de <strong>verificación de identidades</strong> (¿dos caras son de la misma persona?).</p>
+<table>
+<thead>
+<tr>
+<th>Capacidad</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detección de caras y atributos</td>
+<td>Coordenadas de posición de las caras.</td>
+</tr>
+<tr>
+<td>Verificación de caras</td>
+<td>¿Dos caras pertenecen a la misma persona?</td>
+</tr>
+<tr>
+<td>Caras similares</td>
+<td>Encontrar caras similares a una dada en un conjunto.</td>
+</tr>
+<tr>
+<td>Agrupación de imágenes</td>
+<td>Grupos de caras similares a partir de un conjunto.</td>
+</tr>
+<tr>
+<td>Identificación de personas</td>
+<td>Localizar a una persona en una <strong>base de datos de caras</strong> a partir de una imagen.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="detección-de-caras-en-vision-studio-portal">Detección de caras en Vision Studio Portal</h3>
+<ul>
+<li>Crear instancia (mismos parámetros que AI Vision: nombre, grupo de recursos, región). Existen <strong>niveles de servicio con distintos umbrales de peticiones</strong>; se usa el <strong>tier Free F0</strong> (suficiente para experimentación).</li>
+<li>Portal de pruebas: portal.vision.cognitive.azure.com. Entornos:</li>
+<li><strong>Detect faces in an image</strong>: caras y coordenadas.</li>
+<li><strong>Liveness detection</strong>: detecta si la persona está <strong>realmente delante de la webcam</strong> o es una <strong>imagen impresa</strong>; también confirma si coincide con una foto subida previamente → verificación de un usuario a partir de su DNI.</li>
+<li><strong>Photo ID matching</strong>: confirma si la foto de una persona corresponde con la de su <strong>documento de identidad</strong>.</li>
+<li>El resultado de la detección incluye la ubicación de las caras y de sus <strong>landmarks</strong> (atributos/puntos reconocibles de la cara).</li>
+</ul>
+<h3 id="detección-con-python-sdk-conceptual">Detección con Python SDK (conceptual)</h3>
+<ul>
+<li>Cliente de Face con endpoint + API key; se lee la imagen.</li>
+<li>Se invoca la detección indicando <strong>modelo de detección</strong> y <strong>modelo de reconocimiento</strong>, si se devuelve el <em>face ID</em> (con <strong>tiempo de vida</strong>, 120 s en el ejemplo), landmarks y atributos solicitados: <strong>orientación de la cabeza (head pose)</strong>, <strong>si lleva mascarilla (mask)</strong> y <strong>si la calidad de la imagen sirve para reconocimiento posterior (quality for recognition)</strong>.</li>
+<li>Resultado en formato diccionario/JSON.</li>
+</ul>
+<h2 id="46-azure-ai-document-intelligence">4.6. Azure AI Document Intelligence</h2>
+<h3 id="características_3">Características</h3>
+<ul>
+<li>Extrae <strong>textos de imágenes o PDF</strong>; muy usado para <strong>procesamiento de formularios</strong>.</li>
+<li>Los textos se formatean según una <strong>estructura aprendida durante el entrenamiento (con formularios vacíos)</strong> y pueden almacenarse en bases de datos.</li>
+<li>Basado en <strong>OCR</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extracción personalizada</td>
+<td>Texto, tablas, campos y valores de formulario de <strong>cualquier documento</strong>, independientemente del formato.</td>
+</tr>
+<tr>
+<td>Procesamiento de recibos</td>
+<td><strong>Múltiples modelos preentrenados</strong> para distintos formatos de recibo → información categorizada automáticamente.</td>
+</tr>
+<tr>
+<td>Identificación de estructura</td>
+<td>Estructura de <strong>tablas y textos</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="document-intelligence-studio">Document Intelligence Studio</h3>
+<ul>
+<li>A diferencia de los anteriores, la <strong>instancia puede crearse directamente desde el portal</strong> del servicio (Document Intelligence Studio). Parámetros: nombre, grupo de recursos, ubicación y <strong>nivel de servicio</strong>.</li>
+<li>Tres grupos de entornos de prueba:
+  1. <strong>Modelos de propósito general</strong> para extraer texto de documentos.
+  2. <strong>Modelos específicos</strong> para información clave de determinados tipos de documento.
+  3. <strong>Entrenar un modelo personalizado</strong> (procedimiento similar a Custom Vision) → <strong>clasificar documentos o extraer datos de determinados campos</strong>.</li>
+<li>Ejemplo: extraer todos los datos (y su tipología) de un documento complejo → subir documento → <em>Run analysis</em>. ⚠️ Figuras 22–23 no transcritas.</li>
+</ul>
+<h3 id="extracción-con-python-sdk-conceptual">Extracción con Python SDK (conceptual)</h3>
+<ul>
+<li>Cliente con endpoint + API key (se obtienen en el portal de Azure, detalles de la instancia).</li>
+<li>Documento PDF por URL; se lanza el análisis con el modelo <strong>prebuilt-read</strong> (propósito general de extracción de texto). Operación asíncrona (<em>poller</em>).</li>
+<li>Resultado: contenido en bruto, <strong>si hay texto manuscrito</strong>, y por página: tamaño, <strong>líneas</strong> (con <em>bounding box</em>) y <strong>palabras</strong> (con confianza).</li>
+<li>Si la extracción de un documento de ejemplo es correcta, se puede <strong>estandarizar el proceso para grandes volúmenes</strong> de documentos similares → gran ahorro frente a un equipo humano.</li>
+</ul>
+<h2 id="47-azure-video-indexer">4.7. Azure Video Indexer</h2>
+<ul>
+<li>Analiza automáticamente un vídeo: equivale a un <strong>visionado manual pero mucho más rápido</strong>, con modelos de IA.</li>
+<li><strong>Incorpora todos los mecanismos de AI Vision, Face y Document Intelligence</strong> y añade información <strong>exclusiva de vídeo</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Información</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personas</td>
+<td>Frecuencia de aparición y en qué <em>frames</em> aparece cada persona.</td>
+</tr>
+<tr>
+<td>Temas</td>
+<td>Temáticas, frecuencia y momentos en que se tratan.</td>
+</tr>
+<tr>
+<td>Tono</td>
+<td>Tono(s) presentes y <em>frames</em> correspondientes.</td>
+</tr>
+<tr>
+<td>Transcripciones</td>
+<td>Extrae y <strong>traduce</strong> el contenido hablado a varios idiomas.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Desde Python: paquete <strong>video-indexer</strong>, <strong>desarrollado por la comunidad (no oficial de Microsoft)</strong>. Requiere key, ID de cuenta y ubicación. Se sube un vídeo con idioma e identificador <strong>único</strong>; se obtienen los resultados (fotogramas clave).</li>
+<li>Último paso: invocar <strong>AI Vision</strong> sobre cada <em>frame</em> clave para extraer elementos (marcas, personas, objetos).</li>
+</ul>
+<h2 id="48-cuaderno-de-ejercicios-ver-sección-ejercicios-del-tema">4.8. Cuaderno de ejercicios → ver sección "Ejercicios del tema".</h2>
+<h2 id="a-fondo">A fondo</h2>
+<ul>
+<li>Coursera: <em>Build a computer vision app with Azure Cognitive Services</em> (proyecto completo con AI Vision).</li>
+<li>Microsoft Learning: repositorio <em>mslearn-ai-vision</em> (laboratorios de análisis y generación de imagen y vídeo).</li>
+</ul>
+<hr />
+<h2 id="claves-para-el-examen">⭐ Claves para el examen</h2>
+<ol>
+<li><strong>AI Vision</strong> = modelos preentrenados, análisis genérico; <strong>Custom Vision</strong> = el usuario aporta <strong>imágenes propias</strong> para reentrenar (fine-tuning) con categorías personalizadas.</li>
+<li>Requisito imprescindible para cualquier servicio de visión: <strong>crear una instancia del recurso</strong> (grupo de recursos, nombre, región; en su caso tier).</li>
+<li>AI Vision: dominios específicos soportados = <strong>solo dos: puntos destacados y celebridades</strong>.</li>
+<li>AI Vision detecta caras con <strong>coordenadas, sexo y edad</strong>; pero la <strong>verificación de identidad / comparar dos caras</strong> es cosa de <strong>AI Face</strong>.</li>
+<li>AI Vision: <em>caption</em> = una frase; <em>dense captions</em> = varias frases, cada una sobre una región/objeto; <em>smart crop</em> = recorte centrado en lo relevante; <em>image retrieval</em> = búsqueda de imágenes por texto.</li>
+<li>Probar en Vision Studio <strong>puede generar costes</strong> → se elige la instancia a la que imputarlos.</li>
+<li>Custom Vision – imágenes de entrenamiento con <strong>diferentes iluminaciones, ángulos y fondos</strong>.</li>
+<li>Custom Vision – tareas del modelo: <strong>clasificación</strong> y <strong>detección de objetos</strong> (posición con rectángulo).</li>
+<li>Custom Vision – exportación: <strong>TensorFlow (Android), Core ML (iOS), ONNX (Windows), Docker</strong>.</li>
+<li>Custom Vision – instancia de tipo <strong>CustomVision.Training</strong>; proyecto <em>Classification</em>, <strong>Multiclass</strong> (una etiqueta) vs multietiqueta; modelo base <strong>General [A2]</strong>; <strong>Quick</strong> vs <strong>Advanced Training</strong> (más tiempo y coste); publicación vía <strong>Prediction API</strong>.</li>
+<li>Dominios de Custom Vision: <strong>Genérico, Alimentos, Monumentos, Productos, Compacto</strong> (este último para dispositivos con recursos limitados/móviles).</li>
+<li>AI Face: detección + atributos (pose, sexo, edad, emociones, vello facial, gafas), <strong>verificación</strong>, <strong>caras similares</strong>, <strong>agrupación</strong>, <strong>identificación</strong> en base de datos de caras. <strong>No</strong> aplica filtros/correcciones de imagen.</li>
+<li><strong>Landmarks</strong> = coordenadas de puntos reconocibles de la cara (pupilas, punta de la nariz, cejas…).</li>
+<li><strong>Liveness detection</strong> = ¿está la persona realmente ante la cámara o es una foto impresa? <strong>Photo ID matching</strong> = foto vs documento de identidad.</li>
+<li>Document Intelligence: basado en <strong>OCR</strong>; extracción personalizada, <strong>recibos</strong> (modelos preentrenados), estructura de tablas/textos; <strong>puede reconocer campos sin entrenar</strong> un modelo propio (modelos preentrenados/generales). Modelo <strong>prebuilt-read</strong> = propósito general de texto.</li>
+<li>Document Intelligence Studio permite crear la instancia <strong>desde el propio portal</strong>. <strong>AI Foundry solo</strong> para modelos preentrenados <strong>posteriores al 30/11/2024</strong>; modelos personalizados y funciones anteriores → <strong>Document Intelligence Studio</strong>.</li>
+<li>Video Indexer = todo lo de Vision + Face + Document Intelligence <strong>más</strong> personas (frecuencia/frames), temas, tono y transcripciones/traducción. El paquete Python <strong>video-indexer no es oficial</strong> (comunidad).</li>
+<li>SDK de AI Vision (Image Analysis 4.0): <strong>C#, Java, JavaScript, Python</strong>; otros lenguajes → <strong>API REST</strong> (p. ej. curl con cabecera de clave de suscripción).</li>
+<li>AI Face – <em>maxNumOfCandidatesReturned</em> (Identify from dynamic person group): <strong>número máximo de identificaciones</strong> devueltas, cada una con <strong>confianza</strong> de similitud.</li>
+</ol>
+<hr />
+<h2 id="test-del-tema">Test del tema</h2>
+<blockquote>
+<p>El PDF no incluye las soluciones: todas las respuestas son <strong>(deducidas)</strong> a partir del contenido.</p>
+</blockquote>
+<p><strong>1. ¿Cuál de las siguientes no es una característica del servicio AI Vision?</strong>
+A. Detección de objetos · B. Reconocimiento de texto manuscrito e impreso · <strong>C. Clasificación de imágenes clínicas</strong> · D. Paleta de colores
+→ <strong>C</strong> (deducida). Las demás figuran en la lista de capacidades; los dominios específicos solo son puntos destacados y celebridades.</p>
+<p><strong>2. ¿En qué se diferencian AI Vision y AI Custom Vision?</strong>
+A. En AI Vision se proporcionan imágenes propias para reentrenar… · <strong>B. En AI Custom Vision se proporcionan imágenes propias para reentrenar los modelos de acuerdo con categorías personalizadas</strong> · C. No hay diferencia · D. Custom Vision es más preciso porque usa mejores entrenamientos
+→ <strong>B</strong> (deducida). Definición literal de 4.4.</p>
+<p><strong>3. ¿Qué características deben tener las imágenes de entrenamiento de AI Custom Vision?</strong>
+<strong>A. Diferentes tipos de iluminación, ángulos y fondos</strong> · B. Formato JPG · C. Al menos 1920x1080 px · D. Misma iluminación, ángulos y fondos
+→ <strong>A</strong> (deducida). Literal del apartado 4.4.</p>
+<p><strong>4. ¿Cuál no es una característica del servicio Face?</strong>
+A. Caras similares a una dada · B. Agrupación de caras similares · C. Comprobar que dos caras son de la misma persona · <strong>D. Filtros de imagen para corregir, p. ej., ojos cerrados</strong>
+→ <strong>D</strong> (deducida). No aparece entre las capacidades de Face.</p>
+<p><strong>5. ¿Qué atributos incluye el JSON devuelto por detect_with_url() en Face?</strong>
+A. Solo indica que es una cara · <strong>B. Coordenadas de posición</strong> · C. Edad, sexo y coordenadas · D. Coordenadas y sexo
+→ <strong>B</strong> (deducida, con dudas). La guía dice que la detección de Face "proporciona las coordenadas de posición de las caras detectadas" (los demás atributos hay que solicitarlos expresamente). Ojo: para la detección de caras de <strong>AI Vision</strong> la guía sí menciona sexo y edad (opción C), lo que puede generar confusión.</p>
+<p><strong>6. Document Intelligence permite reconocer campos y valores de un formulario sin entrenar un modelo específico para nuestros documentos.</strong>
+A. Falso · <strong>B. Verdadero</strong>
+→ <strong>B</strong> (deducida). Dispone de modelos preentrenados/de propósito general (recibos, prebuilt-read, modelos específicos por tipo de documento); el entrenamiento personalizado es opcional.</p>
+<p><strong>7. Para usar los servicios de visión de Azure es imprescindible previamente:</strong>
+A. Crear una cuenta de almacenamiento · B. Crear infraestructura de computación especializada · <strong>C. Crear una instancia del recurso asociado al servicio (desde el portal de Azure)</strong> · D. Crear una cuenta nueva en Vision Studio
+→ <strong>C</strong> (deducida). Paso repetido en todos los servicios del tema.</p>
+<p><strong>8. ¿Qué tareas puede realizar un modelo entrenado con Custom Vision?</strong>
+<strong>A. Clasificación de la imagen o detección de objetos</strong> · B. Solo clasificación · C. Solo detección · D. Match de caras
+→ <strong>A</strong> (deducida). Fase de predicción: clasificar y detectar posición.</p>
+<p><strong>9. ¿Qué son las landmarks de AI Face?</strong>
+A. Esquina superior izquierda · <strong>B. Coordenadas de atributos reconocibles de la cara (pupilas, punta de la nariz, cejas)</strong> · C. Esquina inferior derecha · D. Punto central
+→ <strong>B</strong> (deducida).</p>
+<p><strong>10. ¿Qué elemento no puede generarse en un análisis de imagen con AI Vision?</strong>
+A. Descripciones del contenido · B. Un resumen del contenido · C. Fragmentos de texto de la imagen · <strong>D. Identificación de dos personas iguales en la imagen (suplantación de identidad)</strong>
+→ <strong>D</strong> (deducida). La verificación de identidad/comparación de caras corresponde a AI Face; descripciones (captions) y texto (OCR) sí los genera AI Vision.</p>
+<hr />
+<h2 id="ejercicios-del-tema">Ejercicios del tema</h2>
+<p><strong>1. SDK disponibles para AI Vision (Image Analysis 4.0) y alternativa para lenguajes no soportados.</strong>
+Solución: SDK para <strong>C#, Java, JavaScript y Python</strong>. Para otros lenguajes se llama a la <strong>API REST</strong> (ejemplo con curl: cabecera con la clave de suscripción, <em>endpoint</em> <code>imageanalysis:analyze</code> indicando <em>features</em> como caption y read, versión de modelo, idioma y versión de API, y en el cuerpo la URL de la imagen).</p>
+<p><strong>2. Tipos de <em>domains</em> en Custom Vision y especialización de cada uno.</strong>
+Solución:
+- <strong>Genérico</strong>: propósito general, cuando no hay dominio específico mejor.
+- <strong>Alimentos</strong>: platos de comida (como en la carta de un restaurante).
+- <strong>Monumentos</strong>: monumentos naturales y artificiales.
+- <strong>Productos</strong>: imágenes de productos de diversas categorías.
+- <strong>Compacto</strong>: propósito general optimizado para <strong>dispositivos con recursos limitados</strong> (móviles).</p>
+<p><strong>3. ¿Único caso en que usar Azure AI Foundry en lugar de Document Intelligence Studio?</strong>
+Solución: solo cuando se requieran los <strong>modelos preentrenados posteriores al 30 de noviembre de 2024</strong>. Las funcionalidades anteriores a esa fecha (p. ej. <strong>creación de modelos personalizados</strong>) solo están en Document Intelligence Studio.</p>
+<p><strong>4. AI Face, "Identify from dynamic person group": ¿para qué sirve <em>maxNumOfCandidatesReturned</em>?</strong>
+Solución: indica <strong>cuántas identificaciones como máximo</strong> de la persona objetivo dentro del grupo proporcionado se devuelven. Cada identificación incluye un <strong>valor de confianza</strong> que refleja la similitud entre la cara buscada y la del grupo.</p>
+<p><strong>5. Con video-indexer, extraer y mostrar miniaturas de los <em>frames</em> clave de un vídeo ya analizado.</strong>
+Solución (conceptual): recorrer en el resultado de <code>get_video_info()</code> los <strong>shots</strong> del vídeo y, en cada uno, sus <strong>keyFrames</strong>, recogiendo el identificador de miniatura (<em>thumbnailId</em>); después pedir cada miniatura al servicio y mostrarla como imagen. (Extraído de un notebook de GitHub de detección de marcas en keyframes).</p></div></body></html>

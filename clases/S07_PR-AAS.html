@@ -1,0 +1,274 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 07 - PR-AAS</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 07 - PR-AAS</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#0-avisos-iniciales">0. Avisos iniciales</a></li>
+<li><a href="#1-por-qué-agentes-enlace-con-la-clase-de-visión">1. Por qué agentes (enlace con la clase de visión)</a></li>
+<li><a href="#2-qué-es-un-agente-de-ia-en-la-nube-de-viva-voz">2. Qué es un agente de IA en la nube (de viva voz)</a></li>
+<li><a href="#3-preparación-del-entorno-instancia-y-proyecto-de-foundry">3. Preparación del entorno: instancia y proyecto de Foundry</a></li>
+<li><a href="#4-despliegue-del-llm-gpt-54-mini-fotogramas-00980s-01170s-y-01310s">4. Despliegue del LLM: gpt-5.4-mini (fotogramas 00980s, 01170s y 01310s)</a></li>
+<li><a href="#5-inicialización-en-python-y-autenticación">5. Inicialización en Python y autenticación</a></li>
+<li><a href="#6-interacción-directa-con-el-modelo-todavía-sin-agente">6. Interacción directa con el modelo (todavía sin agente)</a></li>
+<li><a href="#7-primer-agente-conversación-con-memoria">7. Primer agente: conversación con memoria</a></li>
+<li><a href="#8-uso-de-documentos-file-search-rag-fotograma-02050s">8. Uso de documentos: File Search = RAG (fotograma 02050s)</a></li>
+<li><a href="#9-llamadas-a-funciones-proteger-la-propiedad-intelectual-fotograma-02850s">9. Llamadas a funciones: proteger la propiedad intelectual (fotograma 02850s)</a></li>
+<li><a href="#10-code-interpreter-generar-y-ejecutar-código-fotogramas-03110s-03220s-y-03300s">10. Code Interpreter: generar y ejecutar código (fotogramas 03110s, 03220s y 03300s)</a></li>
+<li><a href="#11-más-herramientas-y-orquestación-mcp-y-agent2agent-fotogramas-03380s-y-03430s">11. Más herramientas y orquestación: MCP y Agent2Agent (fotogramas 03380s y 03430s)</a></li>
+<li><a href="#12-monitorización-fotograma-03680s">12. Monitorización (fotograma 03680s)</a></li>
+<li><a href="#13-publicación">13. Publicación</a></li>
+<li><a href="#14-aviso-final-elegir-new-agent">14. ⚠️ Aviso final: elegir New Agent</a></li>
+<li><a href="#15-dudas-de-alumnos">15. Dudas de alumnos</a></li>
+<li><a href="#16-para-el-examen">16. Para el examen</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-07-pr-aas-agentes-con-azure-ai-foundry-agent-service">Clase Semana 07 — PR-AAS (agentes con Azure AI Foundry Agent Service)</h1>
+<p><strong>Fecha:</strong> viernes 23/10/2026 (el fichero descargado en Colab marca "Fri Oct 23 2026 17:53:09" en el fotograma 03220s) · <strong>Duración:</strong> 1:03:42 · Notebook: <code>008 PR-AAS - Cómo diseñar agentes inteligentes con Azure AI Foundry Agent Service</code> (ver <code>problemas/008_PR-AAS_agentes_foundry_agent_service.md</code>) · Tema: <strong>T5</strong> (<code>teoria/T05_azure_ai_foundry_agent_service.md</code>)
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 20 de 67).</p>
+<p><strong>Estructura del notebook</strong> (fotogramas 00150s y 03540s):
+1. Introducción a los agentes.
+2. Descripción del problema.
+3. Preparación del entorno.
+4. Interacción con el modelo.
+5. Creación de un agente.
+6. Uso de documentos en agentes.
+7. Llamadas a funciones en agentes.
+8. Uso de Code Interpreter.
+9. Agent2Agent: configuraciones multiagente.
+10. Monitorización de agentes.
+11. Publicación (el título aparece cortado en el fotograma 03540s).</p>
+<h2 id="0-avisos-iniciales">0. Avisos iniciales</h2>
+<ul>
+<li><strong>Actividad 2</strong>: ya ha publicado las notas de sus grupos. Ha salido "incluso mejor que la primera". El objetivo era ver la ventaja de <strong>construir modelos pegados al lugar donde están los datos</strong> (BigQuery ML): explotación analítica escalable más modelos predictivos, a escala empresarial.</li>
+<li><strong>Actividad 3 = grupal.</strong> Hay que tener ya el grupo formado. Existe "un procedimiento muy claro para evitar las entregas individuales": la regulación de la titulación exige una <strong>entrega en equipo</strong>.</li>
+</ul>
+<h2 id="1-por-qué-agentes-enlace-con-la-clase-de-visión">1. Por qué agentes (enlace con la clase de visión)</h2>
+<ul>
+<li>En la clase de visión artificial se vio que esa pieza resuelve <strong>una parte</strong> del proceso de negocio (clasificar documentos, extraer información). Después hay que <strong>validar el contenido y decidir cómo se tramita</strong> (petición de cliente, trámite burocrático, pedido).</li>
+<li>"Habíamos implementado <strong>los ojos</strong>, pero ahora nos faltaban <strong>las manos</strong>." Eso es lo que aporta Agent Service.</li>
+</ul>
+<h2 id="2-qué-es-un-agente-de-ia-en-la-nube-de-viva-voz">2. Qué es un agente de IA en la nube (de viva voz)</h2>
+<ul>
+<li><strong>Agente = software autónomo.</strong> Puede estar funcionando de forma continua o consumirse bajo demanda, pero las tareas que se le encomiendan las resuelve <strong>de forma autónoma</strong>.</li>
+<li><strong>En la nube</strong>: alojado en la infraestructura del proveedor y, normalmente, dentro de una <strong>plataforma unificada</strong> con funciones específicas para agentes, como Azure ML lo era para construir modelos.</li>
+<li>⚠️ <strong>"Una cosa importante que tenéis que tener muy en cuenta, porque Azure no lo pone nada fácil": diferenciar agente de LLM.</strong></li>
+<li><strong>LLM</strong>: da el siguiente token más probable a partir de un prompt. "Recibe texto, produce texto."</li>
+<li><strong>Agente</strong>: además del LLM necesita:<ul>
+<li><strong>herramientas</strong>, para <strong>actuar en el mundo digital</strong>: pedir tareas a otros agentes, acceder a información, leer una base de datos, abrir un ticket o consultar una API;</li>
+<li>un <strong>entorno</strong> donde corre, que permite <strong>evaluarlo y monitorizarlo</strong>;</li>
+<li>unas <strong>instrucciones</strong>, que fijan su comportamiento y <strong>lo que no puede hacer</strong>.</li>
+</ul>
+</li>
+<li><strong>Agent Service</strong> es esa plataforma unificada para diseñar, desarrollar, probar y <strong>poner en producción</strong> agentes. Ventajas:</li>
+<li>se pasa <strong>muy rápido de prototipo a producción</strong> ("es un clic");</li>
+<li>la <strong>integración con servicios nativos de Azure</strong> es más sencilla (SDK, API y herramientas web): el buscador de Azure (AI Search, que se ve la semana siguiente), <strong>SharePoint</strong> (en la nube o no) y <strong>Bing</strong>.</li>
+<li>Comparación: con CrewAI hacía falta un servicio intermedio (<strong>Serper.dev</strong>) para llegar a la API de Google. "Todo lo que forma parte del mismo ecosistema se integra mucho más fácilmente."</li>
+<li><strong>Tres vías de trabajo</strong>: herramientas gráficas o guiadas, llamadas a la API y <strong>vía programática</strong> (Python + SDK). Prefiere la programática en la empresa porque el <strong>código fuente va a un repositorio</strong> con gestión de cambios y versiones.</li>
+</ul>
+<h2 id="3-preparación-del-entorno-instancia-y-proyecto-de-foundry">3. Preparación del entorno: instancia y proyecto de Foundry</h2>
+<ul>
+<li>Portal de Foundry (<code>ai.azure.com</code>). Él ya tenía la instancia y el proyecto, pero enseña el camino desde cero.</li>
+<li>Dos rutas: crear el recurso desde Azure, como en clases anteriores, o <strong>desde el propio Foundry</strong> con <strong>Create agent</strong> o <strong>Create project</strong>.</li>
+<li>Diálogo <strong>Create a project</strong> (fotograma 00760s): nombre del proyecto, Foundry resource, región (en el diálogo aparece Sweden Central por defecto), suscripción <em>Azure for Students</em> y grupo de recursos. Además, un interruptor "Set up recommended resources", que crea un recurso de App Insights.</li>
+<li>"Por mucho que estemos fuera de Azure, por debajo lo que hay es Azure": la instancia va a un <strong>grupo de recursos</strong> y el <strong>proyecto</strong> se crea dentro de la instancia.</li>
+<li>Tarda "un par de minutos".</li>
+<li>Al catálogo de modelos se llega por varias rutas: <em>Go to full model catalog</em>, <em>Explore models</em>, <em>Discover → Models</em> y <em>Build → Deploy a base model</em>.</li>
+</ul>
+<h2 id="4-despliegue-del-llm-gpt-54-mini-fotogramas-00980s-01170s-y-01310s">4. Despliegue del LLM: gpt-5.4-mini (fotogramas 00980s, 01170s y 01310s)</h2>
+<ul>
+<li>Se despliega <strong>gpt-5.4-mini</strong> (versión <strong>2026-03-17</strong>), que es el LLM de los agentes. Despliega con <em>default settings</em>, pero enseña "lo que nos perdemos" en la configuración personalizada.</li>
+<li><strong>Tipos de despliegue</strong> que salen en el desplegable: Global Standard, Standard, Batch y Provisioned Throughput.</li>
+<li><strong>Global Standard</strong> (el elegido): <strong>recursos globales</strong> y facturación <strong>por tokens consumidos</strong> ("si consumo 100 tokens pago 100; si consumo 0, pago 0"). Tiene un <strong>límite de tokens por minuto</strong>: se puede subir hasta <strong>500 000</strong> y él lo deja en <strong>100 000</strong>. Es una forma de <strong>acotar el presupuesto</strong> dentro del pago por uso.</li>
+<li><strong>Provisioned Throughput</strong>: <strong>reservas capacidad</strong> (X tokens/min) y <strong>pagas tanto si la consumes como si no</strong>. A cambio, el precio es <strong>más barato</strong> y la capacidad está <strong>garantizada</strong>.</li>
+<li><strong>Batch</strong>: para procesos que <strong>no son en tiempo real</strong>. Se lanzan peticiones, Azure las procesa "cuando puede" y avisa al terminar. <strong>Precio mucho más bajo</strong>, y a Azure le sirve para exprimir su capacidad. No vale para muchos procesos de negocio.</li>
+<li><strong>Versión</strong>: siempre va ligada a una <strong>fecha</strong>.</li>
+<li><strong>Política de actualización</strong> (fotograma 01170s), tres opciones:
+  1. <em>Upgrade once new default version becomes available</em>: se actualiza en cuanto sale una versión nueva;
+  2. <em>Once the current version expires</em>: se retrasa hasta que caduca la actual;
+  3. <em>Opt out of automatic model version upgrades</em>: actualización manual. <strong>Riesgo</strong>: si llega la caducidad sin actualizar, <strong>el sistema deja de funcionar</strong>.</li>
+<li><strong>La manual es la preferida en las empresas</strong>, porque no gustan las actualizaciones automáticas sin control. Se monta un <strong>calendario de actualizaciones</strong> antes de la caducidad, aunque es un reto al ritmo al que salen y se retiran modelos.</li>
+<li><strong>Guardrails</strong> (DefaultV2): protegen de prompts y respuestas inadecuados. Lo deja para <strong>Content Safety Studio</strong>, que es más personalizable.</li>
+<li>Reitera que <strong>para usar un modelo en Azure hay que crear antes un despliegue</strong>: "no sabemos muy bien qué es un despliegue… pero es un <strong>requisito previo</strong> que nos impone Azure".</li>
+<li>El <strong>nombre del despliegue</strong> puede coincidir o no con el del modelo; lo elegimos nosotros.</li>
+<li>En <em>Models → Deployments</em> (fotograma 01310s) aparece gpt-5.4-mini como <em>Succeeded</em>, de tipo Global Standard, creado el 19/10/26. Hay pestañas <em>Serverless deployments</em>, <em>Managed compute deployments</em> y <em>Adapter deployments</em>, y un botón <em>PTU Calculator</em>.</li>
+</ul>
+<h2 id="5-inicialización-en-python-y-autenticación">5. Inicialización en Python y autenticación</h2>
+<ul>
+<li>En la portada del proyecto (fotograma 01350s) están la <strong>API key</strong>, el <strong>Project endpoint</strong> y el <strong>Azure OpenAI endpoint</strong>.</li>
+<li>El project endpoint da acceso a toda la funcionalidad de la instancia.</li>
+<li>⚠️ <strong>La API key no sirve para la funcionalidad de agentes.</strong></li>
+<li>Paquetes (fotograma 01460s): <code>azure-ai-projects&gt;=2.0.0</code> (SDK de proyectos de Foundry), <code>openai</code> (porque el modelo desplegado es de OpenAI) y <code>azure-identity</code> (autenticación).</li>
+<li><strong><code>DeviceCodeCredential</code></strong> en lugar de la clave (<code>DefaultAzureCredential</code> aparece comentado).</li>
+<li>⚠️ <strong>En algunas regiones puede no funcionar.</strong> La alternativa "que siempre funciona", explicada en el foro, es instalar <strong>Azure CLI</strong>, autenticarse ahí y trabajar en <strong>Jupyter Lab local</strong>, que recoge el token de la CLI. Puso un notebook con el código en el foro y una alumna confirmó que le funcionó.</li>
+<li><strong>Ejecución pospuesta (lazy)</strong>: al crear la credencial no pide nada. La autenticación salta en la <strong>primera petición a la API</strong>, que muestra un enlace y un código para validar la sesión.</li>
+</ul>
+<h2 id="6-interacción-directa-con-el-modelo-todavía-sin-agente">6. Interacción directa con el modelo (todavía sin agente)</h2>
+<ul>
+<li>Aquí solo se usa <strong>el LLM</strong>: <code>AIProjectClient(endpoint, credential)</code> → <code>get_openai_client()</code> → <strong>API de Completions</strong>, "la más sencilla: prompt y respuesta, no tiene más".</li>
+<li>Se pasan el nombre del despliegue, las instrucciones de sistema y el prompt: un poema sobre flores ("claramente vinculado a un proceso de negocio empresarial… nada que ver"). Cada ejecución devuelve un poema distinto.</li>
+</ul>
+<h2 id="7-primer-agente-conversación-con-memoria">7. Primer agente: conversación con memoria</h2>
+<ul>
+<li>El agente solo responde preguntas, pero ahora <strong>a través del agente</strong> y <strong>recordando el histórico</strong>.</li>
+<li><strong>Matiz que recalca</strong>: cuando usamos un asistente de IA, trabajamos con <strong>un agente, no con un LLM</strong>. El LLM solo predice tokens. <strong>La "carcasa" del agente guarda el histórico</strong> y se lo pasa <strong>como parte del prompt</strong>, para que el LLM "se luzca" y parezca que recuerda.</li>
+<li>Código (fotograma 01850s):</li>
+<li><code>PromptAgentDefinition(model=…, instructions="You are a helpful writing assistant")</code>;</li>
+<li><strong><code>project.agents.create_version(agent_name, definition)</code></strong>. <strong>Los agentes están versionados</strong>: con el mismo nombre y otra configuración se crea una nueva versión.</li>
+<li>En el portal el agente sale con <strong>versión 1</strong> y estado <strong>Running</strong> ("recordad que decíamos que era autónomo"). Antes borró un agente previo en <em>Build → Agents</em> para que no interfiriera.</li>
+<li>La parte que "lamentablemente Azure ha planteado así" y que "a mí no me parece muy intuitiva":</li>
+<li><code>openai.conversations.create()</code> crea la <strong>conversación</strong>, la estructura que acumula los mensajes intercambiados;</li>
+<li><strong><code>openai.responses.create(conversation=…, extra_body={"agent_reference": {"name": …, "type": "agent_reference"}}, input=…)</code></strong>: se usa el cliente de OpenAI (del modelo), pero se indica <strong>qué agente</strong> debe ejecutar la petición.</li>
+<li><strong>API Responses frente a Completions</strong>: Responses <strong>incluye la conversación</strong> y otras funciones.</li>
+<li>"Lo importante es que penséis conceptualmente que <strong>delante está el agente</strong> y que el agente usa el LLM."</li>
+<li>Pruebas:</li>
+<li>"¿Tamaño de Francia en millas cuadradas?" → de viva voz dice 250 000. En pantalla: <em>about 248,600 square miles (643,800 km²)</em> (fotograma 01850s).</li>
+<li>"¿Cuál es la capital?" → <strong>París</strong>: la conversación conserva el contexto.</li>
+<li>Se <strong>borra el agente</strong>: "nunca queremos dejar recursos creados".</li>
+</ul>
+<h2 id="8-uso-de-documentos-file-search-rag-fotograma-02050s">8. Uso de documentos: File Search = RAG (fotograma 02050s)</h2>
+<ul>
+<li>Caso de negocio: un catálogo de productos (<code>product_info_1.md</code>, tienda de campaña TrailMaster X4). Sirve para un asistente que ayude a elegir producto, para que atención al cliente consulte rápido o para tabular el catálogo y analizarlo.</li>
+<li><strong><code>FileSearchTool</code></strong>: permite al agente usar información de documentos y ficheros.</li>
+<li><strong>"En una línea"</strong> se crea una <strong>base de datos vectorial</strong> (<em>vector store</em>) que trocea el documento, calcula los embeddings y lo almacena optimizado para indexar y recuperar fragmentos. "Eso que normalmente nos costaría mucho tiempo y esfuerzo lo hemos hecho en un clic." El fichero se sube desde Drive.</li>
+<li>Pregunta de un alumno: ¿esto es RAG? <strong>"Siempre que hay una base de datos vectorial y un agente, blanco y en botella: es un RAG seguro."</strong></li>
+<li>En la configuración se pasa el argumento <strong><code>tools</code></strong> con la File Search tool y el vector store que debe usar. Aquí hay una, pero pueden ser muchas. El agente consulta <strong>el vector store</strong> (todos sus ficheros), no el fichero directamente.</li>
+<li>Prompt: "Háblame de los productos de Contoso" → responde bien. Anima a pedirle algo más difícil.</li>
+<li><strong>Debate en clase sobre el flujo agente–LLM–BD vectorial</strong> (pregunta del profesor):</li>
+<li>Jesús García Atienza: el LLM sabe qué acciones tiene, decide qué herramienta usar y consulta la BD vectorial.</li>
+<li>Kaiet Iglesias: el agente solo puede usar la herramienta que le hemos dado; el rango de acción está <strong>acotado</strong>.</li>
+<li><strong>Matiz del profesor</strong>: el LLM <strong>solo produce tokens</strong>. <strong>No usa la herramienta</strong>: responde que necesita usarla. <strong>El agente ejecuta la herramienta</strong>, llama a la BD vectorial con los parámetros que le pasa el LLM y le devuelve los <em>chunks</em> para que elabore la respuesta. "Un LLM no accede a herramientas porque no tiene la capacidad para hacerlo."</li>
+<li>Jesús preguntó si entonces "el agente decide qué herramienta usar". → <strong>"No, cuidado con ese matiz muy importante: el LLM decide qué herramienta utilizar, pero no la utiliza."</strong> Para que el agente lo interprete, la respuesta del LLM tiene una estructura predefinida (tipo JSON), que se ve en el ejemplo de funciones.</li>
+<li>Se borran <strong>el agente y el vector store</strong> ("que también consume").</li>
+<li>La salida puede ser <strong>estructurada (Pydantic)</strong> para alimentar otro proceso: "os pongo la superficie y luego se puede hacer complejo juntando piezas".</li>
+</ul>
+<h2 id="9-llamadas-a-funciones-proteger-la-propiedad-intelectual-fotograma-02850s">9. Llamadas a funciones: proteger la propiedad intelectual (fotograma 02850s)</h2>
+<ul>
+<li>Caso "cómico": una empresa cuyo mayor activo es un <strong>algoritmo de horóscopo superpreciso</strong> y que <strong>no quiere subirlo a la nube</strong>.</li>
+<li>Función local <code>get_horoscope(sign)</code>, que devuelve "{sign}: Next Tuesday you will befriend a baby otter." Representa un algoritmo que puede estar en un lenguaje raro o en un sistema muy protegido.</li>
+<li><strong><code>FunctionTool</code></strong>: nombre <code>get_horoscope</code>, <code>parameters</code> en JSON Schema (<code>sign</code>: string, <em>required</em>, <code>additionalProperties: False</code>), <code>description</code> "Get today's horoscope for an astrological sign." y <code>strict=True</code>.</li>
+<li>La <strong>descripción</strong> sirve para que el agente sepa qué hace la función.</li>
+<li><strong>"Por un lado está la definición de la función y por otro su implementación. Muy importante el matiz."</strong> A la nube solo va la definición.</li>
+<li>En <code>tools</code> se pone <strong>solo esa función</strong>, "para acotar, para que no utilice otras cosas".</li>
+<li>Fallo en directo: no había ejecutado la celda de la implementación. Borró el agente y lo volvió a crear.</li>
+<li><strong>Flujo</strong>:
+  1. se pide "¿cuál es mi horóscopo? Soy acuario";
+  2. la respuesta contiene un <strong><code>function_call</code></strong> con el nombre de la función y sus argumentos;
+  3. <strong>nosotros ejecutamos la función localmente</strong> con esos argumentos;
+  4. se devuelve el resultado como <strong><code>function_call_output</code></strong> en una nueva petición (<em>input list</em>);
+  5. el agente <strong>formatea la respuesta final</strong> con ese resultado.</li>
+<li>"Hemos usado Colab, o mi data center, o mi servidor superprotegido, <strong>como intermediario</strong> del LLM y del agente." El agente sabe que la función no la tiene él, pero sí nosotros.</li>
+<li>Necesidad que cubre: <strong>no compartir en la nube la propiedad intelectual</strong>.</li>
+</ul>
+<h2 id="10-code-interpreter-generar-y-ejecutar-código-fotogramas-03110s-03220s-y-03300s">10. Code Interpreter: generar <strong>y ejecutar</strong> código (fotogramas 03110s, 03220s y 03300s)</h2>
+<ul>
+<li>Esta herramienta no solo genera código: lo <strong>ejecuta</strong> para obtener un resultado.</li>
+<li>Datos: <code>nifty_500_quarterly_results.csv</code>, con indicadores financieros (depreciación, intereses, beneficio antes de impuestos…) de empresas de distintos sectores. Se sube a la nube con <code>openai.files.create(purpose="assistants")</code>.</li>
+<li>Configuración: <code>CodeInterpreterTool(container=AutoCodeInterpreterToolParam(file_ids=[file.id]))</code>.</li>
+<li>Prompt: <strong>gráfico de barras del beneficio operativo del sector TRANSPORTATION</strong>.</li>
+<li>La respuesta ya no es texto: trae una <strong>anotación</strong> de tipo <strong><code>container_file_citation</code></strong>. Se extraen <code>file_id</code>, <code>filename</code> y <code>container_id</code> y se descarga con <code>openai.containers.files.content.retrieve</code> → <code>transportation_operating_profit_bar_chart.png</code>.</li>
+<li>Para que se vea que usa la herramienta, va al <strong>Playground</strong> del portal ("yo huyo de las herramientas gráficas, pero aquí merece la pena"). Con el mismo prompt aparece el <strong>código Python generado</strong>: abre el fichero, filtra, se queda con las columnas, agrega y usa matplotlib. Genera el mismo gráfico (fotograma 03300s).</li>
+<li>Valor frente a un asistente de chat: se hace <strong>de forma programática, controlada y en una plataforma empresarial</strong>.</li>
+</ul>
+<h2 id="11-más-herramientas-y-orquestación-mcp-y-agent2agent-fotogramas-03380s-y-03430s">11. Más herramientas y orquestación: MCP y Agent2Agent (fotogramas 03380s y 03430s)</h2>
+<ul>
+<li><em>Tools → Custom</em> ofrece <strong>OpenAPI tool</strong>, <strong>Model Context Protocol (MCP)</strong> y <strong>Agent2agent (A2A)</strong>.</li>
+<li><strong>MCP</strong>: conectar el agente a "un catálogo de funciones" alojado en un <strong>servidor MCP</strong>. Interesa porque son específicas del negocio, evitan implementarlas o el proveedor las hace especialmente bien.</li>
+<li><strong>A2A</strong> ("creo que es un protocolo que creó Google"):</li>
+<li>un <strong>agente principal o jefe</strong> y varios <strong>agentes especializados</strong>, muy acotados (enlaza con la intervención de Kaiet: "trabajar siempre en un entorno controlado"). "En lugar de crear un <strong>megaagente</strong> que haga de todo";</li>
+<li>el jefe <strong>delega piezas</strong> igual que con las tools, normalmente en un <strong>workflow de proceso de negocio</strong>, "igual que en una cadena humana". Ejemplo: el agente de visión de la clase anterior como especialista;</li>
+<li>para conectar uno se elige un agente de Foundry o uno externo. En este caso se da su <strong>endpoint</strong>, la <strong>autenticación</strong> y el <strong>Card Path</strong>: un <strong>JSON que dice para qué vale ese agente</strong>, y así el principal sabe cuándo invocarlo;</li>
+<li>en el diálogo <em>Connect the A2A Tool</em> aparecen <em>Connect from Foundry</em> / <em>Connect via endpoint</em>, nombre, <em>A2A Agent Endpoint</em> y autenticación <em>Microsoft Entra Agent Identity</em>. Hay un aviso: para conectar otro agente de Foundry hay que asignar el rol <strong>Foundry Agent Consumer</strong> al agente que llama.</li>
+</ul>
+<h2 id="12-monitorización-fotograma-03680s">12. Monitorización (fotograma 03680s)</h2>
+<ul>
+<li>En <strong>Operate</strong> (o en la pestaña Monitor del agente) se ven <strong>ejecuciones, latencia, errores, tokens y uso de herramientas</strong>.</li>
+<li>Todo es configurable: <strong>mecanismos de evaluación y alertas</strong>. No profundiza porque "es lo menos complicado". Quiere que se sepa que existe: es una ventaja del entorno unificado en la nube.</li>
+<li>Pantalla de MyAgent: <em>Total token usage</em> 44,1K; <em>Agent runs</em> 29 (25 completados y 4 fallidos); paneles <em>Evaluations</em>, <em>Scheduled evaluations</em> y <em>Scheduled red teaming</em>; aviso de crear o conectar un recurso de App Insights.</li>
+</ul>
+<h2 id="13-publicación">13. Publicación</h2>
+<ul>
+<li>Distingue dos cosas:</li>
+<li>el <strong>agente autónomo</strong> que está <em>Running</em> y recibe <em>triggers</em> de otro agente, de un proceso de negocio o de un evento;</li>
+<li>el <strong>asistente conversacional</strong> con interfaz de usuario.</li>
+<li>Si se quiere conversacional: <strong>Publish</strong> → como <strong>aplicación web</strong> (una "carcasa" que luego se puede adaptar) o en <strong>Teams / Microsoft 365</strong> (menú del fotograma 03680s: <em>Set up routines</em>, <em>Preview web app</em>, <em>Teams &amp; Microsoft 365 Copilot</em>).</li>
+<li>En Teams el agente aparece "como un usuario más". Para el usuario es cómodo no tener que ir a buscar el agente a una web ("muy conveniente, sobre todo para Microsoft").</li>
+</ul>
+<h2 id="14-aviso-final-elegir-new-agent">14. ⚠️ Aviso final: elegir <strong>New Agent</strong></h2>
+<ul>
+<li>Al pulsar <strong>Create agent</strong> hay que elegir <strong>New Agent</strong>: <strong>la API antigua de agentes se retira en marzo de 2027</strong> y esos agentes dejarán de funcionar. Todo lo de la clase usa <strong>la API nueva</strong>. "Muy importante."</li>
+<li>Es el primero de los servicios de agentes de Azure que se ven (antes, CrewAI). Quedan "al menos 2 más". La semana siguiente hay laboratorio y clase.</li>
+</ul>
+<h2 id="15-dudas-de-alumnos">15. Dudas de alumnos</h2>
+<ul>
+<li><strong>¿File Search es un RAG?</strong> → Sí: BD vectorial + agente = RAG.</li>
+<li><strong>Jesús García Atienza, ¿quién decide la herramienta?</strong> → La decide el LLM, pero no la ejecuta. La ejecuta el agente.</li>
+<li><strong>Kaiet Iglesias</strong> → El agente solo tiene a su alcance las herramientas indicadas; el rango de acción está acotado. El profesor lo da por correcto.</li>
+<li><strong>Jesús, ¿la respuesta del LLM tiene una estructura predefinida?</strong> → Sí; se ve en el <code>function_call</code> del ejemplo de funciones.</li>
+</ul>
+<h2 id="16-para-el-examen">16. Para el examen</h2>
+<p><strong>Lo que dijo explícitamente que es importante</strong>
+- <strong>Agente ≠ LLM</strong>: el LLM recibe y produce texto; el agente añade <strong>herramientas, entorno monitorizable e instrucciones</strong>. Es la definición de la guía (T5 5.2: "LLM + herramientas + entorno + instrucciones").
+- <strong>El LLM decide la herramienta, pero no la ejecuta; la ejecuta el agente</strong> ("matiz muy importante").
+- <strong>Definición frente a implementación</strong> de una función: a la nube solo va la definición (nombre, descripción, parámetros).
+- <strong>Para usar un modelo hay que crear un despliegue.</strong>
+- <strong>Elegir New Agent</strong>: la API antigua se retira en marzo de 2027.</p>
+<p><strong>Coincidencias con el TEX</strong> (<code>examen/01_preguntas_ejemplo_TEX.md</code>)
+- <strong>TEX 5.2</strong> (Managed Compute vs Provisioned Throughput): explicó <strong>Provisioned Throughput</strong> = capacidad reservada que se paga se use o no. Global Standard factura por tokens (test T5, pregunta 5).
+- <strong>TEX 5.3</strong> (thread → run): la <strong>conversación</strong> de la API nueva cumple el papel del <strong>thread</strong> de la guía (histórico que da contexto). En cada petición el LLM decide si responder o usar una tool.
+- <strong>TEX 5.4</strong> (Knowledge vs Action): File Search es conocimiento (documentos); funciones y Code Interpreter son acción.
+- <strong>TEX 5.5</strong> (Code Interpreter): genera <strong>y ejecuta</strong> Python con los ficheros que se le dan. Así salió el gráfico del CSV.
+- <strong>TEX 5.8</strong> (AI Search vs Bing): citó ambas integraciones nativas, más SharePoint.
+- T5 clave 8 (política de actualización: tres opciones) y claves 14 y 17 (MCP; agentes conectados frente a superagente) aparecen tal cual en la clase.</p>
+<p><strong>Avisos de discrepancia (en el examen manda la guía)</strong>
+- Límite de Global Standard: <strong>guía 50 000 TPM</strong>; notebook 150 000; en clase se podía subir hasta 500 000 y lo fijó en 100 000.
+- Tipos de despliegue: la guía da <strong>Global Standard, Serverless API, Managed Compute y Provisioned Throughput</strong>. En el portal de clase salieron Global Standard, Standard, Batch y Provisioned Throughput.
+- La guía habla de <strong>thread / message / run</strong> y <strong>Connected agents</strong>; la API nueva usa <strong>conversation</strong> y la herramienta <strong>A2A</strong>.</p>
+<p><strong>Preguntas posibles de respuesta libre</strong>
+- ¿Qué diferencia hay entre un LLM y un agente? → El LLM solo genera texto; el agente añade herramientas, un entorno monitorizable e instrucciones, y actúa de forma autónoma.
+- En una llamada a función, ¿quién decide y quién ejecuta? → El LLM decide y genera la llamada; el agente o el cliente la ejecuta (aquí, en local) y devuelve el resultado.
+- ¿Por qué usar function calling con una función local? → Para usar un algoritmo propio sin subir su código a la nube; solo se comparte su definición.
+- Global Standard frente a Provisioned Throughput. → Pago por tokens consumidos con un tope de TPM frente a capacidad reservada, más barata y garantizada, que se paga aunque no se use.
+- ¿Qué política de actualización prefieren las empresas y qué riesgo tiene? → La manual, con calendario propio; si caduca la versión sin actualizar, el despliegue deja de funcionar.
+- ¿Por qué varios agentes especializados en vez de uno? → Son más acotados y controlables, más fáciles de mantener y reutilizables; el principal delega según la descripción (<em>agent card</em>) de cada uno.</p></div></body></html>

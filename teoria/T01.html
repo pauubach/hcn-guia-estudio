@@ -1,0 +1,547 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Resumen T1</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Resumen T1</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#11-introducción-y-objetivos">1.1. Introducción y objetivos</a></li>
+<li><a href="#12-el-mercado-de-servicios-de-ia-en-la-nube">1.2. El mercado de servicios de IA en la nube</a><ul>
+<li><a href="#definición-y-características">Definición y características</a></li>
+<li><a href="#beneficios-obtenidos-7">Beneficios obtenidos (7)</a></li>
+<li><a href="#el-mercado-en-cifras">El mercado en cifras</a></li>
+<li><a href="#principales-tendencias">Principales tendencias</a></li>
+</ul>
+</li>
+<li><a href="#13-portafolio-de-capacidades-de-ia-disponibles-en-la-nube">1.3. Portafolio de capacidades de IA disponibles en la nube</a><ul>
+<li><a href="#plataformas-de-machine-learning">Plataformas de machine learning</a></li>
+<li><a href="#ia-generativa-y-procesamiento-de-lenguaje-natural">IA generativa y procesamiento de lenguaje natural</a></li>
+<li><a href="#visión-artificial">Visión artificial</a></li>
+<li><a href="#voz-y-speech">Voz y speech</a></li>
+<li><a href="#detección-de-anomalías-y-análisis-de-series-temporales">Detección de anomalías y análisis de series temporales</a></li>
+<li><a href="#servicios-de-recomendación">Servicios de recomendación</a></li>
+<li><a href="#tabla-de-servicios-por-proveedor-lo-transcrito-en-el-texto">Tabla de servicios por proveedor (lo transcrito en el texto)</a></li>
+</ul>
+</li>
+<li><a href="#14-principales-proveedores-de-servicios-de-ia-en-la-nube">1.4. Principales proveedores de servicios de IA en la nube</a><ul>
+<li><a href="#amazon-web-services-aws">Amazon Web Services (AWS)</a></li>
+<li><a href="#microsoft-azure">Microsoft Azure</a></li>
+<li><a href="#google-cloud">Google Cloud</a></li>
+<li><a href="#comparación-de-capacidades-informe-de-aliz">Comparación de capacidades (informe de Aliz)</a></li>
+</ul>
+</li>
+<li><a href="#15-ventajas-e-inconvenientes-de-la-nube-frente-a-on-premise">1.5. Ventajas e inconvenientes de la nube frente a on premise</a></li>
+<li><a href="#16-aspectos-de-seguridad-y-privacidad">1.6. Aspectos de seguridad y privacidad</a><ul>
+<li><a href="#seguridad">Seguridad</a></li>
+<li><a href="#privacidad">Privacidad</a></li>
+</ul>
+</li>
+<li><a href="#lecturas-a-fondo">Lecturas "A fondo"</a></li>
+<li><a href="#claves-para-el-examen">⭐ Claves para el examen</a></li>
+<li><a href="#test-del-tema">Test del tema</a></li>
+<li><a href="#ejercicios-del-tema-17-cuaderno-de-ejercicios">Ejercicios del tema (1.7 Cuaderno de ejercicios)</a></li>
+</ul>
+</div>
+</nav><h1 id="tema-1-introducción-contexto-y-características-de-proveedores-y-servicios-de-ia-en-la-nube">Tema 1 — Introducción, contexto y características de proveedores y servicios de IA en la nube</h1>
+<blockquote>
+<p>Fuente: <code>_raw/pdf/B1T1.md</code> (49 págs.). Bloque 1 de HCN. El examen pregunta conceptos, diseño y características de servicios; <strong>no</strong> sintaxis de comandos.</p>
+<p>⚠️ <strong>Muchas tablas del PDF son imágenes y NO están transcritas</strong>: Tabla 1 (incidentes de seguridad de IA en 2025), Tabla 2 (categorías de servicios × proveedor), Tablas 3 y 4 (cuotas de mercado), Tabla 5 (proyectos con Vertex AI), Tabla 6 (nube vs on premise), Tablas 7 y 8 (requisitos de seguridad para proveedor y cliente), Tabla 9 (principios de privacidad). También las figuras 1–5 (gráficas de Wiz, Magic Quadrant, esquema de Azure ML). Lo que dependía de ellas va marcado con ⚠️.</p>
+</blockquote>
+<hr />
+<h2 id="11-introducción-y-objetivos">1.1. Introducción y objetivos</h2>
+<ul>
+<li><strong>IA</strong> y <strong>computación en la nube</strong> son dos <em>megatrends</em> del sector tecnológico, <strong>estrechamente relacionadas</strong>:</li>
+<li>Los proveedores cloud han incorporado <strong>servicios específicos de IA</strong> a sus portafolios.</li>
+<li>La <strong>elevada demanda de cómputo</strong> de la IA hace inviable para muchas organizaciones invertir en infraestructura propia → el <strong>pago por uso</strong> es una alternativa muy atractiva.</li>
+<li>El mercado es <strong>complejo</strong>: hay que saber <strong>en qué escenarios</strong> conviene la nube y <strong>qué criterios</strong> usar para elegir proveedor.</li>
+<li>El tema cubre: estado del mercado, proveedores, capacidades, cuándo contratar vs construir, y <strong>privacidad/seguridad</strong> (incluida la regulación de <strong>IA responsable</strong>).</li>
+<li><strong>Objetivos</strong>:
+  1. Comprender el mercado de IA en la nube, sus principales <em>players</em> y capacidades.
+  2. Reconocer <strong>cuándo usar la nube</strong> como alternativa a <em>on premise</em>.
+  3. Diseñar estrategias que <strong>optimicen el coste</strong> de una aplicación con IA integrando servicios cloud.
+  4. <strong>Asesorar a un cliente</strong> que quiera incorporar un programa de IA basado en la nube.</li>
+</ul>
+<hr />
+<h2 id="12-el-mercado-de-servicios-de-ia-en-la-nube">1.2. El mercado de servicios de IA en la nube</h2>
+<h3 id="definición-y-características">Definición y características</h3>
+<p><strong>Definición</strong>: capacidades que ofrecen los proveedores cloud para posibilitar la adopción de IA bajo un enfoque <strong>flexible, ágil y escalable</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flexible</strong></td>
+<td><strong>Pago por uso</strong>: coste según grado de utilización, niveles de servicio garantizados y funcionalidades. O bien <strong>provisión previa de instancias</strong> cuya capacidad puede <strong>ajustarse dinámicamente</strong>. Se evitan inversiones en infraestructura, tiempo y personal especializado.</td>
+</tr>
+<tr>
+<td><strong>Ágil</strong></td>
+<td><strong>Tiempos de provisión muy reducidos (a veces minutos)</strong>. El usuario dispone de todo para generar y productizar modelos, o consumir <strong>modelos preentrenados</strong>.</td>
+</tr>
+<tr>
+<td><strong>Escalable</strong></td>
+<td>El proveedor tiene <strong>mucha más capacidad</strong> de la que necesitará cualquier organización; si la adopción crece exponencialmente, asigna los recursos necesarios.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="beneficios-obtenidos-7">Beneficios obtenidos (7)</h3>
+<ol>
+<li><strong>Reducción del plazo de adopción</strong> (frente a largos plazos de provisión y puesta en marcha de una tecnología tan compleja como la IA).</li>
+<li><strong>Control de costes</strong>: costes vinculados al <strong>consumo y capacidad requerida</strong> en cada momento, frente a inversiones <em>up front</em> y coste de mantener la infraestructura.</li>
+<li><strong>Eficiencia en costes</strong>: el coste responde a la necesidad real, frente a infraestructura <strong>sobredimensionada</strong> para absorber picos pero <strong>infrautilizada</strong> la mayor parte del tiempo.</li>
+<li><strong>Reutilización</strong>: consumo de <strong>modelos preentrenados</strong> por el proveedor para problemas comunes. ➜ <strong>Cada vez tiene menos peso</strong> por la popularización de <strong>HuggingFace</strong>.</li>
+<li><strong>Costes de personal</strong>: menos personal especializado, sobre todo con <strong>AutoML</strong> (IA automatizada/asistida sin programar).</li>
+<li><strong>Software como servicio</strong>: plataformas integradas de creación y gestión de modelos, frente a instalar/configurar/mantener software propio.</li>
+<li><strong>Disponibilidad de los avances más recientes</strong> sin inversiones adicionales.</li>
+</ol>
+<h3 id="el-mercado-en-cifras">El mercado en cifras</h3>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empresas que usaron servicios de IA <strong>de terceros</strong> en 2025 (Wiz Research)</td>
+<td><strong>74 %</strong></td>
+</tr>
+<tr>
+<td>Empresas que usan servicios de terceros <strong>o autogestionados</strong></td>
+<td><strong>85 %</strong></td>
+</tr>
+<tr>
+<td>Incremento de adopción 2024 → 2025</td>
+<td><strong>4 %</strong> → <strong>señales de estabilización</strong></td>
+</tr>
+<tr>
+<td>Mercado <strong>AIaaS</strong> (IA como servicio) en 2024</td>
+<td><strong>12.700 M$</strong></td>
+</tr>
+<tr>
+<td>Previsión AIaaS 2034</td>
+<td><strong>178.700 M$</strong>, <strong>CAGR 30,6 %</strong></td>
+</tr>
+<tr>
+<td>Inversión de Amazon en un solo trimestre</td>
+<td><strong>31.400 M$</strong> (casi el doble que un año antes)</td>
+</tr>
+<tr>
+<td>Previsión de gasto de capital de Google en 2025</td>
+<td><strong>85.000 M$</strong></td>
+</tr>
+<tr>
+<td>Previsión de Gartner del mercado (Cloud AI Developer Services)</td>
+<td><strong>&gt; 5.500 M$ en 2028</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gartner Magic Quadrant de Cloud AI Developer Services 2024</strong> (última edición citada):
+- <strong>Líderes claros: Google, Microsoft y AWS</strong>; <strong>IBM</strong> líder de menor peso. ⚠️ (Figura 3 no transcrita)
+- <strong>Por quinto año consecutivo</strong>, Microsoft y Google reconocidos como líderes.
+- Mercado en <strong>crecimiento sustancial</strong>, impulsado por la adopción en los principales sectores.
+- Nuevas versiones de <strong>modelos fundacionales</strong> (entrenados a gran escala): lenguaje, visión y datos tabulares.
+- Creciente importancia de la <strong>IA generativa</strong> (más ingresos, menos costes), pero los desarrolladores tienen dificultades para <strong>equilibrar experimentación rápida con costes, gobernanza y rendimiento a escala</strong>.</p>
+<h3 id="principales-tendencias">Principales tendencias</h3>
+<ol>
+<li><strong>Dominio de OpenAI</strong>: sigue siendo el <strong>líder indiscutible en el ámbito empresarial</strong>. De la Figura 4 (Wiz) ⚠️:
+   - <strong>OpenAI</strong> lidera la IA en la nube; <strong>PyTorch</strong> lidera como tecnología <strong>self-hosted</strong>.
+   - El paradigma <strong>open-source</strong> (<strong>LangChain, HuggingFace</strong>) gana terreno y ya es uno de los principales <em>players</em> (como pasó con los sistemas operativos); se usa tanto en datacenters propios como en la nube.
+   - <strong>Azure (con OpenAI)</strong> y <strong>Google (con Vertex AI)</strong> son también agentes muy relevantes.</li>
+<li><strong>Irrupción de DeepSeek (DeepSeek-R1)</strong>: revolución en la <strong>democratización</strong> del acceso a modelos avanzados de IA generativa. La <strong>drástica reducción de requisitos de hardware</strong> ha permitido a muchas empresas <strong>mover parte de sus workloads de IA generativa desde la nube a infraestructura propia</strong>.
+   - Es la <strong>mayor amenaza al dominio</strong> de OpenAI, Azure o Google Cloud en IA generativa.
+   - Aun así, los proveedores ofrecen otras características atractivas (no implementar desde cero) y <strong>la IA tradicional / ML sigue teniendo peso importante</strong>.</li>
+<li><strong>Nuevos retos para la ciberseguridad</strong>: la seguridad y gobernanza <strong>no avanzan al ritmo</strong> de la adopción → incidentes y brechas. ⚠️ Tabla 1 (incidentes de IA más reseñables de 2025) no transcrita.</li>
+</ol>
+<hr />
+<h2 id="13-portafolio-de-capacidades-de-ia-disponibles-en-la-nube">1.3. Portafolio de capacidades de IA disponibles en la nube</h2>
+<h3 id="plataformas-de-machine-learning">Plataformas de machine learning</h3>
+<ul>
+<li>Conjunto completo de herramientas para gestionar <strong>todo el ciclo de vida</strong> del modelo:</li>
+<li>Preparación y <strong>etiquetado</strong> de datos; selección y entrenamiento con variedad de algoritmos y frameworks; <strong>optimización</strong>.</li>
+<li><strong>Despliegue</strong> en producción para consumo por aplicaciones; <strong>monitorización y reentrenamiento continuo</strong> (<strong>MLOps</strong>).</li>
+<li><strong>AutoML</strong>: sin escribir código; solo se especifican <strong>datos de entrenamiento, tipo de problema (clasificación, regresión) y variable objetivo</strong>.</li>
+<li>Usuarios experimentados: <strong>notebooks Jupyter</strong>, <strong>Visual Studio Code</strong>, o diseñadores visuales de workflows como <strong>Azure Machine Learning Designer</strong>.</li>
+<li>Herramientas de acceso habituales (3): <strong>consola web</strong> (diálogos y herramientas online), <strong>APIs</strong> y <strong>SDKs</strong> para los lenguajes más populares. ⚠️ Figura 5 (esquema de Azure ML) no transcrita.</li>
+</ul>
+<h3 id="ia-generativa-y-procesamiento-de-lenguaje-natural">IA generativa y procesamiento de lenguaje natural</h3>
+<ul>
+<li>Comprensión, procesamiento y generación de texto a gran escala: <strong>análisis de sentimientos</strong>, <strong>extracción de entidades</strong>, generación de contenido (artículos, resúmenes, código, correos).</li>
+<li>Usan <strong>LLMs</strong> para construir asistentes virtuales, chatbots y resumen automático.</li>
+</ul>
+<h3 id="visión-artificial">Visión artificial</h3>
+<ul>
+<li>Detección y <strong>seguimiento de objetos</strong>, <strong>reconocimiento facial</strong>, análisis de escenas, <strong>clasificación de imágenes</strong>.</li>
+<li><strong>OCR</strong> (extracción de texto de imágenes) y <strong>moderación de contenido</strong> (material inapropiado o ilegal).</li>
+</ul>
+<h3 id="voz-y-speech">Voz y speech</h3>
+<ul>
+<li><strong>Voz → texto</strong> (grabaciones y tiempo real): atención al cliente, subtitulado, asistentes conversacionales.</li>
+<li><strong>Texto → voz</strong> de alta calidad con distintas voces y entonaciones: asistentes de voz, narraciones automáticas.</li>
+</ul>
+<h3 id="detección-de-anomalías-y-análisis-de-series-temporales">Detección de anomalías y análisis de series temporales</h3>
+<ul>
+<li>Identificar patrones <strong>inusuales</strong> que se desvían del comportamiento normal: <strong>ciberseguridad, fraude financiero, monitorización de equipos industriales</strong>. Se combina con series temporales (tendencias, estacionalidad, predicción).</li>
+</ul>
+<h3 id="servicios-de-recomendación">Servicios de recomendación</h3>
+<ul>
+<li>Predecir intereses del usuario y sugerir productos/contenidos: e-commerce, streaming, redes sociales (mejoran experiencia y <strong>retención</strong>).</li>
+</ul>
+<h3 id="tabla-de-servicios-por-proveedor-lo-transcrito-en-el-texto">Tabla de servicios por proveedor (lo transcrito en el texto)</h3>
+<table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>AWS</th>
+<th>Azure</th>
+<th>Google Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anomalías / mantenimiento predictivo</td>
+<td><strong>Amazon Lookout for Equipment</strong></td>
+<td><strong>Anomaly Detector</strong> (<strong>retirado en 2026</strong>)</td>
+<td>Directamente desde <strong>Vertex AI</strong></td>
+</tr>
+<tr>
+<td>Series temporales</td>
+<td><strong>Amazon Forecast</strong></td>
+<td><strong>Azure Metrics Advisor</strong> (<strong>retirado en 2026</strong>)</td>
+<td><strong>Vertex AI</strong></td>
+</tr>
+<tr>
+<td>Recomendación</td>
+<td><strong>Amazon Personalize</strong></td>
+<td><strong>Azure AI Personalizer</strong> (<strong>retirado desde 2026</strong>)</td>
+<td>Recomendaciones de <strong>Vertex AI Search</strong> (antes <strong>Recommendations AI</strong>)</td>
+</tr>
+<tr>
+<td>Plataforma ML</td>
+<td><strong>SageMaker</strong></td>
+<td><strong>Azure Machine Learning</strong></td>
+<td><strong>Vertex AI</strong></td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ La Tabla 2 completa (categorías × nombres de servicios de cada proveedor) no está transcrita.</p>
+<hr />
+<h2 id="14-principales-proveedores-de-servicios-de-ia-en-la-nube">1.4. Principales proveedores de servicios de IA en la nube</h2>
+<ul>
+<li>Todos han construido sus plataformas de IA y añaden funcionalidades a <strong>ritmo vertiginoso</strong>.</li>
+<li>⚠️ Tabla 3 (cuota de mercado cloud general) y Tabla 4 (cuota en <strong>servicios de IA</strong>, según <strong>IoT Analytics</strong>, con una <strong>distribución muy diferente</strong> a la general) no transcritas.</li>
+</ul>
+<h3 id="amazon-web-services-aws">Amazon Web Services (AWS)</h3>
+<ul>
+<li>Líder en el Magic Quadrant 2024, con la <strong>posición más alta en capacidad de ejecución</strong> frente a Google y Azure.</li>
+<li><strong>Diferencial</strong>: grado de <strong>integración de los servicios de IA con el resto de su ecosistema</strong> → elección preferente de empresas que <strong>ya usan AWS</strong>.</li>
+<li><strong>El que se ha incorporado más tarde</strong> a la carrera de la IA generativa.</li>
+<li>Novedades 2025:</li>
+<li><strong>Amazon Bedrock AgentCore</strong>: implementar y gestionar <strong>agentes de IA a gran escala</strong>, con memoria e infraestructura dedicada.</li>
+<li><strong>Amazon Nova</strong>: familia de <strong>modelos multimodales</strong> de IA generativa para competir con OpenAI; destaca <strong>Nova Canvas</strong> (generación de imágenes).</li>
+<li><strong>Amazon SageMaker Unified Studio</strong>: integra en <strong>una única plataforma</strong> todas las herramientas de creación de modelos.</li>
+<li>Mejoras en <strong>Amazon Connect</strong> (IA generativa para centros de atención al cliente).</li>
+<li><strong>Amazon Transcribe</strong>: identificación de hablantes.</li>
+<li><strong>Amazon Q</strong>: asistente de IA generativa para empresas que <strong>adquiere el conocimiento de la información interna</strong> de la compañía (productividad de empleados).</li>
+</ul>
+<h3 id="microsoft-azure">Microsoft Azure</h3>
+<ul>
+<li>Líder; según Gartner presenta una <strong>visión más completa</strong> de las capacidades en su portafolio.</li>
+<li>Elegido por empresas que usan la <strong>suite de productividad de Microsoft</strong> (integración con desarrollo, ofimática y mensajería).</li>
+<li><strong>El entorno más fácil de usar</strong>, con interfaces adaptadas a distintos perfiles (desarrolladores, usuarios de negocio).</li>
+<li>Novedades 2025:</li>
+<li><strong>GPT-5</strong>: inferencia <strong>10× más rápida</strong>, ventana de contexto ampliada, mejor razonamiento y soporte multilingüe.</li>
+<li><strong>GPT-image-1</strong> (multimodal, acepta imágenes → edición y retoque); <strong>gpt-4o-transcribe</strong>, <strong>gpt-4o-mini-transcribe</strong>, <strong>gpt-4o-mini-tts</strong> (mejor audio y síntesis de voz).</li>
+<li><strong>API GPT-4o Realtime</strong>: almacenamiento en <strong>caché de mensajes</strong>.</li>
+<li><strong>Azure AI Foundry</strong>: plataforma de <strong>alto nivel</strong> (menos granular, <strong>soluciones paquetizadas</strong>). Incluye <strong>Model Router</strong> (elige en tiempo real el modelo óptimo para cada consulta) y <strong>Azure AI Foundry Agent</strong> (orquestación de flujos <strong>multiagente</strong>).</li>
+<li>Integración de <strong>GitHub Copilot</strong> para acelerar el desarrollo.</li>
+<li><strong>Azure AI Search</strong> con <strong>agentic retrieval</strong>: RAG más potente; el LLM actúa como agente que <strong>descompone la pregunta en subconsultas</strong> más pequeñas.</li>
+<li>Gobernanza de datos: <strong>registro de auditoría</strong>, <strong>residencia de datos</strong>, moderación de contenido mejorada (finanzas, salud).</li>
+</ul>
+<h3 id="google-cloud">Google Cloud</h3>
+<ul>
+<li>Tercer líder relevante según Gartner. <strong>Liderazgo en I+D de IA</strong> → servicios <strong>más avanzados</strong>, sobre todo en IA generativa (PLN y visión).</li>
+<li>Servicios orientados principalmente a <strong>perfiles técnicos</strong>.</li>
+<li>Novedades 2024 en <strong>Vertex AI</strong>:</li>
+<li>Nuevos modelos baseline/preentrenados: <strong>Gemini</strong>, <strong>Imagen</strong> (prompt → imagen), <strong>Chirp</strong> (voz → texto), <strong>Gemma</strong> (Google), <strong>Llama 3</strong> (Meta), <strong>Falcon</strong> (TII), BERT, FLAN-T5, ViT, EfficientNet, <strong>Claude 3</strong> (Anthropic).</li>
+<li>Integración con <strong>HuggingFace</strong> (despliegue con <strong>un solo clic</strong>).</li>
+<li><strong>Vertex AI Model Builder</strong>: personalizar y supervisar modelos; ajuste por <strong>diseño de prompts</strong>, <strong>ajuste supervisado (incl. LoRA)</strong>, <strong>RLHF</strong> y <strong>destilación</strong>.</li>
+<li><strong>MLOps de Vertex AI para IA generativa</strong>: gestión de prompts, evaluación rápida y <strong>Automatic side-by-side</strong> (evaluación comparativa automática).</li>
+<li><strong>Vertex AI Agent Builder</strong>: asistentes conversacionales vía consola web o frameworks open-source; conecta con datos empresariales mediante <strong>Vertex AI Search</strong>, APIs de componentes <strong>RAG</strong> y <strong>Vertex AI Vector Search</strong>.</li>
+<li>⚠️ Tabla 5 (proyectos empresariales con Vertex AI) no transcrita.</li>
+</ul>
+<h3 id="comparación-de-capacidades-informe-de-aliz">Comparación de capacidades (informe de <strong>Aliz</strong>)</h3>
+<p>La competencia hace que las novedades de uno se imiten rápidamente.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>AWS</th>
+<th>Azure</th>
+<th>Google Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desarrollo y entrenamiento</td>
+<td><strong>SageMaker</strong>: todo el ciclo de vida, pero <strong>curva de aprendizaje más pronunciada</strong></td>
+<td><strong>Azure ML</strong>: <strong>interfaces web fáciles</strong> e integración con productos Microsoft</td>
+<td><strong>Vertex AI</strong>: capacidades y modelos <strong>más avanzados</strong></td>
+</tr>
+<tr>
+<td>Aceleración hardware</td>
+<td><strong>EC2 P4d</strong> con GPU <strong>NVIDIA A100</strong></td>
+<td>VMs <strong>serie NCv4</strong> (GPU NVIDIA)</td>
+<td><strong>TPU</strong> (Tensor Processing Unit) propias: rendimiento superior en cargas específicas</td>
+</tr>
+<tr>
+<td>Integración con análisis de datos</td>
+<td><strong>Redshift</strong></td>
+<td><strong>Synapse Analytics</strong></td>
+<td><strong>BigQuery ML</strong>: lleva el ML <strong>a donde residen los datos</strong></td>
+</tr>
+<tr>
+<td>Servicios cognitivos (imagen, voz, PLN)</td>
+<td>Los tres resuelven los casos de uso habituales <strong>con solvencia</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resumen de perfiles</strong>: AWS = integración con su ecosistema / mayor capacidad de ejecución / llegó tarde a GenAI. Azure = visión más completa / más fácil de usar / integración Microsoft 365. Google = liderazgo en I+D / más avanzado / perfiles técnicos / TPU / BigQuery ML.</p>
+<hr />
+<h2 id="15-ventajas-e-inconvenientes-de-la-nube-frente-a-on-premise">1.5. Ventajas e inconvenientes de la nube frente a on premise</h2>
+<ul>
+<li>Tres alternativas: <strong>nube</strong>, <strong>centro de datos propio (on premise)</strong> o <strong>híbrido</strong>.</li>
+<li>⚠️ Tabla 6 (características deseables × nube/on premise) no transcrita. Conclusiones del texto:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fase de experimentación / pruebas</strong> (comprobar si la IA aporta beneficios)</td>
+<td><strong>Nube, siempre</strong></td>
+</tr>
+<tr>
+<td><strong>Uso intensivo</strong> tras la experimentación</td>
+<td><strong>On premise</strong> (la nube se encarece mucho al superar ciertos umbrales de procesamiento)</td>
+</tr>
+<tr>
+<td><strong>Personalización elevada</strong></td>
+<td><strong>On premise</strong></td>
+</tr>
+<tr>
+<td>Beneficio alcanzable con <strong>servicios/modelos preentrenados/plataformas</strong> del proveedor</td>
+<td><strong>Nube</strong></td>
+</tr>
+<tr>
+<td><strong>Datos sensibles</strong> / restricciones a tratar datos <strong>fuera de la geografía</strong></td>
+<td>Puede hacer <strong>inviable</strong> la nube (protección legal limitada)</td>
+</tr>
+<tr>
+<td><strong>Presupuesto limitado</strong> en fases tempranas</td>
+<td><strong>Nube</strong></td>
+</tr>
+<tr>
+<td>Presupuesto considerable por <strong>criticidad</strong> de la IA</td>
+<td>Valorar <strong>on premise</strong> (control de costes y privacidad sin depender de terceros)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Data gravity</strong>: los datos "<strong>atraen</strong>" hacia sí a las aplicaciones y servicios que los tratan (factor clave en la decisión).</li>
+<li><strong>Entornos híbridos</strong> útiles cuando:
+  1. La <strong>regulación</strong> impide tratar ciertos datos fuera de la organización/territorio → se reparten tareas entre nube y centro de datos.
+  2. El <strong>coste</strong> de una actividad concreta es <strong>menor en el centro de datos</strong> que en la nube.</li>
+</ul>
+<hr />
+<h2 id="16-aspectos-de-seguridad-y-privacidad">1.6. Aspectos de seguridad y privacidad</h2>
+<h3 id="seguridad">Seguridad</h3>
+<ul>
+<li>Datos sensibles y <strong>modelos</strong> (activos generados) se alojan en <strong>sistemas de terceros</strong> → evaluar las medidas del proveedor.</li>
+<li><strong>Modelo de responsabilidad compartida</strong>: la seguridad también involucra al <strong>cliente</strong>.</li>
+<li>⚠️ Tabla 7 (requisitos al <strong>proveedor</strong>) y Tabla 8 (medidas del <strong>cliente</strong>) no transcritas. Lo recuperable:</li>
+<li><strong>Proveedor</strong> (7 puntos, del ejercicio 4): cumple <strong>estándares de ciberseguridad</strong> (certificaciones); <strong>auditorías periódicas</strong>; <strong>plan de respuesta ante incidentes</strong>; <strong>cifrado en reposo y en tránsito</strong>; políticas de <strong>backup, retención y destrucción segura</strong>; cumplimiento de <strong>regulaciones de protección de datos</strong> de las regiones de almacenamiento/proceso; compromiso de <strong>nivel de servicio</strong> y <strong>estrategia de redundancia</strong> acorde.</li>
+<li><strong>Cliente</strong> (deducido del test, ⚠️): p. ej. <strong>separación de privilegios</strong> (cada usuario solo accede a lo que necesita), separación de entornos (desarrollo/preproducción/producción), uso de VPN, etc. El parcheado y actualización de los sistemas del servicio corresponde al proveedor.</li>
+</ul>
+<h3 id="privacidad">Privacidad</h3>
+<ul>
+<li>Regulación <strong>muy reciente</strong>, <strong>sin consenso</strong> entre países ni jurisdicciones → revisar en el futuro.</li>
+<li>Los proveedores cloud actúan como <strong>tercero (third-party)</strong> que provee herramientas, modelos y algoritmos cuyo uso inapropiado puede generar riesgos.</li>
+<li>Hay que contemplar requisitos del <strong>caso de uso</strong> y los exigibles al <strong>proveedor</strong>. Tabla 9 (p. 36, imagen): principios de privacidad para aplicaciones de IA. <strong>Minimización de datos</strong> = usar solo las variables necesarias y evitar las irrelevantes que generan sesgos.</li>
+<li><strong>ISO 27018</strong>: estándar de referencia en <strong>protección de datos personales en la nube</strong>; aplica a <strong>todos</strong> los proveedores cloud (sean de IA o no). Directrices:
+  1. <strong>No usar datos personales para marketing</strong> sin autorización <strong>expresa</strong> del titular.
+  2. <strong>Proteger el tránsito</strong> de datos personales por redes públicas, su almacenamiento en dispositivos y su restauración.
+  3. <strong>Acuerdo de confidencialidad</strong> + <strong>formación específica</strong> a empleados que los tratan.
+  4. <strong>Brecha</strong> que afecte a datos personales → informar <strong>inmediatamente</strong> a los titulares.
+  5. <strong>Informar de todas las empresas</strong> que tratan los datos personales recopilados.</li>
+<li><strong>EU AI Act</strong>: líneas maestras de una <strong>IA responsable</strong> en Europa; aplica directamente a los grandes proveedores cloud. Establece <strong>clasificación por nivel de riesgo</strong>. Requisitos para las aplicaciones de <strong>mayor riesgo</strong> (9 áreas de control):
+  1. Sistema de <strong>gestión de riesgos</strong>
+  2. Controles de <strong>gobernanza de datos</strong>
+  3. <strong>Documentación técnica</strong> precisa
+  4. <strong>Preservación de registros</strong>
+  5. <strong>Transparencia</strong> e información precisa al usuario
+  6. <strong>Supervisión humana</strong> de las decisiones de la IA
+  7. <strong>Precisión</strong> de datos, <strong>robustez</strong> y <strong>ciberseguridad</strong>
+  8. Sistema de <strong>gestión de calidad</strong>
+  9. <strong>Análisis de impacto de derechos fundamentales</strong></li>
+<li>Posición de los proveedores: <strong>Microsoft</strong> → principios de privacidad <strong>alineados con el EU AI Act</strong>; <strong>Amazon</strong> → <strong>guías para analizar el riesgo</strong> del uso de IA en la nube; <strong>Google</strong> → <strong>colección de recursos</strong> en su web sobre su compromiso de cumplimiento (incl. EU AI Act).</li>
+</ul>
+<hr />
+<h2 id="lecturas-a-fondo">Lecturas "A fondo"</h2>
+<ul>
+<li><strong>Wiz Research – 2025 State of AI in the Cloud Report</strong>: datos empíricos de adopción, qué proveedores crecen y en qué áreas, patrones de consumo.</li>
+<li><strong>Gartner – 2024 Magic Quadrant for Cloud AI Developer Services</strong>: criterios de evaluación objetivos, fortalezas y debilidades de cada proveedor (útil para asesorar clientes).</li>
+</ul>
+<hr />
+<h2 id="claves-para-el-examen">⭐ Claves para el examen</h2>
+<ol>
+<li>IA en la nube = enfoque <strong>flexible (pago por uso), ágil (provisión en minutos) y escalable (capacidad ilimitada en la práctica)</strong>.</li>
+<li><strong>7 beneficios</strong>: plazo de adopción, control de costes, eficiencia en costes, reutilización (cada vez menos peso por HuggingFace), costes de personal (AutoML), SaaS, últimos avances. Los ligados a <strong>coste</strong>: consumo real (sin inversión/costes fijos) y <strong>menor coste de personal</strong>.</li>
+<li>Wiz 2025: <strong>74 %</strong> usa IA de terceros, <strong>85 %</strong> terceros o autogestionada; +<strong>4 %</strong> → <strong>estabilización</strong>.</li>
+<li>AIaaS: <strong>12,7 mil M$ (2024) → 178,7 mil M$ (2034), CAGR 30,6 %</strong>. Amazon 31,4 mil M$/trimestre; Google capex 85 mil M$ en 2025.</li>
+<li>Gartner MQ 2024: <strong>Google, Microsoft, AWS líderes</strong>, IBM líder menor; MS y Google <strong>5.º año consecutivo</strong>. Mercado &gt; 5.500 M$ en 2028.</li>
+<li><strong>OpenAI</strong> líder empresarial en nube; <strong>PyTorch</strong> líder self-hosted; <strong>open source</strong> (LangChain, HuggingFace) gana terreno.</li>
+<li><strong>DeepSeek-R1</strong>: reduce drásticamente los requisitos de hardware → workloads de GenAI vuelven a infraestructura propia → <strong>mayor amenaza</strong> al dominio de los grandes.</li>
+<li><strong>AWS</strong>: mayor capacidad de ejecución, <strong>integración con su ecosistema</strong>, <strong>último en GenAI</strong>; SageMaker con curva de aprendizaje pronunciada; Bedrock AgentCore, Nova (Canvas), SageMaker Unified Studio, <strong>Amazon Q</strong> (asistente con conocimiento interno de la empresa).</li>
+<li><strong>Azure</strong>: <strong>visión más completa</strong>, <strong>más fácil de usar</strong>, integración con Microsoft 365; <strong>AI Foundry</strong> (alto nivel, paquetizado; <strong>Model Router</strong>), AI Search con <strong>agentic retrieval</strong> (subconsultas).</li>
+<li><strong>Google</strong>: <strong>liderazgo en I+D</strong>, servicios <strong>más avanzados</strong>, <strong>perfiles técnicos</strong>; <strong>TPU</strong>; <strong>BigQuery ML</strong> (ML donde están los datos); Model Builder (prompts, <strong>LoRA</strong>, RLHF, destilación); Agent Builder (Vertex AI Search, RAG, Vector Search).</li>
+<li>Hardware: AWS <strong>EC2 P4d / A100</strong>; Azure <strong>NCv4</strong>; Google <strong>TPU</strong>. Datos: <strong>Redshift / Synapse / BigQuery ML</strong>.</li>
+<li>Servicios retirados en 2026 en Azure: <strong>Anomaly Detector, Metrics Advisor, AI Personalizer</strong>. Equivalentes AWS: Lookout for Equipment, Forecast, <strong>Personalize</strong>; Google: Vertex AI / Vertex AI Search (antes Recommendations AI).</li>
+<li><strong>Nube siempre en experimentación</strong>; <strong>on premise</strong> con uso intensivo, personalización elevada o gran presupuesto crítico; <strong>híbrido</strong> por regulación o coste de una actividad concreta. <strong>Data gravity</strong>.</li>
+<li><strong>Responsabilidad compartida</strong> proveedor–cliente. Proveedor: certificaciones, auditorías, respuesta a incidentes, cifrado, backup/retención/destrucción, regulación regional, SLA/redundancia. Cliente: p. ej. <strong>separación de privilegios</strong>.</li>
+<li><strong>ISO 27018</strong> = protección de datos personales en la nube (sin marketing sin consentimiento expreso, protección en tránsito, confidencialidad + formación, notificación inmediata de brechas, informar de subencargados).</li>
+<li><strong>EU AI Act</strong>: clasificación por <strong>riesgo</strong>; 9 controles para alto riesgo (gestión de riesgos, gobernanza de datos, documentación, registros, transparencia, <strong>supervisión humana</strong>, precisión/robustez/ciberseguridad, gestión de calidad, impacto en derechos fundamentales).</li>
+<li><strong>AutoML</strong>: solo datos + tipo de problema + variable objetivo, sin código. Acceso a plataformas: <strong>consola web, API, SDK</strong>.</li>
+<li><strong>APIs y SDKs</strong> son los componentes que permiten <strong>incorporar IA a una aplicación de negocio</strong> (ejercicio 5).</li>
+</ol>
+<hr />
+<h2 id="test-del-tema">Test del tema</h2>
+<blockquote>
+<p>El PDF <strong>no incluye soluciones</strong>; todas las respuestas son <strong>(deducida)</strong> del texto.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>¿Por qué se considera que el enfoque de IA en la nube es ágil?</strong>
+   A. Los entornos se ejecutan más rápido que en un centro de datos · <strong>B. Las capacidades de IA pueden provisionarse en minutos</strong> · C. Es sencillo decidir qué proveedor usar · D. Acceso desde navegador web
+   ✅ <strong>B</strong> (deducida). "El enfoque es ágil porque los tiempos de provisión son muy reducidos, en ocasiones de minutos".</p>
+</li>
+<li>
+<p><strong>Tendencia en el último año en la adopción de servicios gestionados de IA en la nube:</strong>
+   A. Crecimiento exponencial · B. Menos empresas por decepción · <strong>C. Ligero incremento → estabilización</strong> · D. Se ha mantenido igual
+   ✅ <strong>C</strong> (deducida). Incremento del 4 % entre 2024 y 2025, "muestra señales de estabilización".</p>
+</li>
+<li>
+<p><strong>¿Qué ha supuesto la irrupción de DeepSeek respecto a la posición dominante de los grandes proveedores?</strong>
+   <strong>A. La ha cuestionado: rendimiento aceptable sin inversiones multimillonarias en infraestructura</strong> · B. Ningún efecto (sin solapamiento) · C. La ha reforzado · D. Sin impacto por baja calidad
+   ✅ <strong>A</strong> (deducida). Reducción drástica de requisitos de hardware → "la mayor amenaza al dominio".</p>
+</li>
+<li>
+<p><strong>Uno de los beneficios de contratar IA en la nube:</strong>
+   A. El coste es siempre menor · B. Parte del trabajo lo hacen ingenieros del proveedor · C. Mejores rendimientos que los modelos propios · <strong>D. Consumo de modelos preentrenados por el proveedor para problemáticas conocidas</strong>
+   ✅ <strong>D</strong> (deducida). Beneficio "Reutilización". A es falsa (on premise sale más barato con uso intensivo).</p>
+</li>
+<li>
+<p><strong>Escenario en el que se recomienda on premise:</strong>
+   A. Presupuesto bajo · <strong>B. Grado de personalización elevado</strong> · C. Solo experimentar · D. Sin personal especializado
+   ✅ <strong>B</strong> (deducida). "Si el grado de personalización que se requiere es elevado, la opción on premise es el camino a seguir". A, C, D favorecen la nube.</p>
+</li>
+<li>
+<p><strong>Requisito exigible al proveedor en materia de seguridad:</strong>
+   A. Separación de entornos dev/pre/pro · B. Uso de VPN · C. Auditoría de los datos que subimos · <strong>D. Cumplimiento de estándares y certificaciones de seguridad</strong>
+   ✅ <strong>D</strong> (deducida). Primer punto de los requisitos del proveedor (ejercicio 4). A y B son medidas del cliente. ⚠️ Tabla 7 no transcrita.</p>
+</li>
+<li>
+<p><strong>Requisito de seguridad que debe adoptar la propia organización cliente:</strong>
+   A. Parchear los sistemas del servicio · B. Actualizar SO de servidores · <strong>C. Correcta separación de privilegios</strong> · D. Mecanismos de autenticación robustos para acceder a los servicios
+   ✅ <strong>C</strong> (deducida). A, B y D son responsabilidades del proveedor (él gestiona la plataforma y ofrece la autenticación); el cliente controla quién accede a qué. ⚠️ Tabla 8 no transcrita.</p>
+</li>
+<li>
+<p><strong>Ventaja principal de LoRA (Vertex AI Model Builder):</strong>
+   A. Funciona con cualquier modelo, incluidos k-means o regresión logística · <strong>B. Solo se ajusta una proporción muy baja de parámetros → adaptación en tiempo reducido</strong> · C. Obsoleta · D. Desarrollada por Google
+   ✅ <strong>B</strong> (deducida). El PDF solo la menciona; la explicación está en el notebook 015 (se congelan los pesos W₀ y solo se entrenan dos matrices pequeñas A y B → entrenamiento más rápido).</p>
+</li>
+<li>
+<p><strong>Finalidad de Amazon Q:</strong>
+   <strong>A. Indexar contenidos y documentos de la organización para que un asistente dé respuestas personalizadas a los empleados</strong> · B. Transcribir llamadas · C. Catálogo de modelos preentrenados · D. Paradigma de seguridad
+   ✅ <strong>A</strong> (deducida). "Asistente de IA generativa para empresas, que adquiere el conocimiento de la información interna de la compañía".</p>
+</li>
+<li>
+<p><strong>¿En qué consiste la minimización de datos en relación con la privacidad?</strong>
+    A. Usar el menor volumen de datos posible para reducir el impacto de una brecha · B. Reducir el rango de variables numéricas · C. Comprimir los datos · <strong>D. Usar solo variables relevantes evitando las que generen sesgos</strong>
+    ✅ <strong>D</strong>, corregida el 15/12/2026 tras leer la Tabla 9 (p. 36), que es imagen, y la TEX 1.4: minimización = usar únicamente las variables necesarias, evitando las irrelevantes que generan sesgos. (Antes ponía A, deducida sin la tabla.)</p>
+</li>
+</ol>
+<hr />
+<h2 id="ejercicios-del-tema-17-cuaderno-de-ejercicios">Ejercicios del tema (1.7 Cuaderno de ejercicios)</h2>
+<ol>
+<li>
+<p><strong>Informe de Google Cloud "ROI of AI 2025": 5 casos de uso transversales más frecuentes de agentes de IA.</strong>
+   → <strong>Atención al cliente</strong>, <strong>Marketing</strong>, <strong>Ciberseguridad (operaciones)</strong>, <strong>Soporte técnico</strong>, <strong>Diseño e innovación de producto</strong>.</p>
+</li>
+<li>
+<p><strong>Vertex AI Agent Builder: además de Google Search, ¿qué empresas de datos pueden fundamentar (grounding) las respuestas del agente?</strong>
+   → <strong>Cotality, Dun &amp; Bradstreet, HGInsights, S&amp;P Global y ZoomInfo</strong>.</p>
+</li>
+<li>
+<p><strong>Beneficios de la IA en la nube directamente relacionados con optimización de costes.</strong>
+   → Dos: (1) <strong>costes vinculados al consumo real</strong> y capacidad requerida, evitando inversiones en infraestructura propia y <strong>costes fijos</strong>; (2) <strong>menor coste de personal</strong>, porque la IA se entrega como servicio (el proveedor contrata a los especialistas) y sobre todo por <strong>AutoML</strong> (usuarios sin conocimientos avanzados construyen modelos).</p>
+</li>
+<li>
+<p><strong>7 puntos de seguridad a considerar al elegir proveedor de IA en la nube.</strong>
+   → (1) Cumple los principales <strong>estándares de ciberseguridad</strong>; (2) <strong>auditorías de seguridad periódicas</strong>; (3) <strong>plan de respuesta ante incidentes</strong>; (4) <strong>cifrado</strong> de datos almacenados y en tránsito con protocolos robustos; (5) políticas de <strong>backup, retención y destrucción segura</strong>; (6) cumplimiento de <strong>regulaciones de protección de datos</strong> de las regiones donde se almacenan/procesan; (7) compromiso de <strong>nivel de servicio</strong> y <strong>estrategia de redundancia</strong> acorde.</p>
+</li>
+<li>
+<p><strong>WillDom: de los componentes comunes a todos los proveedores de IA en la nube, ¿cuáles facilitan incorporar IA a una aplicación de negocio?</strong>
+   → <strong>APIs y SDKs</strong>: proporcionan <strong>accesos paquetizados</strong> a las capacidades para consumir los servicios cloud necesarios <strong>de forma transparente al usuario final</strong>.</p>
+</li>
+</ol></div></body></html>

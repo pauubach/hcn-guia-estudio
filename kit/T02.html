@@ -1,0 +1,673 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Kit T2: índice, glosario, TEX → página y pares</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Kit T2: índice, glosario, TEX → página y pares</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#secciones">Secciones</a></li>
+<li><a href="#índice-de-localización">Índice de localización</a></li>
+<li><a href="#glosario-para-respuesta-libre">Glosario para respuesta libre</a></li>
+<li><a href="#preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</a></li>
+<li><a href="#pares-que-se-confunden">Pares que se confunden</a></li>
+</ul>
+</div>
+</nav><h1 id="t2-creación-de-modelos-de-ia-en-microsoft-azure-con-machine-learning-workspaces">T2 — Creación de modelos de IA en Microsoft Azure con Machine Learning Workspaces</h1>
+<h2 id="secciones">Secciones</h2>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1. Introducción y objetivos</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2.2. Entorno de trabajo Workspace</td>
+<td>6</td>
+</tr>
+<tr>
+<td>2.2 › Creación del entorno de trabajo</td>
+<td>6</td>
+</tr>
+<tr>
+<td>2.2 › Conceptos clave del entorno de trabajo (Tabla 1, imagen)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2.3. Herramientas de creación de modelos</td>
+<td>11</td>
+</tr>
+<tr>
+<td>2.4. Gestión de activos en Azure Machine Learning</td>
+<td>16</td>
+</tr>
+<tr>
+<td>2.4 › Datos (Data) · Data assets</td>
+<td>16</td>
+</tr>
+<tr>
+<td>2.4 › Almacenes de datos (data stores)</td>
+<td>18</td>
+</tr>
+<tr>
+<td>2.4 › Monitores de datos (data monitors)</td>
+<td>19</td>
+</tr>
+<tr>
+<td>2.4 › Importación de datos (data import)</td>
+<td>19</td>
+</tr>
+<tr>
+<td>2.4 › Jobs</td>
+<td>20</td>
+</tr>
+<tr>
+<td>2.4 › Componentes (Components)</td>
+<td>21</td>
+</tr>
+<tr>
+<td>2.4 › Pipelines</td>
+<td>23</td>
+</tr>
+<tr>
+<td>2.4 › Entornos (environments)</td>
+<td>24</td>
+</tr>
+<tr>
+<td>2.4 › Modelos (models)</td>
+<td>25</td>
+</tr>
+<tr>
+<td>2.4 › Endpoints</td>
+<td>28</td>
+</tr>
+<tr>
+<td>2.5. Gestión de infraestructura</td>
+<td>30</td>
+</tr>
+<tr>
+<td>2.6. Ajuste de hiperparámetros con HyperDrive</td>
+<td>34</td>
+</tr>
+<tr>
+<td>2.6 › Implementación basada en grid search</td>
+<td>34</td>
+</tr>
+<tr>
+<td>2.6 › Implementación basada en random search</td>
+<td>36</td>
+</tr>
+<tr>
+<td>2.6 › Implementación de finalización temprana</td>
+<td>37</td>
+</tr>
+<tr>
+<td>2.6 › Implementación basada en optimización bayesiana</td>
+<td>39</td>
+</tr>
+<tr>
+<td>2.7. AutoML: machine learning automatizado</td>
+<td>40</td>
+</tr>
+<tr>
+<td>2.8. Cuaderno de ejercicios</td>
+<td>43</td>
+</tr>
+<tr>
+<td>2.9. Referencias bibliográficas</td>
+<td>50</td>
+</tr>
+<tr>
+<td>A fondo</td>
+<td>51</td>
+</tr>
+<tr>
+<td>Test (10 preguntas)</td>
+<td>53</td>
+</tr>
+</tbody>
+</table>
+<h2 id="índice-de-localización">Índice de localización</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Pág.</th>
+<th>Qué dice la guía (≤ 15 palabras)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AmlCompute / ComputeTarget (ejercicio 2)</td>
+<td>43, 44</td>
+<td>Obtiene el cluster o lo crea: VM STANDARD_DS12_V2, máximo 4 nodos</td>
+</tr>
+<tr>
+<td>Application Insights</td>
+<td>7</td>
+<td>Monitoriza el consumo de recursos del entorno: CPU, espacio de almacenamiento</td>
+</tr>
+<tr>
+<td>ARM (Azure Resource Manager)</td>
+<td>6</td>
+<td>Servicio que implementa una plantilla ARM y crea la infraestructura en Azure</td>
+</tr>
+<tr>
+<td>Attached computes</td>
+<td>31</td>
+<td>Reutilizan infraestructura existente (VMs, Databricks, Kubernetes), incluso fuera de Azure</td>
+</tr>
+<tr>
+<td>Authoring (sección de Studio)</td>
+<td>12</td>
+<td>Sección donde aparecen las herramientas para construir modelos</td>
+</tr>
+<tr>
+<td>Automated ML (herramienta de Studio)</td>
+<td>13</td>
+<td>Usuario solo especifica datos, variable objetivo y tipo de tarea</td>
+</tr>
+<tr>
+<td>AutoML (definición)</td>
+<td>40</td>
+<td>Creación automática de modelos sin programar ni conocimientos avanzados de ciencia de datos</td>
+</tr>
+<tr>
+<td>AutoML: interfaz gráfica frente a Python</td>
+<td>40</td>
+<td>Python presenta ventajas de trazabilidad y reutilización frente al wizard del portal</td>
+</tr>
+<tr>
+<td>AutoML: parámetros de configuración</td>
+<td>40, 41</td>
+<td>Tiempo máximo, folds cross-validation, métrica, featurization, preprocess, verbosity (logs)</td>
+</tr>
+<tr>
+<td>AutoML: pasos en Python</td>
+<td>40, 41, 42</td>
+<td>Parámetros, datos, AutoMLConfig, ejecutar run, get_output() mejor modelo, predecir</td>
+</tr>
+<tr>
+<td>AutoML: tipos de tarea</td>
+<td>13</td>
+<td>Clasificación, regresión, forecasting, procesamiento de lenguaje natural o visión artificial</td>
+</tr>
+<tr>
+<td>Azure Container Registry</td>
+<td>7</td>
+<td>Docker Registry donde se publican imágenes de entrenamiento o predicción</td>
+</tr>
+<tr>
+<td>Azure Key Vault</td>
+<td>7</td>
+<td>Almacena datos sensibles (contraseñas, certificados) del entorno y sistemas accedidos</td>
+</tr>
+<tr>
+<td>Azure Machine Learning Studio</td>
+<td>11, 4</td>
+<td>Herramienta con todas las funcionalidades de construcción de modelos; servicio web</td>
+</tr>
+<tr>
+<td>Bandit policy</td>
+<td>38</td>
+<td>Cancela runs peores que el mejor run, con slack factor de tolerancia</td>
+</tr>
+<tr>
+<td>Baseline y target (monitor de datos)</td>
+<td>19</td>
+<td>Baseline = referencia; target = datos actuales donde se identifican variaciones</td>
+</tr>
+<tr>
+<td>Batch endpoints</td>
+<td>28</td>
+<td>Inferencia asíncrona en grandes volúmenes; resultados almacenados para consulta posterior</td>
+</tr>
+<tr>
+<td>Building blocks (Designer)</td>
+<td>13</td>
+<td>Data Transformation, Machine Learning Algorithms, Model Training, Model Scoring &amp; Evaluation</td>
+</tr>
+<tr>
+<td>Cloud frente a on premise</td>
+<td>4</td>
+<td>AutoML, despliegue automatizado y monitorización: elemento diferencial frente a on premise</td>
+</tr>
+<tr>
+<td>Componentes (Components)</td>
+<td>21</td>
+<td>Código paquetizado del usuario, reutilizable en pipelines de Designer</td>
+</tr>
+<tr>
+<td>Componentes: fichero YAML</td>
+<td>21, 22</td>
+<td>Indica comando a ejecutar y entorno de software (imagen Docker)</td>
+</tr>
+<tr>
+<td>Componentes: ventajas</td>
+<td>21</td>
+<td>Versionabilidad, portabilidad (CPU, GPU) y personalización (entradas, salidas, parámetros)</td>
+</tr>
+<tr>
+<td>Compute clusters</td>
+<td>30</td>
+<td>VMs en cluster para entrenamiento paralelo; escalan de forma dinámica</td>
+</tr>
+<tr>
+<td>Compute instances</td>
+<td>30</td>
+<td>VMs como estaciones de trabajo: notebooks o VS Code, exploración y prototipos</td>
+</tr>
+<tr>
+<td>Conceptos clave del workspace (Tabla 1)</td>
+<td>8, 9</td>
+<td>Tabla resumen de conceptos (es imagen; sin texto en la transcripción)</td>
+</tr>
+<tr>
+<td>Creación del workspace (4 opciones)</td>
+<td>6</td>
+<td>CLI, PowerShell, REST API (reproducibles, preferidas) y Portal; dentro de un resource group</td>
+</tr>
+<tr>
+<td>Cuenta de almacenamiento</td>
+<td>7</td>
+<td>Almacena código fuente, modelos y experimentos</td>
+</tr>
+<tr>
+<td>Data asset frente a data store</td>
+<td>18</td>
+<td>El data asset accede a los datos del origen al que apunta el data store</td>
+</tr>
+<tr>
+<td>Data assets</td>
+<td>16</td>
+<td>Abstracción para usar datos independientemente de su origen; versiones y compartibles</td>
+</tr>
+<tr>
+<td>Data assets: tipos</td>
+<td>17</td>
+<td>Tabular (CSV, Parquet, consulta SQL), binario (imagen, vídeo) o MLtable</td>
+</tr>
+<tr>
+<td>Data import</td>
+<td>19</td>
+<td>Copia datos de S3, Snowflake o AzureSQL al data store por defecto</td>
+</tr>
+<tr>
+<td>Data monitors</td>
+<td>19</td>
+<td>Detectan variaciones estadísticas de un data asset; alertas permiten reentrenar</td>
+</tr>
+<tr>
+<td>Data stores</td>
+<td>18</td>
+<td>Capa de conexión a almacenamiento Azure sin exponer credenciales en el código</td>
+</tr>
+<tr>
+<td>Dataset (clase, ejercicio 1)</td>
+<td>43</td>
+<td>Dataset.Tabular.from_delimited_files, register y to_pandas_dataframe</td>
+</tr>
+<tr>
+<td>delay_evaluation</td>
+<td>38</td>
+<td>Iteraciones a esperar desde el inicio antes de evaluar la finalización temprana</td>
+</tr>
+<tr>
+<td>Deployment (de un endpoint)</td>
+<td>28</td>
+<td>Entorno de inferencia: modelo, script, entorno de ejecución e infraestructura</td>
+</tr>
+<tr>
+<td>Designer</td>
+<td>13</td>
+<td>Construir modelos mediante workflow con building blocks configurables</td>
+</tr>
+<tr>
+<td>Endpoints (3 tipos)</td>
+<td>28, 27</td>
+<td>URL donde se despliega un modelo registrado: real-time, batch, serverless</td>
+</tr>
+<tr>
+<td>Entornos (environments)</td>
+<td>24</td>
+<td>Encapsulan configuración de software; garantizan reproducibilidad independientemente de la infraestructura</td>
+</tr>
+<tr>
+<td>Environment.from_dockerfile (ejercicio 4)</td>
+<td>47</td>
+<td>Crea entorno de software para R desde un Dockerfile</td>
+</tr>
+<tr>
+<td>evaluation_interval</td>
+<td>38</td>
+<td>Cada cuántas iteraciones se comprueban los criterios de finalización temprana</td>
+</tr>
+<tr>
+<td>Experimento</td>
+<td>20</td>
+<td>Agrupa ejecuciones (jobs) relacionadas con un mismo propósito</td>
+</tr>
+<tr>
+<td>Finalización temprana</td>
+<td>37, 38</td>
+<td>Detiene la exploración cuando las combinaciones restantes no superarán a las mejores</td>
+</tr>
+<tr>
+<td>Frameworks de modelos soportados</td>
+<td>26, 27</td>
+<td>Scikit-learn, TF/Keras, PyTorch, ONNX (.onnx), XGBoost, LightGBM (JSON/binario), MLflow, Triton</td>
+</tr>
+<tr>
+<td>Grid search (GridParameterSampling)</td>
+<td>34, 35</td>
+<td>Prueba todas las combinaciones posibles (ejemplo: 32, max_total_runs=32)</td>
+</tr>
+<tr>
+<td>HyperDrive</td>
+<td>34</td>
+<td>Paquete que automatiza el ajuste de hiperparámetros: grid, random, bayesiana</td>
+</tr>
+<tr>
+<td>HyperDriveConfig</td>
+<td>35</td>
+<td>Une run_config, sampling, métrica, max_total_runs y max_concurrent_runs</td>
+</tr>
+<tr>
+<td>Jobs</td>
+<td>20</td>
+<td>Ejecución de cualquier tarea en el workspace; registra logs, métricas y modelos</td>
+</tr>
+<tr>
+<td>Kubernetes clusters</td>
+<td>30</td>
+<td>Orquestan contenedores; despliegue para inferencia con disponibilidad en producción</td>
+</tr>
+<tr>
+<td>Median stopping policy</td>
+<td>38</td>
+<td>Cancela run si su media móvil &lt; mediana de medias móviles del resto</td>
+</tr>
+<tr>
+<td>Métrica objetivo (PrimaryMetricGoal)</td>
+<td>35</td>
+<td>Métrica para elegir la combinación óptima; ejemplo: maximizar accuracy</td>
+</tr>
+<tr>
+<td>MLflow (formato de modelo)</td>
+<td>27</td>
+<td>Formato utilizado por Automated ML para registrar modelos</td>
+</tr>
+<tr>
+<td>MLtable</td>
+<td>17</td>
+<td>Formato nativo: plantilla que define declarativamente cómo cargar los datos en memoria</td>
+</tr>
+<tr>
+<td>MLtable: ventajas</td>
+<td>17</td>
+<td>Varias fuentes a la vez, esquema y transformaciones antes de cargar, carga lazy</td>
+</tr>
+<tr>
+<td>Modelos: nueva versión</td>
+<td>25</td>
+<td>Mismo nombre que un modelo existente genera automáticamente una nueva versión</td>
+</tr>
+<tr>
+<td>Modelos: origen del registro</td>
+<td>25</td>
+<td>Resultado de un job, o fichero local o en un data store</td>
+</tr>
+<tr>
+<td>Modelos (registro)</td>
+<td>25, 26</td>
+<td>Nombre, versión, capacidad de despliegue; tags personalizadas por tarea, framework, equipo</td>
+</tr>
+<tr>
+<td>Notebooks</td>
+<td>12</td>
+<td>Como JupyterLab/Colab; serverless compartido (Spark) o infraestructura dedicada</td>
+</tr>
+<tr>
+<td>Optimización bayesiana</td>
+<td>39</td>
+<td>Búsqueda dirigida por resultados previos; reducir ejecuciones concurrentes</td>
+</tr>
+<tr>
+<td>Pipeline drafts</td>
+<td>23</td>
+<td>Pipelines en diseño, aún no ejecutados ni publicados</td>
+</tr>
+<tr>
+<td>Pipeline endpoints</td>
+<td>23</td>
+<td>Pipeline publicado en una URL para que otros lo ejecuten remotamente</td>
+</tr>
+<tr>
+<td>Pipeline jobs</td>
+<td>23</td>
+<td>Ejecuciones de un pipeline definido en Designer</td>
+</tr>
+<tr>
+<td>Pipelines</td>
+<td>23</td>
+<td>Diseños de workflows realizados en Designer</td>
+</tr>
+<tr>
+<td>Plantillas ARM</td>
+<td>6</td>
+<td>Ficheros que describen las especificaciones del entorno</td>
+</tr>
+<tr>
+<td>Prompt flow</td>
+<td>14</td>
+<td>Desarrollar, evaluar y desplegar aplicaciones con LLMs; homólogo de LangChain</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td>26</td>
+<td>Archivo .pt o .pth con el diccionario de estado</td>
+</tr>
+<tr>
+<td>Random search (RandomParameterSampling)</td>
+<td>36, 37</td>
+<td>Número determinado de combinaciones aleatorias (ejemplo: 25 de 32)</td>
+</tr>
+<tr>
+<td>Real-time endpoints</td>
+<td>28</td>
+<td>Inferencia síncrona, baja latencia y alta disponibilidad; respuestas inmediatas</td>
+</tr>
+<tr>
+<td>Recursos creados con el workspace</td>
+<td>6, 7</td>
+<td>Cuenta de almacenamiento, Key Vault, Application Insights, Container Registry</td>
+</tr>
+<tr>
+<td>Scikit-learn</td>
+<td>26</td>
+<td>Un solo archivo serializado con pickle o joblib (.pkl, .joblib)</td>
+</tr>
+<tr>
+<td>ScriptRunConfig</td>
+<td>35</td>
+<td>Especifica script, entorno de entrenamiento e infraestructura de ejecución</td>
+</tr>
+<tr>
+<td>SDK de Azure ML para Python</td>
+<td>5</td>
+<td>Medio para reutilizar código y agilizar la puesta en servicio de modelos</td>
+</tr>
+<tr>
+<td>Serverless endpoints</td>
+<td>28</td>
+<td>Tiempo real sin infraestructura dedicada; pool compartido; pago por peticiones</td>
+</tr>
+<tr>
+<td>Serverless instances</td>
+<td>31</td>
+<td>Abstraen la infraestructura; pago por uso; usadas por serverless endpoints</td>
+</tr>
+<tr>
+<td>Slack factor</td>
+<td>38</td>
+<td>Factor de desviación de bandit: mantiene runs solo ligeramente peores que el mejor</td>
+</tr>
+<tr>
+<td>Snapshots (versionado de datos)</td>
+<td>16</td>
+<td>Cada versión representa el estado de los datos en un instante</td>
+</tr>
+<tr>
+<td>TensorFlow y Keras</td>
+<td>26</td>
+<td>Carpeta SavedModel (arquitectura, pesos, metadatos) o archivo .h5</td>
+</tr>
+<tr>
+<td>Triton (Nvidia)</td>
+<td>27</td>
+<td>Especificación de servidor de inferencia admitida en el registro</td>
+</tr>
+<tr>
+<td>Truncation selection policy</td>
+<td>38</td>
+<td>Cancela un porcentaje de runs con peor rendimiento (ejemplo: 10 %)</td>
+</tr>
+<tr>
+<td>Workspace</td>
+<td>4, 6</td>
+<td>Entorno que alberga todos los recursos; punto de partida de Azure ML</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glosario-para-respuesta-libre">Glosario para respuesta libre</h2>
+<ul>
+<li><strong>Workspace</strong>: el entorno de trabajo que alberga todos los recursos necesarios para facilitar la creación de modelos; punto de partida de Azure ML. <em>(p. 4)</em></li>
+<li><strong>Plantilla ARM</strong>: fichero que describe las especificaciones del entorno; Azure Resource Manager la implementa y crea la infraestructura en Azure. <em>(p. 6)</em></li>
+<li><strong>Azure Key Vault</strong>: almacena los datos sensibles (contraseñas, certificados) del entorno y de los sistemas a los que accede. <em>(p. 7)</em></li>
+<li><strong>Azure Container Registry</strong>: Docker Registry en el que se publican las imágenes que encapsulan los procesos de entrenamiento o predicción. <em>(p. 7)</em></li>
+<li><strong>Application Insights</strong>: monitoriza el consumo de los recursos del entorno, como la CPU o el espacio de almacenamiento disponible. <em>(p. 7)</em></li>
+<li><strong>Designer</strong>: herramienta para construir un modelo a través de un workflow con building blocks configurables. <em>(p. 13)</em></li>
+<li><strong>Automated ML</strong>: herramienta que automatiza el proceso; el usuario solo especifica datos de entrenamiento, variable objetivo y tipo de tarea. <em>(p. 13)</em></li>
+<li><strong>Prompt flow</strong>: herramienta para desarrollar, evaluar y desplegar aplicaciones que utilizan LLMs; homólogo de LangChain en Azure. <em>(p. 14)</em></li>
+<li><strong>Data asset</strong>: abstracción que permite utilizar los datos independientemente de su origen, con versiones (snapshots) y compartible en el equipo. <em>(p. 16)</em></li>
+<li><strong>MLtable</strong>: formato nativo de Azure ML; plantilla que define de forma declarativa cómo cargar en memoria los datos desde uno o varios ficheros. <em>(p. 17)</em></li>
+<li><strong>Data store</strong>: abstracción que conecta Azure ML a los servicios de almacenamiento, accediendo de forma segura sin exponer credenciales en el código. <em>(p. 18)</em></li>
+<li><strong>Data monitor</strong>: detecta variaciones en las propiedades estadísticas de los datos de un data asset a lo largo del tiempo. <em>(p. 19)</em></li>
+<li><strong>Job</strong>: la ejecución de cualquier tarea dentro del workspace, como el entrenamiento de un modelo; registra logs, métricas y modelos. <em>(p. 20)</em></li>
+<li><strong>Experimento</strong>: agrupa ejecuciones (jobs) relacionadas que tienen un mismo propósito. <em>(p. 20)</em></li>
+<li><strong>Componente</strong>: código paquetizado proporcionado por el usuario, reutilizable en pipelines de Designer, para facilitar modularidad y reutilización. <em>(p. 21)</em></li>
+<li><strong>Pipeline</strong>: diseño de workflow realizado en Designer, que puede ejecutarse (pipeline job) o publicarse en una URL (pipeline endpoint). <em>(p. 23)</em></li>
+<li><strong>Environment</strong>: encapsulan la configuración de software requerida (Python, librerías, dependencias, imagen Docker), garantizando la reproducibilidad. <em>(p. 24)</em></li>
+<li><strong>Registro de modelos</strong>: almacenamiento del modelo con un nombre, información de versión y capacidad de despliegue en un entorno de inferencia. <em>(p. 25)</em></li>
+<li><strong>Endpoint</strong>: URL en la que se despliega uno de los modelos registrados en Azure Machine Learning. <em>(p. 28)</em></li>
+<li><strong>Deployment</strong>: entorno de inferencia disponible en la URL del endpoint: modelo, script, entorno de ejecución e infraestructura. <em>(p. 28)</em></li>
+<li><strong>Compute cluster</strong>: conjunto de máquinas virtuales para entrenamientos con alta computación y paralelismo, que escala de forma dinámica. <em>(p. 30)</em></li>
+<li><strong>HyperDrive</strong>: paquete de Azure ML que automatiza el ajuste de hiperparámetros (grid search, random search, optimización bayesiana). <em>(p. 34)</em></li>
+<li><strong>Finalización temprana</strong>: mecanismo que deja de explorar combinaciones cuando las restantes no superarán los mejores resultados obtenidos. <em>(p. 37)</em></li>
+<li><strong>AutoML</strong>: proceso automático de creación de modelos sin lenguaje de programación ni conocimientos avanzados en ciencia de datos. <em>(p. 40)</em></li>
+</ul>
+<h2 id="preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</h2>
+<table>
+<thead>
+<tr>
+<th>TEX</th>
+<th>Respuesta correcta (≤ 12 palabras)</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1 Recursos creados con el workspace</td>
+<td>B: ACR imágenes Docker, Key Vault secretos, Storage código, Insights consumo</td>
+<td>7</td>
+</tr>
+<tr>
+<td>2.2 Data store + data asset</td>
+<td>B: data store (conexión segura) y después data asset</td>
+<td>18</td>
+</tr>
+<tr>
+<td>2.3 Ventajas de MLtable</td>
+<td>D: esquema y transformaciones antes de la carga; carga lazy</td>
+<td>17</td>
+</tr>
+<tr>
+<td>2.4 Compute: VS Code / entrenamiento / producción</td>
+<td>C: Compute Instances, Compute Clusters, Kubernetes Clusters</td>
+<td>30</td>
+</tr>
+<tr>
+<td>2.5 Beneficio principal de los environments</td>
+<td>C: reproducibilidad independientemente de la infraestructura</td>
+<td>24</td>
+</tr>
+<tr>
+<td>2.6 Relación jobs–experimentos</td>
+<td>C: experimento agrupa jobs; todo job asociado a un experimento</td>
+<td>20</td>
+</tr>
+<tr>
+<td>2.7 Endpoints: fraude / previsión nocturna / pago por petición</td>
+<td>D: Real-time, Batch, Serverless</td>
+<td>28</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pares-que-se-confunden">Pares que se confunden</h2>
+<ul>
+<li><strong>Data asset ↔ Data store</strong>: el data store es la conexión a la fuente; el data asset, la abstracción de los datos a los que apunta. <em>(p. 18)</em></li>
+<li><strong>Job ↔ Experimento</strong>: el job es una ejecución; el experimento agrupa jobs relacionados (todo job pertenece a uno). <em>(p. 20)</em></li>
+<li><strong>Environment ↔ Compute</strong>: el environment es el software (Python, librerías, Docker); el compute, la infraestructura que lo alberga. <em>(p. 24, 30)</em></li>
+<li><strong>Real-time ↔ Batch ↔ Serverless endpoints</strong>: síncrono baja latencia / asíncrono gran volumen / tiempo real sin infraestructura, pago por petición. <em>(p. 28)</em></li>
+<li><strong>Compute clusters ↔ Kubernetes clusters</strong>: clusters para entrenamiento paralelo; Kubernetes para despliegue de inferencia en producción. <em>(p. 30)</em></li>
+<li><strong>Attached computes ↔ Serverless instances</strong>: reutilizar infraestructura propia (incluso fuera de Azure) frente a no gestionarla y pagar por uso. <em>(p. 31)</em></li>
+<li><strong>Pipeline endpoint ↔ Endpoint de modelo</strong>: el primero publica un pipeline de Designer en una URL; el segundo, un modelo registrado. <em>(p. 23, 28)</em></li>
+<li><strong>Median stopping ↔ Truncation ↔ Bandit</strong>: media móvil &lt; mediana / porcentaje de peores / peor que el mejor run con slack factor. <em>(p. 38)</em></li>
+<li><strong>evaluation_interval ↔ delay_evaluation</strong>: cada cuántas iteraciones se evalúa frente a cuántas esperar antes de empezar. <em>(p. 38)</em></li>
+<li><strong>Grid ↔ Random ↔ Bayesiana</strong>: todas las combinaciones / número fijo aleatorio / búsqueda dirigida por resultados previos. <em>(p. 34, 36, 39)</em></li>
+</ul></div></body></html>

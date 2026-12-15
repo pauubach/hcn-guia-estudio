@@ -1,0 +1,635 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Kit T5: índice, glosario, TEX → página y pares</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Kit T5: índice, glosario, TEX → página y pares</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#secciones">Secciones</a></li>
+<li><a href="#índice-de-localización">Índice de localización</a></li>
+<li><a href="#glosario-para-respuesta-libre">Glosario para respuesta libre</a></li>
+<li><a href="#preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</a></li>
+<li><a href="#pares-que-se-confunden">Pares que se confunden</a></li>
+</ul>
+</div>
+</nav><h1 id="t5-azure-ai-foundry-agent-service">T5 — Azure AI Foundry Agent Service</h1>
+<h2 id="secciones">Secciones</h2>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1. Introducción y objetivos</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5.2. Introducción a los agentes de IA en la nube</td>
+<td>6</td>
+</tr>
+<tr>
+<td>› Conceptos generales</td>
+<td>6</td>
+</tr>
+<tr>
+<td>› Características del servicio Agent Service</td>
+<td>7</td>
+</tr>
+<tr>
+<td>5.3. Creación de un agente de IA</td>
+<td>12</td>
+</tr>
+<tr>
+<td>5.4. Gestión de conversaciones</td>
+<td>23</td>
+</tr>
+<tr>
+<td>5.5. Uso de herramientas (tools)</td>
+<td>26</td>
+</tr>
+<tr>
+<td>› Conceptos generales</td>
+<td>26</td>
+</tr>
+<tr>
+<td>› Herramientas disponibles en Agent Service</td>
+<td>28</td>
+</tr>
+<tr>
+<td>›› Azure AI Search</td>
+<td>28</td>
+</tr>
+<tr>
+<td>›› Azure Functions</td>
+<td>30</td>
+</tr>
+<tr>
+<td>›› Code Interpreter</td>
+<td>32</td>
+</tr>
+<tr>
+<td>›› Grounding with Bing Search</td>
+<td>33</td>
+</tr>
+<tr>
+<td>›› Otras herramientas (Tabla 3 en p. 35)</td>
+<td>34</td>
+</tr>
+<tr>
+<td>›› Herramientas experimentales (preview)</td>
+<td>36</td>
+</tr>
+<tr>
+<td>5.6. Consideraciones finales</td>
+<td>38</td>
+</tr>
+<tr>
+<td>› Parámetros del modelo</td>
+<td>38</td>
+</tr>
+<tr>
+<td>› Funcionamiento autónomo de agentes</td>
+<td>39</td>
+</tr>
+<tr>
+<td>› Delegación de tareas a agentes especializados</td>
+<td>42</td>
+</tr>
+<tr>
+<td>5.7. Cuaderno de ejercicios</td>
+<td>44</td>
+</tr>
+<tr>
+<td>5.8. Referencias bibliográficas</td>
+<td>47</td>
+</tr>
+</tbody>
+</table>
+<h2 id="índice-de-localización">Índice de localización</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Pág.</th>
+<th>Qué dice la guía (≤ 15 palabras)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acción (categoría de herramientas, Tabla 2)</td>
+<td>27</td>
+<td>Ejecutar acciones en nombre del usuario o como parte del objetivo del agente.</td>
+</tr>
+<tr>
+<td>Action (sección del Agents playground)</td>
+<td>27, 32</td>
+<td>Sección debajo de Knowledge para añadir herramientas de acción (p. ej. Code Interpreter).</td>
+</tr>
+<tr>
+<td>Actualización del modelo (política)</td>
+<td>17, 18</td>
+<td>Por defecto, a la versión más actual; o al caducar; o nunca (manual).</td>
+</tr>
+<tr>
+<td>Agent Service (Azure AI Foundry Agent Service)</td>
+<td>7, 8</td>
+<td>Plataforma unificada para crear, implementar y gestionar agentes; abstrae la infraestructura.</td>
+</tr>
+<tr>
+<td>Agente de IA en la nube</td>
+<td>6</td>
+<td>Software autónomo con computación cloud: procesa información, decide y ejecuta tareas.</td>
+</tr>
+<tr>
+<td>Agente frente a asistente (ChatGPT, Gemini)</td>
+<td>6</td>
+<td>Diferencia: autonomía; asistentes responden preguntas, agentes completan objetivos.</td>
+</tr>
+<tr>
+<td>Agente local frente a agente en la nube</td>
+<td>6</td>
+<td>Local: servidores privados, hardware dedicado; nube: escalabilidad e infraestructura del proveedor.</td>
+</tr>
+<tr>
+<td>Agents playground</td>
+<td>15, 18</td>
+<td>Entorno de experimentación: probar, configurar y añadir capacidades al agente.</td>
+</tr>
+<tr>
+<td>API de Assistants</td>
+<td>13</td>
+<td>Base del entorno Basic; usada para construir asistentes conversacionales.</td>
+</tr>
+<tr>
+<td>Assistant API de OpenAI (vídeos)</td>
+<td>10, 11</td>
+<td>Asistentes conversacionales no autónomos e integración con herramientas externas.</td>
+</tr>
+<tr>
+<td>Azure AI Search (tool)</td>
+<td>28, 29</td>
+<td>Índices con ficheros de la organización; información propietaria no vista en entrenamiento.</td>
+</tr>
+<tr>
+<td>Azure AI Search: conexión</td>
+<td>29</td>
+<td>Management Center → Connected Resources → Create connection; luego Knowledge → Add.</td>
+</tr>
+<tr>
+<td>Azure Functions</td>
+<td>30, 31</td>
+<td>Código en la nube ejecutado ante un evento; Azure escala la computación.</td>
+</tr>
+<tr>
+<td>Azure Logic Apps</td>
+<td>35, 27</td>
+<td>Automatiza flujos de trabajo entre sistemas; diseño visual de arrastrar y soltar.</td>
+</tr>
+<tr>
+<td>AzureFunctionTool</td>
+<td>45</td>
+<td>Clase; parámetros name, description, parameters, input_queue, output_queue.</td>
+</tr>
+<tr>
+<td>Basic (entorno)</td>
+<td>13, 14</td>
+<td>Almacenamiento propio de la plataforma; API de Assistants; recursos públicamente accesibles.</td>
+</tr>
+<tr>
+<td>Browser automation (preview)</td>
+<td>36</td>
+<td>Abre navegador, accede a una web y extrae información; usa Playwright.</td>
+</tr>
+<tr>
+<td>Ciclo de vida de construcción de agentes</td>
+<td>8, 9</td>
+<td>LLM → personalización → herramientas → orquestación → monitorización → seguridad (Figura 2).</td>
+</tr>
+<tr>
+<td>Code Interpreter</td>
+<td>32</td>
+<td>Genera y ejecuta Python dinámicamente; admite ficheros y código C/C++.</td>
+</tr>
+<tr>
+<td>Computer Use (preview)</td>
+<td>36</td>
+<td>El agente maneja un ordenador: abre aplicaciones, manipula archivos.</td>
+</tr>
+<tr>
+<td>Connected agents</td>
+<td>42, 43</td>
+<td>Botón Add: elegir agente al que delegar y condiciones de invocación.</td>
+</tr>
+<tr>
+<td>Conocimiento (categoría de herramientas, Tabla 2)</td>
+<td>27</td>
+<td>Contexto de fuentes externas: datos propios, buscadores (Bing), datos de terceros.</td>
+</tr>
+<tr>
+<td>create_agent()</td>
+<td>31</td>
+<td>Parámetro tools con la Azure Function; instructions indican cuándo usarla.</td>
+</tr>
+<tr>
+<td>create_and_process()</td>
+<td>41</td>
+<td>Gestiona internamente las sucesivas planificaciones hasta completar el objetivo.</td>
+</tr>
+<tr>
+<td>Datos de terceros (Tripadvisor, Morningstar)</td>
+<td>27</td>
+<td>Ejemplos de herramientas de conocimiento, junto a datos propios y buscadores.</td>
+</tr>
+<tr>
+<td>Decisión en un run</td>
+<td>24</td>
+<td>Generar respuesta, invocar una tool o delegar en otro agente.</td>
+</tr>
+<tr>
+<td>Deep Research (preview)</td>
+<td>36, 27</td>
+<td>Investigación exhaustiva en múltiples fuentes de Internet y síntesis.</td>
+</tr>
+<tr>
+<td>Delegación de tareas a agentes especializados</td>
+<td>42</td>
+<td>Un agente usa otro como herramienta; facilita mantenimiento y reutilización.</td>
+</tr>
+<tr>
+<td>Deploy a model</td>
+<td>15</td>
+<td>Opción en Playgrounds para desplegar el LLM que usará el agente.</td>
+</tr>
+<tr>
+<td>Despliegue del modelo: tipos</td>
+<td>16, 17</td>
+<td>Global Standard (defecto), Serverless API, Managed Compute, Provisioned Throughput.</td>
+</tr>
+<tr>
+<td>Distillation</td>
+<td>9</td>
+<td>Personalización del modelo: aprendizaje de un modelo más grande.</td>
+</tr>
+<tr>
+<td>Entorno: tipos (Tabla 1)</td>
+<td>13</td>
+<td>Basic, Standard y Standard con BYO Virtual Network.</td>
+</tr>
+<tr>
+<td>File Search</td>
+<td>35, 27</td>
+<td>Conocimiento de ficheros en Azure Blob Storage; crea internamente un recurso AI Search.</td>
+</tr>
+<tr>
+<td>Filtrado de contenidos (severidad)</td>
+<td>44</td>
+<td>Configuración Medium, High: filtra Medium y High; Low no se filtra.</td>
+</tr>
+<tr>
+<td>Filtros de seguridad de contenido</td>
+<td>8</td>
+<td>Reducen riesgos como inyección de prompts; salidas reguladas por políticas.</td>
+</tr>
+<tr>
+<td>Fine-tuning</td>
+<td>9, 21</td>
+<td>Personalización del modelo; vídeo de fine-tuning en OpenAI con dataset propio.</td>
+</tr>
+<tr>
+<td>Funcionamiento autónomo de agentes</td>
+<td>39, 40</td>
+<td>Objetivo en instructions + único mensaje trigger; bucle planificar, ejecutar, evaluar.</td>
+</tr>
+<tr>
+<td>Funciones OpenAPI</td>
+<td>35</td>
+<td>Invocar cualquier API con especificación OpenAPI (antes Swagger).</td>
+</tr>
+<tr>
+<td>Function calling</td>
+<td>35</td>
+<td>Llama a una función Python definida en el código del agente.</td>
+</tr>
+<tr>
+<td>Global Standard</td>
+<td>16</td>
+<td>Por defecto; recursos globales no dedicados; pago por tokens; 50 000 tokens/min.</td>
+</tr>
+<tr>
+<td>gpt-4o</td>
+<td>16</td>
+<td>Modelo de OpenAI seleccionado en el ejemplo de despliegue.</td>
+</tr>
+<tr>
+<td>Grounding with Bing Custom Search (preview)</td>
+<td>36</td>
+<td>Como Bing Search, pero el usuario configura los sitios web: fuentes fiables.</td>
+</tr>
+<tr>
+<td>Grounding with Bing Search</td>
+<td>33, 34</td>
+<td>Información pública de Internet vía Bing; el agente decide si usarla.</td>
+</tr>
+<tr>
+<td>Grupo de recursos, instancia de AI Foundry y proyecto</td>
+<td>12</td>
+<td>Recursos previos necesarios para crear agentes en Agent Service.</td>
+</tr>
+<tr>
+<td>Herramientas (tools): para qué sirven</td>
+<td>26</td>
+<td>Recopilar información, actuar en el mundo digital, comprobar veracidad, generar contenido.</td>
+</tr>
+<tr>
+<td>Herramientas experimentales (preview)</td>
+<td>36, 37</td>
+<td>Browser automation, Computer Use, Deep Research, Bing Custom Search, Fabric, MCP.</td>
+</tr>
+<tr>
+<td>Herramientas: nivel agente, thread o run</td>
+<td>28</td>
+<td>Prioridad: run &gt; thread &gt; agente.</td>
+</tr>
+<tr>
+<td>Instructions</td>
+<td>24, 25</td>
+<td>Describen la tarea del agente y cómo debe comportarse; se configuran en Setup.</td>
+</tr>
+<tr>
+<td>Knowledge (sección del Agents playground)</td>
+<td>27, 29</td>
+<td>Sección de Setup para añadir herramientas de conocimiento (p. ej. índice de AI Search).</td>
+</tr>
+<tr>
+<td>Límites de Agent Service</td>
+<td>44</td>
+<td>100 000 mensajes/thread; «1 500 00» caracteres/mensaje; 128 herramientas/agente.</td>
+</tr>
+<tr>
+<td>Managed Compute</td>
+<td>17</td>
+<td>VM dedicadas; el usuario gestiona hardware; pago por horas, se use o no.</td>
+</tr>
+<tr>
+<td>MCP (Model Context Protocol)</td>
+<td>37</td>
+<td>Estándar abierto; el agente descubre automáticamente herramientas, descripciones y parámetros.</td>
+</tr>
+<tr>
+<td>MCP: datos para usar un servidor</td>
+<td>46</td>
+<td>URL del servidor, identificador único y lista opcional de herramientas.</td>
+</tr>
+<tr>
+<td>Mensaje (Message)</td>
+<td>23</td>
+<td>Lo emite agente o usuario; texto y ficheros; hasta 100 000 por thread.</td>
+</tr>
+<tr>
+<td>Métricas de monitorización</td>
+<td>46</td>
+<td>Agentes, ficheros indexados, threads, runs, mensajes, tokens, llamadas a herramientas; PT1M.</td>
+</tr>
+<tr>
+<td>Microsoft Entra</td>
+<td>9</td>
+<td>Autenticación de usuarios, entre los elementos de seguridad del agente.</td>
+</tr>
+<tr>
+<td>Microsoft Fabric</td>
+<td>37, 27</td>
+<td>Consultas en lenguaje natural a plataforma de análisis; respuesta con gráficos.</td>
+</tr>
+<tr>
+<td>Model settings</td>
+<td>39</td>
+<td>Sección del Agents playground con Temperatura y Top K.</td>
+</tr>
+<tr>
+<td>Moderation API de OpenAI (vídeo)</td>
+<td>20</td>
+<td>Detecta contenido inadecuado en prompts y respuestas de un chatbot.</td>
+</tr>
+<tr>
+<td>Overview (sección)</td>
+<td>19</td>
+<td>Datos del proyecto, URL y clave de la API del agente.</td>
+</tr>
+<tr>
+<td>Perímetro de seguridad (control de datos)</td>
+<td>8</td>
+<td>Integración con almacenamiento, redes virtuales e identidades locales; los datos no salen.</td>
+</tr>
+<tr>
+<td>Provisioned Throughput</td>
+<td>17</td>
+<td>Global; pago por capacidad reservada de tokens (hora/mes), se consuman o no.</td>
+</tr>
+<tr>
+<td>Proyecto</td>
+<td>12</td>
+<td>Sus agentes comparten ficheros, índices e histórico; no usan recursos de otro proyecto.</td>
+</tr>
+<tr>
+<td>Reintentos y trazabilidad</td>
+<td>8</td>
+<td>El servicio reintenta llamadas a herramientas y registra cada paso.</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>24</td>
+<td>Acción del agente para responder un mensaje; cada mensaje desencadena un run.</td>
+</tr>
+<tr>
+<td>Seguridad: elementos</td>
+<td>9</td>
+<td>Entra, control de acceso por roles, filtrado, cifrado, redes privadas, infraestructura propia.</td>
+</tr>
+<tr>
+<td>Serverless API</td>
+<td>17</td>
+<td>Recurso del proyecto; Azure gestiona la infraestructura; pago por tokens.</td>
+</tr>
+<tr>
+<td>Setup (sección del Agents playground)</td>
+<td>24, 27</td>
+<td>Contiene instructions y las secciones Knowledge y Action.</td>
+</tr>
+<tr>
+<td>SharePoint</td>
+<td>35, 8</td>
+<td>Portal documental; el agente responde y resume con conocimiento interno de la empresa.</td>
+</tr>
+<tr>
+<td>Standard (entorno)</td>
+<td>13</td>
+<td>Como Basic, pero el usuario especifica sus propios recursos de almacenamiento.</td>
+</tr>
+<tr>
+<td>Standard con BYO (Bring Your Own) Virtual Network</td>
+<td>13</td>
+<td>Red virtual del usuario conectada a su datacenter; más control de transferencias.</td>
+</tr>
+<tr>
+<td>Superagente</td>
+<td>42</td>
+<td>Lo que se evita: mejor repartir capacidades entre agentes más sencillos.</td>
+</tr>
+<tr>
+<td>Temperatura</td>
+<td>38, 39</td>
+<td>Valor 0–1; cerca de 0: respuestas repetitivas, acotadas y predecibles.</td>
+</tr>
+<tr>
+<td>Thread</td>
+<td>23</td>
+<td>Sesión con un usuario: histórico de mensajes; independiente y persistente.</td>
+</tr>
+<tr>
+<td>Top K</td>
+<td>38, 39</td>
+<td>Nº de palabras candidatas; menor valor: respuestas más deterministas.</td>
+</tr>
+<tr>
+<td>Visión artificial y llamadas a funciones en GPT-4 (vídeo)</td>
+<td>22</td>
+<td>Agente que analiza paquetes devueltos e inicia la acción oportuna.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glosario-para-respuesta-libre">Glosario para respuesta libre</h2>
+<ul>
+<li><strong>Agente de IA en la nube</strong>: sistema de software autónomo que usa la computación de un proveedor cloud para procesar información, tomar decisiones y ejecutar tareas. <em>(p. 6)</em></li>
+<li><strong>Agent Service</strong>: plataforma unificada de Azure AI Foundry que simplifica crear, implementar y gestionar agentes, abstrayendo la infraestructura para pasar de prototipo a producción. <em>(p. 7)</em></li>
+<li><strong>Agents playground</strong>: entorno de experimentación de AI Foundry para probar el agente, configurarlo e incorporarle nuevas capacidades. <em>(p. 15)</em></li>
+<li><strong>Thread</strong>: sesión o conversación con un usuario; histórico persistente de mensajes que da contexto, independiente de las demás threads. <em>(p. 23)</em></li>
+<li><strong>Mensaje</strong>: elemento de la thread lanzado por el agente o el usuario; puede incluir texto y ficheros (hasta 100 000 por thread). <em>(p. 23)</em></li>
+<li><strong>Run</strong>: acción concreta del agente para responder a un mensaje; con thread, instrucciones y configuración, el LLM decide qué hacer. <em>(p. 24)</em></li>
+<li><strong>Instructions</strong>: describen la tarea del agente y la forma en que debe comportarse; se configuran en Setup del Agents playground. <em>(p. 24)</em></li>
+<li><strong>Tools (herramientas)</strong>: permiten al agente ejecutar acciones para completar una petición: recopilar información, actuar, comprobar datos o generar contenido. <em>(p. 26)</em></li>
+<li><strong>Herramientas de conocimiento</strong>: incorporan contexto adicional de fuentes externas, con datos estructurados o no (AI Search, File Search, Fabric, Bing). <em>(p. 27)</em></li>
+<li><strong>Herramientas de acción</strong>: ejecutan acciones en nombre del usuario o como parte del objetivo del agente (Azure Functions, Logic Apps, OpenAPI, MCP). <em>(p. 27)</em></li>
+<li><strong>Azure AI Search (tool)</strong>: índices con el contenido de ficheros de la organización que el LLM consulta para responder con información propietaria. <em>(p. 28)</em></li>
+<li><strong>Azure Functions</strong>: fragmento de código desplegado en la nube que se ejecuta ante un evento; el agente lo usa para desencadenar acciones. <em>(p. 30)</em></li>
+<li><strong>Code Interpreter</strong>: permite al agente generar y ejecutar código Python de forma dinámica (analizar hojas de cálculo, operaciones matemáticas, manipular ficheros). <em>(p. 32)</em></li>
+<li><strong>Grounding with Bing Search</strong>: permite al agente consultar información pública de Internet mediante Bing y usar los fragmentos más relevantes. <em>(p. 33)</em></li>
+<li><strong>File Search</strong>: incorpora conocimiento de ficheros en Azure Blob Storage; internamente crea un recurso Azure AI Search para indexarlos. <em>(p. 35)</em></li>
+<li><strong>Function calling</strong>: permite al agente llamar a una función Python definida por el usuario en el código fuente del agente. <em>(p. 35)</em></li>
+<li><strong>MCP (Model Context Protocol)</strong>: estándar abierto para conectar agentes con herramientas y datos externos; el agente descubre automáticamente las herramientas del servidor. <em>(p. 37)</em></li>
+<li><strong>Temperatura</strong>: valor entre 0 y 1 que fija la aleatoriedad; cerca de 0, respuestas más repetitivas, acotadas y predecibles. <em>(p. 38)</em></li>
+<li><strong>Top K</strong>: número de palabras entre las que el modelo elige la siguiente; cuanto menor, más deterministas las respuestas. <em>(p. 38)</em></li>
+<li><strong>Agente autónomo</strong>: recibe un objetivo (instructions + un mensaje trigger); el LLM planifica, ejecuta, evalúa y replanifica hasta completarlo o fallar. <em>(p. 39)</em></li>
+<li><strong>Connected agents</strong>: delegación de una tarea en otro agente especializado, indicando agente y condiciones de invocación; evita un superagente. <em>(p. 42)</em></li>
+<li><strong>Global Standard</strong>: despliegue por defecto en recursos globales no dedicados, facturado por tokens consumidos; idóneo para carga baja o media. <em>(p. 16)</em></li>
+<li><strong>Provisioned Throughput</strong>: despliegue global facturado por capacidad reservada de tokens (por hora o mes), se consuman o no. <em>(p. 17)</em></li>
+<li><strong>Managed Compute</strong>: despliegue en máquinas virtuales dedicadas cuyo hardware gestiona el usuario; se factura por horas encendidas, se use o no. <em>(p. 17)</em></li>
+<li><strong>Standard con BYO Virtual Network</strong>: entorno desplegado en una red virtual del usuario, conectable a su datacenter, con más control de transferencias. <em>(p. 13)</em></li>
+</ul>
+<h2 id="preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</h2>
+<table>
+<thead>
+<tr>
+<th>TEX</th>
+<th>Respuesta correcta (≤ 12 palabras)</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1 Agente regulado, BD on premise, máximo control de red</td>
+<td>Standard con BYO Virtual Network (red propia conectada al datacenter)</td>
+<td>13, 8</td>
+</tr>
+<tr>
+<td>5.2 Managed Compute frente a Provisioned Throughput</td>
+<td>MC: VM dedicadas, pago por horas; PT: tokens reservados</td>
+<td>17</td>
+</tr>
+<tr>
+<td>5.3 Nuevo mensaje: papel del run</td>
+<td>Thread guarda mensaje; run: LLM decide responder, tool o delegar</td>
+<td>24</td>
+</tr>
+<tr>
+<td>5.4 API de reservas + documentos internos</td>
+<td>Reserva = Acción (Action); documentos = Conocimiento (Knowledge)</td>
+<td>27, 26</td>
+</tr>
+<tr>
+<td>5.5 CSV/xlsx, gráficos y función en C++</td>
+<td>Code Interpreter: ficheros + compila C/C++ y lo vincula a Python</td>
+<td>32</td>
+</tr>
+<tr>
+<td>5.6 Agente autónomo tras el trigger</td>
+<td>LLM planifica; bucle ejecutar-evaluar-replanificar hasta éxito o fallo</td>
+<td>40, 39</td>
+</tr>
+<tr>
+<td>5.7 Respuestas deterministas</td>
+<td>Temperature ≈ 0 y Top K ≈ 1</td>
+<td>38</td>
+</tr>
+<tr>
+<td>5.8 AI Search frente a Bing</td>
+<td>AI Search para circular interna; Bing para tendencias públicas</td>
+<td>28, 33</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pares-que-se-confunden">Pares que se confunden</h2>
+<ul>
+<li><strong>Agente ↔ asistente</strong>: el asistente responde preguntas; el agente completa objetivos (autonomía). <em>(p. 6)</em></li>
+<li><strong>Tipo de entorno ↔ tipo de despliegue</strong>: entorno = Basic / Standard / BYO VNet; despliegue = cómo se aloja y factura el LLM («Provisioned» es despliegue). <em>(p. 13, 17)</em></li>
+<li><strong>Basic ↔ Standard ↔ Standard con BYO VNet</strong>: almacenamiento de la plataforma / almacenamiento propio / además red virtual propia conectada al datacenter. <em>(p. 13)</em></li>
+<li><strong>Managed Compute ↔ Provisioned Throughput</strong>: VM dedicadas, pago por horas de VM / despliegue global, pago por tokens reservados. <em>(p. 17)</em></li>
+<li><strong>Global Standard ↔ Serverless API</strong>: ambos por tokens; Global Standard en recursos globales no dedicados, Serverless como recurso del proyecto. <em>(p. 16, 17)</em></li>
+<li><strong>Thread ↔ Run</strong>: thread = histórico de la conversación; run = ejecución que desencadena cada mensaje. <em>(p. 23, 24)</em></li>
+<li><strong>Instructions ↔ Model settings</strong>: instructions = tarea y comportamiento; Model settings = Temperatura y Top K. <em>(p. 24, 39)</em></li>
+<li><strong>Azure AI Search ↔ Grounding with Bing Search</strong>: documentos internos de la organización / información pública de Internet. <em>(p. 28, 33)</em></li>
+<li><strong>Azure Functions ↔ Function calling</strong>: función definida de forma externa en la nube / función Python en el código del agente. <em>(p. 35)</em></li>
+<li><strong>Grounding with Bing Search ↔ Grounding with Bing Custom Search</strong>: toda la web / colección de sitios configurada por el usuario. <em>(p. 33, 36)</em></li>
+</ul></div></body></html>

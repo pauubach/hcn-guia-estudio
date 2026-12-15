@@ -1,0 +1,568 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Resumen T2</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Resumen T2</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#21-introducción-y-objetivos">2.1. Introducción y objetivos</a></li>
+<li><a href="#22-entorno-de-trabajo-workspace">2.2. Entorno de trabajo Workspace</a><ul>
+<li><a href="#creación-del-workspace-4-opciones">Creación del workspace — 4 opciones</a></li>
+<li><a href="#recursos-que-se-crean-junto-con-el-workspace-4">Recursos que se crean junto con el workspace (4)</a></li>
+<li><a href="#conceptos-clave-del-workspace">Conceptos clave del workspace</a></li>
+</ul>
+</li>
+<li><a href="#23-herramientas-de-creación-de-modelos">2.3. Herramientas de creación de modelos</a></li>
+<li><a href="#24-gestión-de-activos-assets-en-azure-machine-learning">2.4. Gestión de activos (assets) en Azure Machine Learning</a><ul>
+<li><a href="#datos-data">Datos (Data)</a></li>
+<li><a href="#jobs-y-experimentos">Jobs y experimentos</a></li>
+<li><a href="#componentes-components">Componentes (Components)</a></li>
+<li><a href="#pipelines">Pipelines</a></li>
+<li><a href="#entornos-environments">Entornos (environments)</a></li>
+<li><a href="#modelos-models">Modelos (models)</a></li>
+<li><a href="#endpoints">Endpoints</a></li>
+</ul>
+</li>
+<li><a href="#25-gestión-de-infraestructura">2.5. Gestión de infraestructura</a></li>
+<li><a href="#26-ajuste-de-hiperparámetros-con-hyperdrive">2.6. Ajuste de hiperparámetros con HyperDrive</a><ul>
+<li><a href="#finalización-temprana-early-termination">Finalización temprana (early termination)</a></li>
+</ul>
+</li>
+<li><a href="#27-automl-machine-learning-automatizado">2.7. AutoML: machine learning automatizado</a></li>
+<li><a href="#claves-para-el-examen">⭐ Claves para el examen</a></li>
+<li><a href="#test-del-tema">Test del tema</a></li>
+<li><a href="#ejercicios-del-tema-28-cuaderno-de-ejercicios">Ejercicios del tema (2.8 Cuaderno de ejercicios)</a></li>
+</ul>
+</div>
+</nav><h1 id="tema-2-creación-de-modelos-de-ia-en-microsoft-azure-con-machine-learning-workspaces">Tema 2 — Creación de modelos de IA en Microsoft Azure con Machine Learning Workspaces</h1>
+<blockquote>
+<p>Fuente: <code>_raw/pdf/B2T2.md</code> (56 págs.). Bloque 2 de HCN. El examen pregunta conceptos, diseño y características de servicios; <strong>no</strong> sintaxis. El código del PDF se resume aquí solo por lo que ilustra conceptualmente.</p>
+</blockquote>
+<hr />
+<h2 id="21-introducción-y-objetivos">2.1. Introducción y objetivos</h2>
+<ul>
+<li><strong>Azure Machine Learning</strong> = plataforma de ML e IA de Microsoft. Se usa a través del servicio web <strong>Azure Machine Learning Studio</strong>.</li>
+<li>Paso previo obligatorio: crear un <strong>entorno de trabajo (workspace)</strong> que alberga todos los recursos para crear modelos.</li>
+<li>Cubre todas las fases: ingestión de datos, análisis exploratorio, ingeniería de variables, <strong>pipelines</strong> para entrenar, <strong>ajuste de hiperparámetros</strong>.</li>
+<li>Estas funcionalidades automatizan tareas repetitivas, estructuran el proceso y permiten <strong>reutilización de código</strong>.</li>
+<li><strong>AutoML</strong>, <strong>despliegue automatizado</strong> de modelos en servicios y <strong>monitorización</strong> de despliegues = <strong>elemento diferencial de un entorno cloud (Azure) frente a on-premise</strong>.</li>
+<li>Objetivos: usar eficazmente Azure para crear modelos; explotar funcionalidades diferenciales de Azure ML; usar el <strong>SDK de Azure ML para Python</strong> como medio de <strong>reutilización de código</strong> que agiliza poner en servicio múltiples modelos.</li>
+</ul>
+<hr />
+<h2 id="22-entorno-de-trabajo-workspace">2.2. Entorno de trabajo Workspace</h2>
+<p>El workspace es <strong>el punto de partida</strong> para usar todas las herramientas de Azure para construir y desplegar modelos.</p>
+<h3 id="creación-del-workspace-4-opciones">Creación del workspace — 4 opciones</h3>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Reproducible</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente de línea de comandos de Azure (Azure CLI)</td>
+<td>Sí</td>
+<td>Preferida</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>Sí</td>
+<td>Preferida</td>
+</tr>
+<tr>
+<td>REST API de Azure</td>
+<td>Sí</td>
+<td>Preferida</td>
+</tr>
+<tr>
+<td>Portal de Azure</td>
+<td>No (manual)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Las <strong>tres primeras</strong> facilitan la <strong>reproducibilidad</strong> → opciones preferidas. Las tres pueden usar <strong>plantillas ARM</strong>.</li>
+<li><strong>Plantilla ARM</strong>: fichero que describe las especificaciones del entorno. <strong>Azure Resource Manager (ARM)</strong> es el servicio que implementa la plantilla y desencadena la creación de la infraestructura.</li>
+<li>Se crea dentro de un <strong>resource group</strong> (carpeta de recursos) y en una región (ej.: West Europe).</li>
+</ul>
+<h3 id="recursos-que-se-crean-junto-con-el-workspace-4">Recursos que se crean junto con el workspace (4)</h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cuenta de almacenamiento</strong> (Storage Account)</td>
+<td>Almacena código fuente, modelos y experimentos (diferentes configuraciones de modelos)</td>
+</tr>
+<tr>
+<td><strong>Azure Key Vault</strong></td>
+<td>Datos sensibles (contraseñas, certificados) del entorno y de los sistemas a los que accede (almacenamiento de datos, infraestructura de entrenamiento/inferencia)</td>
+</tr>
+<tr>
+<td><strong>Application Insights</strong></td>
+<td>Monitorizar el consumo de recursos del entorno (CPU, espacio de almacenamiento disponible)</td>
+</tr>
+<tr>
+<td><strong>Azure Container Registry</strong></td>
+<td>Docker Registry donde se publican las <strong>imágenes Docker</strong> que encapsulan los procesos de entrenamiento o predicción</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conceptos-clave-del-workspace">Conceptos clave del workspace</h3>
+<p>⚠️ La <strong>Tabla 1 "Conceptos clave de un workspace"</strong> es una imagen no transcrita en el material. Los conceptos se desarrollan en las secciones 2.4–2.5 (data assets, datastores, jobs, experimentos, componentes, pipelines, environments, modelos, endpoints, compute).</p>
+<p>(Vídeo: puesta en marcha de un workspace.)</p>
+<hr />
+<h2 id="23-herramientas-de-creación-de-modelos">2.3. Herramientas de creación de modelos</h2>
+<p>Desde el recurso workspace se accede a <strong>Azure Machine Learning Studio</strong>. En la sección <strong>Authoring</strong> están las herramientas de construcción:</p>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Qué es</th>
+<th>Perfil / caso de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Notebooks</strong></td>
+<td>Jupyter, como JupyterLab o Google Colab. Ejecutables en entorno <strong>serverless compartido (basado en Spark)</strong> o en <strong>infraestructura dedicada</strong> exclusiva del workspace</td>
+<td>Programadores / científicos de datos con código</td>
+</tr>
+<tr>
+<td><strong>Designer</strong></td>
+<td>Construcción de modelos mediante un <strong>workflow con building blocks configurables</strong> (drag &amp; drop). Categorías: <em>Data Transformation, Machine Learning Algorithms, Model Training, Model Scoring &amp; Evaluation</em>…</td>
+<td>Usuario con conocimientos de ciencia de datos pero poca programación</td>
+</tr>
+<tr>
+<td><strong>Automated ML</strong></td>
+<td>Automatiza el proceso: el usuario solo especifica <strong>datos de entrenamiento, variable objetivo y tipo de tarea</strong></td>
+<td>Tareas: <strong>clasificación, regresión, forecasting, NLP, visión artificial</strong> (no clustering)</td>
+</tr>
+<tr>
+<td><strong>Prompt flow</strong></td>
+<td>Nueva herramienta para <strong>desarrollar, evaluar y desplegar aplicaciones con LLMs</strong>: Q&amp;A, chatbots, generadores de contenido</td>
+<td><strong>Homólogo de LangChain en Azure</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="24-gestión-de-activos-assets-en-azure-machine-learning">2.4. Gestión de activos (assets) en Azure Machine Learning</h2>
+<p>El uso de las herramientas genera <strong>recursos (assets)</strong> en el workspace.</p>
+<h3 id="datos-data">Datos (Data)</h3>
+<h4 id="data-assets">Data assets</h4>
+<ul>
+<li>Abstracción para gestionar los datos de entrenamiento y pruebas <strong>independientemente de su origen</strong> (lugar físico y tecnología de almacenamiento).</li>
+<li><strong>Versionado</strong>: número de versión para diferentes <strong>snapshots</strong> (estado de los datos en un instante).</li>
+<li><strong>Compartibles</strong> entre miembros del equipo → control, reutilización y <strong>saber con exactitud con qué datos se entrenó un modelo</strong>.</li>
+<li>Tipos: <strong>tabular</strong> (CSV, Parquet, resultado de consulta SQL) o <strong>binario</strong> (imagen, vídeo). También formato <strong>MLtable</strong>.</li>
+</ul>
+<h4 id="mltable-formato-nativo-de-azure-ml">MLtable (formato nativo de Azure ML)</h4>
+<p>Plantilla que define <strong>de forma declarativa</strong> cómo cargar en memoria los datos desde uno o varios ficheros (p. ej. como dataframe de Pandas). Ventajas:
+1. Carga datos de <strong>múltiples fuentes/archivos a la vez</strong>.
+2. Define <strong>esquema, tipos de columnas y transformaciones de preprocesamiento</strong> (filtrado, cambio de tipos) <strong>antes de la carga</strong>.
+3. Carga <strong>lazy</strong> (solo cuando se necesitan) y optimizada → muy eficiente con datasets grandes.</p>
+<h4 id="almacenes-de-datos-data-stores">Almacenes de datos (data stores)</h4>
+<ul>
+<li>Abstracción para <strong>conectar Azure ML a los servicios de almacenamiento de Azure</strong> (Azure Blob Storage, Azure Data Lake…).</li>
+<li>Capa de conexión: acceso seguro <strong>sin exponer credenciales en el código</strong>.</li>
+<li>Relación: <strong>un data asset proporciona acceso a los datos almacenados en el origen al que apunta un data store</strong>. (Datastore = referencia a la fuente; data asset = abstracción de los datos).</li>
+<li>⚠️ La Figura 9 con los tipos de orígenes soportados para un datastore no está transcrita.</li>
+</ul>
+<h4 id="monitores-de-datos-data-monitors">Monitores de datos (data monitors)</h4>
+<ul>
+<li>Detectan <strong>variaciones en características o propiedades estadísticas</strong> de los datos de un data asset a lo largo del tiempo (afectan al rendimiento del modelo → data drift).</li>
+<li>Alertas → medidas correctivas a tiempo (p. ej. <strong>reentrenamiento</strong>).</li>
+<li>Requieren <strong>dos data assets</strong>: <strong>baseline</strong> (referencia) y <strong>target</strong> (datos actuales sobre los que se detectan variaciones).</li>
+</ul>
+<h4 id="importación-de-datos-data-import">Importación de datos (data import)</h4>
+<ul>
+<li>Crea un data asset a partir de datos en <strong>S3 (AWS), Snowflake o AzureSQL</strong>.</li>
+<li>Los datos se <strong>copian</strong> al <strong>data store por defecto</strong> de Azure ML y desde allí se genera el data asset.</li>
+</ul>
+<h3 id="jobs-y-experimentos">Jobs y experimentos</h3>
+<ul>
+<li><strong>Job</strong> = ejecución de cualquier tarea en el workspace. Genera un registro con metadatos y artefactos: <strong>logs, métricas, modelos entrenados</strong>.</li>
+<li>Generan jobs: <strong>Designer</strong> (cada ejecución de un pipeline), <strong>Automated ML</strong> (al entrenar), <strong>Notebooks</strong> (al pulsar Play).</li>
+<li><strong>Cada job está vinculado a un experimento</strong>. Un <strong>experimento agrupa jobs relacionados</strong> con un mismo propósito (ej.: clasificar solicitudes de crédito por riesgo). En AutoML se puede vincular a uno existente o crear uno nuevo.</li>
+</ul>
+<h3 id="componentes-components">Componentes (Components)</h3>
+<ul>
+<li><strong>Código paquetizado</strong> proporcionado por el usuario, reutilizable en pipelines de <strong>Designer</strong>. Objetivo: <strong>modularidad y reutilización</strong> en el equipo.</li>
+<li>Ventajas:</li>
+<li><strong>Versionabilidad</strong> → reproducibilidad de experimentos.</li>
+<li><strong>Portabilidad</strong> → se ejecutan en distintos entornos de computación (CPU, GPU) sin modificar código.</li>
+<li><strong>Personalización</strong> → interfaz con <strong>entradas, salidas y parámetros</strong>.</li>
+<li>Se definen con un <strong>fichero YAML</strong>: comando a ejecutar (normalmente script Python), inputs/outputs y <strong>entorno de software</strong> (qué imagen Docker/conda instanciar).</li>
+</ul>
+<h3 id="pipelines">Pipelines</h3>
+<p>Diseños de workflows realizados en Designer. En la sección Pipelines:
+- <strong>Pipeline jobs</strong>: ejecuciones de un pipeline.
+- <strong>Pipeline endpoints</strong>: el pipeline se <strong>publica en una URL</strong> para que otros usuarios o aplicaciones lo ejecuten remotamente sin conocer sus detalles.
+- <strong>Pipeline drafts</strong>: pipelines en diseño, aún no ejecutados ni publicados (trabajo iterativo).</p>
+<h3 id="entornos-environments">Entornos (environments)</h3>
+<p>Encapsulan la <strong>configuración de software</strong> para ejecutar tareas:
+- Versión de <strong>Python</strong>.
+- <strong>Librerías/paquetes</strong> Python.
+- <strong>Dependencias no-Python</strong>.
+- <strong>Imagen Docker</strong> que se instanciará en la infraestructura elegida.</p>
+<p>Ventaja principal: <strong>garantizan la reproducibilidad</strong> de un experimento <strong>independientemente de la infraestructura</strong>. (Un environment NO es una VM ni un sinónimo de experimento.)</p>
+<h3 id="modelos-models">Modelos (models)</h3>
+<ul>
+<li><strong>Registro de modelos</strong>: almacenamiento con <strong>nombre, versión y capacidad de despliegue</strong> en entorno de inferencia.</li>
+<li>Se registra desde el <strong>resultado de un job</strong> o desde un <strong>fichero local o en un datastore</strong>.</li>
+<li>Si se reutiliza un nombre existente → <strong>nueva versión automática</strong> (historial de cambios). Si viene de un job, se consultan sus métricas y metadatos.</li>
+<li><strong>Tags</strong> personalizadas (tarea, framework, equipo, departamento…).</li>
+<li>Formatos/frameworks soportados:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Formato de registro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scikit-learn</td>
+<td>Un archivo serializado con pickle/joblib (<code>.pkl</code>, <code>.joblib</code>)</td>
+</tr>
+<tr>
+<td>TensorFlow / Keras</td>
+<td>Carpeta <strong>SavedModel</strong> (arquitectura, pesos, metadatos) o <code>.h5</code></td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td><code>.pt</code> / <code>.pth</code> (diccionario de estado)</td>
+</tr>
+<tr>
+<td>ONNX (Open Neural Network Exchange)</td>
+<td><code>.onnx</code></td>
+</tr>
+<tr>
+<td>XGBoost, LightGBM</td>
+<td>Formatos nativos (JSON o binario)</td>
+</tr>
+<tr>
+<td><strong>MLflow</strong></td>
+<td>Formato que usa <strong>Automated ML</strong></td>
+</tr>
+<tr>
+<td><strong>Triton</strong> (Nvidia)</td>
+<td>Especificación de servidor de inferencia</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Siempre hay que proporcionar la <strong>ruta a los archivos del modelo</strong>.</li>
+<li>Una vez registrado → desplegable en una URL (<strong>endpoint</strong>) para inferencia <strong>en tiempo real o batch</strong>.</li>
+</ul>
+<h3 id="endpoints">Endpoints</h3>
+<p>URL en la que se despliega un modelo registrado. <strong>Tres tipos</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Inferencia</th>
+<th>Características</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Real-time endpoint</strong></td>
+<td>Síncrona</td>
+<td>Baja latencia, alta disponibilidad; respuestas inmediatas</td>
+</tr>
+<tr>
+<td><strong>Batch endpoint</strong></td>
+<td>Asíncrona</td>
+<td>Grandes volúmenes de datos; resultados almacenados para consulta posterior</td>
+</tr>
+<tr>
+<td><strong>Serverless endpoint</strong></td>
+<td>Tiempo real</td>
+<td>Sin infraestructura dedicada; <strong>pool de recursos compartidos</strong> de Azure; <strong>pago por nº de peticiones</strong> de inferencia</td>
+</tr>
+</tbody>
+</table>
+<p>Cada creación de endpoint genera un <strong>deployment</strong> (entorno de inferencia) con 4 elementos:
+1. El <strong>modelo</strong>.
+2. El <strong>script</strong> que carga el modelo y procesa cada solicitud (scoring).
+3. El <strong>entorno de ejecución</strong> (environment).
+4. La <strong>infraestructura de computación</strong>.</p>
+<hr />
+<h2 id="25-gestión-de-infraestructura">2.5. Gestión de infraestructura</h2>
+<p>Toda tarea requiere <strong>environment (software) + infraestructura de computación</strong>. Modalidades:</p>
+<table>
+<thead>
+<tr>
+<th>Modalidad</th>
+<th>Qué es</th>
+<th>Caso de uso típico</th>
+<th>Nota diferencial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compute instances</strong></td>
+<td>VM como <strong>estación de trabajo en la nube</strong></td>
+<td>Jupyter notebooks / VS Code para <strong>exploración y prototipado</strong></td>
+<td>Se arrancan/paran manualmente → solo se factura en uso</td>
+</tr>
+<tr>
+<td><strong>Compute clusters</strong></td>
+<td>Conjunto de VMs como cluster</td>
+<td><strong>Entrenamiento</strong> con alta capacidad de cómputo y paralelismo</td>
+<td><strong>Escalado dinámico</strong> del nº de VMs</td>
+</tr>
+<tr>
+<td><strong>Kubernetes clusters</strong></td>
+<td>Orquestación de contenedores (Kubernetes)</td>
+<td><strong>Despliegue de modelos para inferencia</strong></td>
+<td>Recursos dinámicos según demanda; <strong>disponibilidad en producción</strong></td>
+</tr>
+<tr>
+<td><strong>Attached computes</strong></td>
+<td>Reutilizar infraestructura existente (VMs, <strong>Databricks</strong>, Kubernetes)</td>
+<td>Evitar crear infraestructura adicional</td>
+<td>Puede estar <strong>fuera de Azure</strong> (datacenter propio, PC del usuario)</td>
+</tr>
+<tr>
+<td><strong>Serverless instances</strong></td>
+<td>Abstracción total de la infraestructura</td>
+<td>Cargas variables; usado por los <strong>serverless endpoints</strong></td>
+<td><strong>Pago por uso</strong></td>
+</tr>
+</tbody>
+</table>
+<p>(Vídeos: provisión de compute y entrenamiento con Designer.)</p>
+<hr />
+<h2 id="26-ajuste-de-hiperparámetros-con-hyperdrive">2.6. Ajuste de hiperparámetros con HyperDrive</h2>
+<ul>
+<li><strong>HyperDrive</strong>: paquete de Azure ML que <strong>automatiza el ajuste de hiperparámetros</strong>. Se usa desde Python.</li>
+<li>Estrategias soportadas:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Estrategia</th>
+<th>Funcionamiento</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grid search</strong></td>
+<td>Prueba <strong>todas</strong> las combinaciones</td>
+<td>Ej. PDF: 4×4×2 = <strong>32</strong> combinaciones (<code>max_total_runs=32</code>, <code>max_concurrent_runs=4</code>)</td>
+</tr>
+<tr>
+<td><strong>Random search</strong></td>
+<td>Prueba un <strong>nº determinado de combinaciones aleatorias</strong></td>
+<td>Ej. PDF: se reduce de 32 a <strong>25</strong> combinaciones, <code>max_duration_minutes=60</code></td>
+</tr>
+<tr>
+<td><strong>Optimización bayesiana</strong></td>
+<td>Usa los resultados previos para elegir las siguientes candidatas → <strong>búsqueda dirigida</strong></td>
+<td><strong>Reducir concurrencia</strong>: con mucha concurrencia no hay información suficiente para dirigir la búsqueda (cada hilo se considera independientemente)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Pasos comunes (solo cambia el primero entre estrategias): 1) configuración del muestreo (grid/random/bayesian); 2) <strong>métrica objetivo</strong> y su meta (ej. maximizar accuracy); 3) script, environment y compute de entrenamiento; 4) configuración de HyperDrive (runs totales y concurrentes); 5) lanzar vía <strong>experimento</strong> → devuelve <strong>URL del portal</strong> con resultados.</li>
+<li>(Nota: el PDF dice por errata que random "sólo se diferencia de la basada en random search"; debe leerse "grid search".)</li>
+</ul>
+<h3 id="finalización-temprana-early-termination">Finalización temprana (early termination)</h3>
+<p>Reduce tiempo y recursos: detiene la exploración cuando las combinaciones restantes no superarán a las mejores.</p>
+<p>Parámetros comunes a todas las políticas:
+- <strong><code>evaluation_interval</code></strong>: <strong>cada cuántas iteraciones</strong> del entrenamiento (p. ej. una epoch) se comprueban los criterios.
+- <strong><code>delay_evaluation</code></strong>: cuántas iteraciones <strong>esperar desde el inicio</strong> antes de empezar a evaluar.</p>
+<p>Políticas:</p>
+<table>
+<thead>
+<tr>
+<th>Política</th>
+<th>Criterio de cancelación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Median stopping</strong></td>
+<td>Se cancela un run si su <strong>media móvil</strong> de rendimiento hasta el intervalo actual está <strong>por debajo de la mediana de las medias móviles</strong> del resto de runs</td>
+</tr>
+<tr>
+<td><strong>Truncation selection</strong></td>
+<td>Se cancelan los runs <strong>entre los peores</strong>, hasta un <strong>porcentaje</strong> (ej. 10% → se cancela el 10% con peor rendimiento)</td>
+</tr>
+<tr>
+<td><strong>Bandit</strong></td>
+<td>Se cancelan runs peores que el <strong>mejor run</strong> actual, con un <strong>slack factor</strong> (factor de desviación) que permite mantener los que son solo ligeramente peores</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="27-automl-machine-learning-automatizado">2.7. AutoML: machine learning automatizado</h2>
+<ul>
+<li><strong>AutoML</strong> (en general): creación automática de modelos <strong>sin lenguaje de programación ni conocimientos avanzados</strong> de ciencia de datos.</li>
+<li>Azure ML automatiza <strong>cada fase</strong>. Configurable desde <strong>interfaz gráfica (portal/Studio)</strong> o <strong>Python</strong>.</li>
+<li>Resultado: un modelo que predice la variable objetivo <strong>sin especificar transformaciones, algoritmo, hiperparámetros ni selección del modelo óptimo</strong>.</li>
+<li>El PDF elige <strong>Python</strong> por ventajas de <strong>trazabilidad y reutilización</strong> frente al wizard.</li>
+<li>Parámetros de configuración: <strong>tiempo máximo de ejecución</strong> (ej. 15 min), <strong>nº de folds de cross-validation</strong> (ej. 3), <strong>métrica</strong> (ej. accuracy), <strong>estrategia de featurization</strong> (manual/auto), <strong>preprocesamiento automático</strong> (sí/no), <strong>nivel de detalle de logs</strong>.</li>
+<li>Además: <strong>tipo de tarea</strong> (clasificación, regresión), fichero de logs de depuración, <strong>infraestructura</strong>, datos de entrenamiento, <strong>variable objetivo</strong>.</li>
+<li>Pasos: parámetros → cargar datos y split train/test → configurar AutoML → ejecutar como <strong>run</strong> de un experimento → <strong>obtener el mejor run y el mejor modelo</strong> → predecir como con cualquier modelo Python (ej. accuracy_score).</li>
+</ul>
+<hr />
+<h2 id="claves-para-el-examen">⭐ Claves para el examen</h2>
+<ol>
+<li>El <strong>workspace</strong> es el punto de partida; se accede a todo vía <strong>Azure ML Studio</strong>.</li>
+<li>4 formas de crear un workspace: <strong>CLI, PowerShell, REST API, Portal</strong>; las 3 primeras son <strong>reproducibles</strong> y usan <strong>plantillas ARM</strong> (implementadas por <strong>Azure Resource Manager</strong>).</li>
+<li>Recursos creados con el workspace: <strong>Storage Account, Key Vault, Application Insights, Container Registry</strong>.</li>
+<li>Herramientas: <strong>Notebooks</strong> (código), <strong>Designer</strong> (bloques, poca programación), <strong>Automated ML</strong> (solo datos + objetivo + tarea; clasificación/regresión/forecasting/NLP/visión), <strong>Prompt flow</strong> (LLMs, homólogo de <strong>LangChain</strong>).</li>
+<li><strong>Data asset</strong> = abstracción de los datos, versionable, compartible, independiente del origen. <strong>Datastore</strong> = conexión/referencia a la fuente de almacenamiento, sin exponer credenciales. El data asset accede a los datos a los que apunta el datastore.</li>
+<li><strong>MLtable</strong>: formato nativo declarativo; múltiples ficheros, esquema y transformaciones <strong>antes de la carga</strong>, carga <strong>lazy</strong>.</li>
+<li><strong>Data monitor</strong>: necesita <strong>2 data assets (baseline + target)</strong>; detecta drift → reentrenamiento.</li>
+<li><strong>Data import</strong>: desde <strong>S3, Snowflake, AzureSQL</strong> → copia al datastore por defecto.</li>
+<li><strong>Job</strong> = cualquier ejecución (logs, métricas, modelos); <strong>todo job pertenece a un experimento</strong>; un experimento agrupa jobs con el mismo propósito.</li>
+<li><strong>Componentes</strong>: código paquetizado en <strong>YAML</strong>; <strong>versionables, portables (CPU/GPU), personalizables</strong> (inputs/outputs/parámetros).</li>
+<li><strong>Pipelines</strong>: jobs, <strong>endpoints</strong> (publicados en URL) y <strong>drafts</strong>; ventaja principal: <strong>reutilización</strong> de código.</li>
+<li><strong>Environment</strong> = Python + librerías + dependencias + <strong>imagen Docker</strong> → <strong>reproducibilidad</strong> independiente de la infraestructura.</li>
+<li><strong>Registro de modelos</strong>: mismo nombre ⇒ <strong>nueva versión</strong>; AutoML registra en formato <strong>MLflow</strong>; también <strong>Triton</strong> (Nvidia).</li>
+<li><strong>Endpoints</strong>: real-time (síncrono, baja latencia), batch (asíncrono, gran volumen), serverless (pool compartido, pago por petición). Deployment = modelo + script + entorno + compute.</li>
+<li><strong>Compute</strong>: instances (prototipado), clusters (entrenamiento, escalado), Kubernetes (inferencia en producción), attached (reutilizar, incluso fuera de Azure), serverless (pago por uso).</li>
+<li><strong>HyperDrive</strong>: grid (todas), random (nº fijo aleatorias), bayesiana (dirigida; <strong>reducir concurrencia</strong>).</li>
+<li><code>evaluation_interval</code> = cada cuántas iteraciones se evalúa la política; <code>delay_evaluation</code> = cuánto esperar antes de empezar.</li>
+<li><strong>Median stopping</strong> (media móvil &lt; mediana de medias móviles), <strong>truncation</strong> (cancela el X% peor), <strong>bandit</strong> (vs. mejor run con <strong>slack factor</strong>).</li>
+<li>AutoML/despliegue/monitorización automatizados = <strong>diferencial cloud vs on-premise</strong>.</li>
+</ol>
+<hr />
+<h2 id="test-del-tema">Test del tema</h2>
+<blockquote>
+<p>El PDF no incluye solucionario: todas las respuestas son <strong>(deducida)</strong> a partir del texto.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>¿Qué afirmación es correcta sobre un entorno (environment) de entrenamiento?</strong>
+   A. Es una VM donde se ejecuta el entrenamiento. B. Define una imagen Docker con el software necesario para las tareas del entrenamiento. C. Sinónimo de experimento. D. Contenedor Docker especializado en ajuste de hiperparámetros.
+   <strong>→ B (deducida).</strong> El environment encapsula Python, librerías, dependencias y la imagen Docker que se instancia.</p>
+</li>
+<li>
+<p><strong>Beneficio de una MLtable frente a un CSV convencional:</strong>
+   A. Ninguno; crea dependencia de Azure. B. Única forma de importar Parquet. C. Carga todos los datos simultáneamente. D. Define las transformaciones a realizar sobre los datos originales antes de la carga.
+   <strong>→ D (deducida).</strong> MLtable define esquema y transformaciones antes de la carga; además la carga es lazy (C es falsa).</p>
+</li>
+<li>
+<p><strong>Diferencia entre dataset y datastore:</strong>
+   A. Dataset es fuente; datastore abstracción de datos de un dataset. B. Un datastore referencia una fuente de datos; un dataset es una abstracción de los datos reales referenciados por un datastore. C. Equivalentes. D. Dataset = abstracción; datastore = los datos reales.
+   <strong>→ B (deducida).</strong> "Un data asset proporciona acceso a los datos almacenados en el origen al que apunta un data store".</p>
+</li>
+<li>
+<p><strong>Herramienta más adecuada para clustering, usuario con poca programación pero conocimientos de ciencia de datos:</strong>
+   A. Notebooks. B. Designer. C. Automated ML. D. Cualquiera.
+   <strong>→ B (deducida).</strong> Designer = workflows con bloques sin programar; Automated ML no incluye clustering entre sus tareas (clasificación, regresión, forecasting, NLP, visión) y Notebooks exige programar.</p>
+</li>
+<li>
+<p><strong>Principal ventaja de los pipelines:</strong>
+   A. Claridad visual de la finalidad. B. Permiten reutilizar código de tareas repetitivas entre experimentos. C. Ninguna. D. Cada bloque es automático frente a notebooks 100% manuales.
+   <strong>→ B (deducida).</strong> El tema enfatiza automatización de tareas repetitivas y reutilización de código.</p>
+</li>
+<li>
+<p><strong>Herramienta más apropiada para casos de uso con LLM:</strong>
+   A. Designer. B. Notebooks (cargar LLMs de HuggingFace). C. Prompt Flow. D. Cualquiera.
+   <strong>→ C (deducida).</strong> Prompt flow está diseñado para desarrollar, evaluar y desplegar apps basadas en LLM.</p>
+</li>
+<li>
+<p><strong>¿Para qué sirve <code>evaluation_interval</code> en HyperDrive?</strong>
+   A. Posiciones de los datos de validación. B. Cada cuántas ejecuciones debe evaluarse la política de finalización temprana. C. Cada cuántos minutos. D. En qué ejecuciones específicas.
+   <strong>→ B (deducida).</strong> Indica cada cuántas iteraciones del entrenamiento se comprueba el criterio de finalización temprana (no minutos ni ejecuciones concretas).</p>
+</li>
+<li>
+<p><strong>¿Cuántos data assets necesita un monitor de datos?</strong>
+   A. Uno (el analizado). B. Uno (baseline). C. Dos: baseline y target. D. Ninguno.
+   <strong>→ C (deducida).</strong> Texto literal: baseline (referencia) + target (datos actuales).</p>
+</li>
+<li>
+<p><strong>Relación Job–experimento:</strong>
+   A. Un Job está siempre asociado a un experimento. B. Un experimento tiene máximo un Job. C. Un Job tiene varios experimentos. D. Nº de Jobs = nº experimentos.
+   <strong>→ A (deducida).</strong> "Cada job está vinculado a un experimento"; un experimento agrupa varios jobs.</p>
+</li>
+<li>
+<p><strong>Median stopping policy:</strong>
+    A. Mediana del run &lt; mediana de medias móviles. B. <strong>Media móvil</strong> del run &lt; <strong>mediana de las medias móviles</strong> del resto. C. Mediana &lt; promedio de medias móviles. D. Mediana &gt; promedio.
+    <strong>→ B (deducida).</strong> Definición literal del apartado 2.6.</p>
+</li>
+</ol>
+<hr />
+<h2 id="ejercicios-del-tema-28-cuaderno-de-ejercicios">Ejercicios del tema (2.8 Cuaderno de ejercicios)</h2>
+<blockquote>
+<p>Son ejercicios de código (SDK v1 <code>azureml</code>). En el examen interesa <strong>qué hace cada paso y qué concepto ilustra</strong>, no la sintaxis.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>Dataset tabular desde CSV en URL y conversión a Pandas.</strong>
+   Solución: crear un Dataset <strong>tabular</strong> a partir de ficheros delimitados (URL del CSV), <strong>registrarlo</strong> en el workspace con nombre y descripción, y convertirlo a <strong>dataframe de Pandas</strong>. Concepto: registro/versionado de datos como asset reutilizable.</p>
+</li>
+<li>
+<p><strong>Obtener o crear infraestructura (cluster) con AmlCompute/ComputeTarget.</strong>
+   Solución: intentar obtener el compute target "cluster" del workspace; si no existe (excepción), crear una configuración de aprovisionamiento con VM <strong>STANDARD_DS12_V2</strong> y <strong>máx. 4 nodos</strong>, crearlo y <strong>esperar hasta 10 min</strong> a que haya al menos <strong>1 nodo</strong>, con salida detallada. Concepto: <strong>compute cluster</strong> con escalado (mín./máx. nodos) reutilizable.</p>
+</li>
+<li>
+<p><strong>Configuración de AutoML.</strong>
+   Especificaciones: timeout <strong>20 min</strong>, <strong>4</strong> iteraciones concurrentes, métrica <strong>AUC ponderado (AUC_weighted)</strong>, tarea <strong>clasificación</strong>, variable objetivo, ruta <code>./project</code>, <strong>finalización temprana activada</strong>, <strong>featurization automática</strong>, log de depuración <code>automl_errors.log</code>.
+   Solución: AutoMLConfig con esos parámetros, el cluster del ej. 2 y el dataset del ej. 1.</p>
+</li>
+<li>
+<p><strong>Entrenamiento con ScriptRunConfig y Environment (script en R).</strong>
+   Solución: cargar workspace desde el fichero de configuración estándar; crear el <strong>environment <code>entorno_r</code> desde un Dockerfile</strong> (carpeta <code>recursos</code>); obtener el dataset (ficheros) del <strong>datastore por defecto</strong> en la ruta <code>datos</code>; crear la configuración de ejecución con carpeta de código <code>recursos</code>, script <code>training.R</code> (Rscript), carpeta de datos <strong>montada</strong> desde el dataset, salida <code>salida</code>, compute <code>infraestructura</code> y el environment creado. Concepto: los environments permiten ejecutar <strong>cualquier lenguaje (R)</strong> vía imagen Docker; datos accedidos a través de datastore.</p>
+</li>
+<li>
+<p><strong>Random search con HyperDrive + BanditPolicy.</strong>
+   Hiperparámetros: batch_size {25, 50, 100}; neuronas-capa-1 {10, 50, 200, 300, 500}; neuronas-capa-2 {10, 50, 200, 500}; learning-rate <strong>loguniform [-6, -1]</strong>. Política <strong>bandit</strong> con <code>evaluation_interval=2</code> y <code>slack_factor=0.1</code>; objetivo <strong>maximizar accuracy de validación</strong> (<code>validation_acc</code>); <strong>4 combinaciones</strong> (<code>max_total_runs=4</code>), <strong>4 concurrentes</strong>; usa la configuración de entrenamiento del ej. 4.
+   Concepto: random search admite distribuciones continuas (loguniform) además de valores discretos (choice).</p>
+</li>
+</ol></div></body></html>

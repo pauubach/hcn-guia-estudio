@@ -1,0 +1,316 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Resumen T5</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Resumen T5</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#51-introducción-y-objetivos">5.1 Introducción y objetivos</a></li>
+<li><a href="#52-introducción-a-los-agentes-de-ia-en-la-nube">5.2 Introducción a los agentes de IA en la nube</a><ul>
+<li><a href="#conceptos-generales">Conceptos generales</a></li>
+<li><a href="#características-del-servicio-agent-service">Características del servicio Agent Service</a></li>
+</ul>
+</li>
+<li><a href="#53-creación-de-un-agente-de-ia">5.3 Creación de un agente de IA</a><ul>
+<li><a href="#tipos-de-despliegue-del-modelo">Tipos de despliegue del modelo</a></li>
+<li><a href="#política-de-actualización-de-versión-del-modelo">Política de actualización de versión del modelo</a></li>
+</ul>
+</li>
+<li><a href="#54-gestión-de-conversaciones">5.4 Gestión de conversaciones</a></li>
+<li><a href="#55-uso-de-herramientas-tools">5.5 Uso de herramientas (tools)</a><ul>
+<li><a href="#conceptos-generales_1">Conceptos generales</a></li>
+<li><a href="#herramientas-disponibles">Herramientas disponibles</a></li>
+<li><a href="#herramientas-experimentales-preview">Herramientas experimentales (preview)</a></li>
+</ul>
+</li>
+<li><a href="#56-consideraciones-finales">5.6 Consideraciones finales</a><ul>
+<li><a href="#parámetros-del-modelo-sección-model-settings">Parámetros del modelo (sección Model settings)</a></li>
+<li><a href="#funcionamiento-autónomo">Funcionamiento autónomo</a></li>
+<li><a href="#delegación-en-agentes-especializados">Delegación en agentes especializados</a></li>
+</ul>
+</li>
+<li><a href="#claves-para-el-examen">⭐ Claves para el examen</a></li>
+<li><a href="#test-del-tema">Test del tema</a></li>
+<li><a href="#ejercicios-del-tema-cuaderno-57">Ejercicios del tema (cuaderno 5.7)</a></li>
+</ul>
+</div>
+</nav><h1 id="tema-5-azure-ai-foundry-agent-service">Tema 5 — Azure AI Foundry Agent Service</h1>
+<blockquote>
+<p>Fuente: B3T5.pdf (guía de estudio). ⚠️ = contenido que dependía de figuras/tablas no transcritas en el texto extraído.</p>
+</blockquote>
+<h2 id="51-introducción-y-objetivos">5.1 Introducción y objetivos</h2>
+<ul>
+<li>Agent Service de <strong>Azure AI Foundry</strong>: diseñar agentes que resuelven problemáticas de negocio con LLM.</li>
+<li>Recorrido del tema: concepto de agente → características de Agent Service → creación de recursos (incluido el LLM que procesa peticiones y toma decisiones) → gestión de conversaciones (<strong>threads, mensajes, runs</strong>, e <strong>instructions</strong>) → <strong>herramientas (tools)</strong>, muchas basadas en otros servicios de Azure (capacidad de integración del proveedor cloud) → autonomía, parametrización del LLM y delegación en agentes especializados.</li>
+<li>Objetivos: diseñar y poner en producción agentes avanzados; identificar las tools que necesita un caso de uso; diseñar una <strong>arquitectura modular de agentes reutilizables</strong> que se coordinan.</li>
+</ul>
+<h2 id="52-introducción-a-los-agentes-de-ia-en-la-nube">5.2 Introducción a los agentes de IA en la nube</h2>
+<h3 id="conceptos-generales">Conceptos generales</h3>
+<ul>
+<li><strong>Agente de IA en la nube</strong>: sistema de software <strong>autónomo</strong> que usa computación de un proveedor cloud para procesar información, tomar decisiones y ejecutar tareas.</li>
+<li><strong>Agente vs asistente</strong> (ChatGPT, Gemini): la diferencia es la <strong>autonomía</strong> → los asistentes <em>ayudan respondiendo preguntas</em>; los agentes <strong>completan objetivos</strong>.</li>
+<li><strong>Agente en la nube vs local</strong>: los locales corren en servidores privados/datacenters con hardware dedicado; los de nube aprovechan escalabilidad, potencia e infraestructura (Google Cloud, Azure).</li>
+<li>Funcionamiento: invocan <strong>herramientas</strong>, usan <strong>memoria</strong>, participan en <strong>workflows</strong>; a veces solos, a veces con otros agentes o humanos.</li>
+<li>Cada agente: usa un <strong>LLM</strong>, incorpora <strong>herramientas</strong>, se despliega en un <strong>entorno</strong> monitorizable y sigue unas <strong>instrucciones</strong> (objetivo + comportamiento esperado + restricciones).</li>
+<li><strong>Inputs</strong> no estructurados (peticiones de usuario, alertas, mensajes de otros agentes) → <strong>outputs</strong> (respuestas de herramientas o mensajes).</li>
+<li>⚠️ Figura 1 (Huryn, 2025): ejemplo de agente con LLM, memoria y herramientas.</li>
+</ul>
+<h3 id="características-del-servicio-agent-service">Características del servicio Agent Service</h3>
+<ul>
+<li><strong>Plataforma unificada</strong> que simplifica el ciclo de vida (creación, implementación, gestión) de agentes en entornos empresariales.</li>
+<li>Objetivo: <strong>abstraer la infraestructura</strong> → pasar rápido de <strong>prototipo a producción</strong>, con seguridad y escalabilidad.</li>
+<li>Orquestación de agentes; funcionalidades avanzadas: <strong>gestión de threads</strong> y <strong>coordinación multiagente</strong>.</li>
+<li>Tools de diferentes tipos: BBDD, API, <strong>Azure AI Search, SharePoint, Bing</strong> → conocimiento actualizado y acciones en el mundo digital.</li>
+<li>El servicio <strong>gestiona automáticamente</strong>: reintentos de llamadas a tools, <strong>registro de cada paso</strong> (llamada → resultado) para depuración y trazabilidad, y en general todo el flujo de uso de tools (el desarrollador no lo programa a mano).</li>
+<li><strong>Seguridad y cumplimiento</strong>: filtros de seguridad de contenido (p. ej. contra <strong>inyección de prompts</strong>), salidas reguladas por políticas.</li>
+<li><strong>Control de los datos</strong>: integración con almacenamiento propio, <strong>redes virtuales</strong> y gestión de identidades → los datos <strong>no abandonan el perímetro</strong> de la empresa.</li>
+</ul>
+<p><strong>Pasos de construcción de un agente</strong> (⚠️ Figura 2, ciclo de vida):
+1. <strong>Elegir LLM</strong> (fuente principal de inteligencia).
+2. <strong>Personalizar</strong> el modelo: fine-tuning, <strong>distillation</strong> (aprender de un modelo más grande) o prompts específicos.
+3. <strong>Incorporar herramientas</strong> (obtener información / ejecutar acciones).
+4. <strong>Orquestar</strong> uno o varios agentes.
+5. <strong>Monitorizar</strong> (errores, áreas de mejora).
+6. <strong>Seguridad</strong>: autenticación con <strong>Microsoft Entra</strong>, RBAC, filtrado de contenidos, cifrado, redes privadas, almacenamiento e infraestructura propios.</p>
+<p>Vídeos: asistentes con Assistant API de OpenAI; integración con herramientas externas (asistentes conversacionales <strong>no autónomos</strong>).</p>
+<h2 id="53-creación-de-un-agente-de-ia">5.3 Creación de un agente de IA</h2>
+<ul>
+<li>Requisitos previos: <strong>grupo de recursos</strong> + <strong>instancia de Azure AI Foundry</strong> + <strong>proyecto</strong> dentro de la instancia.</li>
+<li>Los agentes se vinculan a un <strong>proyecto</strong>. Todos los agentes de un proyecto <strong>comparten</strong> almacenamiento de ficheros, índices de búsqueda vectorial (p. ej. AI Search) e histórico de conversaciones. <strong>No pueden usar recursos de otro proyecto.</strong></li>
+<li><strong>Tres tipos de entorno</strong> (⚠️ Tabla 1 no transcrita; por el test: <strong>Basic</strong>, <strong>Standard</strong> y <strong>Standard con BYO (Bring Your Own) Virtual Network</strong>). En <strong>Basic</strong> los recursos son <strong>públicamente accesibles</strong>.</li>
+<li>Portal: https://ai.azure.com/ → <em>Create agent</em> → proyecto, suscripción, grupo de recursos, instancia de AI Foundry, región → <em>Create</em> → <strong>Agents playground</strong> (probar, configurar, añadir capacidades).</li>
+<li>Desplegar el LLM: <em>Deploy a model</em> (ej. <strong>gpt-4o</strong>).</li>
+</ul>
+<h3 id="tipos-de-despliegue-del-modelo">Tipos de despliegue del modelo</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Dónde se aloja</th>
+<th>Facturación</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global Standard</strong> (por defecto)</td>
+<td>Recursos globales de AI Foundry (<strong>no dedicados</strong>)</td>
+<td><strong>Por tokens consumidos</strong></td>
+<td>Idóneo carga <strong>baja/media</strong>; límite <strong>50 000 tokens/min</strong> (guía; el notebook de clase indica 150 000 TPM con gpt-5.4-mini)</td>
+</tr>
+<tr>
+<td><strong>Serverless API</strong></td>
+<td>Recurso del proyecto; Azure gestiona la infraestructura de forma transparente</td>
+<td>Por tokens</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Managed Compute</strong></td>
+<td><strong>Máquinas virtuales dedicadas</strong>; el usuario gestiona el hardware</td>
+<td><strong>Por horas de VM encendida</strong>, se use o no</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Provisioned Throughput</strong></td>
+<td>Global (como Global Standard)</td>
+<td><strong>Capacidad reservada de tokens</strong> (por hora/mes), se consuman o no</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="política-de-actualización-de-versión-del-modelo">Política de actualización de versión del modelo</h3>
+<ul>
+<li><strong>Por defecto</strong>: sustituir la versión desplegada por la más actual disponible.</li>
+<li>Actualizar <strong>cuando la versión desplegada caduca</strong>.</li>
+<li>
+<p><strong>No actualizar nunca</strong> automáticamente → si la versión deja de estar disponible, el despliegue deja de funcionar hasta actualizar a mano.</p>
+</li>
+<li>
+<p>Sección <strong>Overview</strong>: datos del proyecto, <strong>URL y clave</strong> de la API para acceder desde código.</p>
+</li>
+<li>Vídeos: Moderation API de OpenAI (contenido inadecuado en prompts y respuestas); fine-tuning en OpenAI con dataset propio; visión + function calling en GPT-4 (agente que analiza paquetes devueltos).</li>
+</ul>
+<h2 id="54-gestión-de-conversaciones">5.4 Gestión de conversaciones</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thread</strong></td>
+<td>Sesión/conversación con un usuario = <strong>histórico de mensajes</strong> que da contexto. Threads <strong>independientes</strong> entre sí (no se mezclan contextos) y <strong>persistentes</strong> (se pueden retomar).</td>
+</tr>
+<tr>
+<td><strong>Mensaje</strong></td>
+<td>Unidad del thread; lo emite agente o usuario; texto y <strong>ficheros</strong>. Un thread admite hasta <strong>100 000 mensajes</strong>.</td>
+</tr>
+<tr>
+<td><strong>Run</strong></td>
+<td>Acción concreta del agente para responder a un mensaje; <strong>cada mensaje desencadena un run</strong>. Usa contenido del thread + instrucciones + parámetros de configuración; el LLM decide.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Decisión posible en un run: (1) <strong>generar texto</strong> directamente, (2) <strong>invocar una tool</strong>, (3) <strong>delegar en otro agente</strong>. En (2) y (3) el resultado se usa para construir la respuesta. La respuesta se <strong>añade al thread</strong>.</li>
+<li><strong>Instructions</strong>: describen la <strong>tarea</strong> del agente y <strong>cómo debe comportarse</strong>; se configuran en <strong>Setup</strong> del Agents playground.</li>
+</ul>
+<h2 id="55-uso-de-herramientas-tools">5.5 Uso de herramientas (tools)</h2>
+<h3 id="conceptos-generales_1">Conceptos generales</h3>
+<p>Las tools permiten al agente:
+- <strong>Recopilar información</strong> de repositorios externos (respuesta precisa y actualizada).
+- <strong>Actuar en el mundo digital</strong> en nombre del usuario (reservar hotel, restaurante, tren).
+- <strong>Comprobar la veracidad</strong> de un dato (evitar que el usuario le induzca a una respuesta incorrecta/inventada).
+- <strong>Generar contenido</strong> dinámico (email, informe personalizado).</p>
+<ul>
+<li>Dos categorías (⚠️ Tabla 2 no transcrita): <strong>herramientas de conocimiento</strong> (se añaden en la sección <strong>Knowledge</strong> de Setup) y <strong>herramientas de acción</strong> (sección <strong>Action</strong>, debajo de Knowledge).</li>
+<li><strong>Niveles</strong>: se pueden añadir a nivel de <strong>agente, thread o run</strong>. Prioridad: <strong>run &gt; thread &gt; agente</strong> (las generales del agente se personalizan por thread o run).</li>
+</ul>
+<h3 id="herramientas-disponibles">Herramientas disponibles</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Para qué</th>
+<th>Requisitos / detalles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure AI Search</strong></td>
+<td>Índices con contenido de ficheros/documentos de la organización → respuestas basadas en información <strong>propietaria</strong> no presente en el entrenamiento</td>
+<td>Crear <strong>conexión</strong> en <em>Management Center → Connected Resources → Create connection</em>; luego en <strong>Knowledge → Add</strong>: elegir conexión + nombre del índice</td>
+</tr>
+<tr>
+<td><strong>Azure Functions</strong></td>
+<td>Código desplegado en la nube, ejecutado ante un evento, <strong>escalado automático</strong> → desencadenar acciones (crear tarea en gestor de proyectos, consultar BD propietaria, guardar respuesta en Blob Storage)</td>
+<td>Se indica en el parámetro <strong>tools</strong> al crear el agente y se explica en <strong>instructions</strong> cuándo usarla</td>
+</tr>
+<tr>
+<td><strong>Code Interpreter</strong></td>
+<td>El agente <strong>genera y ejecuta código Python</strong> dinámicamente (analizar hojas de cálculo, matemáticas, manipular ficheros)</td>
+<td>Sección <strong>Action</strong>; se le pueden dar ficheros; también código <strong>C/C++</strong> para compilarlo y vincularlo al Python</td>
+</tr>
+<tr>
+<td><strong>Grounding with Bing Search</strong></td>
+<td>Información <strong>pública de Internet</strong> vía Bing; el agente decide si la usa, recibe fragmentos y selecciona los relevantes</td>
+<td>Crear recurso <em>Grounding with Bing Search</em> en Azure + conexión en AI Foundry (URL + clave API)</td>
+</tr>
+<tr>
+<td>Otras (⚠️ Tabla 3 no transcrita)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="herramientas-experimentales-preview">Herramientas experimentales (preview)</h3>
+<ul>
+<li><strong>Browser automation</strong>: abre navegador, accede a web y extrae información; usa el servicio <strong>Playwright</strong> de Azure (pensado originalmente para test de webs con navegadores en la nube).</li>
+<li><strong>Computer Use</strong>: maneja un ordenador por sí solo (abrir aplicaciones, manipular archivos).</li>
+<li><strong>Deep Research</strong>: investigación exhaustiva en múltiples fuentes de Internet y síntesis.</li>
+<li><strong>Grounding with Bing Custom Search</strong>: como Bing Search pero el usuario <strong>configura la colección de sitios web</strong> → fuentes fiables.</li>
+<li><strong>Microsoft Fabric</strong>: plataforma de análisis (data warehousing + ciencia de datos + BI); consultas en lenguaje natural; respuesta con gráficos.</li>
+<li><strong>Model Context Protocol (MCP)</strong>: estándar <strong>abierto</strong> para conectar agentes con herramientas y datos externos de forma estandarizada y escalable; el agente <strong>descubre automáticamente</strong> las herramientas del servidor MCP (descripciones y parámetros).</li>
+</ul>
+<h2 id="56-consideraciones-finales">5.6 Consideraciones finales</h2>
+<h3 id="parámetros-del-modelo-sección-model-settings">Parámetros del modelo (sección <em>Model settings</em>)</h3>
+<ul>
+<li><strong>Temperatura</strong> (0–1): aleatoriedad. Cerca de 0 → respuestas <strong>repetitivas, acotadas, predecibles</strong>.</li>
+<li><strong>Top K</strong>: nº de palabras candidatas para la siguiente palabra. Menor → más <strong>determinista</strong>.</li>
+</ul>
+<h3 id="funcionamiento-autónomo">Funcionamiento autónomo</h3>
+<ul>
+<li>Basta con dar un <strong>objetivo</strong> (instructions + <strong>un único mensaje que actúa como trigger</strong>, no como conversación).</li>
+<li>Bucle: el LLM <strong>planifica</strong> tareas → ejecuta (con tools) → <strong>evalúa</strong> el resultado → si éxito pero objetivo no completado, <strong>replanifica</strong>; si falla, prueba otra estrategia o informa → hasta completar objetivo o <strong>condición de fallo</strong> (p. ej. nº máximo de intentos).</li>
+<li>En el SDK, <em>create_and_process()</em> gestiona internamente las sucesivas planificaciones (ejemplo: agente matemático con Code Interpreter y gpt-4o-mini resolviendo 3x+11=14).</li>
+</ul>
+<h3 id="delegación-en-agentes-especializados">Delegación en agentes especializados</h3>
+<ul>
+<li>Un agente puede usar <strong>otro agente como herramienta</strong>. En vez de un <strong>superagente</strong>, capacidades repartidas en agentes sencillos → <strong>mantenimiento</strong> más fácil y <strong>reutilización</strong>.</li>
+<li>En Agents playground: <strong>Connected agents → Add</strong> → seleccionar agente y <strong>condiciones</strong> bajo las que invocarlo.</li>
+</ul>
+<h2 id="claves-para-el-examen">⭐ Claves para el examen</h2>
+<ol>
+<li>Agente vs asistente: <strong>autonomía</strong> (completa objetivos vs responde preguntas).</li>
+<li>Cada agente = <strong>LLM + herramientas + entorno monitorizable + instrucciones</strong> (objetivo, comportamiento, restricciones).</li>
+<li>Agent Service abstrae infraestructura: <strong>prototipo → producción</strong>; gestiona <strong>reintentos</strong>, <strong>trazabilidad</strong> de pasos y flujo de tools.</li>
+<li>Seguridad: filtros de contenido (inyección de prompts), <strong>Entra</strong>, RBAC, cifrado, redes privadas; datos dentro del perímetro.</li>
+<li>Recursos: grupo de recursos + instancia AI Foundry + <strong>proyecto</strong>; agentes de un proyecto comparten ficheros, índices e histórico; <strong>no</strong> acceden a recursos de otro proyecto.</li>
+<li>Entornos: <strong>Basic</strong> (público), <strong>Standard</strong>, <strong>Standard con BYO VNet</strong>. "Advanced" no existe.</li>
+<li>Despliegues: <strong>Global Standard</strong> (tokens, no dedicado, 50k TPM en la guía), <strong>Serverless API</strong> (tokens, gestionado), <strong>Managed Compute</strong> (VM dedicadas, horas), <strong>Provisioned Throughput</strong> (capacidad reservada). "Dedicated GPU" no existe.</li>
+<li>Actualización del modelo: a la última (defecto), al caducar, o nunca (riesgo de romper el despliegue).</li>
+<li><strong>Thread</strong> = histórico persistente e independiente; <strong>mensaje</strong> (texto+ficheros, máx. <strong>100 000</strong> por thread); <strong>run</strong> = ejecución por cada mensaje.</li>
+<li>En un run el LLM decide: responder, usar tool o <strong>delegar</strong> en otro agente.</li>
+<li><strong>Instructions</strong> = tarea + comportamiento (no historial, no parámetros, no tools).</li>
+<li>Tools: conocimiento (Knowledge) vs acción (Action); prioridad <strong>run &gt; thread &gt; agente</strong>.</li>
+<li>Info <strong>interna</strong> → <strong>Azure AI Search</strong>; info <strong>pública</strong> → <strong>Grounding with Bing</strong>; ejecutar Python → <strong>Code Interpreter</strong>; acciones con código propio → <strong>Azure Functions</strong>.</li>
+<li>Preview: Browser automation (Playwright), Computer Use, Deep Research, Bing Custom Search, Fabric, <strong>MCP</strong> (descubrimiento automático de tools).</li>
+<li>Temperatura 0 + Top K bajo → respuestas <strong>predecibles y conservadoras</strong>.</li>
+<li>Agente autónomo: objetivo + mensaje trigger → bucle planificar/ejecutar/evaluar/replanificar hasta éxito o fallo.</li>
+<li><strong>Connected agents</strong>: arquitectura modular vs superagente.</li>
+<li>Límites (ejercicios): 100 000 mensajes/thread, 1 500 000 caracteres/mensaje, <strong>128 tools</strong> por agente; métricas con granularidad <strong>PT1M</strong> (1 minuto).</li>
+<li>Filtro de contenido con severidad "Medium, High": filtra Medium y High, <strong>no Low</strong>.</li>
+</ol>
+<h2 id="test-del-tema">Test del tema</h2>
+<ol>
+<li><strong>Principal diferencia entre un agente de Agent Service y un asistente como ChatGPT/Gemini</strong> — A) asistentes responden preguntas, agentes completan objetivos; B) asistentes usan LLM, agentes no; C) asistentes requieren memoria, agentes no; D) asistentes en la nube, agentes en local. → <strong>A</strong> (deducida). La autonomía es lo que diferencia.</li>
+<li><strong>¿Cuál NO es un tipo de entorno válido?</strong> — A) Advanced; B) Standard con BYO VNet; C) Standard; D) Basic. → <strong>A</strong> (deducida). Los tres válidos son Basic, Standard y Standard BYO VNet (⚠️ Tabla 1).</li>
+<li><strong>Elemento que almacena el histórico de mensajes</strong> — A) Message; B) Run; C) Instructions; D) Thread. → <strong>D</strong> (deducida).</li>
+<li><strong>Tool que genera y ejecuta código dinámicamente</strong> — A) Grounding with Bing; B) Azure AI Search; C) Code Interpreter; D) Azure Functions. → <strong>C</strong> (deducida).</li>
+<li><strong>Global Standard factura por</strong> — A) capacidad reservada; B) horas de VM; C) nº de llamadas a la API; D) consumo de tokens. → <strong>D</strong> (deducida). A = Provisioned Throughput, B = Managed Compute.</li>
+<li><strong>Función de las instructions</strong> — A) historial; B) describir tarea y comportamiento; C) parámetros del LLM (temperatura); D) definir tools. → <strong>B</strong> (deducida).</li>
+<li><strong>Tool para acceder a documentos y BBDD internos</strong> — A) Azure Functions; B) Code Interpreter; C) Bing; D) Azure AI Search. → <strong>D</strong> (deducida).</li>
+<li><strong>¿Cuál NO es un tipo de despliegue?</strong> — A) Managed Compute; B) Serverless API; C) Dedicated GPU; D) Provisioned Throughput. → <strong>C</strong> (deducida).</li>
+<li><strong>Temperature 0 y Top K muy bajo</strong> — A) creativas e impredecibles; B) prioriza Bing; C) repetitivas y predecibles → decisiones más conservadoras y fiables; D) muy largas. → <strong>C</strong> (deducida).</li>
+<li><strong>Agente con AI Search y Bing; resumir informe interno de ventas</strong> — A) delega a otro agente; B) Azure AI Search porque es información interna/propietaria; C) Bing porque prioriza lo actualizado; D) ambas y combina. → <strong>B</strong> (deducida).</li>
+</ol>
+<h2 id="ejercicios-del-tema-cuaderno-57">Ejercicios del tema (cuaderno 5.7)</h2>
+<ol>
+<li><strong>Filtrado de contenidos con severidad "Medium, High"</strong>: se aplica a prompts y respuestas. Contenido <strong>Low no se filtra</strong>; <strong>Medium y High sí</strong>.</li>
+<li><strong>Límites de mensajes y tools</strong>: máx. <strong>100 000 mensajes por thread</strong>; máx. <strong>1 500 000 caracteres por mensaje</strong> (la guía escribe "1 500 00"); máx. <strong>128 herramientas por agente</strong>.</li>
+<li><strong>Azure Functions como tool</strong>: clase <strong>AzureFunctionTool</strong>; parámetros: <strong>name</strong> (nombre de la función existente), <strong>description</strong> (la usa el agente para decidir cuándo invocarla), <strong>parameters</strong> (JSON), <strong>input_queue</strong> (cola a la que el agente envía peticiones), <strong>output_queue</strong> (cola de la que extrae resultados).</li>
+<li><strong>Datos para usar un servidor MCP en AI Foundry</strong>: <strong>URL del servidor</strong> (p. ej. https://api.githubcopilot.com/mcp/), <strong>identificador único</strong> del servidor (para distinguirlo de otros) y <strong>lista opcional de herramientas</strong> permitidas.</li>
+<li><strong>Métricas de monitorización</strong>: sobre agentes, ficheros indexados, threads, runs, mensajes, tokens y llamadas a herramientas; granularidad <strong>PT1M</strong> (cada minuto).</li>
+</ol></div></body></html>

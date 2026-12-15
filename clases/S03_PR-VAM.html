@@ -1,0 +1,225 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 03 - PR-VAM</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 03 - PR-VAM</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#0-avisos-iniciales">0. Avisos iniciales</a></li>
+<li><a href="#1-caso-de-negocio-red-de-talleres">1. Caso de negocio: red de talleres</a></li>
+<li><a href="#2-google-skills-avisos-sobre-el-laboratorio">2. Google Skills: avisos sobre el laboratorio</a></li>
+<li><a href="#3-cloud-shell-y-comprobaciones-iniciales">3. Cloud Shell y comprobaciones iniciales</a></li>
+<li><a href="#4-bucket-en-cloud-storage">4. Bucket en Cloud Storage</a></li>
+<li><a href="#5-importar-los-datos">5. Importar los datos</a></li>
+<li><a href="#6-annotation-set-import-file">6. Annotation set (import file)</a></li>
+<li><a href="#7-gemini-code-assist-en-el-editor-de-cloud-shell">7. Gemini Code Assist en el editor de Cloud Shell</a></li>
+<li><a href="#8-dataset-en-agent-platform">8. Dataset en Agent Platform</a></li>
+<li><a href="#9-entrenamiento-train-new-model">9. Entrenamiento (Train new model)</a></li>
+<li><a href="#10-simulación-del-modelo-desplegado-automl-proxy-en-cloud-run">10. Simulación del modelo desplegado: automl-proxy en Cloud Run</a></li>
+<li><a href="#11-petición-de-predicción">11. Petición de predicción</a></li>
+<li><a href="#12-conclusión-google-vs-azure-automl">12. Conclusión: Google vs Azure (AutoML)</a></li>
+<li><a href="#13-dudas-de-alumnos">13. Dudas de alumnos</a></li>
+<li><a href="#14-preguntas-posibles-de-examen-salidas-de-esta-clase">14. Preguntas posibles de examen salidas de esta clase</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-03-pr-vam-automl-de-imágenes-en-google-cloud-agent-platform-antes-vertex-ai">Clase Semana 03 — PR-VAM (AutoML de imágenes en Google Cloud Agent Platform, antes Vertex AI)</h1>
+<p><strong>Fecha:</strong> viernes 25/09/2026 (deducida de los fotogramas: periodo de facturación "Sep 1 – 25, 2026") · <strong>Duración:</strong> 1:00 · Notebook: <code>004 PR-VAM</code> (ver <code>problemas/004_PR-VAM_vertex_automl.md</code>; versión nueva en <code>_raw/notebooks/004 PR-VAM - Cómo construir modelos con Google Cloud Agent Platform a través de AutoML.md</code>)
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 82 de 364).</p>
+<h2 id="0-avisos-iniciales">0. Avisos iniciales</h2>
+<ul>
+<li>Primera clase en <strong>Google Cloud</strong>, el mismo entorno de la Actividad 1, que muchos ya están haciendo.</li>
+<li><strong>El notebook 004 se ha actualizado en Documentación</strong> porque ha cambiado la interfaz. Quien lo descargara a principio de curso debe bajarlo de nuevo.</li>
+<li>Las clases de los viernes son a las 17:00.</li>
+</ul>
+<h2 id="1-caso-de-negocio-red-de-talleres">1. Caso de negocio: red de talleres</h2>
+<ul>
+<li>Hasta ahora el cliente lleva el coche, alguien evalúa el daño y le asigna el taller con el especialista adecuado.</li>
+<li>Mejora propuesta: el cliente <strong>envía una foto</strong>, el sistema <strong>clasifica la parte dañada</strong> y con eso busca el especialista, da cita y la dirección del taller, sin persona intermedia.</li>
+<li>Nosotros solo construimos y desplegamos el <strong>modelo de clasificación de imágenes</strong>. La integración en el aplicativo la diseñan los perfiles de IA o la hace el equipo de ingeniería de software.</li>
+<li>Recordatorio de AutoML: <strong>sin provisionar infraestructura, sin programar y sin necesidad de conocer los detalles del algoritmo</strong>.</li>
+</ul>
+<h2 id="2-google-skills-avisos-sobre-el-laboratorio">2. Google Skills: avisos sobre el laboratorio</h2>
+<ul>
+<li>Se usa el lab "Identify Damaged Car Parts with AutoML on Gemini Enterprise Agent Platform".</li>
+<li><strong>No recomienda seguir el guion del lab</strong>:</li>
+<li>tiene inexactitudes ("siempre hay algún gazapo") aunque se actualice a menudo (este, hace 21 días);</li>
+<li>es <em>point and click</em> y no explica lo que se hace;</li>
+<li>si se sigue el guion y se pregunta en el foro, no coincide con lo explicado en clase.</li>
+<li>El notebook del profesor se basa en el guion, pero es "mucho más detallado y correcto".</li>
+<li>Pulsar <strong>Start</strong> consume <strong>5 créditos de los 35 mensuales</strong>.</li>
+<li><strong>Abrir la consola de Google Cloud en ventana de incógnito.</strong> La cuenta de Google Skills va asociada a la cuenta personal de Google, pero la consola debe usar la <strong>cuenta temporal del laboratorio</strong> (student-…@qwiklabs.net).</li>
+<li>El entorno es <strong>idéntico a un Google Cloud empresarial</strong>, más aún que en Azure, donde hay una capa de Azure for Education por medio.</li>
+</ul>
+<h2 id="3-cloud-shell-y-comprobaciones-iniciales">3. Cloud Shell y comprobaciones iniciales</h2>
+<ul>
+<li><strong>Activate Cloud Shell</strong> (icono arriba a la derecha): es una terminal que en realidad corre en un <strong>contenedor</strong> orquestado. Para nosotros funciona "como una VM".</li>
+<li>Trae <code>gcloud</code>, git, Docker, Python, curl… todo lo necesario para un proyecto de software.</li>
+<li><strong><code>gcloud</code></strong> es el comando para interactuar con Google Cloud y crear recursos.</li>
+<li><strong>Las dos comprobaciones que hay que hacer siempre al entrar:</strong>
+  1. <code>gcloud auth list</code>: la cuenta activa (marcada con <code>*</code>) debe ser la de estudiante. Si sale la personal, "vamos mal".
+  2. <code>gcloud config list project</code>: el proyecto activo debe coincidir con el de la interfaz web (en la demo, uno que acababa en …6611).</li>
+<li><strong>Proyecto = equivalente al resource group de Azure.</strong> Es la carpeta de recursos relacionados y permite:</li>
+<li><strong>control de acceso</strong> (quién accede, a qué y con qué privilegio);</li>
+<li><strong>acotar la facturación</strong> por proyecto (operaciones, finanzas, RR. HH.), para ver si cada uno es rentable.</li>
+</ul>
+<h2 id="4-bucket-en-cloud-storage">4. Bucket en Cloud Storage</h2>
+<ul>
+<li><strong>Bucket = container de Azure</strong> (blob storage). El servicio es <strong>Google Cloud Storage</strong>, el equivalente a las Storage Accounts.</li>
+<li>Comandos (fotograma 00840s):</li>
+<li><code>PROJECT_ID=$DEVSHELL_PROJECT_ID</code></li>
+<li><code>BUCKET=$PROJECT_ID</code>: para no complicarse, el bucket se llama igual que el proyecto.</li>
+<li><code>gcloud storage buckets create gs://${BUCKET} --default-storage-class=standard --location="europe-west4"</code></li>
+<li><strong><code>gs://</code></strong> es el prefijo URI interno de Google Storage.</li>
+<li><strong>Storage class</strong>: es la "calidad del almacenamiento" en <strong>latencia y disponibilidad</strong>. Hay clases más baratas con más latencia y otras con más disponibilidad. Se verá más adelante.</li>
+<li><strong>¿Por qué <code>europe-west4</code>?</strong> (fotograma 00990s)</li>
+<li><code>gcloud resource-manager org-policies describe "gcp.resourceLocations" --project=$PROJECT_ID</code> lista las <strong>ubicaciones permitidas</strong> por política. <code>europe-west4</code> aparece en la lista.</li>
+<li><code>gcloud compute project-info describe --project $PROJECT_ID</code> muestra la <strong>región por defecto del proyecto</strong> (<code>google-compute-default-region</code>), que es <code>europe-west4</code>.</li>
+<li>Si da error de región no permitida, se usa este método para encontrar una válida. La idea es <strong>elegir una región en la que se tengan permisos</strong> para crear recursos.</li>
+<li>Jerarquía que menciona: región amplia (oeste de Europa), región acotada o zona de disponibilidad (data center) e instancias dentro de ella. "Eso nos tiene que preocupar poco."</li>
+</ul>
+<h2 id="5-importar-los-datos">5. Importar los datos</h2>
+<ul>
+<li>Copia desde el <strong>bucket público</strong> de Google al bucket privado, para trabajar con los datos en privado: <code>gcloud storage cp -r gs://car_damage_lab_images/* gs://${BUCKET}</code>. Resultado: <strong>101 ficheros, 44,4 MiB</strong> (fotograma 01420s).</li>
+<li>Queda <strong>una carpeta por clase</strong>: <code>bumper</code>, <code>engine_compartment</code>, <code>hood</code>, <code>lateral</code>, <code>windshield</code>.</li>
+<li><strong>Otras formas de importar datos a Cloud Storage</strong> (lista del notebook ampliada de viva voz):
+  1. subida manual de ficheros (como en Azure);
+  2. <strong><code>gcloud</code> instalado en el propio servidor, data center o PC</strong>, para llevar datos desde una unidad de red o el disco local;
+  3. <strong>SDK</strong> (Python), para importar desde código;
+  4. <strong>Storage Transfer Service</strong>, para traer datos desde un data center u otra nube (AWS, Azure). Por debajo usa las mismas APIs, pero añade <strong>programación de envíos y control de fallos</strong>, lo que lo hace adecuado para un ámbito empresarial;
+  5. FTP / SFTP;
+  6. <strong>appliance físico</strong>: Google te envía un dispositivo, lo cargas y lo devuelves. Se usa con volúmenes <strong>muy grandes o muy sensibles</strong> (regulación).</li>
+<li><strong>¿Terminal o web?</strong> Todo se puede hacer por la web, que funciona "de maravilla", pero <strong>no es reproducible</strong>: no se puede meter en Git ni tener control de cambios. El profesor prefiere <strong>infraestructura como código</strong> y terminal.</li>
+</ul>
+<h2 id="6-annotation-set-import-file">6. Annotation set (import file)</h2>
+<ul>
+<li>Duda de Pablo: ¿las imágenes están sin etiquetar? <strong>Sí.</strong> Por eso hace falta el <strong>annotation set</strong>, un CSV con las etiquetas. Es algo necesario siempre que se trabaja con imágenes, no solo en Google Cloud.</li>
+<li>Columnas: <strong>split (TRAINING/VALIDATION/TEST), ruta <code>gs://</code> a la imagen y etiqueta</strong>. Como el split ya viene dado, no hay que hacerlo después.</li>
+<li>Se llama <strong>annotation set</strong> o <strong>import file</strong>; el profesor considera "annotation set" el término más extendido. Agent Platform lo llama <em>import files</em>.</li>
+<li><strong>Problema:</strong> las rutas apuntan al bucket <strong>público</strong>. Se corrige con <code>sed -i -e "s/car_damage_lab_images/${BUCKET}/g" ./data.csv</code> y después se sube el <code>data.csv</code> modificado al bucket privado con <code>gcloud storage cp</code>.</li>
+<li><strong>Duda de David:</strong> ¿solo 100 imágenes? Sí: <strong>5 etiquetas × 20 imágenes</strong>.</li>
+</ul>
+<h2 id="7-gemini-code-assist-en-el-editor-de-cloud-shell">7. Gemini Code Assist en el editor de Cloud Shell</h2>
+<ul>
+<li><strong>Open Editor</strong> en Cloud Shell abre un editor "sospechosamente parecido" a <strong>VS Code</strong>.</li>
+<li>Se abre <code>data.csv</code> y se usa <strong>Gemini Code Assist → añadir al contexto</strong>. Puede requerir activarlo (setup).</li>
+<li>Prompt simple: "explícame esto". Prompt elaborado del notebook: "You are a Machine Learning Engineer… Dataset Overview, Dataset Splits, Class Distribution, Data Imbalance Analysis" (fotograma 02220s).</li>
+<li>Resultado de Gemini: <strong>dataset perfectamente balanceado</strong>, con 20 imágenes por clase en 5 clases. Por clase hay <strong>13 de training, 4 de validación y 3 de test</strong>, en total <strong>65 / 20 / 15</strong> (65 % / 20 % / 15 %).</li>
+<li>Mensaje: Gemini está integrado en todos los servicios de Google Cloud y se puede usar "de formas bastante creativas".</li>
+</ul>
+<h2 id="8-dataset-en-agent-platform">8. Dataset en Agent Platform</h2>
+<ul>
+<li><strong>Dataset (Google) = data asset (Azure):</strong> una abstracción del origen y el formato de los datos.</li>
+<li>Agent Platform → Studio → <strong>Enable APIs</strong> (fotograma 01640s). Las APIs se activan <strong>para el proyecto</strong>; sin ellas aparecen errores.</li>
+<li>Models → <strong>Datasets</strong> → filtrar por región (<code>europe-west4</code>) → <strong>Create dataset</strong>. Nombre: <code>damaged_car_parts</code>.</li>
+<li><strong>Al crear el dataset ya se vincula con la tarea</strong> (fotograma 01700s):</li>
+<li>pestaña <strong>Image</strong>: <em>Single-label classification</em> (la elegida), <em>Multi-label classification</em>, etc.;</li>
+<li>pestaña <strong>Tabular</strong>: regresión, clasificación y <em>forecasting</em>.</li>
+<li>Opción avanzada: <strong>cifrado con clave de Google</strong> (Google podría leer los datos) o <strong>clave propia (CMEK)</strong> como protección adicional.</li>
+<li><strong>Cuidado:</strong> si te quedas en la pantalla de creación, el círculo gira sin fin. Hay que <strong>volver a Datasets y pulsar Refresh</strong> hasta ver <em>Success</em>.</li>
+<li>Métodos de importación (fotograma 02330s):
+  1. subir imágenes desde el ordenador;
+  2. subir un import file desde el ordenador;
+  3. <strong>Select import files from Cloud Storage</strong> (el elegido), con la ruta <code>gs://&lt;bucket&gt;/data.csv</code>.</li>
+<li>Tras importar, la interfaz muestra las etiquetas, cuántas imágenes están etiquetadas y el reparto train/validation/test. Desde ahí se puede <strong>cambiar la etiqueta de una imagen, añadir categorías o subir imágenes</strong>. Ojo: esos cambios "no dejan huella", es decir, no modifican el bucket privado, que actúa de <em>staging</em> de los datos.</li>
+<li>Pestaña <strong>Analyze</strong> (fotograma 02770s): "Consider assigning more labels". <strong>Recomienda al menos 100 imágenes por etiqueta</strong>, y aquí hay 20 por clase.</li>
+</ul>
+<h2 id="9-entrenamiento-train-new-model">9. Entrenamiento (Train new model)</h2>
+<ul>
+<li><strong>Training method:</strong> dataset, annotation set y tarea quedan <strong>prefijados en gris</strong>. Hay que elegir <strong>AutoML</strong> o <strong>Custom training</strong> (este último, la semana siguiente).</li>
+<li><strong>Model details</strong> (fotograma 02790s): <strong>Train new model</strong> o <strong>Train new version</strong> de un modelo existente.</li>
+<li>Diferencia con Azure: allí había <strong>experimento → job → modelo registrado</strong>. <strong>Aquí solo hay modelo y versión</strong>: todo entrenamiento produce directamente un modelo, <strong>sin registrarlo a mano</strong>.</li>
+<li><strong>Advanced options → Data split: Manual</strong> en lugar de <em>Random</em>. El split aleatorio por defecto es 80/10/10 y <strong>sobrescribiría</strong> el del annotation set. Con <em>Manual</em> se respetan los <strong>65/20/15</strong>.</li>
+<li><strong>Incremental training:</strong> parte del modelo anterior y le hace <em>fine-tuning</em> con los datos nuevos (100 imágenes más cada semana, por ejemplo). Ventajas: <strong>menos tiempo y menos coste</strong>. No se marcó porque es el primer modelo.</li>
+<li><strong>Budget:</strong> horas de cómputo de nodo. Google estima <strong>~1 h</strong>, y el profesor pone <strong>8 h porque es el mínimo</strong>. <strong>Solo se factura lo consumido</strong>; el budget es un tope y garantiza que haya tiempo suficiente.</li>
+<li><strong>Start training.</strong> El modelo resultante aparece en el <strong>Model Registry</strong>, el equivalente a <em>Models</em> en Azure. Llega un correo al terminar.</li>
+<li><strong>Despliegue (no dio tiempo):</strong> Model Registry → modelo → <strong>Deploy to endpoint</strong>. Es muy similar a Azure: infraestructura de inferencia, endpoint y tráfico dirigido al deployment.</li>
+</ul>
+<h2 id="10-simulación-del-modelo-desplegado-automl-proxy-en-cloud-run">10. Simulación del modelo desplegado: <code>automl-proxy</code> en Cloud Run</h2>
+<ul>
+<li>El entrenamiento tarda más que la clase, así que el lab trae un <strong>proxy que simula el modelo desplegado</strong>: una imagen Docker en un orquestador Kubernetes.</li>
+<li><strong>Cloud Run</strong> es el servicio para desplegar contenedores; corre sobre un clúster Kubernetes (fotograma 03130s). Servicio <code>automl-proxy</code>, región <code>europe-west4</code>.</li>
+<li>Métricas propias de un servicio Kubernetes: peticiones, latencia, nº de contenedores, CPU, memoria y bytes enviados y recibidos.</li>
+<li>Lo que recalca el profesor: <strong>tanto el proxy simulado como un modelo real desplegado en Agent Platform son un servicio de Kubernetes.</strong> Se ve el manifiesto YAML (<code>serving.knative.dev/v1</code>, <code>kind: Service</code>; fotograma 03210s) con la <strong>URL</strong> a la que se envían las peticiones.</li>
+</ul>
+<h2 id="11-petición-de-predicción">11. Petición de predicción</h2>
+<ul>
+<li>Fichero <code>prediction.json</code> (fotograma 03270s):</li>
+<li><code>instances[].content</code> = <strong>imagen codificada en base64</strong> ("alguien dirá que aquí no hay una imagen…");</li>
+<li><code>parameters</code>: <strong><code>confidenceThreshold: 0.5</code></strong> (solo devuelve clases con probabilidad ≥ 0,5) y <strong><code>maxPredictions: 5</code></strong> (como mucho 5 clases).</li>
+<li>Lo normal es quedarse con la clase más probable. Los parámetros sirven para casos de uso en los que interesa comparar varias clases.</li>
+<li><code>curl -X POST -H "Content-Type: application/json" $AUTOML_PROXY -d "@${INPUT_DATA_FILE}"</code></li>
+<li><strong>Resultado</strong> (fotograma 03430s): <code>displayNames: ["engine_compartment"]</code> con <strong>confidence 0,9855</strong>, aproximadamente un 98 %. <strong>Solo devuelve 1 clase</strong> porque las demás no llegan a 0,5. También devuelve <code>deployedModelId</code>, la ruta del modelo (<code>projects/…/locations/us-central1/models/…</code>), <code>modelDisplayName: damaged_car_parts_vertex</code> y <code>modelVersionId: 1</code>.</li>
+</ul>
+<h2 id="12-conclusión-google-vs-azure-automl">12. Conclusión: Google vs Azure (AutoML)</h2>
+<ul>
+<li>Ciclo completo: problema → preparación e importación de datos → dataset → entrenamiento asociado al dataset → modelo (registrado y desplegado) → peticiones de predicción, listas para integrar en el aplicativo.</li>
+<li><strong>El flujo es muy similar al de Azure, pero en Google es mucho más transparente y simplificado</strong>: no se ha tocado infraestructura ni se ha hablado de algoritmos.</li>
+<li>"Aquí va a funcionar todo como un reloj": no deberían aparecer los problemas de regiones de Azure. Invita a repetirlo.</li>
+</ul>
+<h2 id="13-dudas-de-alumnos">13. Dudas de alumnos</h2>
+<ul>
+<li><strong>¿Imágenes sin etiquetar?</strong> Sí; por eso hace falta el annotation set (Pablo).</li>
+<li><strong>¿Solo 100 imágenes?</strong> Sí, 5 clases × 20 (David).</li>
+<li><strong>¿Se puede usar un agente para crear servicios a partir de una especificación (como este notebook) de forma autónoma y con supervisión?</strong> (Jesús)</li>
+<li><strong>Sí.</strong> Google lo mostró en un webinar reciente con <strong>Gemini Enterprise</strong>: tiene una colección de servicios en <strong>servidores MCP</strong> que dan a los modelos acceso a otros servicios (crear recursos de Google Cloud, conectarse a Git, leer un notebook…).</li>
+<li>Se verá en la asignatura: agentes con Gemini, <strong>Google AI Studio</strong> para <em>vibe coding</em> (equivalente a Antigravity) y, sobre todo, <strong>Azure Agent Service</strong>.</li>
+<li>Hay que pulsar "compartir pantalla" (aviso de un alumno al principio).</li>
+</ul>
+<h2 id="14-preguntas-posibles-de-examen-salidas-de-esta-clase">14. Preguntas posibles de examen salidas de esta clase</h2>
+<ul>
+<li>¿Equivalente en Google Cloud del resource group de Azure? → El <strong>proyecto</strong> (control de acceso y facturación).</li>
+<li>¿Equivalente del container o Storage Account? → <strong>Bucket</strong> en <strong>Cloud Storage</strong> (<code>gs://</code>).</li>
+<li>¿Qué dos comprobaciones hacer al abrir Cloud Shell? → <code>gcloud auth list</code> (cuenta) y <code>gcloud config list project</code> (proyecto).</li>
+<li>¿Qué determina la storage class? → Latencia y disponibilidad (calidad y coste del almacenamiento).</li>
+<li>¿Cómo saber en qué región crear un recurso? → Política <code>gcp.resourceLocations</code> y región por defecto del proyecto.</li>
+<li>¿Para qué sirve Storage Transfer Service frente a <code>gcloud cp</code>? → Traer datos desde otra nube o data center con programación y control de fallos.</li>
+<li>¿Qué contiene un annotation set y por qué se edita con <code>sed</code>? → Split, ruta y etiqueta; sus rutas apuntan al bucket público.</li>
+<li>¿Por qué marcar data split <strong>Manual</strong>? → Para respetar el split del annotation set (65/20/15); <em>Random</em> lo sobrescribiría.</li>
+<li>¿Ventajas del incremental training? → Menos tiempo y menos coste (<em>fine-tuning</em> sobre el modelo previo).</li>
+<li>¿Qué es el budget y por qué 8 h? → Tope de horas de cómputo; 8 es el mínimo y solo se factura lo consumido.</li>
+<li>Diferencia de Agent Platform con Azure ML en el resultado del entrenamiento. → Aquí solo hay modelo y versión: no hay job ni experimento ni registro manual.</li>
+<li>¿Qué hacen <code>confidenceThreshold</code> y <code>maxPredictions</code>? → Umbral mínimo de probabilidad y nº máximo de clases devueltas.</li>
+<li>¿En qué formato va la imagen en la petición? → Base64 dentro de <code>instances[].content</code>.</li>
+<li>¿Qué hay por debajo de un modelo desplegado? → Un contenedor Docker como servicio de Kubernetes (Cloud Run en la simulación).</li>
+<li>¿Cuántas imágenes por etiqueta recomienda Agent Platform? → Al menos 100.</li>
+</ul></div></body></html>

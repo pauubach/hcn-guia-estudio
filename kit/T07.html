@@ -1,0 +1,619 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Kit T7: índice, glosario, TEX → página y pares</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Kit T7: índice, glosario, TEX → página y pares</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#secciones">Secciones</a></li>
+<li><a href="#índice-de-localización">Índice de localización</a></li>
+<li><a href="#glosario-para-respuesta-libre">Glosario para respuesta libre</a></li>
+<li><a href="#preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</a></li>
+<li><a href="#pares-que-se-confunden">Pares que se confunden</a></li>
+</ul>
+</div>
+</nav><h1 id="t7-diseño-de-agentes-basados-en-ia-con-microsoft-copilot-studio">T7 — Diseño de agentes basados en IA con Microsoft Copilot Studio</h1>
+<blockquote>
+<p>Guía B3T7. La Tabla 1 (nodos, p. 16), la Tabla 2 (métricas, p. 27), la Tabla 3 (casos por sector, p. 35) y las Figuras 10 y 13 (p. 15 y 22) son imágenes: Ctrl+F no las encuentra en el PDF; su contenido está aquí con su página.</p>
+</blockquote>
+<h2 id="secciones">Secciones</h2>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.1. Introducción y objetivos</td>
+<td>4</td>
+</tr>
+<tr>
+<td>7.2. Capacidades de la plataforma</td>
+<td>6</td>
+</tr>
+<tr>
+<td>› Capacidades de integración</td>
+<td>7</td>
+</tr>
+<tr>
+<td>› Capacidades de IA generativa (orquestación clásica y generativa)</td>
+<td>7</td>
+</tr>
+<tr>
+<td>› Capacidades de personalización</td>
+<td>8</td>
+</tr>
+<tr>
+<td>› Capacidades analíticas y escalabilidad</td>
+<td>9</td>
+</tr>
+<tr>
+<td>7.3. Creación de un agente con Copilot Studio</td>
+<td>10</td>
+</tr>
+<tr>
+<td>7.4. Conceptos clave de diseño de agentes</td>
+<td>15</td>
+</tr>
+<tr>
+<td>› Topics (Tabla 1: categorías de nodos, p. 16)</td>
+<td>15</td>
+</tr>
+<tr>
+<td>› Canvas de autor</td>
+<td>18</td>
+</tr>
+<tr>
+<td>› Respuestas generativas</td>
+<td>19</td>
+</tr>
+<tr>
+<td>› Knowledge</td>
+<td>21</td>
+</tr>
+<tr>
+<td>› Tools</td>
+<td>22</td>
+</tr>
+<tr>
+<td>› Agentes delegados</td>
+<td>23</td>
+</tr>
+<tr>
+<td>› Activity</td>
+<td>25</td>
+</tr>
+<tr>
+<td>› Analytics (Tabla 2: métricas, p. 27)</td>
+<td>26</td>
+</tr>
+<tr>
+<td>› Channels</td>
+<td>28</td>
+</tr>
+<tr>
+<td>› Prompts sugeridos</td>
+<td>28</td>
+</tr>
+<tr>
+<td>7.5. Publicación de agentes con Copilot Studio</td>
+<td>30</td>
+</tr>
+<tr>
+<td>7.6. Beneficios y casos de uso de agentes (Tabla 3: casos por sector, p. 35)</td>
+<td>33</td>
+</tr>
+<tr>
+<td>7.7. Cuaderno de ejercicios</td>
+<td>36</td>
+</tr>
+<tr>
+<td>7.8. Referencias bibliográficas</td>
+<td>40</td>
+</tr>
+<tr>
+<td>A fondo</td>
+<td>41</td>
+</tr>
+<tr>
+<td>Test (10 preguntas)</td>
+<td>43</td>
+</tr>
+</tbody>
+</table>
+<h2 id="índice-de-localización">Índice de localización</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Pág.</th>
+<th>Qué dice la guía (≤ 15 palabras)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abandoned (estado de sesión)</td>
+<td>37</td>
+<td>No se alcanza el estado resolved o escalated en el plazo máximo fijado.</td>
+</tr>
+<tr>
+<td>Acciones (= tools)</td>
+<td>22</td>
+<td>Las tools también se denominan acciones.</td>
+</tr>
+<tr>
+<td>Action (nodo)</td>
+<td>16</td>
+<td>Tareas fuera de la conversación: llamar a una API, flujo de Power Automate, sistema externo.</td>
+</tr>
+<tr>
+<td>Activity</td>
+<td>25</td>
+<td>Mapa visual de una conversación: secuencia de entradas, decisiones y resultados.</td>
+</tr>
+<tr>
+<td>Agentes delegados</td>
+<td>23, 24</td>
+<td>Subagentes especializados; división y especialización de tareas; se añaden desde la sección Agents.</td>
+</tr>
+<tr>
+<td>AI Foundry Agent Service (frente a Copilot Studio)</td>
+<td>6</td>
+<td>Copilot Studio da mayor facilidad de uso a cambio de menor control del workflow.</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>26, 27</td>
+<td>Patrones de uso y rendimiento; un LLM agrupa las consultas de usuarios sin respuesta.</td>
+</tr>
+<tr>
+<td>Asistente personal (beneficio)</td>
+<td>34</td>
+<td>Ayuda en tareas diarias o como fuente de recomendaciones de productos.</td>
+</tr>
+<tr>
+<td>Autenticación de la publicación web</td>
+<td>30</td>
+<td>Sin autenticación; solo Teams y Power Apps; manual (Azure Active Directory u OAuth2).</td>
+</tr>
+<tr>
+<td>Automatización de tareas (beneficio)</td>
+<td>33</td>
+<td>Asume tareas repetitivas sin errores; el humano, solo lo no automatizable.</td>
+</tr>
+<tr>
+<td>Bajo coste (beneficio)</td>
+<td>33</td>
+<td>A medio/largo plazo cuesta menos que un equipo de agentes humanos.</td>
+</tr>
+<tr>
+<td>Barge-in</td>
+<td>37</td>
+<td>Permite a los usuarios interrumpir al agente mientras está hablando.</td>
+</tr>
+<tr>
+<td>Canal de venta (beneficio)</td>
+<td>34</td>
+<td>Funciona 24x7 sin supervisión humana; puede completar un proceso de venta.</td>
+</tr>
+<tr>
+<td>Canvas de autor</td>
+<td>18</td>
+<td>Herramienta para implementar o modificar topics con nodos y líneas de conexión.</td>
+</tr>
+<tr>
+<td>Casos de uso por sector (Tabla 3)</td>
+<td>35</td>
+<td>Utilities, seguros, agencias de viajes, salud y servicios financieros.</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>28, 31</td>
+<td>Entornos donde se publica el agente: Teams, sitios web o aplicaciones personalizadas.</td>
+</tr>
+<tr>
+<td>Condition (nodo)</td>
+<td>16, 18</td>
+<td>Punto de bifurcación: caminos distintos según la información proporcionada por el usuario.</td>
+</tr>
+<tr>
+<td>Conectores (1.500)</td>
+<td>7</td>
+<td>Acceso a servicios de Azure (AI Search, Azure SQL, Fabric) y de terceros.</td>
+</tr>
+<tr>
+<td>Configure</td>
+<td>12</td>
+<td>Permite revisar y modificar la configuración introducida en la conversación inicial.</td>
+</tr>
+<tr>
+<td>Crear agente desde una descripción en lenguaje natural</td>
+<td>7, 10</td>
+<td>Agente con un propósito a partir de su descripción; atractivo para usuarios no técnicos.</td>
+</tr>
+<tr>
+<td>Create (botón)</td>
+<td>13</td>
+<td>Completa la creación; el agente aparece en la lista de la sección Agents.</td>
+</tr>
+<tr>
+<td>Create generative answers (nodo)</td>
+<td>20</td>
+<td>Limita el uso de respuestas generativas a un determinado topic.</td>
+</tr>
+<tr>
+<td>Dataverse / Power BI</td>
+<td>27</td>
+<td>Destino al exportar transcripciones de conversaciones para informes personalizados.</td>
+</tr>
+<tr>
+<td>Descripción de una tool (REST API)</td>
+<td>38</td>
+<td>Ayuda al LLM a entender el propósito de la herramienta y cuándo usarla.</td>
+</tr>
+<tr>
+<td>Disponibilidad (beneficio)</td>
+<td>33</td>
+<td>Atiende inmediatamente, sin esperar a un agente humano; más satisfacción del cliente.</td>
+</tr>
+<tr>
+<td>Dos paneles (configurar / probar)</td>
+<td>11</td>
+<td>Izquierda configura y derecha prueba: se itera y valida a la vez.</td>
+</tr>
+<tr>
+<td>End of conversation (nodo)</td>
+<td>16</td>
+<td>El tema concluye: transfiere a un agente humano o termina la sesión.</td>
+</tr>
+<tr>
+<td>Engaged (estado de sesión)</td>
+<td>37</td>
+<td>Se adquiere cuando se activa uno de los topics.</td>
+</tr>
+<tr>
+<td>Escalabilidad</td>
+<td>9</td>
+<td>El mismo agente sirve para pocas pruebas o millones de interacciones diarias.</td>
+</tr>
+<tr>
+<td>Escalated (estado de sesión)</td>
+<td>37</td>
+<td>Se activa el topic Escalate o se ejecuta el nodo Transfer to agent.</td>
+</tr>
+<tr>
+<td>Facebook Messenger (publicación)</td>
+<td>36</td>
+<td>Ejercicio 1: ocho pasos, desde configurar la app hasta revisión y publicación.</td>
+</tr>
+<tr>
+<td>Fallback (respuestas generativas)</td>
+<td>19</td>
+<td>Si la consulta no activa ningún topic, el agente recurre a respuestas generativas.</td>
+</tr>
+<tr>
+<td>Ficheros del usuario</td>
+<td>39</td>
+<td>CSV, PDF, TXT, JPG, PNG, WebP o GIF sin animación; PDF máximo 40 páginas.</td>
+</tr>
+<tr>
+<td>Flexibilidad (beneficio)</td>
+<td>33</td>
+<td>Un agente se programa una sola vez; cada humano nuevo debe formarse.</td>
+</tr>
+<tr>
+<td>Fuentes de conocimiento</td>
+<td>12, 7</td>
+<td>URL con la información que el agente debe conocer para responder.</td>
+</tr>
+<tr>
+<td>Gestión de la capacidad (beneficio)</td>
+<td>33</td>
+<td>Atiende a múltiples usuarios de forma simultánea; un humano, a uno.</td>
+</tr>
+<tr>
+<td>Indicadores de efectividad</td>
+<td>27</td>
+<td>Tasa de resolución, tasa de escalado y tasa de abandono.</td>
+</tr>
+<tr>
+<td>Indicadores de topics</td>
+<td>27</td>
+<td>Rendimiento de cada topic: proporción de activaciones y resultado obtenido.</td>
+</tr>
+<tr>
+<td>Indicadores de uso</td>
+<td>27</td>
+<td>Total de sesiones, tasa de participación, tiempo promedio, proporción de respuestas por IA.</td>
+</tr>
+<tr>
+<td>Instrucciones</td>
+<td>12</td>
+<td>Definen el propósito del agente y el tono que debe emplear.</td>
+</tr>
+<tr>
+<td>Integración nativa</td>
+<td>7</td>
+<td>Microsoft Teams, SharePoint, Outlook y Dynamics 365.</td>
+</tr>
+<tr>
+<td>Interactive voice response</td>
+<td>37</td>
+<td>Permite a los agentes tener conversaciones habladas con los usuarios.</td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td>21, 22</td>
+<td>Datos y documentación, internos o externos, para dar respuestas precisas.</td>
+</tr>
+<tr>
+<td>Líneas de conexión</td>
+<td>18</td>
+<td>Flechas que unen los nodos y muestran la ruta de la conversación.</td>
+</tr>
+<tr>
+<td>Mejora de la experiencia del usuario (beneficio)</td>
+<td>33</td>
+<td>El agente da siempre respuestas consistentes y precisas.</td>
+</tr>
+<tr>
+<td>Message (nodo)</td>
+<td>16, 17</td>
+<td>Envía una respuesta o mensaje al usuario; pueden ser textos o imágenes.</td>
+</tr>
+<tr>
+<td>Nodos de conversación</td>
+<td>15, 16</td>
+<td>Bloques que construyen el flujo de la conversación dentro del topic.</td>
+</tr>
+<tr>
+<td>Orquestación clásica</td>
+<td>8</td>
+<td>Intención identificada con frases creadas manualmente; si no coinciden, no sabe proceder.</td>
+</tr>
+<tr>
+<td>Orquestación generativa</td>
+<td>8, 19</td>
+<td>Usa la descripción de tools y topics para responder; se activa en Settings.</td>
+</tr>
+<tr>
+<td>Personalización</td>
+<td>8</td>
+<td>Propósito, tono y fuentes de datos; accesos con permisos y políticas de cumplimiento.</td>
+</tr>
+<tr>
+<td>Prompts sugeridos</td>
+<td>28, 29</td>
+<td>Preguntas predefinidas para iniciar la conversación; pueden generarse automáticamente.</td>
+</tr>
+<tr>
+<td>Publish</td>
+<td>30</td>
+<td>Publica el agente; por defecto en un sitio web de pruebas.</td>
+</tr>
+<tr>
+<td>Question (nodo)</td>
+<td>16, 18</td>
+<td>Solicita información al usuario; puede guardarla en una variable.</td>
+</tr>
+<tr>
+<td>Repetir la publicación</td>
+<td>30</td>
+<td>Cada vez que se actualiza el agente hay que volver a publicarlo.</td>
+</tr>
+<tr>
+<td>Resolved (estado de sesión)</td>
+<td>37</td>
+<td>Se activan los topics Confirmed success o End of conversation.</td>
+</tr>
+<tr>
+<td>Respuestas generativas</td>
+<td>19</td>
+<td>Busca y resume las fuentes de conocimiento sin crear topics manualmente.</td>
+</tr>
+<tr>
+<td>REST API como tool</td>
+<td>38</td>
+<td>Autenticación: sin autenticación, API key u OAuth 2.0.</td>
+</tr>
+<tr>
+<td>Satisfacción del cliente (métrica)</td>
+<td>27</td>
+<td>Proporción de casos con iconos de pulgar arriba o abajo.</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>19, 31</td>
+<td>Activa/desactiva la orquestación generativa; desde ahí se configuran los Channels.</td>
+</tr>
+<tr>
+<td>Silence detection and timeouts</td>
+<td>37</td>
+<td>Detecta cuándo el usuario deja de hablar (silencio en la conversación).</td>
+</tr>
+<tr>
+<td>Sitio web de pruebas</td>
+<td>30, 31</td>
+<td>Destino por defecto; activo con autenticación manual o sin autenticación.</td>
+</tr>
+<tr>
+<td>Sitio web personalizado</td>
+<td>31</td>
+<td>Canal que integra el agente en el sitio web de la organización.</td>
+</tr>
+<tr>
+<td>Tasa de abandono</td>
+<td>27</td>
+<td>Proporción de casos en los que el usuario abandonó la conversación.</td>
+</tr>
+<tr>
+<td>Tasa de escalado</td>
+<td>27</td>
+<td>Proporción de casos transferidos a un agente humano.</td>
+</tr>
+<tr>
+<td>Tasa de participación</td>
+<td>27</td>
+<td>Indicador de uso de la sección Analytics.</td>
+</tr>
+<tr>
+<td>Tasa de resolución</td>
+<td>27</td>
+<td>Proporción de casos en los que el agente resolvió la consulta.</td>
+</tr>
+<tr>
+<td>Teams, móvil, Facebook y otros canales</td>
+<td>31, 32</td>
+<td>Teams, apps móviles, Facebook, Skype, Slack, Telegram, Twilio, Line, Kik, GroupMe, correo.</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>22</td>
+<td>Predefinidas o personalizadas en Python; no necesitan topic: el agente decide cuándo usarlas.</td>
+</tr>
+<tr>
+<td>Topics</td>
+<td>15</td>
+<td>Flujo determinado de interacción; escenarios de la conversación activados por un trigger.</td>
+</tr>
+<tr>
+<td>Topics de sistema / personalizados</td>
+<td>17</td>
+<td>Sistema: eventos estándar; personalizados: propósito específico del agente.</td>
+</tr>
+<tr>
+<td>Transfer to agent (nodo)</td>
+<td>37</td>
+<td>Su ejecución pasa la sesión al estado Escalated.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>15, 16</td>
+<td>Palabras clave o frases que dirigen la conversación hacia un topic; punto de partida.</td>
+</tr>
+<tr>
+<td>Unengaged (estado de sesión)</td>
+<td>37</td>
+<td>Inicio de sesión: el copilot envió de forma proactiva un mensaje al usuario.</td>
+</tr>
+<tr>
+<td>Update agent language</td>
+<td>13</td>
+<td>Cambia el idioma del agente desde el menú de puntos suspensivos.</td>
+</tr>
+<tr>
+<td>Uso de herramientas y fuentes de conocimiento (métrica)</td>
+<td>27</td>
+<td>Frecuencia de uso de tools y fuentes; identifica cuáles son efectivas o fallan.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glosario-para-respuesta-libre">Glosario para respuesta libre</h2>
+<ul>
+<li><strong>Microsoft Copilot Studio</strong>: plataforma para crear y personalizar agentes de IA generativa para clientes y empleados sin conocimientos avanzados de programación. <em>(p. 6)</em></li>
+<li><strong>Topic</strong>: flujo determinado de interacción con el usuario; se activa mediante un trigger y se construye con nodos de conversación. <em>(p. 15)</em></li>
+<li><strong>Trigger</strong>: palabras clave o frases del usuario que dirigen la conversación hacia un topic; es su punto de partida. <em>(p. 15)</em></li>
+<li><strong>Nodo Question</strong>: solicita información al usuario (p. ej. nombre o número de pedido) y permite guardarla en una variable. <em>(p. 16)</em></li>
+<li><strong>Nodo Condition</strong>: punto de bifurcación en el que el flujo sigue distintos caminos según la información proporcionada por el usuario. <em>(p. 16)</em></li>
+<li><strong>Nodo Message</strong>: indica al agente que envíe una respuesta o un mensaje al usuario, con textos o imágenes. <em>(p. 16)</em></li>
+<li><strong>Nodo Action</strong>: permite realizar tareas fuera de la conversación: llamar a una API, ejecutar un flujo de Power Automate o conectar con sistemas externos. <em>(p. 16)</em></li>
+<li><strong>Nodo End of conversation</strong>: indica que el tema ha concluido, transfiriendo al usuario a un agente humano o terminando la sesión. <em>(p. 16)</em></li>
+<li><strong>Topics de sistema</strong>: gestionan eventos estándar como inicio o fin de conversación, escalado a un agente humano o errores. <em>(p. 17)</em></li>
+<li><strong>Canvas de autor</strong>: herramienta que permite implementar o modificar topics mediante nodos y líneas de conexión. <em>(p. 18)</em></li>
+<li><strong>Respuestas generativas</strong>: el agente busca y resume las fuentes de conocimiento sin topics manuales; es el fallback cuando ningún topic se activa. <em>(p. 19)</em></li>
+<li><strong>Orquestación generativa</strong>: el agente analiza la consulta y usa la descripción de tools y topics para decidir cómo responder. <em>(p. 8)</em></li>
+<li><strong>Orquestación clásica</strong>: el agente identifica la intención con frases creadas manualmente; si la consulta no coincide, no sabe proceder. <em>(p. 8)</em></li>
+<li><strong>Knowledge</strong>: conjunto de datos y documentación, de fuentes internas o externas, que el agente usa para dar respuestas precisas. <em>(p. 21)</em></li>
+<li><strong>Tools (acciones)</strong>: funcionalidades que el agente ejecuta para completar una tarea; predefinidas o personalizadas en Python; no necesitan estar en un topic. <em>(p. 22)</em></li>
+<li><strong>Agentes delegados</strong>: subagentes especializados que manejan una tarea delegada por el agente principal; trabajan en paralelo y son más mantenibles. <em>(p. 23, 24)</em></li>
+<li><strong>Activity</strong>: mapa visual que sigue una conversación del agente con un usuario: secuencia de entradas, decisiones y resultados. <em>(p. 25)</em></li>
+<li><strong>Analytics</strong>: sección con patrones de uso y rendimiento del agente; un LLM agrupa las consultas sin respuesta. <em>(p. 26)</em></li>
+<li><strong>Tasa de escalado</strong>: proporción de casos en los que se tuvo que transferir la conversación a un agente humano. <em>(p. 27)</em></li>
+<li><strong>Channels</strong>: entornos en los que se publica el agente para los usuarios, como Microsoft Teams, sitios web o aplicaciones personalizadas. <em>(p. 28)</em></li>
+<li><strong>Prompts sugeridos</strong>: preguntas predefinidas que se muestran al usuario para facilitar el inicio de la conversación; pueden generarse automáticamente. <em>(p. 28)</em></li>
+<li><strong>Abandoned</strong>: estado de sesión cuando no se alcanza el estado resolved o escalated en el plazo de tiempo máximo fijado. <em>(p. 37)</em></li>
+<li><strong>Barge-in</strong>: característica de voz que permite a los usuarios interrumpir al agente mientras está hablando. <em>(p. 37)</em></li>
+<li><strong>Silence detection and timeouts</strong>: característica de voz que detecta cuándo el usuario deja de hablar. <em>(p. 37)</em></li>
+</ul>
+<h2 id="preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</h2>
+<table>
+<thead>
+<tr>
+<th>TEX</th>
+<th>Respuesta correcta (≤ 12 palabras)</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.1 División y especialización de tareas en un agente</td>
+<td>Agentes delegados (subagentes especializados del agente principal).</td>
+<td>23</td>
+</tr>
+<tr>
+<td>7.2 Confirmación Sí/No y bifurcación en un topic</td>
+<td>Nodo Question guarda la respuesta en variable; nodo Condition bifurca.</td>
+<td>16, 18</td>
+</tr>
+<tr>
+<td>7.3 Sesiones sin resolución ni escalado</td>
+<td>Estado Abandoned; afecta a la tasa de abandono.</td>
+<td>37, 27</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pares-que-se-confunden">Pares que se confunden</h2>
+<ul>
+<li><strong>Question ↔ Condition</strong>: Question solicita información al usuario y la guarda en una variable; Condition bifurca el flujo según esa información. <em>(p. 16)</em></li>
+<li><strong>Message ↔ End of conversation</strong>: Message envía un mensaje al usuario; End of conversation concluye el tema, transfiriendo a un humano o terminando. <em>(p. 16)</em></li>
+<li><strong>Nodo Action ↔ Tools</strong>: Action es un nodo dentro del flujo de un topic; las tools no necesitan topic, el agente decide cuándo usarlas. <em>(p. 16, 22)</em></li>
+<li><strong>Tools ↔ Knowledge</strong>: las tools ejecutan una tarea (acciones); el knowledge son datos y documentación para responder con precisión. <em>(p. 21, 22)</em></li>
+<li><strong>Topics ↔ respuestas generativas</strong>: el topic es un flujo predefinido activado por trigger; las respuestas generativas son el fallback si no se activa ninguno. <em>(p. 15, 19)</em></li>
+<li><strong>Orquestación clásica ↔ generativa</strong>: la clásica depende de frases manuales; la generativa usa la descripción de tools y topics y entiende múltiples intenciones. <em>(p. 8)</em></li>
+<li><strong>Topics de sistema ↔ personalizados</strong>: los de sistema gestionan eventos estándar (inicio, fin, escalado, errores); los personalizados, el propósito específico del agente. <em>(p. 17)</em></li>
+<li><strong>Agentes delegados ↔ tools</strong>: un agente delegado es un subagente especializado al que se asigna parte de la petición; una tool es una funcionalidad ejecutable. <em>(p. 22, 23)</em></li>
+<li><strong>Activity ↔ Analytics</strong>: Activity es el mapa de una conversación concreta; Analytics, métricas agregadas de uso y efectividad. <em>(p. 25, 26)</em></li>
+<li><strong>Escalated ↔ Abandoned</strong>: Escalated se activa con el topic Escalate o el nodo Transfer to agent; Abandoned, si no hay resolved ni escalated en plazo. <em>(p. 37)</em></li>
+</ul></div></body></html>

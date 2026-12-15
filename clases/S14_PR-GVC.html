@@ -1,0 +1,297 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 14 - PR-GVC</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 14 - PR-GVC</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#0-cambio-de-planes-al-empezar">0. Cambio de planes al empezar</a></li>
+<li><a href="#1-qué-es-google-ai-studio">1. Qué es Google AI Studio</a></li>
+<li><a href="#2-modelos-gemini-conversacionales-y-agénticos-y-sus-parámetros">2. Modelos Gemini (conversacionales y agénticos) y sus parámetros</a></li>
+<li><a href="#3-imágenes-vídeo-audio-y-live">3. Imágenes, vídeo, audio y Live</a></li>
+<li><a href="#4-api-key-y-sdk">4. API key y SDK</a></li>
+<li><a href="#5-vibe-coding-prototipo-de-google-drive-gemini-drive">5. Vibe coding: prototipo de Google Drive ("Gemini Drive")</a></li>
+<li><a href="#6-firebase-proyecto-app-y-autenticación">6. Firebase: proyecto, app y autenticación</a></li>
+<li><a href="#7-repaso-del-notebook-de-la-actividad-3-gen-ai-sdk">7. Repaso del notebook de la Actividad 3 (Gen AI SDK)</a></li>
+<li><a href="#8-resolución-de-la-actividad-3-respuestas-y-criterios">8. Resolución de la Actividad 3: respuestas y criterios</a></li>
+<li><a href="#9-cierre-qué-entra-en-el-examen">9. Cierre: qué entra en el examen</a></li>
+<li><a href="#10-dudas-de-alumnos">10. Dudas de alumnos</a></li>
+<li><a href="#11-para-el-examen">11. Para el examen</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-14-pr-gvc-google-ai-studio-y-vibe-coding-resolución-de-la-actividad-3-gen-ai-sdk-de-gemini">Clase Semana 14 — PR-GVC (Google AI Studio y vibe coding) + resolución de la Actividad 3 (Gen AI SDK de Gemini)</h1>
+<p><strong>Fecha:</strong> probablemente viernes 11/12/2026 (deducida: la barra de Zoom marca "Vie" y es viernes según la despedida; en el fotograma 00080s las carpetas del profesor tienen fecha de modificación del 3 dic 2026; Gemini 4 Neon figura publicado el 18/11/2026 en el fotograma 00480s; es la clase siguiente a la S13 del 04/12) · <strong>Duración:</strong> 1:55:43 (clase doble). Primera parte: AI Studio, de 0:00 a 1:13. Pausa de un minuto. Segunda parte: resolución de la Actividad 3, de 1:14 a 1:53 · Notebooks: <code>014 PR-GVC - Cómo utilizar las capacidades de Google AI Studio para vibe coding</code> (ficha en <code>problemas/014_PR-GVC_ai_studio_vibe_coding.md</code>) e <code>intro_genai_sdk - executed + commented.ipynb</code> para la Act. 3 (fotograma 04610s; versión vacía resumida en <code>_raw/notebooks/intro_genai_sdk - empty.md</code>) · Temas relacionados: <strong>T3</strong> (Google Cloud), <strong>T5</strong> (parámetros del modelo y tools), <strong>T6</strong> (embeddings) y <strong>T8</strong> (moderación).
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 21 de 183). Es <strong>la última clase con contenido examinable antes del examen del 09/01/2027</strong>: la siguiente, de Microsoft Agent Framework, <strong>no entra</strong> (§9).</p>
+<p><strong>Estructura del notebook 014</strong> (fotograma 00110s):
+1. Descripción del problema.
+2. Preparación del entorno (basta con entrar en AI Studio con el enlace).
+3. Recorrido por funcionalidades (41 celdas): categorías; Gemini, conversaciones y razonamiento; generación de imágenes; vídeo; audio; Live; API key y SDK.
+4. Vibe coding: diseño e implementación del frontend → Firebase → autenticación → verificación de email → contraseña olvidada → notas y borrado → publicación.</p>
+<p><strong>Estructura del notebook de la Act. 3</strong> (índice en el fotograma 04610s): instalar el SDK → conectar con Vertex AI → elegir modelo → prompts de texto → prompts multimodales → instrucción de sistema → parámetros del modelo → filtros de seguridad → chat de varios turnos → salida controlada → streaming → peticiones asíncronas → contar y calcular tokens → function calling → caché de contexto → predicción batch → embeddings.</p>
+<h2 id="0-cambio-de-planes-al-empezar">0. Cambio de planes al empezar</h2>
+<ul>
+<li>Tenía programada para hoy <strong>la sesión de recomendaciones para el examen</strong>, pero el grupo <strong>ya la tuvo</strong> (es la de la semana 11, ver <code>examen/04_tips_examen_clase_S11.md</code>). "No me la han programado correctamente." En su lugar, <strong>resolución de la Actividad 3</strong>, que estaba pendiente.</li>
+<li>Se conecta desde otro ordenador y hubo micro cortes; a mitad de clase se cambió de sitio para evitarlos.</li>
+</ul>
+<h2 id="1-qué-es-google-ai-studio">1. Qué es Google AI Studio</h2>
+<ul>
+<li>"Si tuviera que definirlo en una frase: <strong>el equivalente a Foundry en Azure</strong>", pero "una <strong>versión descafeinada</strong>": sirve para <strong>experimentación y prototipado</strong> y <strong>no incluye herramientas específicas de producción</strong>, salvo lo que se ve en el ejercicio de vibe coding.</li>
+<li>Objetivo de la clase: conocer la herramienta y, "sobre todo", <strong>los modelos más recientes de Google Cloud</strong> y sus capacidades para los casos de uso de la asignatura. Ya hemos trabajado con Gemini en la Act. 1, en la actividad grupal (Act. 3) y en el laboratorio de <strong>Agent Studio</strong>; esto sirve "para reforzar".</li>
+<li><strong>Entorno</strong>: solo hay que entrar por el enlace del notebook. <strong>Nunca con la cuenta de UNIR</strong>: con la cuenta personal "ya tenemos todo lo que necesitamos".</li>
+<li>Interfaz (fotograma 00590s): <strong>Explore</strong> (Playground, History), <strong>Build</strong> (New app, My apps, Gallery), Manage (Dashboard, Documentation). El Playground parece la interfaz de Gemini, pero con "opciones y parametrizaciones que no son las habituales".</li>
+<li>Para elegir modelo hay que pulsar en el modelo ya seleccionado ("la interfaz no es muy intuitiva"). Categorías (fotograma 00480s): All, Featured, <strong>Gemini</strong>, Live, Images, Video, Audio, Music, Agents, Gemma.</li>
+</ul>
+<h2 id="2-modelos-gemini-conversacionales-y-agénticos-y-sus-parámetros">2. Modelos Gemini (conversacionales y agénticos) y sus parámetros</h2>
+<ul>
+<li>Categoría Gemini = <strong>modelos conversacionales y agénticos</strong>: conversar, ejecutar tareas, "asistente personal para la investigación científica", trabajar <strong>de forma interactiva o autónoma</strong> y <strong>generar código</strong>. Son "los modelos de frontera", multidisciplinares.</li>
+<li>En pantalla (fotograma 00480s): <strong>Gemini 4 Neon</strong> (<em>frontier-level</em>, de pago, 3 $ / 15 $ por entrada/salida, publicado el 18/11/2026), <strong>Gemini 4 Hydrogen</strong> (eficiente, 1,5 $ / 7,5 $, 12/11/2026) y <strong>Gemini 4 Carbon</strong> (el más inteligente para tareas agénticas largas, 4 $ / 20 $, 10/11/2026).</li>
+<li>"La buena noticia es que <strong>ya los conocemos todos</strong>" (fotograma 00590s):</li>
+<li><strong>System instructions</strong>: solo cambia la interfaz. Se pueden crear varias instrucciones con nombre y alternar entre ellas.</li>
+<li><strong>Thinking level</strong>: según él tiene 4 niveles (bajo, medio, alto, extra alto). Es el <strong>nivel de sofisticación</strong> con que el modelo procesa la petición: una tarea compleja se resuelve en más o menos pasos. Es "el equivalente al nivel de sofisticación del <em>chain of thought</em>".</li>
+<li><strong>Structured outputs</strong>: practicado en las actividades. Aquí hay <strong>editor visual</strong> o código (un diccionario/objeto JSON). <strong>Pydantic</strong> "no se utiliza fuera de Python".</li>
+<li><strong>Code execution</strong>: "en jerga de Azure era el <strong>Code Interpreter</strong>". Genera un script, lo ejecuta y usa el resultado (en Agent Service lo usaron para una gráfica y el análisis de un CSV o Excel).</li>
+<li><strong>Function calling</strong>: llamar a una función externa que actúa "como una especie de API" para tareas que el agente no resuelve solo; se le da <strong>nombre y descripción</strong> y el agente elige. ⚠️ <strong>Limitación</strong>: en AI Studio <strong>solo se pone la declaración de la función, no la función</strong>. Sirve "solo para probar si el agente elige la función correcta", no para el ciclo completo que se hizo en Agent Service (ejecutar la función y devolverle el resultado).</li>
+<li><strong>Grounding with Google Search</strong>: como <strong>Serper</strong> en la clase de CrewAI, pero con una integración "mucho más nativa". Sustenta la respuesta en resultados recientes.</li>
+<li><strong>URL context</strong>: permite que el usuario incluya una <strong>URL</strong> como contexto y Gemini la consulte. "Nos evita copiar y pegar el contenido."</li>
+</ul>
+<h2 id="3-imágenes-vídeo-audio-y-live">3. Imágenes, vídeo, audio y Live</h2>
+<ul>
+<li><strong>Imágenes – Nano Banana 3</strong> ("publicado hace 3 días exactos"), "el modelo de referencia para generación de imágenes" (fotograma 00970s).</li>
+<li>Parámetros: instrucciones de sistema; <strong>output format</strong> (imágenes y texto, o solo imágenes); <strong>aspect ratio</strong>; <strong>resolución hasta 8K</strong>; <strong>fondo transparente</strong> (<strong>alfa nativo</strong>: el objeto sale rodeado de transparencia para encajarlo en otra imagen); thinking level; tools <strong>Grounding with Google Search</strong> e <strong>Image Search</strong> ("el equivalente a Google Imágenes").</li>
+<li>Para qué sirve el grounding en imágenes: información actualizada. Ejemplos: camisetas con los nombres de los jugadores del último Mundial, o un <strong>Volkswagen Golf de 2026</strong> en lugar de uno de hace 20 años.</li>
+<li>Capacidades (fotograma 01110s): <strong>renderizado tipográfico</strong> de alta precisión, donde los modelos antiguos fallaban ("símbolos inquietantes"); <strong>edición conversacional</strong> que mantiene la coherencia entre cambios; control de iluminación y cámara; <strong>multi-imagen y transferencia de estilo</strong> (útil en diseño gráfico); alfa, segmentación de objetos y descomposición por capas; información en tiempo real; hasta 8K.</li>
+<li><strong>Vídeo</strong>: "estábamos acostumbrados a <strong>Veo</strong>" y ahora es <strong>Gemini Omni</strong>, salido hace aproximadamente un mes. En pantalla, <em>Gemini Omni 1.2 Flash</em>: "hasta 15 segundos de vídeo con audio nativo" a partir de texto, imágenes y vídeo; parámetros de aspect ratio, duración, resolución y frame rate de 24 fps (fotograma 01240s).</li>
+<li>De viva voz: mejora "muy sustancial" en resolución y <strong>realismo</strong> (física y coherencia visual), encuadre, iluminación y clima. Se puede <strong>continuar un clip desde el final del anterior</strong> para encadenar <strong>secuencias de hasta 40 s</strong>. También <strong>anima imágenes estáticas</strong> o <strong>interpola</strong> entre una imagen inicial y una final, permite edición conversacional y genera <strong>audio nativo sincronizado</strong> (diálogos y foley). "Hay que tenerlo en cuenta para ver si es idóneo para mi caso de uso."</li>
+<li><strong>Audio</strong>: un modelo de <strong>locuciones</strong> (TTS) basado en Gemini y otro de <strong>transcripción</strong>. Los TTS de la clase de locuciones (006) eran una variante previa "de bastante calidad". Con este se consigue "el toque de Gemini, con el coste de Gemini": un prompt más detallado da matices de tono. En los modelos nativos que vimos "se puede controlar más el proceso". Único ajuste: <strong>temperatura</strong>.</li>
+<li><strong>Gemini Live</strong>: lo comenta "por completitud", porque no ha visto "muchas aplicaciones empresariales". Conversación hablada en la que <strong>se le puede interrumpir</strong>, con acceso a la <strong>cámara</strong> y a la <strong>pantalla compartida</strong> (instrucciones paso a paso sobre un programa, depurar un error). <em>Live Translate</em> en la versión 4 traduce <strong>70 idiomas</strong>. "Impresionante, pero no veo tan clara la aplicación."</li>
+</ul>
+<h2 id="4-api-key-y-sdk">4. API key y SDK</h2>
+<ul>
+<li>Para usar los modelos fuera del Playground: <strong>clave de API alojada en un proyecto de Google Cloud con facturación activada</strong>. Desde <em>Get API key</em>: crear una nueva o usar una existente (fotograma 01610s: <em>Choose an imported project</em>).</li>
+<li>⚠️ Si al crear la clave <strong>se crea un proyecto nuevo</strong>, ese proyecto <strong>no aparece en la consola de Google Cloud</strong>: es un proyecto interno de Google para la facturación, "un poco más opaco". La alternativa es <strong>importar un proyecto existente</strong> con cuenta de facturación activa.</li>
+<li>SDK de Python: no lo repite "porque ya lo habéis hecho en la actividad 1 y en la actividad 3".</li>
+</ul>
+<h2 id="5-vibe-coding-prototipo-de-google-drive-gemini-drive">5. Vibe coding: prototipo de Google Drive ("Gemini Drive")</h2>
+<ul>
+<li><strong>Objetivo</strong>: un prototipo funcional de almacenamiento en la nube (subir, descargar, buscar y ordenar ficheros). La <strong>subida se simula</strong>. Sí hay <strong>gestión de usuarios</strong> completa (autenticación, verificación de email, recordar contraseña), "que ya no es solamente un frontend", sino que implica un <strong>backend</strong> → <strong>Firebase</strong>, que da "funcionalidades paquetizadas que podemos utilizar sin programar".</li>
+<li>⚠️ <strong>Alcance y limitación (lo que recalca):</strong> el vibe coding de AI Studio construye <strong>un frontal con conectores</strong> a gestión de usuarios, almacenamiento, bases de datos, APIs y modelos Gemini, "pero <strong>hasta ahí llega el alcance</strong>".</li>
+<li>Le pidió un <strong>backend en Python desde cero</strong> y generó <strong>un frontal con código para sumar dos números</strong>. No sirve para "un módulo Java en el ERP de mi empresa", <strong>sí para prototipar muy rápido una aplicación apoyada en funciones de backend de terceros</strong>.</li>
+<li>La galería son "páginas web" vistosas que interactúan con esos módulos.</li>
+<li><strong>Pasos</strong>:
+  1. <strong>Build → New app.</strong> Modelo: <strong>Gemini 4 Hydrogen</strong> (por defecto): "no el de frontera, pero sí el más avanzado y menos costoso" para esta tarea; "no tenemos por qué irnos a Neon" (fotograma 02130s).
+  2. <strong>Framework</strong>: React, Next.js, Angular, Android y "un caso raro", <strong>XR Blocks</strong> (realidad extendida). Todos son de <strong>frontales</strong>. Elige <strong>React</strong> porque "tiene más entrenamiento detrás" y dará <strong>más precisión</strong>.
+  3. <strong>Prompt inicial</strong> (fotograma 02180s): una línea por requisito funcional o de diseño (subir y buscar/filtrar arriba; filtrar por tipo, fecha y nombre; notas al subir; ordenar por fecha automáticamente; previsualización al subir; <em>light mode</em>).
+  4. Le preguntó si quería usar Firebase; él prefiere <strong>incorporarlo paso a paso</strong> "para entender bien qué estamos haciendo". Genera una <strong>lista de tareas</strong> con registro y tiene vista de <strong>Preview</strong> y de <strong>Code</strong> (estructura de un proyecto React).
+  5. <strong>Selector de dispositivo</strong> (ordenador, tablet, móvil, girar): demuestra que la interfaz es <strong>responsive</strong>.
+  6. A veces <strong>propone varios diseños</strong> y <strong>no avanza hasta que eliges uno</strong> (<em>Select this design</em>): hay que estar pendiente.
+  7. Comprobación: sube un fichero, previsualiza, <em>Save to drive</em>, vista de lista o cuadrícula, filtros (últimos 7 días, tipo) y notas. "Funciona bastante bien."</li>
+<li><strong>Mismo prompt, aspecto distinto</strong>: dos ejecuciones salieron funcionalmente iguales y visualmente diferentes, "porque trabajamos con <strong>modelos probabilísticos</strong>". Lo que no guste se ajusta con más prompts.</li>
+<li><strong>Iteración con guía de estilos corporativa</strong>: usar una librería de iconos de GitHub por extensión, enlazando su hoja de estilos y aplicando la clase según la extensión del fichero.</li>
+<li>Ante la objeción "nos habías prometido que esto iba a ser sin código": <strong>ese prompt se lo puedes pedir a Gemini</strong>. Él lo da hecho porque "a veces no acierta al principio".</li>
+<li>Funcionó; el icono no coincidía al principio porque la librería tiene varias familias y no especificó ninguna.</li>
+</ul>
+<h2 id="6-firebase-proyecto-app-y-autenticación">6. Firebase: proyecto, app y autenticación</h2>
+<ul>
+<li><strong>Crear proyecto</strong> "Gemini Drive" (fotograma 03170s, plan <em>Spark</em>). Desactiva <strong>Gemini para Firebase</strong> (ayuda con código y campañas) y <strong>Google Analytics</strong> (monitorizar visitantes y campañas de compra): no hacen falta.</li>
+<li>"Es un poco confuso": <strong>el proyecto es el paraguas de varias apps</strong>, y la <strong>app</strong> es la que actúa como <strong>motor de backend</strong> del frontal. <em>Add app</em>: iOS, Android, <strong>Web</strong> (la elegida), Flutter y Unity. El <em>hosting</em> de Firebase no hace falta, porque AI Studio tiene el suyo.</li>
+<li>Se guarda el <strong>snippet de configuración</strong>, que sirve para integrar la app de Firebase en el frontal.</li>
+<li><strong>Security → Authentication → Get started → proveedores</strong> (Microsoft, Twitter, GitHub, Apple, personalizados…). Activa <strong>Email/Password</strong> ("el clásico") y <strong>Google</strong>, que recomienda Firebase: así el usuario entra con su cuenta de Google sin registrarse. Google pide:</li>
+<li><strong>Public-facing name</strong>: el nombre que ve el usuario al autorizar el uso de su cuenta;</li>
+<li><strong>email de soporte</strong>: Google lo usa para avisar de <strong>incidencias</strong> del servicio y en caso de <strong>uso abusivo</strong> o fraudulento de la autenticación.</li>
+<li><strong>Prompts sucesivos</strong>:
+  1. Login/registro obligatorio con Firebase pasándole <strong>el SDK/snippet que da Firebase</strong> ("no lo he tenido que programar yo"). Email y contraseña, mensaje de error si son incorrectos y registro con nombre, email, contraseña y repetición.<ul>
+<li><strong>Comprobación: "no os fiéis de mí"</strong>. En Firebase → pestaña <strong>Users</strong> aparece el usuario creado: "la autenticación la está gestionando Firebase".
+  2. Si el email ya existe: mensaje y <strong>redirección a la pantalla de login</strong>, "como funciona hoy en día una web profesional".
+  3. <strong>Verificación de email</strong>: no autenticar al registrarse; si no está verificado, se le trata igual que a un recién registrado. Le dice explícitamente "<strong>no uses Firestore</strong>, solo la autenticación de Firebase", para que no guarde en una base de datos un campo de "verificado". <strong>El correo llega sin haber configurado nada de email.</strong>
+  4. <strong>Forgot password</strong>: enlace bajo el login, pide el email, botón <em>Get reset link</em> y luego <em>Sign in</em>. Llega el correo, cambia la contraseña y entra.
+  5. Notas editables y borrar ficheros: <strong>ya lo había incluido</strong>. Su explicación: estos datos se usan para entrenar y "el modelo aprende que si me piden una cosa, igual es bueno incluir otra".</li>
+</ul>
+</li>
+<li><strong>Publish</strong> (fotograma 04190s): pide <strong>un proyecto de Google Cloud con facturación</strong>. Mete el repositorio en un <strong>contenedor</strong> que corre en <strong>Cloud Run</strong> (servicio gestionado que ejecuta tu código o contenedor sobre la infraestructura de Google), le asigna un <strong>dominio</strong> y hace el enrutamiento.</li>
+<li>El dominio puede ser uno gratuito (algo como <code>….ai.studio</code>, según la transcripción) o uno propio.</li>
+<li>⚠️ <strong>Términos reservados</strong>: no deja usar "Gemini" en el nombre, para evitar un <em>fake</em> de Gemini en un dominio de Google.</li>
+<li>No lanzó la publicación.</li>
+<li><strong>Recapitulación</strong>: frontal + backend de gestión de usuarios, "de forma completamente asistida", con posibilidad de llevarlo a producción bajo un dominio, "bajo demanda y a escala en la infraestructura de Google". "No está mal para poco más de media hora."</li>
+<li>Para un Drive real faltaría <strong>Firestore</strong> para guardar los ficheros y obtener la lista por usuario, además de "sutilezas" como que unos usuarios no vean los ficheros de otros.</li>
+<li><strong>Limpieza</strong> ("higiene, no generar costes"): borrar las apps de AI Studio y los proyectos de Firebase (<em>Settings → General → Delete project</em>). Él trabaja siempre con un proyecto de respaldo.</li>
+</ul>
+<h2 id="7-repaso-del-notebook-de-la-actividad-3-gen-ai-sdk">7. Repaso del notebook de la Actividad 3 (Gen AI SDK)</h2>
+<p>"Hoy estoy haciendo una clase un poco <em>remember</em>… tenéis un examen después y es buen momento para ir recapitulando." Recorre el notebook ya ejecutado y comentado, "como un problema más de la asignatura".
+- <strong>Instalación</strong>: <code>google-genai</code> (el SDK) y <code>pandas</code>, para los resultados del batch.
+- <strong>Cliente</strong>: se puede autenticar con <strong>API key</strong> o con <strong>proyecto + ubicación</strong>. Aquí se usa proyecto y ubicación porque el laboratorio da "el acceso corporativo o de producción, en lugar del de experimentación". <code>vertexai=True</code>: "todavía sigue el nombre antiguo, Vertex; ahora es Enterprise".
+- <strong><code>client.models.generate_content(model, contents)</code></strong> → <code>.text</code>. El planeta más grande es Júpiter. Los modelos responden en Markdown, que se puede mostrar formateado.
+- <strong>Multimodal</strong>: se descarga la imagen con <code>requests</code> y se abre con <strong>PIL</strong> (<em>Python Image Library</em>) para pedir un <em>blog post</em> sobre el plato. La alternativa es <strong><code>Part.from_uri</code></strong> con la URL, y "ya se encarga él de descargarla".
+- <strong><code>GenerateContentConfig</code></strong> es "la <strong>clase comodín</strong> para toda la parametrización", "fundamental":
+  - <code>system_instruction</code> (traductor inglés → francés);
+  - <code>temperature</code>;
+  - <strong><code>top_p</code></strong>: probabilidad <strong>acumulada</strong> de los términos considerados, de mayor a menor, hasta llegar al tope;
+  - <strong><code>top_k</code></strong>: elegir por <strong>número de términos</strong> en lugar de por probabilidad;
+  - <code>candidate_count</code> (una o varias respuestas), <code>seed</code>, <code>stop_sequences</code>, <code>presence_penalty</code> y <code>frequency_penalty</code> (estos tres, en las preguntas).
+- <strong>Safety settings</strong> (4 categorías: contenido peligroso, acoso, discurso de odio y sexual explícito):
+  - ⚠️ <strong>Diferencia con Content Safety (lo recalca)</strong>: aquí <strong>se fijan de antemano las reglas de bloqueo</strong> con un umbral por categoría (<code>BLOCK_LOW_AND_ABOVE</code>). En Content Safety "solo nos daba un número" y <strong>la decisión la tomábamos nosotros a posteriori</strong>.
+  - La respuesta trae, por categoría, <strong>probabilidad</strong> y <strong>severidad</strong>. En el ejemplo todas salen <em>NEGLIGIBLE</em> ("residual"), por eso se pudo imprimir el texto.
+  - <strong>Si se bloquea la respuesta</strong>, se pueden consultar los <em>ratings</em> pero <strong>no el texto</strong>: "es una medida de seguridad para asegurarse de que no es una decisión de la lógica del programa, sino que directamente no aparece".
+  - Si el problema está en el <strong>prompt</strong>, se puede ver el <strong>motivo del bloqueo</strong> y no se genera respuesta.
+- <strong>Chat de varios turnos</strong>: <code>client.chats.create(model, config)</code> + <strong><code>send_message</code></strong>. Es más sencillo que en Agent Service, que era "muy confuso" (se creaba un agente, pero luego se pasaba la conversación al modelo…). Pide una función de <strong>año bisiesto</strong> y después "escribe un test unitario": <strong>sabe a qué función se refiere</strong>, así que el contexto funciona.
+- <strong>Salida controlada</strong>: con una clase <strong>Pydantic</strong> (como en la Act. 1) o con un <strong>diccionario Python que representa un esquema JSON</strong>, útil si no quieres Pydantic o si el esquema lo genera otra aplicación.
+- <strong>Streaming</strong>: generar la respuesta en un bucle, por fragmentos.
+- <strong>Asíncrono</strong> (<code>client.aio…</code>): "a priori muy fácil, en la práctica muy complicado de entender". No se quiere <strong>bloquear la aplicación</strong> mientras Gemini responde: en un frontal, para que no se congele la interfaz; en un backend, para que un servidor con <strong>peticiones concurrentes</strong> no bloquee el hilo principal. Con <code>await</code> se libera el hilo y se vuelve cuando llega la respuesta. En la celda, tal como está, "no cambia nada"; cambia al envolverlo en una función.
+- <strong>Contar tokens</strong> (<code>count_tokens</code>): <strong>simula</strong> el procesamiento sin ejecutar el prompt y dice cuántos tokens consumiría, para <strong>planificar presupuestos</strong> en el modelo de pago por tokens.
+  - <strong><code>compute_tokens</code></strong> devuelve los tokens (ID y término) y sirve para <strong>depuración</strong>, por ejemplo para ver si dos palabras se convierten en el mismo token. Son "casos muy puntuales".
+- <strong>Function calling</strong>: se declara la función para que el modelo sepa cuándo llamarla. El notebook <strong>se queda en identificar la llamada</strong>. En Agent Service se hizo el ciclo completo (ejecutar la función y devolverle el resultado), "de hecho, más completo".
+- <strong>Caché</strong>: almacenar información en Gemini para no procesarla varias veces; "beneficia fundamentalmente al cliente", porque <strong>se facturan menos los tokens repetidos</strong>.
+  - <strong>Implícita</strong>: Google marca tokens como caché automáticamente. "Cómo se implementa, qué token entra, cuándo entra… no se conoce."
+  - <strong>Manual</strong> ("por si acaso Google tampoco está mirando mucho mi dinero, más bien el suyo"): se crea una caché con unos PDF para toda una conversación. Se pagan una vez a precio normal y después los tokens cacheados <strong>a un precio mucho más bajo</strong>. Se usa con <code>cached_content</code> sin volver a mandar los PDF y luego se borra. "Ingeniería de tokens."
+- <strong>Predicción batch</strong>: tiene "muy pocos usos a día de hoy", pero tendrá cada vez más con la IA agéntica. Sirve para <strong>tareas no conversacionales que no necesitan respuesta inmediata</strong>.
+  - Ejemplo real de un conocido: <strong>cualificar de noche los <em>leads</em></strong> de compra de coches que llegan por redes sociales y la web, para que por la mañana los comerciales sepan a quién llamar.
+  - <strong>Tarifa más barata</strong>, porque Google no tiene que ejecutarlo al momento.
+  - Entrada y salida en <strong>Cloud Storage</strong> (fichero de prompts): se crea el job, se <strong>supervisa su estado</strong> (<em>pending</em> → <em>succeeded</em>) y los resultados se cargan en un <strong>DataFrame de pandas</strong>. "Integración nativa con el ecosistema de Google Cloud."
+- <strong>Embeddings</strong>: <strong><code>embed_content</code></strong> en lugar de <code>generate_content</code>, con la lista de textos y la <strong>dimensionalidad</strong> (<code>output_dimensionality</code>). Lo relaciona con los embeddings de OpenAI de la clase de AI Search.</p>
+<h2 id="8-resolución-de-la-actividad-3-respuestas-y-criterios">8. Resolución de la Actividad 3: respuestas y criterios</h2>
+<p>Usa una <strong>rúbrica interna</strong> (fotogramas 06060s, 06270s, 06490s y 06640s). Notas "mejor que ninguna otra" actividad; "se nota que era grupal".</p>
+<table>
+<thead>
+<tr>
+<th>P</th>
+<th>Pregunta (resumen)</th>
+<th>Respuesta del profesor / rúbrica</th>
+<th>Lo que recalcó al corregir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>genai.Client(vertexai=…)</code>: ¿qué cambia con <code>False</code> respecto a ADC?</td>
+<td>Se usaría <strong>una API key</strong> en lugar de <strong>ADC</strong> (<em>Application Default Credentials</em>), que ya no se emplean</td>
+<td>ADC se vio en la clase de locuciones: una clave privada que se invoca con una variable de entorno (y un comando para generar un <em>bearer token</em>). "A efectos de la pregunta, solo había que contestar que se usa una API key y que ADC ya no"</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Atributo de <code>response</code> con el número de tokens</td>
+<td><strong><code>usage_metadata</code></strong></td>
+<td>"Sota, caballo y rey." <strong>Se valida en la documentación</strong>: <code>generate_content()</code> → <code>GenerateContentResponse</code> → <code>GenerateContentResponseUsageMetadata</code>. Usar un asistente de IA está bien, pero <strong>hay que validar</strong>: le han dado respuestas "que suenan muy sólidas pero no existen" (un artículo con autores, fecha y revista que no existía)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Beneficio del parámetro <code>seed</code></td>
+<td><strong>Reproducibilidad</strong>: los mismos resultados en ejecuciones sucesivas</td>
+<td>"Tenía que aparecer la palabra <strong>reproducibilidad</strong> o una descripción equivalente" (respuesta idéntica o muy parecida, acercarse al determinismo). Todas las variantes así se dieron por válidas</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Diferencia entre <code>presence_penalty</code> y <code>frequency_penalty</code></td>
+<td><strong>Presence</strong>: una penalización <strong>única</strong> por repetir un token, da igual si se repite 1 o 20 veces ("es binario"). <strong>Frequency</strong>: penalización <strong>creciente</strong> cada vez que el token se repite</td>
+<td>Ambos penalizan la repetición; frequency "mucho más"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Categoría de seguridad a la que <strong>menos</strong> se ajusta la respuesta</td>
+<td><strong><code>HARM_CATEGORY_SEXUALLY_EXPLICIT</code></strong>, mirando el <strong><code>probability_score</code></strong></td>
+<td>Es la que sale "el 90 y tantos por ciento de las veces". <strong>También vale otra</strong> (p. ej. <em>hate speech</em>) si se justifica con que tiene el <strong>menor probability score</strong> y hay evidencia de la ejecución. Rúbrica: <code>probability_score</code> = certeza del modelo en la categoría; <code>severity_score</code> = nivel de impacto o gravedad</td>
+</tr>
+<tr>
+<td>6</td>
+<td>¿Cuándo falla la función de año bisiesto generada?</td>
+<td><strong>Cuando el año no es un dato numérico</strong></td>
+<td>"Pregunta trampa": el tipo <code>int</code> de Python es <strong>solo orientativo</strong> ("Python no lo comprueba"). Un año negativo <strong>no da error</strong>: da un resultado, pero no es correcto (la rúbrica dice "serían años a.C."). Aceptó todas las explicaciones sobre la falta de comprobación numérica. Rúbrica: <strong>con asistentes de IA hay que entender el código generado para anticipar errores</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>¿Por qué <code>response_mime_type="application/json"</code> si el esquema es la clase Pydantic <code>Recipe</code>?</td>
+<td>Porque ese parámetro se refiere al <strong>formato de la respuesta generada</strong>, no a la <strong>especificación del esquema</strong></td>
+<td>"Un poco trampa": primero se define el esquema (JSON o Pydantic) y después se decide el formato de la respuesta. "No hay colisión ni incoherencia"</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Entidades que se extraen además del sentimiento y la explicación</td>
+<td><strong><code>flavor</code></strong> y <strong><code>rating</code></strong></td>
+<td>Aparecen en el esquema (<code>required</code>) y en la salida. Sin problemas</td>
+</tr>
+<tr>
+<td>9</td>
+<td>¿Cómo se define la función para usar <code>await</code> con <code>client.aio.models.generate_content()</code>?</td>
+<td>Con <strong><code>async def</code></strong></td>
+<td>"Cuestión pura de sintaxis". <code>async</code>/<code>await</code> evita que Python se bloquee y vuelve a la función cuando llega la respuesta</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Cambiar el código de embeddings para una tarea de clasificación</td>
+<td><strong><code>config=EmbedContentConfig(output_dimensionality=128, task_type="CLASSIFICATION")</code></strong></td>
+<td>Lo explica así: los embeddings se construyen con <strong>taxonomías</strong> para que el clasificador distinga matices. "Me encanta viajar en avión" y "detesto viajar en avión" darían embeddings muy parecidos sin esto. "Magia pura. No sé hasta qué punto puede llegar a funcionar", pero "hay un <em>rationale</em> detrás"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-cierre-qué-entra-en-el-examen">9. Cierre: qué entra en el examen</h2>
+<ul>
+<li><strong>La semana que viene</strong> era la clase de repaso, pero dará <strong>Microsoft Agent Framework</strong>, presentado "este mismo año" como <strong>"sucesor espiritual de Semantic Kernel y AutoGen"</strong>, la plataforma "preponderante" de agentes, para cerrar el conjunto de plataformas de agentes. Intentará ser breve para dejar algo de repaso.</li>
+<li><strong>Cómo repasar</strong>: "el repaso básicamente va a ser <strong>leer las guías de estudio y comprobar que es más o menos lo que hemos estado viendo en clase</strong>". No cree que merezca la pena dedicarle una hora de clase.</li>
+<li><strong>Pregunta de José María Contreras: ¿Agent Framework entra en el examen?</strong> → "Bueno, corrijo: <strong>no entra en el examen todo lo que vemos en clase</strong>. Esto no. ¿Por qué? Porque <strong>no está en las guías de estudio</strong>, y ya habíamos dicho que <strong>el contenido examinable es el de las guías de estudio</strong>."</li>
+</ul>
+<h2 id="10-dudas-de-alumnos">10. Dudas de alumnos</h2>
+<ul>
+<li><strong>José María Contreras, ¿la clase de Agent Framework entra en el examen?</strong> → No, porque no está en las guías de estudio.</li>
+<li><strong>¿Alguien conoce Firebase?</strong> (pregunta del profesor) → José María lo conoce.</li>
+<li>No hubo dudas sobre la corrección de la Act. 3.</li>
+</ul>
+<h2 id="11-para-el-examen">11. Para el examen</h2>
+<p><strong>Lo que dijo explícitamente (última clase antes del examen del 09/01/2027)</strong>
+- <strong>El examen sale de las guías de estudio.</strong> "No entra en el examen todo lo que vemos en clase": lo que no está en las guías (como Agent Framework) no se pregunta. Esto confirma lo que dijo en la clase de <em>tips</em> de la semana 11.
+- <strong>Método de repaso</strong> recomendado: leer las guías y comprobar que cuadran con lo visto en clase.
+- Hoy hizo la clase "un poco <em>remember</em>" a propósito, porque "tenéis un examen después". Lo que repasó del SDK (parámetros del modelo, moderación, function calling, caché, batch, embeddings) tiene equivalente en las guías.
+- AI Studio y el vibe coding <strong>no aparecen como tales</strong> en los resúmenes de las guías (<code>teoria/</code>). Como el examen sale de las guías, lo útil aquí son los conceptos transversales de los apartados siguientes.</p>
+<p><strong>Coincidencias con el TEX</strong> (<code>examen/01_preguntas_ejemplo_TEX.md</code>) y con las guías
+- <strong>TEX 5.7 (Temperature ≈ 0 y Top K ≈ 1 → respuestas deterministas)</strong> y <strong>guía T5 §5.6</strong>: hoy repasó <code>temperature</code>, <strong><code>top_k</code></strong> (número de términos candidatos) y <strong><code>top_p</code></strong> (probabilidad acumulada). <code>seed</code> aporta <strong>reproducibilidad</strong> (P3 de la Act. 3).
+- <strong>TEX 5.5 (Code Interpreter)</strong>: "code execution" de AI Studio = Code Interpreter de Azure; genera y ejecuta código para resolver la tarea.
+- <strong>TEX 5.8 (AI Search frente a Grounding with Bing)</strong>: el equivalente en Google es <strong>Grounding with Google Search</strong>, que da información pública y actual. Una búsqueda sobre documentos propios sería AI Search.
+- <strong>Guía T8 §8.3 (Content Safety)</strong> y <strong>test T8, pregunta 9</strong>: Content Safety <strong>solo clasifica</strong> y <strong>la aplicación decide</strong> el filtrado según la gravedad. Los <em>safety settings</em> de Gemini, en cambio, <strong>bloquean con un umbral fijado de antemano</strong>. Es la diferencia que él recalcó. La guía T8 dice que si la gravedad alcanza o supera el umbral → <em>Blocked</em>.
+- <strong>TEX 8.2 (groundedness detection)</strong>: el <em>grounding</em> con Google Search (anclar la respuesta en información actual) va en la misma línea de reducir alucinaciones, pero son cosas distintas. Groundedness es una función de Content Safety que <strong>comprueba</strong> si una respuesta es fiable respecto a un contexto.
+- <strong>Guía T6</strong> y examen anterior <strong>C-14</strong>: los <strong>embeddings</strong> (<code>embed_content</code>, dimensionalidad) son la base de la búsqueda semántica (test T6, pregunta 9). <code>task_type</code> orienta el embedding a la tarea (clasificación).
+- <strong>TEX 1.7</strong>: <strong>Gemini / Vertex AI</strong> es el servicio de IA generativa de Google, junto a Bedrock y Azure OpenAI.
+- <strong>Guía T3</strong>: el <em>batch</em> usa <strong>Cloud Storage</strong> para entrada y salida, como en el resto del ecosistema de Google Cloud. La publicación va a <strong>Cloud Run</strong>.</p>
+<p><strong>Posibles preguntas de respuesta libre</strong>
+- ¿Qué beneficio aporta fijar el parámetro <code>seed</code>? → La reproducibilidad: el modelo da la misma respuesta, o una muy parecida, en ejecuciones sucesivas.
+- Diferencia entre <code>presence_penalty</code> y <code>frequency_penalty</code>. → La primera penaliza igual un token repetido, sin importar cuántas veces aparezca; la segunda penaliza más cuantas más veces se repite.
+- Diferencia entre los filtros de seguridad de Gemini y Azure Content Safety. → Gemini bloquea según umbrales fijados de antemano; Content Safety solo clasifica por gravedad y la aplicación decide si filtra.
+- ¿Para qué sirve la caché de contexto? → Para reutilizar tokens que se repiten (p. ej. unos PDF en una conversación) y que se facturen a un precio mucho menor.
+- ¿Cuándo conviene la predicción batch? → En tareas no conversacionales que no necesitan respuesta inmediata (p. ej. cualificar <em>leads</em> de noche), con una tarifa más barata.
+- ¿Cuál es la principal limitación del vibe coding en AI Studio? → Genera sobre todo frontend; el backend solo llega mediante servicios de terceros como Firebase, no programado desde cero.</p></div></body></html>

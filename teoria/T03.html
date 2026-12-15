@@ -1,0 +1,580 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Resumen T3</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Resumen T3</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#31-introducción-y-objetivos">3.1. Introducción y objetivos</a></li>
+<li><a href="#32-almacenamiento-y-transformación-de-conjuntos-de-datos">3.2. Almacenamiento y transformación de conjuntos de datos</a><ul>
+<li><a href="#transferencia-de-datos-a-google-cloud-4-herramientas">Transferencia de datos a Google Cloud — 4 herramientas</a></li>
+<li><a href="#almacenamiento-gcs-vs-bigquery">Almacenamiento: GCS vs BigQuery</a></li>
+<li><a href="#transformación-de-datos-3-mecanismos">Transformación de datos — 3 mecanismos</a></li>
+</ul>
+</li>
+<li><a href="#33-entorno-de-creación-de-modelos-ai-workbench">3.3. Entorno de creación de modelos AI Workbench</a><ul>
+<li><a href="#jupyter">Jupyter</a></li>
+<li><a href="#ai-workbench-vertex-ai-workbench">AI Workbench (Vertex AI Workbench)</a></li>
+<li><a href="#tipos-de-cuadernos">Tipos de cuadernos</a></li>
+<li><a href="#contenedores-personalizados">Contenedores personalizados</a></li>
+<li><a href="#ejecución-programada-de-cuadernos">Ejecución programada de cuadernos</a></li>
+</ul>
+</li>
+<li><a href="#34-creación-de-modelos-con-automl">3.4. Creación de modelos con AutoML</a><ul>
+<li><a href="#definición">Definición</a></li>
+<li><a href="#aplicaciones-soportadas-por-vertex-ai-automl">Aplicaciones soportadas por Vertex AI AutoML</a></li>
+<li><a href="#importar-datos">Importar datos</a></li>
+<li><a href="#entrenamiento">Entrenamiento</a></li>
+<li><a href="#transformaciones-automáticas-de-automl-tabular-muy-preguntable">Transformaciones automáticas de AutoML (tabular) — MUY preguntable</a></li>
+<li><a href="#evaluación">Evaluación</a></li>
+<li><a href="#despliegue-en-vertex-ai">Despliegue en Vertex AI</a></li>
+</ul>
+</li>
+<li><a href="#35-creación-de-modelos-con-bigquery-ml">3.5. Creación de modelos con BigQuery ML</a><ul>
+<li><a href="#características">Características</a></li>
+<li><a href="#acceso">Acceso</a></li>
+<li><a href="#transformación-de-variables">Transformación de variables</a></li>
+<li><a href="#creación-de-modelos">Creación de modelos</a></li>
+<li><a href="#ajuste-de-hiperparámetros-en-bigquery-ml-también-en-create-model">Ajuste de hiperparámetros en BigQuery ML (también en CREATE MODEL)</a></li>
+<li><a href="#evaluación-e-inferencia">Evaluación e inferencia</a></li>
+</ul>
+</li>
+<li><a href="#36-interpretación-de-modelos">3.6. Interpretación de modelos</a><ul>
+<li><a href="#técnicas-implementadas-en-vertex-ai-explainable-ai">Técnicas implementadas en Vertex AI Explainable AI</a></li>
+</ul>
+</li>
+<li><a href="#37-optimización-mediante-ajuste-de-hiperparámetros">3.7. Optimización mediante ajuste de hiperparámetros</a><ul>
+<li><a href="#en-vertex-ai">En Vertex AI</a></li>
+<li><a href="#neural-architecture-search-nas">Neural Architecture Search (NAS)</a></li>
+</ul>
+</li>
+<li><a href="#claves-para-el-examen">⭐ Claves para el examen</a></li>
+<li><a href="#test-del-tema">Test del tema</a></li>
+<li><a href="#ejercicios-del-tema-38-cuaderno-de-ejercicios">Ejercicios del tema (3.8 Cuaderno de ejercicios)</a></li>
+<li><a href="#relación-con-la-actividad-1">🔗 Relación con la Actividad 1</a></li>
+</ul>
+</div>
+</nav><h1 id="tema-3-creación-de-modelos-de-ia-en-google-cloud-con-vertex-ai">Tema 3 — Creación de modelos de IA en Google Cloud con Vertex AI</h1>
+<blockquote>
+<p>Fuente: <code>_raw/pdf/B2T3.md</code> (55 págs.). Bloque 2 de HCN. El examen pregunta conceptos, diseño y características de servicios; <strong>no</strong> sintaxis. El código del PDF (gsutil, SQL, parameter_spec) se resume solo por lo que ilustra conceptualmente.</p>
+<p><strong>Nota de nomenclatura (del LAB01, no del PDF):</strong> en <strong>abril de 2026</strong> Google anunció <strong>Agent Platform</strong> (Gemini Enterprise Agent Platform) como <strong>sucesora de Vertex AI</strong>, que aúna IA <strong>predictiva</strong> y <strong>generativa</strong>. El PDF del tema sigue hablando de "Vertex AI"; en consola y notebooks recientes aparece como "Agent Platform (antiguo Vertex AI)".</p>
+<p>Notebooks relacionados: <code>problemas/004_PR-VAM_vertex_automl.md</code>, <code>005_PR-VDP_vertex_desarrollos_propios.md</code>, <code>006_PR-GLR_text_to_speech.md</code>, <code>014_PR-GVC_ai_studio_vibe_coding.md</code>, <code>LAB01_agent_studio.md</code>, <code>LAB02_document_ai.md</code>.</p>
+</blockquote>
+<hr />
+<h2 id="31-introducción-y-objetivos">3.1. Introducción y objetivos</h2>
+<ul>
+<li><strong>Vertex AI</strong> = plataforma de IA de Google. Herramientas para <strong>todas las fases</strong> de creación de un modelo: ingestión, almacenamiento y transformación de datos → ajuste de hiperparámetros para encontrar el modelo con mejor rendimiento.</li>
+<li>Tres formas de construir modelos:
+  | Vía | Para quién | Herramienta |
+  |---|---|---|
+  | Modelos personalizados "a bajo nivel" | Científicos de datos/programadores | <strong>Jupyter</strong> (AI Workbench) |
+  | <strong>AutoML</strong> | No programadores / sin conocimientos avanzados de ciencia de datos | Vertex AI AutoML |
+  | <strong>BigQuery ML</strong> | Usuarios con conocimientos de <strong>bases de datos/SQL</strong> | Modelos a partir de consultas SQL |</li>
+<li>Además: <strong>explicabilidad</strong> de modelos y de predicciones individuales → identificar <strong>sesgos</strong> y facilitar una <strong>IA responsable</strong>.</li>
+<li>Objetivos: identificar qué herramienta de Vertex AI usar según el problema; ejecutar todas las fases de creación de modelos; usar las <strong>funcionalidades diferenciales frente a on-premise</strong> para materializar las ventajas del cloud en IA.</li>
+</ul>
+<hr />
+<h2 id="32-almacenamiento-y-transformación-de-conjuntos-de-datos">3.2. Almacenamiento y transformación de conjuntos de datos</h2>
+<h3 id="transferencia-de-datos-a-google-cloud-4-herramientas">Transferencia de datos a Google Cloud — 4 herramientas</h3>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Uso / característica diferencial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Cloud Storage Transfer tools</strong></td>
+<td>Recomendada para <strong>volúmenes pequeños (&lt; 10 TB)</strong>. Datos van a un <strong>bucket</strong> de GCS. Métodos: <strong>Google Cloud Console</strong> (Upload Files / Upload Folder), <strong>línea de comandos</strong> (utilidad open-source <strong>gsutil</strong>), <strong>REST API</strong> (peticiones HTTP).</td>
+</tr>
+<tr>
+<td><strong>BigQuery Data Transfer Service</strong></td>
+<td>Transferencia <strong>automática y programada</strong> a <strong>BigQuery</strong> (según parámetros y periodicidad; <strong>no manual</strong>). Configurable por consola, CLI o API. Integraciones: servicios Google (Play, Ads, Merchant, YouTube), otros clouds (Amazon, Azure, Salesforce), ServiceNow, Teradata.</td>
+</tr>
+<tr>
+<td><strong>Storage Transfer Service</strong></td>
+<td>Transferencias <strong>entre nubes</strong> de distintos proveedores (Azure, Amazon) o <strong>entre la nube y un centro de datos</strong>. Proporciona <strong>logs</strong> y <strong>reintentos</strong> en caso de error.</td>
+</tr>
+<tr>
+<td><strong>Transfer Appliance</strong></td>
+<td><strong>Dispositivo físico</strong> que se pide a Google, se copian los datos y se devuelve; Google los vuelca en GCS. Solo para <strong>grandes volúmenes</strong> o <strong>sin ancho de banda suficiente</strong>.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Bucket</strong> = contenedor de ficheros independiente, similar al sistema de ficheros de un ordenador. (Notebook 004: nombre <strong>único a nivel global</strong>; admite control de acceso y retención de datos.)</li>
+</ul>
+<h3 id="almacenamiento-gcs-vs-bigquery">Almacenamiento: GCS vs BigQuery</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Google Cloud Storage (GCS)</strong></th>
+<th><strong>BigQuery</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipo de dato</td>
+<td><strong>No estructurado</strong>: imagen, vídeo, audio…</td>
+<td><strong>Estructurado / semiestructurado</strong> (típico de ML)</td>
+</tr>
+<tr>
+<td>Modelo</td>
+<td>Almacenamiento <strong>basado en objetos</strong></td>
+<td><strong>Data warehouse</strong>, almacenamiento <strong>en columnas</strong> (eficaz para analítica)</td>
+</tr>
+<tr>
+<td>Patrón de uso</td>
+<td><strong>Escribir una vez, leer muchas</strong> (datos estáticos); si cambian con frecuencia, el rendimiento <strong>se degrada</strong></td>
+<td>Tablas, filas, columnas; <strong>ACID</strong></td>
+</tr>
+<tr>
+<td>Escala</td>
+<td>Escala tanto como haga falta</td>
+<td>Del orden de <strong>petabytes</strong></td>
+</tr>
+<tr>
+<td>Otras ventajas</td>
+<td>Metadatos y <strong>tags</strong> para buscar/filtrar; <strong>redundancia</strong> en múltiples dispositivos/regiones; <strong>coste bajo</strong> ajustado al uso real</td>
+<td>Redundancia por replicación multi-región; <strong>modelos ML con SQL</strong> (exportables al servicio de predicciones de Vertex AI); ingesta en <strong>streaming</strong> y análisis en tiempo real; análisis de datos en <strong>entornos externos sin traerlos</strong> a Google Cloud (→ <strong>reducción de costes y cumplimiento regulatorio</strong>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>⚠️ Figura 1 (UI de GCS) y Figura 2 (UI de BigQuery ML con detalles de un modelo) no transcritas.</li>
+</ul>
+<h3 id="transformación-de-datos-3-mecanismos">Transformación de datos — 3 mecanismos</h3>
+<table>
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Características</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jupyter Notebooks</strong></td>
+<td>Leer de GCS/BQ, transformar y guardar de nuevo en GCS/BQ. Permite <strong>versionar</strong> distintas transformaciones del mismo dataset para comparar qué rinde mejor. Numéricas: <strong>normalización (escalado)</strong>, <strong>binning</strong>. Categóricas: <strong>label encoding</strong>, <strong>one-hot</strong>, <strong>embeddings</strong>. Normalmente Python.</td>
+</tr>
+<tr>
+<td><strong>Cloud Data Fusion</strong></td>
+<td>Transformaciones <strong>sin código</strong> (UI web) mediante pipelines personalizados (limpiar, preparar, combinar, transformar); <strong>catálogo extenso de conectores</strong> con transformaciones ya implementadas. También por CLI. Soporta <strong>ETL y ELT</strong>; <strong>batch y tiempo real</strong>.</td>
+</tr>
+<tr>
+<td><strong>Dataflow pipelines</strong></td>
+<td>Procesamiento con pipelines de <strong>Apache Beam</strong> (open-source); también se pueden crear con <strong>SQL en BigQuery</strong>. Batch y tiempo real. Recomendado para <strong>detección de anomalías, forecasting de series temporales, sincronización de datos entre fuentes</strong>. <strong>Autoescalado</strong> según necesidades del pipeline en ejecución.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="33-entorno-de-creación-de-modelos-ai-workbench">3.3. Entorno de creación de modelos AI Workbench</h2>
+<h3 id="jupyter">Jupyter</h3>
+<ul>
+<li>Aplicación web <strong>open-source</strong> para escribir/probar código de forma dinámica, visualizaciones, documentación y compartir resultados. Fases de <strong>exploración, preparación de datos y experimentación</strong> con algoritmos.</li>
+<li>Ejecutar fragmentos de forma independiente + visualizaciones al vuelo; código + documentación en un documento → compartición en <strong>GitHub y Kaggle</strong>.</li>
+</ul>
+<h3 id="ai-workbench-vertex-ai-workbench">AI Workbench (Vertex AI Workbench)</h3>
+<ul>
+<li>Jupyter en un PC → solo experimentos a <strong>pequeña escala</strong>. Para grandes volúmenes y ejecuciones largas → <strong>entorno gestionado de Jupyter</strong> de Google: <strong>AI Workbench</strong>.</li>
+<li>Ventajas: <strong>integración</strong> con servicios de almacenamiento/transformación; <strong>permisos granulares</strong> por usuario (seguridad); permite la <strong>puesta en producción</strong> → proceso <strong>extremo a extremo</strong> en un entorno unificado.</li>
+<li><strong>Kernels por defecto: TensorFlow, PyTorch, Spark y R</strong> (se pueden instalar librerías adicionales).</li>
+<li>Acceso: Google Cloud Console → Vertex AI → <strong>Workbench</strong>. Cada <strong>instancia</strong> = entorno independiente que puede albergar <strong>múltiples cuadernos</strong>.</li>
+</ul>
+<h3 id="tipos-de-cuadernos">Tipos de cuadernos</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Gestionados por el usuario</strong></th>
+<th><strong>Gestionados por Google</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuándo</td>
+<td><strong>Alto grado de personalización</strong></td>
+<td>Disponer del entorno <strong>rápido</strong>, casi sin personalización</td>
+</tr>
+<tr>
+<td>VM</td>
+<td>El usuario elige características y puede redimensionar, <strong>pero requiere reiniciar</strong></td>
+<td>Escalado de recursos <strong>sin reinicio</strong></td>
+</tr>
+<tr>
+<td>Otros</td>
+<td>Configurar <strong>GPUs</strong>, networking, seguridad; elegir entre múltiples configuraciones de Deep Learning</td>
+<td>Ver datos de <strong>GCS o BigQuery sin salir de Jupyter</strong>; <strong>ejecución automática de cuadernos como tareas programadas</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>⚠️ Figuras 3 y 4 (entorno Jupyter y selección de tipo de notebook) no transcritas.</li>
+</ul>
+<h3 id="contenedores-personalizados">Contenedores personalizados</h3>
+<ul>
+<li>Cuando la personalización de un cuaderno gestionado por el usuario <strong>no basta</strong> (p. ej., una versión de software/framework DL que no está en el catálogo).</li>
+<li>Pasos: 1) crear contenedor con <strong>Dockerfile</strong> + imagen base; 2) construir y publicar la imagen en <strong>Google Container Registry</strong> (Docker registry de Google; sus imágenes pueden instanciarse con <strong>Google Compute Engine</strong>); 3) crear un cuaderno <strong>gestionado por el usuario</strong> → Customize → Environment = <strong>Custom container</strong> con la ruta de la imagen; 4) al crear el primer cuaderno, seleccionar el contenedor como <strong>kernel</strong>.</li>
+<li>⚠️ Figura 5: el mismo procedimiento desde la <strong>CLI</strong> de Google Cloud (no transcrita).</li>
+</ul>
+<h3 id="ejecución-programada-de-cuadernos">Ejecución programada de cuadernos</h3>
+<ul>
+<li>Tras la experimentación, el cuaderno puede ejecutarse <strong>celda a celda</strong>, de forma <strong>puntual o programada</strong> → evita trasladar el código a otro contenedor para productizarlo → <strong>agiliza</strong> el proceso extremo a extremo.</li>
+<li>Botón <strong>Execute</strong>: se indican características de la <strong>VM</strong>, <strong>frecuencia</strong> y <strong>valores de parámetros</strong>. Resultados → <strong>Google Cloud Storage</strong>; se ven en la pestaña <strong>Executions</strong> (View Result).</li>
+<li>⚠️ Figura 6 (diálogo de parámetros de ejecución programada) no transcrita.</li>
+</ul>
+<hr />
+<h2 id="34-creación-de-modelos-con-automl">3.4. Creación de modelos con AutoML</h2>
+<h3 id="definición">Definición</h3>
+<ul>
+<li><strong>AutoML</strong> = automatización de <strong>todas las etapas</strong>: preparación de datos, ingeniería de variables, selección de modelos, ajuste de parámetros y <strong>despliegue en producción</strong>.</li>
+<li>Acerca la IA/ML a <strong>no expertos</strong> y <strong>acelera</strong> a expertos (evita trabajo manual y repetitivo). Datos estructurados o no estructurados.</li>
+<li>Se pueden fijar criterios: <strong>precisión</strong> necesaria, <strong>interpretabilidad</strong> de las predicciones, <strong>tiempo de entrenamiento</strong> disponible.</li>
+</ul>
+<h3 id="aplicaciones-soportadas-por-vertex-ai-automl">Aplicaciones soportadas por Vertex AI AutoML</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo de dato</th>
+<th>Tareas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Imagen</td>
+<td>Clasificación, <strong>detección de objetos</strong></td>
+</tr>
+<tr>
+<td>Texto</td>
+<td>Clasificación, <strong>extracción de entidades</strong>, <strong>análisis de sentimiento</strong></td>
+</tr>
+<tr>
+<td>Vídeo</td>
+<td>Clasificación, <strong>seguimiento de objetos</strong>, <strong>identificación de acciones</strong></td>
+</tr>
+<tr>
+<td>Tabular</td>
+<td><strong>Regresión, clasificación, series temporales (forecasting)</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="importar-datos">Importar datos</h3>
+<ol>
+<li>Vertex AI → <strong>Datasets</strong> → Create: nombre y <strong>tipo</strong> (p. ej., Tabular). Para Tabular: <strong>Regression/classification</strong> o <strong>Forecasting</strong>.</li>
+<li>Subir dataset <strong>CSV</strong> → se almacena en <strong>GCS</strong> (bucket y carpeta indicados).</li>
+<li>Sección <strong>Analyze</strong> → <strong>Generate statistics</strong>: nº de valores distintos, distribución, <strong>% de datos ausentes</strong> por variable.</li>
+</ol>
+<h3 id="entrenamiento">Entrenamiento</h3>
+<ol>
+<li>Analyze → <strong>Train new model</strong> → Other.</li>
+<li><strong>Objective</strong> (p. ej., Classification) y <strong>Model training method = AutoML</strong>.</li>
+<li><strong>Model details</strong>: nombre, <strong>columna objetivo</strong>, opción de <strong>exportar resultados a BigQuery</strong>, reparto <strong>train/validation/test</strong> (puede ser automático).</li>
+<li><strong>Training options</strong>: variables a usar (<strong>excluir las irrelevantes</strong>); Vertex AI identifica el tipo de cada variable y aplica transformaciones; opcional <strong>columna de pesos</strong> por observación para <strong>rebalancear clases</strong>.</li>
+<li><strong>Optimization objective</strong>:
+   | Tarea | Métricas |
+   |---|---|
+   | Clasificación | <strong>AUC ROC, log loss, PRC, precision at recall, recall at precision</strong> |
+   | Regresión | <strong>RMSE, MAE, RMSLE</strong> |</li>
+<li><strong>Tiempo máximo de entrenamiento</strong> → Start training.</li>
+</ol>
+<h3 id="transformaciones-automáticas-de-automl-tabular-muy-preguntable">Transformaciones automáticas de AutoML (tabular) — MUY preguntable</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo de variable</th>
+<th>Transformación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Categórica</strong></td>
+<td>Un <strong>índice por valor</strong> + un <strong>embedding asociado a cada índice</strong>. Valores que aparecen <strong>menos de 5 veces</strong> → categoría <strong>unknown</strong> (con su propio índice y embedding).</td>
+</tr>
+<tr>
+<td><strong>Texto</strong></td>
+<td>Se extraen palabras y <strong>n-grams</strong>; índice + embedding por n-gram; embedding del texto = <strong>media</strong> de los embeddings.</td>
+</tr>
+<tr>
+<td><strong>Numérica</strong></td>
+<td>Se descartan no numéricos, conversión a decimal y normalización <strong>z-score</strong> del valor <strong>y de su logaritmo</strong>.</td>
+</tr>
+<tr>
+<td><strong>Temporal</strong></td>
+<td>Se extraen <strong>año, mes, día y día de la semana</strong> como categóricas + transformaciones numéricas sobre la variable original.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="evaluación">Evaluación</h3>
+<ul>
+<li>Resultados en <strong>Evaluation details</strong> de <strong>Model Registry</strong> (métricas sobre el conjunto de <strong>test</strong>).</li>
+<li><strong>Confidence threshold</strong>: umbral de probabilidad a partir del cual una predicción es <strong>clase positiva</strong> (ej.: 0,50 → prob ≥ 0,50 = positiva). <strong>Configurable</strong> por el usuario.</li>
+<li>También: <strong>matriz de confusión</strong> (sus valores <strong>dependen del confidence threshold</strong>) e <strong>importancia de cada variable</strong>.</li>
+<li>⚠️ Figura 7 (UI de AutoML, entrenamiento) no transcrita.</li>
+</ul>
+<h3 id="despliegue-en-vertex-ai">Despliegue en Vertex AI</h3>
+<ul>
+<li><strong>Predicción batch</strong>: se consume <strong>directamente desde Model Registry</strong> (no requiere endpoint).</li>
+<li><strong>Predicción online</strong>: requiere desplegar en un <strong>endpoint</strong> que recibe peticiones y responde.</li>
+<li>Pasos: Model Registry → modelo y versión → <strong>Deploy &amp; test</strong> → <strong>Deploy to endpoint</strong>; nombre del endpoint; <strong>Traffic split</strong> (% de tráfico por versión si hay varias); <strong>nº mínimo de nodos</strong> (generan <strong>coste aunque no se usen</strong>); <strong>nº máximo de nodos</strong> (para el <strong>autoescalado</strong>); <strong>tipo de VM</strong>; opción de incluir <strong>importancia de variables</strong> en las predicciones → Deploy.</li>
+<li>Pruebas: Deploy &amp; test → <strong>Test your model</strong> → datos de entrada → Predict.</li>
+<li>Vídeos del tema (Panopto): clasificación, regresión, forecasting, clasificación de textos, de imágenes y de vídeo con Vertex AI.</li>
+</ul>
+<hr />
+<h2 id="35-creación-de-modelos-con-bigquery-ml">3.5. Creación de modelos con BigQuery ML</h2>
+<h3 id="características">Características</h3>
+<ul>
+<li>Construir modelos mediante <strong>consultas SQL</strong>.</li>
+<li>Ventajas: volúmenes elevados <strong>sin cargarlos en memoria</strong>; elige la <strong>técnica de optimización</strong> y ajusta el <strong>learning rate</strong>; <strong>versionado</strong> de modelos para comparar rendimiento.</li>
+<li>Modelos soportados:</li>
+<li>Regresión lineal, regresión logística, <strong>ARIMA</strong></li>
+<li>Boosted trees, random forest, <strong>XGBoost</strong></li>
+<li><strong>k-means</strong>, factorización de matrices, <strong>PCA</strong>, autoencoders</li>
+<li>Redes neuronales profundas, <strong>TensorFlow</strong>, <strong>ONNX</strong></li>
+</ul>
+<h3 id="acceso">Acceso</h3>
+<p>Crear proyecto → activar <strong>API de BigQuery</strong> → consola de BigQuery → crear <strong>dataset</strong> → cargar datos (CSV, JSON, API o GCS) → consultas SQL de análisis.</p>
+<h3 id="transformación-de-variables">Transformación de variables</h3>
+<ul>
+<li><strong>Automática</strong>: limitaciones → nº <strong>limitado</strong> de transformaciones, <strong>sin selección de variables ni creación de variables nuevas</strong>. Transformaciones complejas → <strong>manual</strong>.</li>
+<li><strong>Manual</strong>: cláusula <strong>TRANSFORM</strong> dentro de <strong>CREATE MODEL</strong> (análogo a CREATE TABLE). Se aplican <strong>tanto en entrenamiento como en predicción</strong> (automáticamente sobre los datos de entrada una vez creado el modelo).</li>
+<li>Funciones: <strong>binning/buckets</strong> (split points manuales, por <strong>cuantiles</strong>, o categorías para categóricas); <strong>todas las combinaciones</strong> de valores de un conjunto de categóricas; <strong>n-grams</strong>; <strong>normalización/estandarización</strong>; <strong>imputación de missing</strong>; <strong>label / one-hot encoding</strong>.</li>
+</ul>
+<h3 id="creación-de-modelos">Creación de modelos</h3>
+<ul>
+<li>Sentencia <strong>CREATE MODEL</strong>. Además de los tipos nativos: <strong>importar</strong> modelos de <strong>TensorFlow, ONNX o XGBoost</strong> (cláusulas <strong>MODEL_TYPE</strong> y <strong>MODEL_PATH</strong>) o usar un <strong>endpoint de Vertex AI</strong> para predecir con datos de BigQuery.</li>
+<li>Opciones típicas (regresión): tipo de modelo; columna objetivo; técnica de optimización; <strong>regularización L1 y L2</strong>; <strong>nº máximo de iteraciones</strong>; learning rate y <strong>early stopping</strong>; división train/validación; <strong>pesos de clases</strong> (rebalanceo); método de codificación de categóricas. Equivalentes para DL, Random Forest, boosted trees, k-means.</li>
+</ul>
+<h3 id="ajuste-de-hiperparámetros-en-bigquery-ml-también-en-create-model">Ajuste de hiperparámetros en BigQuery ML (también en CREATE MODEL)</h3>
+<ul>
+<li>Nº máximo de modelos (combinaciones) a entrenar; nº máximo de <strong>ejecuciones paralelas</strong>; algoritmo: <strong>random search, grid search o Vizier</strong> (algoritmo propio de Vertex AI); hiperparámetros y rangos; <strong>métrica objetivo</strong> (p. ej., regresión logística: precision, recall, accuracy, f1_score, log_loss, roc_auc).</li>
+</ul>
+<h3 id="evaluación-e-inferencia">Evaluación e inferencia</h3>
+<ul>
+<li><strong>ML.EVALUATE()</strong>: recibe modelo + tabla/query de validación → métricas según el tipo (p. ej., PCA → <strong>total_explained_variance_ratio</strong>).</li>
+<li><strong>ML.PREDICT()</strong>: recibe modelo + tabla/query de entradas → tabla con las entradas + columnas de predicción (p. ej., k-means → <strong>id del centroide</strong> y <strong>distancia</strong> a los centroides más cercanos).</li>
+<li>(Ejercicio 5) <strong>ML.CONFUSION_MATRIX()</strong> con umbral configurable (threshold).</li>
+</ul>
+<hr />
+<h2 id="36-interpretación-de-modelos">3.6. Interpretación de modelos</h2>
+<ul>
+<li><strong>Explicabilidad</strong> = capacidad de explicar el porqué de una predicción → genera <strong>confianza</strong>.</li>
+<li><strong>Global</strong>: importancia de una variable en <strong>todas</strong> las predicciones. <strong>Local</strong>: influencia en una <strong>observación concreta</strong>.</li>
+<li>⚠️ <strong>Tabla 1 "Resumen de técnicas de explicabilidad"</strong> (por tipo de dato) <strong>no está transcrita</strong> en el texto extraído; consúltala en el PDF impreso.</li>
+</ul>
+<h3 id="técnicas-implementadas-en-vertex-ai-explainable-ai">Técnicas implementadas en Vertex AI Explainable AI</h3>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Modelos</th>
+<th>Tareas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SHAP</strong></td>
+<td>Modelos <strong>tabulares de AutoML</strong> y <strong>cualquier modelo en un contenedor de predicciones</strong> (incluidos los hechos a mano en Jupyter)</td>
+<td>Clasificación y regresión</td>
+</tr>
+<tr>
+<td><strong>Integrated gradients</strong></td>
+<td>Modelos de <strong>imagen de AutoML</strong> y modelos <strong>TensorFlow personalizados</strong> en contenedores de predicción por defecto</td>
+<td>Clasificación y regresión, o clasificación de imágenes</td>
+</tr>
+<tr>
+<td><strong>XRAI</strong></td>
+<td>Mismos modelos que Integrated gradients</td>
+<td><strong>Solo clasificación de imágenes</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Explicabilidad basada en ejemplos</strong>: genera ejemplos <strong>similares</strong> al input a partir de los datos de entrenamiento. Si sus predicciones <strong>coinciden</strong> con la del input → predicción sólida; si <strong>difieren</strong> → modelo <strong>inestable</strong> o datos <strong>mal etiquetados</strong> en entrenamiento.</li>
+<li>⚠️ Figura 8: despliegue en BigQuery ML con opciones de explicabilidad (no transcrita).</li>
+</ul>
+<hr />
+<h2 id="37-optimización-mediante-ajuste-de-hiperparámetros">3.7. Optimización mediante ajuste de hiperparámetros</h2>
+<ul>
+<li><strong>Hiperparámetros</strong>: se fijan <strong>antes</strong> del entrenamiento (configuraciones posibles del modelo). <strong>Parámetros</strong>: se ajustan <strong>como resultado</strong> del entrenamiento.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Idea</th>
+<th>Pro / contra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grid search</strong></td>
+<td>Probar <strong>todas</strong> las combinaciones</td>
+<td>Puede ser computacionalmente <strong>inviable</strong></td>
+</tr>
+<tr>
+<td><strong>Random search</strong></td>
+<td>Subconjunto <strong>aleatorio</strong> (tamaño según capacidad de cómputo)</td>
+<td>Viable, pero <strong>puede no encontrar el óptimo</strong></td>
+</tr>
+<tr>
+<td><strong>Bayesian optimization</strong></td>
+<td>Aprende de cada prueba <strong>qué combinación probar después</strong></td>
+<td>"Variante <strong>inteligente</strong> del random search"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="en-vertex-ai">En Vertex AI</h3>
+<ul>
+<li>Librería Python <code>google.cloud.aiplatform</code> → <code>hyperparameter_tuning</code>.</li>
+<li>Se crea un <strong>contenedor</strong> con el código de entrenamiento y un <strong>job</strong> que lanza <strong>múltiples ejecuciones</strong>; hay que especificar la <strong>métrica</strong> de rendimiento (depende del tipo de modelo).</li>
+<li>Técnicas: <strong>grid search, random search</strong> + dos más que reducen el espacio de forma inteligente (como bayesiana): <strong>Gaussian process bandits</strong> y <strong>linear combination search</strong>.</li>
+<li>(Notebook 005) el código debe recibir los hiperparámetros como <strong>argumentos de línea de comandos</strong> (argparse) y reportar la métrica con una librería como <strong>cloud-ml-hypertune</strong>.</li>
+</ul>
+<h3 id="neural-architecture-search-nas">Neural Architecture Search (NAS)</h3>
+<ul>
+<li>Diseño <strong>automático de la arquitectura</strong> de redes neuronales. El ajuste de hiperparámetros considera la arquitectura <strong>fija</strong>; NAS <strong>parte de cero</strong> y optimiza el <strong>propio diseño</strong>.</li>
+<li>Espacio de soluciones = <strong>arquitecturas posibles</strong>; proceso de optimización similar al ajuste de hiperparámetros.</li>
+<li>Vertex AI aporta: <strong>lenguaje específico para NAS</strong>, recursos por defecto para <strong>acotar el espacio</strong>, <strong>hardware especializado (GPUs)</strong>, y <strong>métricas personalizadas</strong>.</li>
+</ul>
+<hr />
+<h2 id="claves-para-el-examen">⭐ Claves para el examen</h2>
+<ol>
+<li><strong>GCS Transfer tools</strong> para <strong>&lt; 10 TB</strong>; <strong>Transfer Appliance</strong> (físico) para grandes volúmenes o sin ancho de banda; <strong>Storage Transfer Service</strong> entre nubes / nube-datacenter con logs y reintentos; <strong>BigQuery Data Transfer Service</strong> = transferencias <strong>programadas automáticas</strong> a BigQuery.</li>
+<li>Métodos para subir a un bucket: <strong>Console, línea de comandos (gsutil), REST API</strong>.</li>
+<li><strong>GCS = almacenamiento de objetos</strong>, no estructurado, <em>write once – read many</em>; se degrada si los datos cambian a menudo. <strong>BigQuery = data warehouse columnar</strong>, estructurado/semiestructurado, petabytes, ACID, streaming, consulta de datos externos sin moverlos.</li>
+<li><strong>Data Fusion = sin código</strong> (UI, conectores, ETL/ELT). <strong>Dataflow = Apache Beam</strong>, autoescalado, anomalías/forecasting/sincronización.</li>
+<li><strong>AI Workbench</strong> = Jupyter gestionado; kernels <strong>TensorFlow, PyTorch, Spark, R</strong>; permisos granulares; producción extremo a extremo.</li>
+<li>Cuadernos <strong>gestionados por el usuario</strong> → <strong>más personalización</strong> (VM, GPU, red), pero redimensionar <strong>requiere reinicio</strong>. <strong>Gestionados por Google</strong> → rápidos, escalado <strong>sin reinicio</strong>, ejecución programada, ver GCS/BQ sin salir.</li>
+<li><strong>Contenedor personalizado</strong> cuando el catálogo no tiene el software necesario (Dockerfile → Container Registry → Custom container).</li>
+<li><strong>AutoML no requiere escribir código</strong> (no hay "lenguajes soportados").</li>
+<li>Métricas AutoML: clasificación <strong>AUC ROC, log loss, PRC, precision@recall, recall@precision</strong>; regresión <strong>RMSE, MAE, RMSLE</strong>.</li>
+<li>AutoML categóricas: <strong>índice por valor + embedding por índice</strong>; &lt; <strong>5 apariciones</strong> → <strong>unknown</strong>. Numéricas: z-score del valor y de su <strong>log</strong>. Texto: n-grams + media de embeddings. Fechas: año/mes/día/día semana.</li>
+<li><strong>Confidence threshold</strong> configurable; la <strong>matriz de confusión depende del umbral</strong>.</li>
+<li><strong>Batch</strong> desde Model Registry; <strong>online</strong> requiere <strong>endpoint</strong>; <strong>traffic split</strong> entre versiones; <strong>nodos mínimos cuestan aunque no se usen</strong>; nodos máximos = autoescalado.</li>
+<li><strong>BigQuery ML</strong>: modelos con SQL, sin cargar en memoria; <strong>TRANSFORM</strong> en CREATE MODEL se aplica en <strong>entrenamiento y predicción</strong>; importa <strong>TensorFlow, ONNX, XGBoost</strong>; <strong>ML.EVALUATE / ML.PREDICT</strong>.</li>
+<li>Tuning en BigQuery ML: <strong>random, grid o Vizier</strong>. En Vertex AI: grid, random, <strong>Gaussian process bandits</strong>, <strong>linear combination search</strong>.</li>
+<li>"Ratio de varianza total explicada" es una <strong>métrica de ML.EVALUATE (PCA)</strong>, <strong>no</strong> una opción de CREATE MODEL.</li>
+<li>Explicabilidad <strong>global vs local</strong>. <strong>SHAP</strong> (tabular/AutoML y cualquier contenedor), <strong>Integrated gradients</strong> (imagen AutoML + TF custom), <strong>XRAI</strong> (solo <strong>clasificación de imágenes</strong>). Explicabilidad <strong>basada en ejemplos</strong> detecta inestabilidad o datos mal etiquetados.</li>
+<li><strong>Bayesian optimization</strong> = elige las combinaciones <strong>más prometedoras</strong>; grid = todas; random = aleatorio.</li>
+<li><strong>NAS</strong>: el espacio de soluciones son los <strong>diseños de arquitectura</strong>, no los hiperparámetros.</li>
+<li><strong>Agent Platform</strong> = sucesora de Vertex AI (abril 2026), une IA predictiva y generativa (LAB01).</li>
+</ol>
+<hr />
+<h2 id="test-del-tema">Test del tema</h2>
+<blockquote>
+<p>El PDF no incluye solucionario: todas las respuestas son <strong>(deducidas)</strong> del contenido del tema.</p>
+</blockquote>
+<p><strong>1. ¿Qué métodos se pueden utilizar para enviar ficheros o carpetas a un bucket de GCS?</strong>
+A. Cliente pesado de Google · B. Solo Google Cloud Console · C. Únicamente REST API · <strong>D. Google Cloud Console, línea de comandos, REST API</strong>
+→ <strong>D</strong> (deducida). El tema enumera exactamente esos tres métodos.</p>
+<p><strong>2. Google Cloud Storage es un servicio de almacenamiento basado en:</strong>
+<strong>A. Objetos</strong> · B. Ficheros · C. Bloques · D. Columnas
+→ <strong>A</strong> (deducida). "Servicio de almacenamiento basado en objetos"; columnas es BigQuery.</p>
+<p><strong>3. ¿Cuál es una ventaja de los cuadernos gestionados por el usuario?</strong>
+A. No requieren reinicio tras cambiar la VM · B. Reducen la personalización por seguridad · <strong>C. Admiten mayor personalización que los gestionados por Google</strong> · D. Menor latencia
+→ <strong>C</strong> (deducida). A es falso: justo los gestionados por el usuario <strong>sí</strong> requieren reinicio (el escalado sin reinicio es de los gestionados por Google).</p>
+<p><strong>4. ¿Qué lenguajes de programación están soportados en Google AutoML?</strong>
+A. Java, Python y Rust · <strong>B. Ninguno, porque AutoML no requiere escribir código</strong> · C. Java y Python · D. Solo Python
+→ <strong>B</strong> (deducida). AutoML genera modelos "sin necesidad de conocer un lenguaje de programación".</p>
+<p><strong>5. ¿Cuál NO es una métrica de optimización para un modelo de regresión en AutoML?</strong>
+A. RMSE · B. MAE · C. RMSLE · <strong>D. AUC ROC</strong>
+→ <strong>D</strong> (deducida). AUC ROC es de clasificación.</p>
+<p><strong>6. ¿Qué tratamiento se aplica a las variables categóricas en AutoML?</strong>
+A. Un embedding por valor · <strong>B. Un índice por cada valor y un embedding asociado al índice</strong> · C. Ninguno · D. Entero correlativo
+→ <strong>B</strong> (deducida). Literal del tema (y &lt; 5 apariciones → unknown).</p>
+<p><strong>7. ¿Cuál NO es una opción de configuración de CREATE MODEL en BigQuery ML?</strong>
+<strong>A. Ratio de varianza total explicada</strong> · B. Nº máximo de iteraciones · C. Tipo de modelo · D. Regularización L1 y L2
+→ <strong>A</strong> (deducida). Es una <strong>métrica de salida</strong> de ML.EVALUATE para PCA.</p>
+<p><strong>8. ¿Cuál es la característica diferencial de Bayesian optimization?</strong>
+A. Prueba todas las combinaciones · <strong>B. Selecciona las combinaciones más prometedoras para maximizar el rendimiento</strong> · C. Elige aleatoriamente · D. Reglas del usuario
+→ <strong>B</strong> (deducida). A = grid search; C = random search.</p>
+<p><strong>9. ¿Cuál es el espacio de soluciones de Neural Architecture Search?</strong>
+A. Valores de hiperparámetros · B. Valores de parámetros · <strong>C. Los posibles diseños de arquitectura de la red</strong> · D. Ninguno
+→ <strong>C</strong> (deducida). NAS genera "un espacio de arquitecturas posibles".</p>
+<p><strong>10. ¿En qué se diferencian Integrated gradients y XRAI para determinar las regiones de una imagen que más contribuyen?</strong>
+A. IG áreas, XRAI píxeles · B. XRAI variante más rápida de IG · C. IG versión mejorada de XRAI · <strong>D. IG identifica píxeles, XRAI identifica áreas (regiones) de la imagen</strong>
+→ <strong>D</strong> (deducida). ⚠️ El detalle está en la Tabla 1 no transcrita; la respuesta coincide con la documentación de Google (contexto externo: IG atribuye a nivel de píxel; XRAI agrega en <strong>regiones</strong>/superpíxeles). El texto solo dice que XRAI se aplica solo a clasificación de imágenes.</p>
+<hr />
+<h2 id="ejercicios-del-tema-38-cuaderno-de-ejercicios">Ejercicios del tema (3.8 Cuaderno de ejercicios)</h2>
+<blockquote>
+<p>Recuerda: el examen <strong>no</strong> pide sintaxis. Quédate con <strong>qué hace</strong> cada solución y el concepto que ilustra.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>Subir a GCS una lista de ficheros contenida en un fichero, y descargarlos a una carpeta local (gsutil).</strong>
+   Solución: se pasa la lista por la entrada estándar a <code>gsutil -m cp -I</code> con destino el bucket (<code>gs://bucket-destino</code>) y, para descargar, la lista de URLs con destino una carpeta local. Conceptos: <strong>gsutil</strong> = CLI de GCS; <code>-m</code> = copia <strong>paralela</strong> (multihilo); <code>-I</code> = leer la lista de ficheros desde stdin.</p>
+</li>
+<li>
+<p><strong>BigQuery ML: regresión lineal sobre <code>bigquery-public-data.samples.natality</code> para predecir <code>weight_pounds</code></strong> a partir de mother_age, mother_married, gestation_weeks, weight_gain_pounds, is_male, descartando nulos del objetivo.
+   Solución: <code>CREATE OR REPLACE MODEL</code> con <code>OPTIONS(model_type='linear_reg', input_label_cols=['weight_pounds'])</code> AS SELECT de las variables + objetivo <code>WHERE weight_pounds IS NOT NULL</code>. Conceptos: el modelo se crea con una <strong>consulta SQL</strong>; tipo de modelo y <strong>columna objetivo</strong> son opciones de CREATE MODEL.</p>
+</li>
+<li>
+<p><strong>¿Qué son precision y recall en AutoML? Ejemplo: predecir si un cliente comprará.</strong>
+   - <strong>Precision</strong> = % de predicciones de compra que fueron correctas (el resto: el cliente no compró → falsos positivos).
+   - <strong>Recall</strong> = % del total de compras reales que el modelo detectó (el resto: compras no detectadas → falsos negativos).</p>
+</li>
+<li>
+<p><strong><code>parameter_spec</code> para un job de tuning de Vertex AI</strong>: lr entre 0,001 y 0,1 (escala <strong>log</strong>), units 4–128 (lineal), activation relu/selu, batch_size 128 o 256.
+   Solución: <code>hpt.DoubleParameterSpec</code> (lr, continuo, scale='log'), <code>hpt.IntegerParameterSpec</code> (units, entero, 'linear'), <code>hpt.CategoricalParameterSpec</code> (activation, valores), <code>hpt.DiscreteParameterSpec</code> (batch_size, valores discretos). Concepto: <strong>cada tipo de hiperparámetro</strong> (continuo, entero, categórico, discreto) tiene su especificación y <strong>escala</strong> (log para rangos de varios órdenes de magnitud, como el learning rate).</p>
+</li>
+<li>
+<p><strong>SQL para la matriz de confusión</strong> de <code>model_name</code> con datos de <code>dataset_name.table_name</code> y umbral 0,6.
+   Solución: <code>SELECT * FROM ML.CONFUSION_MATRIX(MODEL ..., (SELECT * FROM ...), STRUCT(0.6 AS threshold))</code>. Concepto: la matriz de confusión <strong>depende del umbral</strong> de probabilidad.</p>
+</li>
+</ol>
+<hr />
+<h2 id="relación-con-la-actividad-1">🔗 Relación con la Actividad 1</h2>
+<blockquote>
+<p>Actividad 1 = lab de Google Skills <strong>"Document Processing with Gemini"</strong> (SDK <strong>google-genai</strong>, <code>genai.Client(vertexai=True, ...)</code>, esquemas <strong>Pydantic</strong> para extracción, clasificación, resúmenes, tablas, traducción, <strong>pypdf</strong>). Lo que dice el material de la asignatura que conecta con ella:</p>
+</blockquote>
+<p><strong>Del PDF del Tema 3 (IA predictiva, no menciona Gemini ni google-genai):</strong>
+- <strong>Cloud Storage</strong> = sitio natural para <strong>datos no estructurados</strong> (PDF, imágenes, audio) → los documentos del lab viven en buckets (<code>gs://...</code>). Objeto, <em>write once – read many</em>, redundancia, coste por uso real, bucket con nombre global.
+- <strong>Vertex AI</strong> es la plataforma de IA de Google; el SDK de Python del tema es <code>google.cloud.aiplatform</code> (distinto del SDK <strong>google-genai</strong> usado en la actividad; con <code>vertexai=True</code> el cliente de google-genai enruta las llamadas a Gemini <strong>a través de Vertex AI / Agent Platform</strong> en tu proyecto y región, en lugar de la API de Gemini con API key — contexto externo breve).
+- <strong>Explicabilidad / IA responsable</strong> y <strong>región</strong> del recurso (cumplimiento de protección de datos) → útiles para la parte de discusión.</p>
+<p><strong>De los notebooks de Google (lo más aprovechable):</strong>
+- <strong>LAB01 (Agent Studio)</strong>: Agent Platform = sucesora de Vertex AI (abr. 2026), IA predictiva + generativa. Parámetros de Gemini: <strong>Temperature</strong> (0,2 = determinista, ideal para <strong>extracción</strong>; 1,5–2,0 = creativa), <strong>Output token limit</strong> (si es muy bajo → error/respuesta incompleta), <strong>Top-P</strong>, <strong>stop sequences</strong>, <strong>streaming</strong>, <strong>Safety filter settings</strong> (odio, peligroso, sexual, acoso), <strong>Thinking budget</strong>, <strong>System instructions</strong> (rol y reglas: "no inventes detalles", "si no está, 'Not found'"). <strong>Structured output</strong> para ajustar la respuesta a un formato predefinido. <strong>Zero-shot vs few-shot</strong> en tareas de <strong>extracción de datos de documentos</strong> (partes de seguros → pares clave:valor). <strong>Grounding</strong> con Google Search o con tus datos (Vertex AI Vector Search, Elastic). <strong>Prompts multimodales</strong>: imagen importada <strong>desde Cloud Storage</strong> + extracción de texto a tabla + cálculos. Región <strong>Global</strong> para tener todas las funcionalidades. Despliegue de un prompt como app en <strong>Cloud Run</strong>.
+- <strong>014 (AI Studio)</strong>: <strong>Structured outputs</strong> mediante un <strong>schema basado en la especificación OpenAPI</strong> → "facilita la integración de los resultados en un aplicativo de negocio" (es exactamente lo que hacen los modelos <strong>Pydantic</strong> del lab: el SDK convierte la clase Pydantic en ese schema). Temperatura = creatividad vs determinismo; <strong>Thinking level</strong>; <strong>function calling</strong>, <strong>code execution</strong>, <strong>grounding</strong>, <strong>URL context</strong>, <strong>System instructions</strong>. Acceso programático: inicializar cliente y llamar a <strong><code>generate_content()</code></strong>; con AI Studio se usa API key (<strong>GEMINI_API_KEY</strong>) vs proyecto de Google Cloud con facturación.
+- <strong>LAB02 (Document AI)</strong>: alternativa "clásica" al procesamiento de documentos con LLM: <strong>processors</strong> preentrenados (Form Parser) que devuelven <strong>pares clave-valor con grado de confianza</strong> y <strong>tablas</strong> estructuradas (→ CSV). Comparación útil para la Actividad 1: Document AI = modelo especializado con salida fija y confianza por campo; Gemini + Pydantic = modelo generalista, esquema definido por ti, además resume/clasifica/traduce.
+- <strong>006 (Text-to-Speech)</strong>: los modelos <strong>Gemini TTS</strong> requieren activar la API de <strong>Agent Platform (antiguo Vertex AI)</strong> y permisos de la cuenta; autenticación por <strong>Application Default Credentials</strong> (<code>gcloud auth application-default login</code>, <strong>set-quota-project</strong>) — el mismo mecanismo que usa <code>genai.Client(vertexai=True)</code> para autenticarse en un entorno de Google Cloud.
+- <strong>004/005</strong>: siempre hay que <strong>activar las APIs</strong> del proyecto (Enable all recommended APIs) antes de usar Vertex AI; <strong>proyecto</strong> = parcela aislada de permisos y facturación; <strong>región</strong> del recurso por cumplimiento normativo.</p></div></body></html>

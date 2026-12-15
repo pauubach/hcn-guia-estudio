@@ -1,0 +1,268 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 04 - PR-VDP</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 04 - PR-VDP</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#0-cambio-de-planes">0. Cambio de planes</a></li>
+<li><a href="#1-model-router-qué-es-y-para-qué">1. Model Router: qué es y para qué</a></li>
+<li><a href="#2-microsoft-foundry">2. Microsoft Foundry</a></li>
+<li><a href="#3-despliegue-del-model-router">3. Despliegue del Model Router</a></li>
+<li><a href="#4-entorno-local-virtual-environment-kernel">4. Entorno local: virtual environment + kernel</a></li>
+<li><a href="#5-opción-1-openai-chat-completions-api">5. Opción 1: OpenAI Chat Completions API</a></li>
+<li><a href="#6-opción-2-azure-ai-projects-api">6. Opción 2: Azure AI Projects API</a></li>
+<li><a href="#7-crewai-framework-de-orquestación-de-agentes">7. CrewAI: framework de orquestación de agentes</a><ul>
+<li><a href="#pasos">Pasos</a></li>
+<li><a href="#resultado">Resultado</a></li>
+</ul>
+</li>
+<li><a href="#8-actividad-2-presentada-en-los-últimos-minutos">8. Actividad 2 (presentada en los últimos minutos)</a></li>
+<li><a href="#9-dudas-de-alumnos">9. Dudas de alumnos</a></li>
+<li><a href="#10-preguntas-posibles-de-examen-salidas-de-esta-clase">10. Preguntas posibles de examen salidas de esta clase</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-04-cambio-de-planes-model-router-microsoft-foundry-crewai-presentación-de-la-actividad-2">Clase Semana 04 — Cambio de planes: Model Router (Microsoft Foundry) + CrewAI · Presentación de la Actividad 2</h1>
+<p><strong>Fecha:</strong> viernes 02/10/2026 (deducida: dice "es viernes" y los despliegues de Foundry se ven creados el 1/10/26) · <strong>Duración:</strong> 0:59 · Notebooks: <code>005 PR-AMR</code> y <code>005 PR-CRW</code> (ver <code>_raw/notebooks/005 PR-AMR - Cómo optimizar el acceso a modelos con Model Router.md</code> y <code>_raw/notebooks/005 PR-CRW - Cómo consumir modelos en la nube para orquestación con Crew AI.md</code>; no hay ficha en <code>problemas/</code>). <strong>No se vio el <code>005 PR-VDP</code></strong> previsto (<code>problemas/005_PR-VDP_vertex_desarrollos_propios.md</code>).
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 106 de 353).</p>
+<h2 id="0-cambio-de-planes">0. Cambio de planes</h2>
+<ul>
+<li><strong>Google Cloud ha eliminado del catálogo el laboratorio</strong> en el que se basaba el notebook previsto (PR-VDP, desarrollos propios en Vertex/Agent Platform).</li>
+<li>Además, el profesor quería meter temas recientes "de tendencia" que no entraron cuando se cerró el temario. Por eso en <strong>Documentación hay 2 cuadernos nuevos</strong>, y se ven ambos.</li>
+<li>Cambio de enfoque: <strong>Jupyter Lab en local</strong> en lugar de Colab, por dos motivos:
+  1. la funcionalidad de IA en la nube acabará integrada en <strong>entornos que no están en la nube</strong>, así que hay que prescindir de las comodidades de Colab para tener una visión realista;
+  2. hay dependencias y entornos que <strong>no se pueden crear en Colab</strong>.</li>
+<li>Se dejará el chat de Zoom abierto toda la clase porque a veces no refresca los mensajes.</li>
+</ul>
+<h2 id="1-model-router-qué-es-y-para-qué">1. Model Router: qué es y para qué</h2>
+<ul>
+<li>Servicio de <strong>Azure</strong> anunciado en <strong>primavera de este año</strong> ("muy, muy reciente").</li>
+<li><strong>Problema que resuelve:</strong> las empresas tienen que <strong>presupuestar</strong> el gasto en IA generativa. Los prompts complejos necesitan modelos avanzados y caros, pero la mayoría son sencillos y bastaría con uno barato. Es difícil anticiparlo.</li>
+<li><strong>Solución:</strong> envías todos los prompts a Model Router, que <strong>evalúa la complejidad de cada uno</strong> y lo <strong>redirige al modelo que mejor se ajusta</strong>.</li>
+<li><strong>Concepto clave (recalcado):</strong> <strong>Model Router es un servicio, pero a la vez es un modelo de IA en la nube</strong>, especializado en decidir qué LLM resuelve cada prompt.</li>
+<li><strong>3 modos de enrutamiento (routing mode):</strong></li>
+<li><strong>Balanced</strong> (por defecto): prompt complejo → modelo avanzado; sencillo → modelo barato.</li>
+<li><strong>Quality</strong>: como Balanced pero "tira más arriba" (si iba al nivel 5, va al 7). <strong>Prioriza la calidad</strong> sobre el coste.</li>
+<li><strong>Cost</strong>: <strong>prioriza el coste</strong>. Sube de modelo cuando hace falta, pero no tanto.</li>
+<li>Es un ajuste muy sencillo ("para arriba, para abajo o en el medio"). La empresa debe ir comprobando si logra el equilibrio entre precisión y coste.</li>
+<li>Requisito: <strong>instalar Azure CLI</strong> "sí o sí". La autenticación interactiva de clase sirve para una demo, pero en un entorno productivo y empresarial se usa la CLI (y los SDK).</li>
+</ul>
+<h2 id="2-microsoft-foundry">2. Microsoft Foundry</h2>
+<ul>
+<li><strong>Nueva plataforma de Microsoft centrada en IA generativa.</strong> Azure ML cubre las ramas de IA que <strong>no</strong> son generativa; los LLM y los prompts van a <strong>Foundry</strong>.</li>
+<li>Foundry <strong>está dentro de Azure</strong>, aunque existe como plataforma independiente que "por debajo tiene Azure". El portal está en <code>ai.azure.com</code>, pero en la pantalla principal no aparece nada de Azure.</li>
+<li><strong>Para usar un servicio en Azure siempre hay que crear antes una instancia</strong>: Create resource → resource group, nombre, región y <strong>nombre de proyecto</strong> → Review + create.</li>
+<li><strong>En Foundry, la carpeta de recursos relacionados se llama "proyecto"</strong>, imitando a Google Cloud (pregunta del profesor en el chat; respondió Jesús). Es su propio sistema organizativo.</li>
+<li>La portada del proyecto (fotograma 01390s) muestra <strong>API key</strong>, <strong>Project endpoint</strong> (<code>https://&lt;recurso&gt;.services.ai.azure.com/api/projects/&lt;proyecto&gt;</code>) y <strong>Azure OpenAI endpoint</strong> (<code>https://&lt;recurso&gt;.openai.azure.com/openai/v1</code>). Hay dos endpoints porque hay <strong>dos APIs</strong> para acceder.</li>
+<li>En el catálogo de modelos de la portada se ven claude-fable-5-1, gpt-6-astra, MAI-Image-2.6, DeepSeek-V4-Flash… ("menudo catálogo").</li>
+</ul>
+<h2 id="3-despliegue-del-model-router">3. Despliegue del Model Router</h2>
+<ul>
+<li>Discover → Models → <code>model-router</code> → <strong>Deploy → Default settings</strong>.</li>
+<li><strong>¿Qué es un despliegue? ("pregunta de examen seguro")</strong></li>
+<li>En Azure, <strong>para usar un modelo de IA hay que crear un despliegue</strong> de ese modelo, que es como un compartimento estanco propio.</li>
+<li>En realidad, con <em>default settings</em> es un <strong>recurso compartido</strong>, pero el paso es necesario para poder consumirlo.</li>
+<li>El despliegue se llama igual que el modelo (<code>model-router</code>) y aparece en Build → Models → Deployments.</li>
+<li><strong>Pantalla de configuración</strong> (fotograma 00940s, "Update model-router deployment"):</li>
+<li>Deployment type: <strong>Global Standard</strong> (pago por llamada a la API; los datos pueden procesarse fuera de la geografía del recurso, aunque se almacenan dentro);</li>
+<li><strong>Routing mode</strong> (aquí se cambia: Balanced / Quality / Cost);</li>
+<li>Model router version <strong>2025-11-18</strong>;</li>
+<li><strong>Models subset</strong>: "Route to all supported models (33)" o un subconjunto. Entre los modelos: gpt-4o, gpt-4o-mini, gpt-4.1-nano/mini, gpt-4.1, o4-mini, gpt-5-nano/mini, gpt-5, gpt-5.2…</li>
+<li>Tipo de despliegue en la lista: Serverless deployments (también existen <em>Managed compute deployments</em>).</li>
+</ul>
+<h2 id="4-entorno-local-virtual-environment-kernel">4. Entorno local: virtual environment + kernel</h2>
+<ul>
+<li><strong>Buena práctica ("higiénico"): un entorno virtual por proyecto</strong>, para que las dependencias no choquen con las de otros proyectos.</li>
+<li>En Jupyter Lab, además, hay que <strong>registrar el venv como kernel</strong> (pregunta del profesor en el chat). <strong>Kernel = el entorno virtual con el que se ejecutan las celdas.</strong></li>
+<li>Pasos: crear venv → activarlo → <code>pip install ipykernel</code> → <code>python3 -m ipykernel install --user --name=… --display-name=…</code> → recargar el cuaderno y elegir el kernel (en la demo, <code>AMR-UNIR</code>).</li>
+<li><code>requirements.txt</code> (fotograma 01160s): <strong><code>openai&gt;=1.75.0</code></strong>, <strong><code>azure-ai-projects&gt;=2.0.0</code></strong> (acceso a los proyectos de Foundry desde Python) y <strong><code>azure-identity</code></strong>.</li>
+<li>Parámetros: <code>AZURE_API_KEY</code>, <code>AZURE_PROJECT_ENDPOINT</code>, <code>AZURE_OPENAI_ENDPOINT</code> y <code>MODEL_DEPLOYMENT_NAME='model-router'</code>.</li>
+<li><strong>⚠️ Truco:</strong> al copiar el Azure OpenAI endpoint viene con el sufijo <strong><code>openai/v1</code></strong>, y <strong>hay que eliminarlo</strong>. Si no, da error 404 ("el recurso no existe").</li>
+</ul>
+<h2 id="5-opción-1-openai-chat-completions-api">5. Opción 1: OpenAI Chat Completions API</h2>
+<ul>
+<li>API <strong>básica</strong>: envías el prompt y recibes la respuesta, sin más funcionalidad ni abstracciones.</li>
+<li><code>from openai import AzureOpenAI</code> → <code>client = AzureOpenAI(azure_endpoint=…, api_key=…, api_version="2024-10-21")</code> (fotograma 01330s). <strong>Se autentica con API key.</strong></li>
+<li><code>client.chat.completions.create(model=deployment, messages=[system "You are a helpful assistant.", user "In one sentence, name the most popular tourist destination in Seattle."])</code>.</li>
+<li>Lo importante no es la respuesta, sino <strong>qué modelo ha respondido</strong> (<code>response.model</code>).</li>
+<li><strong>Resultados por modo</strong> (fotograma 01490s):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Routing mode</th>
+<th>Modelo elegido</th>
+<th>Respuesta</th>
+<th>Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quality</td>
+<td><code>gpt-5.5-2026-04-24</code></td>
+<td>Pike Place Market</td>
+<td>29 + 55 = 84</td>
+</tr>
+<tr>
+<td>Balanced</td>
+<td><code>grok-4-1-fast-reasoning</code></td>
+<td>Space Needle</td>
+<td>19 + 13 = 202 (así aparece en pantalla)</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td><code>gpt-5.6-luna-2026-07-09</code> ("el modelo barato de OpenAI")</td>
+<td>Space Needle</td>
+<td>29 + 14 = 43</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>El cambio de modo tarda unos minutos en aplicarse</strong>, y la interfaz es <em>lazy</em>: hay que comprobar con Edit que se ha guardado. En directo, al pasar de Quality a Cost, seguía respondiendo GPT-5.5 hasta que se aplicó.</li>
+<li>Si cambia el prompt, puede cambiar el modelo, según la complejidad percibida.</li>
+<li>"En cuántas pocas líneas de código disponemos de esa capa intermedia de enrutamiento."</li>
+</ul>
+<h2 id="6-opción-2-azure-ai-projects-api">6. Opción 2: Azure AI Projects API</h2>
+<ul>
+<li>Se llama "AI Projects" porque <strong>Foundry antes se llamaba Azure AI</strong> (de ahí el dominio <code>ai.azure.com</code>). La clase sigue llamándose <strong><code>AIProjectClient</code></strong> porque no han actualizado el nombre.</li>
+<li>Da acceso a <strong>toda la funcionalidad de proyectos de Foundry</strong>:</li>
+<li>chat <strong>stateful</strong> (con contexto y conversación);</li>
+<li>orquestación de agentes;</li>
+<li>herramientas vinculadas a servicios nativos de Azure;</li>
+<li>todo lo de IA generativa.</li>
+<li><strong>Diferencia importante:</strong> <strong>no vale una API key; necesita autenticación robusta (sesión autenticada)</strong>. Por eso hacía falta la <strong>Azure CLI</strong>: <code>az login</code>.</li>
+<li>Código (fotograma 01730s): <code>DefaultAzureCredential()</code> → <code>AIProjectClient(endpoint=project_endpoint, credential=credential)</code> → <code>project_client.get_openai_client()</code> → <strong><code>openai_client.responses.create(model=deployment, input="…")</code></strong>.</li>
+<li><strong>Chat Completions usa <code>chat.completions.create</code>; la Projects API usa <code>responses.create</code></strong> (API de Responses dentro de la API de proyectos).</li>
+<li>Resultado (ya con modo Cost aplicado): <strong><code>gpt-5.6-luna-2026-07-09</code></strong>, 29 input + 15 output = 44 tokens.</li>
+</ul>
+<h2 id="7-crewai-framework-de-orquestación-de-agentes">7. CrewAI: framework de orquestación de agentes</h2>
+<ul>
+<li>Su web dice que es "el nuevo estándar para construir agentes empresariales" (comentado con ironía).</li>
+<li><strong>CrewAI es un framework de orquestación de agentes.</strong> Se usa cuando se quiere orquestar agentes <strong>sin usar innecesariamente un servicio de IA en la nube</strong>. El notebook menciona que puede correr en local o en la nube (CrewAI AMP).</li>
+<li><strong>¿Por qué en una asignatura de IA en la nube?</strong> Porque el <strong>orquestador corre en local</strong>, pero el <strong>LLM del agente es un modelo en la nube</strong> (desplegado en Foundry) y además el agente usa una <strong>herramienta que consume otro servicio externo</strong>.</li>
+<li>Se crea <strong>un orquestador con un solo agente</strong>, pero con la estructura completa para ver cómo se trabajaría con varios.</li>
+<li><strong>Tarea:</strong> recibir un tema, <strong>buscar información</strong> y <strong>resumirla en un informe Markdown</strong>.</li>
+<li><strong>Serper.dev:</strong> da acceso a la <strong>API de Google Search</strong>. Así el agente no se queda con lo que sabe el modelo de su entrenamiento y obtiene información actual, veraz y completa. Funciona con <strong>API key</strong> (sección API Keys de serper.dev).</li>
+</ul>
+<h3 id="pasos">Pasos</h3>
+<ol>
+<li><strong>Instalar <code>uv</code></strong>: CrewAI no se instala con pip ni apt, sino con su propio gestor de paquetes (<code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>, y después la variable de entorno PATH). Luego <code>uv tool install crewai</code>.</li>
+<li><strong>Desplegar el LLM en Foundry</strong>: Discover → Models → <strong>gpt-5.6-luna</strong> → Deploy (default settings). Basta con un modelo sencillo y barato porque tiene la ayuda de la herramienta externa.</li>
+<li><strong>Crear la <em>flow app</em></strong> (<code>crewai create flow latest-ai-flow</code>). Una flow app es una aplicación con <strong>un equipo de agentes a su servicio para completar un objetivo</strong>. Crea una carpeta que es un <strong>repositorio Git</strong> con todos los ficheros.</li>
+<li><strong>Agente</strong> → <code>src/latest_ai_flow/crews/content_crew/agents/researcher.jsonc</code>. <strong>JSONC = JSON con comentarios.</strong> Contenido (fotograma 02300s):
+   - <code>role</code>: "{topic} Senior Data Researcher". <strong><code>{topic}</code> se sustituye</strong> por el valor que se pase en <code>kickoff(inputs=…)</code>;
+   - <code>goal</code>: "Uncover cutting-edge developments in {topic}";
+   - <strong><code>backstory</code> = equivalente a las <em>system instructions</em></strong>;
+   - <strong><code>llm</code>: <code>"azure/gpt-5.6-luna"</code></strong> (despliegue de Azure);
+   - <strong><code>tools</code>: <code>["SerperDevTool"]</code></strong>. CrewAI <strong>ya trae conectores a servicios externos</strong> como herramientas, así que no hay que implementar la integración. El agente decide cuándo usarlas;
+   - <code>settings.verbose: true</code>: todo el detalle de las trazas ("abrumador").</li>
+<li><strong>Crew (equipo)</strong> → <code>crew.jsonc</code> (fotograma 02430s):
+   - <code>name: "Research Crew"</code>, <code>agents: ["researcher"]</code>;
+   - <code>tasks</code>: <code>research_task</code> con <code>description</code> ("Use web search to find recent, credible information"), <strong><code>expected_output</code></strong> (informe Markdown de 800–1200 palabras), <code>agent</code>, <strong><code>output_file: "output/report.md"</code></strong> y <code>markdown: true</code>;
+   - <strong><code>process: "sequential"</code></strong> (con varias tareas se puede elegir secuencial o paralelo), <code>verbose: true</code>.</li>
+<li><strong>Script de carga del crew</strong>: <code>load_crew</code> convierte el JSONC en un objeto Crew y llama a <strong><code>kickoff(inputs={"topic": …})</code></strong>. <code>inputs</code> es un diccionario cuya clave <code>topic</code> se sustituye en los JSONC donde aparece entre llaves.</li>
+<li><strong>Script principal <code>main.py</code></strong> (fotograma 02630s):
+   - <strong><code>ResearchFlowState(BaseModel)</code></strong> con <code>topic</code> y <code>report</code>: el <strong>estado</strong> son las variables disponibles en todos los pasos del workflow;
+   - clase <code>LatestAiFlow(Flow[ResearchFlowState])</code> con <strong><code>@start()</code> <code>prepare_topic</code></strong>, que toma el tema del payload o usa "AI Agents" por defecto;
+   - <strong><code>@listen(prepare_topic)</code> <code>run_research</code></strong>, que lanza el crew y guarda el informe en el state;
+   - <strong><code>@listen(run_research)</code> <code>summarize</code></strong>, que imprime la ruta del informe;
+   - <code>kickoff()</code> lanza el flow; <code>plot()</code> dibujaría el diagrama de pasos (<code>crewai flow plot</code>), que no se usó.
+   - <strong>Lo que recalca el profesor:</strong> aquí se puede meter <strong>lógica de negocio fuera de los agentes</strong>, es decir, decisiones basadas en reglas ya codificadas que no compensa que el agente aprenda o que haya que poner en un prompt, o tareas que deben seguir la programación tradicional. Para todo lo demás, los agentes trabajan de forma autónoma.</li>
+<li><strong><code>.env</code></strong> (fotograma 02860s): <code>AZURE_API_KEY</code>, <strong><code>AZURE_API_BASE</code></strong> (el project endpoint <strong>sin</strong> <code>api/projects/proj-default</code>; si no se quita, falla), <code>AZURE_API_VERSION="2024-05-01-preview"</code> y <code>SERPER_API_KEY</code>.</li>
+<li><strong>Conector de Azure para CrewAI:</strong> <code>uv add "crewai[azure-ai-inference]"</code>, <strong>dentro del repositorio Git</strong>.</li>
+<li><strong>Ejecución:</strong> <code>cd latest_ai_flow</code> → <code>source .venv/bin/activate</code> → <code>crewai install</code> → <code>crewai run</code>. <strong>Cada flow app tiene su propio virtual environment</strong> (<code>.venv</code>, generado por CrewAI), distinto del venv creado para Model Router.</li>
+</ol>
+<h3 id="resultado">Resultado</h3>
+<ul>
+<li>La consola muestra búsquedas con Serper y "Flow execution completed".</li>
+<li><strong>Traza de ejecución en app.crewai.com</strong> (fotograma 03060s): LatestAiFlow con <strong>21 eventos, 1 crew, ~23,3K tokens y ~31 s</strong>. Secuencia: <code>prepare_topic</code> → <code>run_research</code> → Research Crew → Research Task → agente "AI Agents Senior Data Researcher" (con el topic ya sustituido) → llamadas a <strong>gpt-5.6-luna</strong> (icono de nube) intercaladas con muchas "Search The Internet With Serper" → <code>summarize</code>.</li>
+<li>El informe queda en <code>output/report.md</code>, en Markdown. Anécdota del directo: entre los frameworks punteros de agentes que cita el informe aparece <strong>CrewAI</strong>.</li>
+<li><strong>Duda de un alumno (el día anterior): ¿CrewAI funciona con modelos locales tipo Llama/Ollama?</strong> "Sí, pero yo como si no lo supiera": no es IA en la nube y no se verá en la asignatura.</li>
+</ul>
+<h2 id="8-actividad-2-presentada-en-los-últimos-minutos">8. Actividad 2 (presentada en los últimos minutos)</h2>
+<ul>
+<li><strong>Título</strong> (fotograma 03280s): <em>Actividad 2. Construcción de un modelo para la predicción de compra en un sitio web de comercio electrónico con BigQuery ML</em>. El fichero se ve como <code>muinar09_act2 - 2025.docx</code>.</li>
+<li><strong>Objetivo:</strong> <strong>crear y evaluar un modelo</strong> con <strong>BigQuery ML</strong> que prediga si los visitantes de un e-commerce <strong>comprarán en el futuro</strong> e identifique a los <strong>usuarios con mayor potencial de compra</strong>, para que marketing les dirija promociones específicas.</li>
+<li><strong>Fases del enunciado:</strong>
+  1. <strong>explorar los datos con SQL</strong> en BigQuery; el dataset tiene sesiones de usuario en formato <strong>Google Analytics</strong>;
+  2. <strong>preparar y entrenar</strong> el modelo, seleccionando las variables con más potencial predictivo;
+  3. <strong>evaluar el rendimiento con ROC AUC</strong> y después <strong>ampliar el número de variables</strong> para mejorar la precisión;
+  4. usar el modelo definitivo para <strong>predecir y clasificar la probabilidad de compra</strong> de nuevos visitantes. Se espera un clasificador de alto rendimiento accesible desde BigQuery.</li>
+<li><strong>Pautas:</strong> inicio de sesión en <strong>Google Skills</strong> → seleccionar e iniciar el laboratorio → hacer los ejercicios → <strong>recopilar evidencias</strong> → responder la batería de preguntas en el <strong>fichero Excel</strong> de la actividad.</li>
+<li><strong>Qué es BigQuery</strong> (explicación oral):</li>
+<li>equivalente a <strong>Microsoft Fabric</strong>: un <em>data warehouse</em> de nueva generación para explotación analítica a gran escala, <strong>del orden de petabytes</strong>. Lo usan empresas como <strong>Spotify</strong>;</li>
+<li><strong>BigQuery ML</strong> permite <strong>construir modelos con sentencias SQL</strong> sobre los datos del data warehouse: selección e ingeniería de variables y entrenamiento del modelo, todo en SQL. Ejemplo oral: una regresión del gasto de cada cliente nuevo. En la actividad, "algo parecido".</li>
+<li><strong>Cómo se evalúa (igual que la Act. 1):</strong> "el guion se sigue, pero <strong>las preguntas no se responden con el guion</strong>". Hay que <strong>buscar documentación y entender bien lo que se hace</strong>, "y eso es lo que al final yo valoro en la corrección".</li>
+<li><strong>Dónde está el enunciado (dijo las dos cosas):</strong></li>
+<li>primero dijo "siempre, siempre, siempre vamos a ir a <strong>Actividades</strong>, no a Documentación";</li>
+<li>mostrando el campus terminó con "mejor siempre en la sección <strong>Documentación</strong>".</li>
+<li>Lo que enseña en pantalla (fotograma 03300s) es <strong>Documentación → "Actividades - Rafael San Miguel"</strong>, con <code>muinar09_actf - 2026.docx.pdf</code>, <code>muinar09_act2 - 2025.docx.pdf</code>, <code>muinar09_act3 - 2026.docx.pdf</code>, <code>Rúbrica - IA nube - actividad 1.xlsx</code> y <code>unir-ianube-activ-1/2/3.xlsx</code>.</li>
+<li>Ha pedido que se actualicen los enlaces de la sección de la actividad y "ahora están bien".</li>
+<li><strong>Se puede empezar ya.</strong> En esta clase no se dio fecha de entrega.</li>
+<li><strong>Notas de la Actividad 1:</strong> ya ha empezado a corregir y los resultados son "muy buenos". <strong>Sus notas estarán el lunes</strong> (a sus alumnos, unos <strong>160</strong>). Otros grupos tienen otro profesor y pueden tardar más.</li>
+</ul>
+<h2 id="9-dudas-de-alumnos">9. Dudas de alumnos</h2>
+<ul>
+<li>¿Dónde se llama "proyecto" a la carpeta de recursos? → En Google Cloud (Jesús, en el chat).</li>
+<li>¿Cómo se llama en Jupyter Lab el entorno con el que se ejecutan las celdas? → Kernel.</li>
+<li>¿CrewAI con modelos locales (Llama)? → Sí, pero queda fuera de la asignatura.</li>
+<li>¿Cuándo estarán las notas de la Act. 1? → Las suyas, el lunes (Carlos).</li>
+</ul>
+<h2 id="10-preguntas-posibles-de-examen-salidas-de-esta-clase">10. Preguntas posibles de examen salidas de esta clase</h2>
+<ul>
+<li>¿Qué es Model Router? → Un servicio que <strong>es a su vez un modelo de IA en la nube</strong> y enruta cada prompt al LLM más adecuado según su complejidad.</li>
+<li>¿Qué tres modos tiene y en qué se diferencian? → <strong>Balanced</strong> (por defecto), <strong>Quality</strong> (prioriza la calidad y sube de nivel) y <strong>Cost</strong> (prioriza el coste).</li>
+<li>¿Por qué hay que crear un despliegue para usar un modelo en Foundry/Azure? → Es el paso necesario para consumir el modelo: un "compartimento" propio, aunque con <em>default settings</em> sea un recurso compartido. ("Pregunta de examen seguro".)</li>
+<li>Azure ML vs Microsoft Foundry. → Azure ML: IA no generativa. Foundry: IA generativa (LLM, prompts, agentes).</li>
+<li>¿Cómo llama Foundry a su carpeta de recursos? → Proyecto, como Google Cloud.</li>
+<li>Chat Completions API vs AI Projects API. → La primera es básica, <em>stateless</em> y con API key (<code>chat.completions.create</code>). La segunda es <em>stateful</em>, con agentes y herramientas, autenticación robusta con <code>az login</code> / <code>DefaultAzureCredential</code> y <code>responses.create</code>.</li>
+<li>¿Por qué hay que instalar Azure CLI? → La AI Projects API exige una sesión autenticada, no una API key.</li>
+<li>¿Qué es un kernel en Jupyter Lab? → El entorno virtual con el que se ejecutan las celdas.</li>
+<li>¿Qué es CrewAI y por qué aparece en una asignatura de IA en la nube? → Un framework de orquestación de agentes en local que usa un LLM en la nube (Foundry) y servicios externos (Serper).</li>
+<li>¿Qué hace <code>backstory</code> en un agente de CrewAI? → Equivale a las <em>system instructions</em>.</li>
+<li>¿Para qué sirve SerperDevTool? → Da acceso a Google Search para que el agente tenga información actual.</li>
+<li>¿Qué es el <em>state</em> de un Flow? → Variables (<code>topic</code>, <code>report</code>) compartidas por todos los pasos (<code>@start</code>, <code>@listen</code>).</li>
+<li>¿Qué aporta el script principal frente a los agentes? → Lógica de negocio basada en reglas fuera de la inteligencia de los agentes.</li>
+<li>¿Cómo se pasa el tema al agente? → <code>kickoff(inputs={"topic": …})</code>, que sustituye <code>{topic}</code> en los JSONC.</li>
+<li>¿Qué es BigQuery ML? → Construir y evaluar modelos con SQL dentro del data warehouse BigQuery (Actividad 2).</li>
+</ul></div></body></html>

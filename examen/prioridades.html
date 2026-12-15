@@ -1,0 +1,203 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Prioridades por tema y trampas</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Prioridades por tema y trampas</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#1-cómo-es-el-examen-lo-que-manda-en-el-plan">1. Cómo es el examen (lo que manda en el plan)</a></li>
+<li><a href="#2-prioridad-por-tema">2. Prioridad por tema</a></li>
+<li><a href="#34-método-y-calendario-ver-hcnguia_estudioindexhtml">3–4. Método y calendario: ver HCN/Guia_estudio/index.html</a></li>
+<li><a href="#5-trampas-que-hay-que-reconocer-al-vuelo">5. Trampas que hay que reconocer al vuelo</a></li>
+<li><a href="#6-kit-de-pdfs-hecho-en-hcnkit_examen-léete-leemetxt">6. Kit de PDFs: HECHO, en HCN/Kit_examen/ (léete LEEME.txt)</a></li>
+<li><a href="#7-clases-nuevas-semanas-7-a-14-si-un-concepto-no-te-queda-claro-en-la-guía">7. Clases nuevas (semanas 7 a 14), si un concepto no te queda claro en la guía</a></li>
+</ul>
+</div>
+</nav><h1 id="plan-de-estudio-hcn-examen-del-sábado-09012027-1630">Plan de estudio HCN: examen del sábado 09/01/2027, 16:30</h1>
+<p>Hecho el 15/12/2026 con:
+- el formato confirmado en clase (<code>04_tips_examen_clase_S11.md</code>);
+- el análisis de los exámenes de 2025 (<code>02_examenes_anteriores.md</code> y <code>03_tendencias.md</code>);
+- las 50 preguntas TEX (<code>01_preguntas_ejemplo_TEX.md</code>).</p>
+<h2 id="1-cómo-es-el-examen-lo-que-manda-en-el-plan">1. Cómo es el examen (lo que manda en el plan)</h2>
+<ul>
+<li><strong>15 preguntas en 95 min</strong>, unos 6 min por pregunta:</li>
+<li><strong>10 de test a 0,6 cada una, que no restan</strong>, así que hay que contestarlas todas;</li>
+<li><strong>5 de respuesta libre a 0,8</strong>, de una línea y con definición exacta.</li>
+<li><strong>A libro abierto con PDFs locales</strong>, sin navegador ni IA. Por eso el examen premia <strong>saber dónde está cada cosa</strong> en las guías y <strong>reconocer la trampa</strong> del enunciado, más que memorizar.</li>
+<li><strong>Salen de las guías de estudio</strong> (B1T1 … B5T10) en formato <strong>escenario</strong>: un caso de 3 a 6 líneas y opciones largas con un "porque". Los exámenes de 2025 eran otra cosa (30 preguntas cortas copiadas del test de cada tema, AWS, LangChain, Bot Framework…). <strong>No sirven para responder de memoria</strong>: el 34 % es temario retirado y no hay ninguna repetición literal. Úsalos solo como lista de conceptos.</li>
+</ul>
+<h2 id="2-prioridad-por-tema">2. Prioridad por tema</h2>
+<p>Peso estimado: las 50 preguntas TEX del profesor (que son las que hizo en clase), con los exámenes de 2025 como desempate.</p>
+<table>
+<thead>
+<tr>
+<th>Prioridad</th>
+<th>Tema</th>
+<th>TEX</th>
+<th>2025</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td><strong>T5</strong> Foundry Agent Service (threads/runs, Code Interpreter, Model Router, CrewAI)</td>
+<td><strong>8</strong></td>
+<td>1</td>
+<td>El más preguntado en el TEX y casi sin historial: <strong>es lo nuevo</strong></td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>T6</strong> AI Search y bases vectoriales (+ Agentic Retrieval, 010 PR-AGR)</td>
+<td><strong>7</strong></td>
+<td>2</td>
+<td>Igual que el T5; además hay un notebook nuevo en esta edición</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>T2</strong> Azure ML (workspace, datastore/asset, MLTable, environments, jobs, cómputo, endpoints)</td>
+<td><strong>7</strong></td>
+<td>17</td>
+<td>Estable en las tres fuentes; las 3 preguntas libres de ejemplo eran de aquí</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>T1</strong> Mercado, proveedores, on-premise frente a nube, seguridad y privacidad</td>
+<td><strong>7</strong></td>
+<td>12</td>
+<td>Trampas de enunciado (DeepSeek, Magic Quadrant, "uso intensivo")</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>T4</strong> Visión Azure (Vision, Custom Vision, Face, Document Intelligence, Video Indexer)</td>
+<td>6</td>
+<td>9</td>
+<td></td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>T3</strong> Vertex AI, GCS y BigQuery ML (Transfer Appliance, métricas AutoML, ML.EVALUATE)</td>
+<td>5</td>
+<td>25</td>
+<td>Lo tienes fresco por la Act1 y la Act2</td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>T7</strong> Copilot Studio</td>
+<td>3</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>T8</strong> Content Safety, Speech, Language</td>
+<td>3</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>T9</strong> MLOps</td>
+<td>2</td>
+<td>18</td>
+<td>Lectura rápida; muy preguntado en 2025, poco en el TEX</td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>T10</strong> Casos de uso</td>
+<td>2</td>
+<td>19</td>
+<td>Lectura rápida</td>
+</tr>
+</tbody>
+</table>
+<h2 id="34-método-y-calendario-ver-hcnguia_estudioindexhtml">3–4. Método y calendario: ver <code>HCN/Guia_estudio/index.html</code></h2>
+<p>El <strong>planning día a día</strong> (unas 29,5 h, con 4 días comodín), con casillas y enlaces a cada fichero, está en <strong><code>HCN/Guia_estudio/index.html</code></strong>. Es la versión que manda: incluye la lectura de la guía oficial en cada tema.</p>
+<h2 id="5-trampas-que-hay-que-reconocer-al-vuelo">5. Trampas que hay que reconocer al vuelo</h2>
+<ul>
+<li><strong>"Uso intensivo y continuo + personalización alta"</strong> → on-premise. "Experimentación, picos o carga variable" → nube.</li>
+<li><strong>"Conexión inestable o con poco ancho de banda"</strong> → Transfer Appliance (no gsutil ni Storage Transfer).</li>
+<li><strong>Absolutos</strong> ("único", "exclusivamente", "siempre", "elimina completamente") → casi siempre son falsos.</li>
+<li><strong>Papeles cruzados</strong>: los mismos nombres con funciones intercambiadas (Key Vault ↔ ACR ↔ App Insights; Datastore ↔ Data Asset; thread ↔ run; push ↔ pull; Managed Compute ↔ Provisioned Throughput).</li>
+<li><strong>Servicio de otro proveedor</strong> colado en la opción: TPU en AWS, CDK de AWS en Azure, HealthScribe…</li>
+<li><strong>"¿Cuál NO…?"</strong>: lee la pregunta dos veces.</li>
+<li><strong>Lee las 4 opciones enteras</strong> aunque la primera parezca buena.</li>
+</ul>
+<h2 id="6-kit-de-pdfs-hecho-en-hcnkit_examen-léete-leemetxt">6. Kit de PDFs: HECHO, en <code>HCN/Kit_examen/</code> (léete <code>LEEME.txt</code>)</h2>
+<ul>
+<li><code>00_KIT</code> = índice + glosario + las 10 guías en un solo PDF, con <strong>números de página que son enlaces</strong> a la guía y etiquetas «T2-56» · <code>01</code>/<code>02</code> índice y glosario sueltos · <code>03</code> trampas · <code>04</code> TEX resueltas · <code>05</code> resúmenes · <code>06</code> banco de 2025.</li>
+<li>Úsalo <strong>desde ya</strong> al estudiar: así llegas al examen sabiendo buscar en él.</li>
+<li>Si añades definiciones, edita <code>_estudio/kit/TXX.md</code> y regenera con <code>python _estudio/tools/kit_pdf.py</code>.</li>
+<li>Ábrelo con <strong>Acrobat</strong>, nunca con el navegador. Mayús+Ctrl+F busca en toda la carpeta.</li>
+</ul>
+<h2 id="7-clases-nuevas-semanas-7-a-14-si-un-concepto-no-te-queda-claro-en-la-guía">7. Clases nuevas (semanas 7 a 14), si un concepto no te queda claro en la guía</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Clase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T5</td>
+<td>Semana 07 PR-AAS</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Semana 08 PR-ASR + Semana 09 Parte 2 (y resolución de la Act2) + <strong>Semana 10: Agentic Retrieval (010 PR-AGR)</strong>, aunque el título diga PR-MCS</td>
+</tr>
+<tr>
+<td>T7</td>
+<td><strong>Ninguna</strong>: la clase de Copilot Studio no se dio. Prepáralo solo con la guía (TEX 7.1–7.3)</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Semana 11 PR-ALG (2.ª hora: <strong>tips de examen</strong>) · Semana 12 PR-GLG · Semana 13 PR-ACS</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Semana 14 PR-GVC (y resolución de la Act3) · Semana 08 Laboratorio</td>
+</tr>
+</tbody>
+</table></div></body></html>

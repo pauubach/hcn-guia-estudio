@@ -1,0 +1,274 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 10 - PR-MCS</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 10 - PR-MCS</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#0-aviso-sobre-la-actividad-3-grupal">0. Aviso sobre la Actividad 3 (grupal)</a></li>
+<li><a href="#1-cambio-de-planes-por-qué-no-copilot-studio">1. Cambio de planes: por qué no Copilot Studio</a></li>
+<li><a href="#2-rag-recordatorio">2. RAG: recordatorio</a></li>
+<li><a href="#3-recuperación-agéntica-el-rag-de-azure">3. Recuperación agéntica: el RAG de Azure</a></li>
+<li><a href="#4-preparación-del-entorno-fotogramas-00780s-y-00860s">4. Preparación del entorno (fotogramas 00780s y 00860s)</a></li>
+<li><a href="#5-implementación-dependencias-parámetros-y-conceptos">5. Implementación: dependencias, parámetros y conceptos</a></li>
+<li><a href="#6-permisos-roles-e-identidad-gestionada-fotograma-01760s">6. Permisos: roles e identidad gestionada (fotograma 01760s)</a></li>
+<li><a href="#7-datos-e-índice-fotogramas-01850s-02080s-y-02460s">7. Datos e índice (fotogramas 01850s, 02080s y 02460s)</a></li>
+<li><a href="#8-knowledge-source">8. Knowledge source</a></li>
+<li><a href="#9-knowledge-base-el-motor-de-inteligencia-fotograma-02970s">9. Knowledge base: el "motor de inteligencia" (fotograma 02970s)</a></li>
+<li><a href="#10-pruebas">10. Pruebas</a></li>
+<li><a href="#11-evaluación-de-veracidad-y-relevancia-fotogramas-03860s-y-03910s">11. Evaluación de veracidad y relevancia (fotogramas 03860s y 03910s)</a></li>
+<li><a href="#12-conclusión-y-limpieza">12. Conclusión y limpieza</a></li>
+<li><a href="#13-dudas-de-alumnos">13. Dudas de alumnos</a></li>
+<li><a href="#14-para-el-examen">14. Para el examen</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-10-cambio-de-planes-agentic-retrieval-con-azure-ai-search-en-lugar-de-pr-mcs-copilot-studio">Clase Semana 10 — Cambio de planes: Agentic Retrieval con Azure AI Search (en lugar de PR-MCS / Copilot Studio)</h1>
+<p><strong>Fecha:</strong> viernes 13/11/2026 (el calendario de Campus marca el 13 de noviembre de 2026 en el fotograma 00030s; el recurso de Foundry está creado el 12/11/2026, fotograma 00780s) · <strong>Duración:</strong> 1:07:47 · Notebook usado: <strong><code>010 PR-AGR - Cómo implementar Agentic Retrieval con Azure AI Search</code></strong> (fotograma 00860s; texto en <code>_raw/notebooks/010 PR-AGR - Cómo implementar Agentic Retrieval con Azure AI Search.md</code>; no tiene ficha en <code>problemas/</code>).
+<strong>El previsto, <code>010 PR-MCS</code> (Copilot Studio), no se vio.</strong> Está retirado en <code>HCN/Problemas/_retirados/</code> y su ficha es <code>problemas/010_PR-MCS_asistentes_copilot_studio.md</code>. Temas relacionados: <strong>T6</strong> (AI Search) y <strong>T5</strong> (agentes); el <strong>T7</strong> (Copilot Studio) sigue en la guía, pero esta clase no lo cubre.
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 14 de 44).</p>
+<p><strong>Estructura del notebook 010 PR-AGR</strong> (fotogramas 00860s, 02460s y 03860s, y encabezados del notebook):
+1. Conceptos clave: RAG; RAG en Microsoft Azure: recuperación agéntica.
+2. Preparación del entorno: instancia de Azure AI Search, instancia de Microsoft Foundry y despliegues de modelos.
+3. Implementación de <em>agentic retrieval</em>:
+   - dependencias, autenticación y parámetros;
+   - accesos (cuenta de usuario e identidad gestionada);
+   - dataset, creación del índice y subida de documentos;
+   - <em>knowledge source</em>, <em>knowledge base</em> e histórico de conversación.
+4. Pruebas del sistema: etapa de recuperación, análisis del resultado y continuación de la conversación.
+5. Evaluación de veracidad y relevancia.
+6. Eliminación de recursos.</p>
+<h2 id="0-aviso-sobre-la-actividad-3-grupal">0. Aviso sobre la Actividad 3 (grupal)</h2>
+<ul>
+<li>El enunciado remite a un <strong>laboratorio de Google Skills</strong> (en pantalla, "Introduction to Function Calling with Gemini", fotograma 00150s). Pero <strong>no hay que usar el notebook del laboratorio ni seguir su guion.</strong></li>
+<li>Hay que usar <strong>el cuaderno Jupyter de Campus → Documentación → Actividades</strong>, <strong>subirlo al Workbench</strong> (el Jupyter Lab del entorno de Google Cloud que da el laboratorio) y ejecutarlo allí.</li>
+<li>Si se ejecuta el laboratorio tal cual, "no vais a ser capaces de contestar a las preguntas", porque el código no tiene nada que ver.</li>
+<li>Otro docente comentó en el foro que el notebook era distinto al del laboratorio: "es correcto", lo hace a propósito para algo más elaborado. Dudas, al foro y pronto, porque la actividad es grupal.</li>
+</ul>
+<h2 id="1-cambio-de-planes-por-qué-no-copilot-studio">1. Cambio de planes: por qué no Copilot Studio</h2>
+<ul>
+<li>Estaba programado <strong>Copilot Studio</strong>, pero es "una herramienta de <strong>muy alto nivel</strong>, para <strong>usuarios que prácticamente no tienen conocimientos en tecnología</strong>". La clase habría quedado "muy descafeinada" y poco ajustada al perfil del grupo.</li>
+<li>Se "sube el listón": se sigue con <strong>AI Search</strong>, ahora <strong>combinando agentes y búsqueda</strong>.</li>
+<li>Esta lectura cuadra con la guía (T7 7.2): Copilot Studio es <strong>low-code</strong>, una <strong>alternativa a Foundry Agent Service</strong> con <strong>más facilidad de uso a costa de menos control</strong>.</li>
+</ul>
+<h2 id="2-rag-recordatorio">2. RAG: recordatorio</h2>
+<ul>
+<li><em>Retrieval-Augmented Generation</em>: mejora un LLM conectándolo a <strong>fuentes externas</strong> para responder sobre datos con los que <strong>no se entrenó</strong>, con información correcta y actualizada.</li>
+<li>Ya se había hecho "sin llamarlo así" con el vector store de Agent Service y, "si no recuerdo mal", con Gemini.</li>
+<li><strong>Tres fases</strong>:
+  1. <strong>Recuperación</strong>: el prompt se convierte en <strong>embedding</strong> y se recuperan de una <strong>BD vectorial</strong> los fragmentos más parecidos, los que probablemente contienen la respuesta;
+  2. <strong>Enriquecimiento</strong>: esos fragmentos se añaden al prompt original como <strong>contexto</strong>;
+  3. <strong>Generación</strong>: el LLM redacta la respuesta.</li>
+<li><strong>Ventajas</strong>:</li>
+<li><strong>reduce las alucinaciones</strong>: no necesita inventar si ya tiene la respuesta en el contexto;</li>
+<li>permite trabajar con <strong>información privada</strong> (documentos, procedimientos, manuales) <strong>sin un modelo entrenado con ella</strong>: "necesitamos un modelo que <strong>sepa cómo utilizar</strong> esos datos".</li>
+</ul>
+<h2 id="3-recuperación-agéntica-el-rag-de-azure">3. Recuperación agéntica: el RAG de Azure</h2>
+<ul>
+<li>Es la misma arquitectura con piezas de Azure: el repositorio pasa a ser <strong>Azure AI Search</strong> y el LLM, <strong>Azure OpenAI</strong> (modelos de Foundry). El notebook explica el nombre: el modo está <strong>optimizado para entregar respuestas a agentes</strong> conversacionales.</li>
+<li><strong>Ventaja fundamental: seguridad a nivel de documento</strong> ("me lo preguntáis muchas veces"):</li>
+<li>todo documento de un repositorio de Microsoft tiene una <strong>ACL</strong> (lista de control de acceso) que dice quién puede leerlo, editarlo, descargarlo…;</li>
+<li>con la recuperación agéntica, <strong>si un usuario no tiene acceso a un documento, el agente no le da una respuesta con contenido de ese documento</strong>. Se respetan las ACL y se evita "el miedo habitual en RAG" de acceder a contenido ajeno preguntando al agente;</li>
+<li>en este ejercicio no se indexan documentos de un repositorio de Microsoft, así que no se ve en la práctica. El notebook lo atribuye a la integración con <strong>Microsoft Entra ID</strong>.</li>
+<li><strong>Segunda ventaja: los datos no se usan para entrenar</strong> el modelo del agente. Información de patentes, financiera, comercial o de RRHH no acabará en los datos de entrenamiento de OpenAI.</li>
+<li>Ambas son "muy deseables… o, como diría un LLM, <strong>cruciales</strong>" en la empresa.</li>
+</ul>
+<h2 id="4-preparación-del-entorno-fotogramas-00780s-y-00860s">4. Preparación del entorno (fotogramas 00780s y 00860s)</h2>
+<ul>
+<li><strong>Azure AI Search</strong>:</li>
+<li>⚠️ <strong>misma región que Foundry</strong>;</li>
+<li>⚠️ <strong><em>pricing tier</em> al menos Basic</strong>: es <strong>el nivel mínimo con recuperación agéntica</strong>. Con Free no funciona.</li>
+<li><strong>Microsoft Foundry</strong>: <em>Create a Foundry resource</em>, mismo grupo de recursos, <strong>la misma región</strong> y el proyecto por defecto (<em>default project name</em>). Ambos quedaron en <strong>Central US</strong> (<code>unir-agentic-retrieval</code>, nivel S0), "esto es lo fundamental de ese proceso de provisión".</li>
+<li><strong>Tres despliegues</strong>, todos con <em>default settings</em>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>text-embedding-3-large</strong></td>
+<td>Convertir la pregunta del usuario en embedding para compararla con los documentos indexados</td>
+</tr>
+<tr>
+<td><strong>gpt-5-mini</strong></td>
+<td><strong>LLM interno</strong> del buscador: optimiza la consulta, maximiza la relevancia y, si se quiere, <strong>fabrica la respuesta</strong> en lenguaje natural</td>
+</tr>
+<tr>
+<td><strong>gpt-4.1-mini</strong></td>
+<td><strong>Tercero independiente</strong> que evalúa la <strong>veracidad</strong> (respuesta frente a documentos) y la <strong>relevancia</strong> (respuesta frente a pregunta)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>⚠️ <strong>"Muy importante la distinción, porque si no luego en la implementación nos perdemos"</strong>: el <strong>LLM interno</strong> del servicio de búsqueda <strong>no es la interfaz de usuario</strong>. Delante tiene que haber <strong>otro agente o modelo conversacional</strong> (el del móvil) que recibe la consulta y se la pasa al servicio. El servicio le devuelve <strong>la respuesta o los resultados</strong> para que la elabore él.</li>
+</ul>
+<h2 id="5-implementación-dependencias-parámetros-y-conceptos">5. Implementación: dependencias, parámetros y conceptos</h2>
+<ul>
+<li>Paquetes: SDK de <strong>Azure AI Search</strong> (<code>azure-search-documents</code>), <strong>OpenAI</strong>, <strong>autenticación</strong> (<code>azure-identity</code>) y el paquete de <strong>evaluación</strong> (<code>azure-ai-evaluation</code>).</li>
+<li><strong>Novedad</strong>: autenticación con la <strong>cuenta de usuario</strong> (<code>DeviceCodeCredential</code>), no con API key. Esta vez <strong>el usuario no tiene permisos suficientes</strong>, para ver cómo se resuelve.</li>
+<li>Parámetros:</li>
+<li><strong>URL de AI Search</strong> (arriba a la derecha en la instancia);</li>
+<li><strong>endpoint de Foundry</strong> (el <em>project endpoint</em> <strong>sin la ruta</strong>);</li>
+<li><strong>nombre de despliegue y de modelo</strong> del de embeddings y del LLM interno;</li>
+<li>nombres del <strong>índice</strong> (<code>earth-at-night</code>), del <strong><em>knowledge source</em></strong> y del <strong><em>knowledge base</em></strong>.</li>
+<li><strong>Knowledge source y knowledge base</strong> ("Microsoft, fiel a sus principios, ha elegido unos nombres que no nos dicen mucho"). Lo resume "súper rápido" porque es "<strong>casi lo más importante de todo lo que vamos a ver hoy</strong>":</li>
+<li><strong>Fuente de conocimiento (<em>knowledge source</em>)</strong> = un <strong>envoltorio del servicio de búsqueda</strong> (del índice) con configuraciones extra para que lo use <strong>un agente, no un humano</strong>;</li>
+<li><strong>Base de conocimiento (<em>knowledge base</em>)</strong> = un <strong>envoltorio que incluye el agente (con su LLM interno) y las fuentes de conocimiento</strong> donde busca la respuesta.</li>
+<li><strong>Duda de José María</strong>: ¿las fuentes son los documentos a los que haces embedding? → Sí. La fuente de conocimiento envuelve la colección de documentos con embeddings que ya está indexada en el servicio de búsqueda.</li>
+</ul>
+<h2 id="6-permisos-roles-e-identidad-gestionada-fotograma-01760s">6. Permisos: roles e identidad gestionada (fotograma 01760s)</h2>
+<ul>
+<li>En Azure los permisos se agrupan en <strong>roles</strong> ("paquetes de permisos") que se asignan a una identidad sobre un recurso.</li>
+<li><strong>A la cuenta de usuario</strong>, sobre el recurso de <strong>AI Search</strong>, para gestionar índices: <strong>Search Service Contributor</strong>, <strong>Search Index Data Contributor</strong> y <strong>Search Index Data Reader</strong>.</li>
+<li>Ruta: <em>Access control (IAM) → Add → Add role assignment</em> → buscar el rol → <em>User, group or service principal</em> → elegir la cuenta → <em>Review + assign</em>. Después se comprueba en la lista de asignaciones.</li>
+<li><strong>Al propio servicio de búsqueda</strong>, porque es <strong>AI Search quien llama a los modelos</strong> de Foundry (embedding de la consulta, vecinos más cercanos, paso al LLM interno), no el usuario. Dos pasos:
+  1. <strong>Activar la identidad gestionada</strong> en AI Search (interruptor de <em>system assigned</em> a <strong>On</strong>). "Como no es un usuario nominal, se le asigna una <strong>managed identity</strong>";
+  2. en el recurso de <strong>Foundry</strong>, <em>Access control</em> → rol <strong>Cognitive Services OpenAI User</strong> → destino <strong>Managed identity</strong> → seleccionar la instancia de AI Search. En pantalla, el rol permite "view files, models, deployments… can make inference".</li>
+</ul>
+<h2 id="7-datos-e-índice-fotogramas-01850s-02080s-y-02460s">7. Datos e índice (fotogramas 01850s, 02080s y 02460s)</h2>
+<ul>
+<li><strong>Dataset</strong>: el libro de la <strong>NASA "Earth at Night" (2019)</strong>, ya <strong>troceado</strong>. Cada fragmento es un <strong>objeto JSON</strong> con identificador, texto, <strong>embedding</strong> y <strong>número de página</strong>. Viene hecho porque "lo que nos interesa es la parte de recuperación, no la de indexación"; generarlo se propuso como ejercicio la semana anterior.</li>
+<li><strong>Esquema del índice</strong> (fotograma 02080s):</li>
+<li><code>id</code>: string, <strong>key</strong>, filterable, sortable, facetable;</li>
+<li><code>page_chunk</code>: string;</li>
+<li><code>page_embedding_text_3_large</code>: <code>Collection(Edm.Single)</code>, <strong>3072 dimensiones</strong>, perfil <code>hnsw_text_3_large</code>;</li>
+<li><code>page_number</code>: Int32.</li>
+<li><strong>Vectorizador</strong>: genera el embedding <strong>de la pregunta del usuario</strong> con <strong>el mismo modelo</strong> que se usó para los documentos (text-embedding-3-large), para que sean compatibles.</li>
+<li><strong>Configuración de búsqueda vectorial</strong>: un <strong>perfil</strong> con nombre, <strong>algoritmo HNSW</strong> y vectorizador.</li>
+<li><strong>Configuración semántica</strong>: <strong>reordena los resultados con un modelo Transformers</strong> por relevancia real. Se basa en el campo <code>page_chunk</code>, el fragmento de texto: es el <em>semantic ranking</em> de la clase anterior.</li>
+<li>El índice se crea con nombre, esquema, configuración vectorial y configuración semántica.</li>
+<li>⚠️ <strong>Fallo en directo</strong>: al lanzar la autenticación salió "no puedes acceder a esto en este momento". Lo atribuye al <strong>incidente de Microsoft 365</strong> del día anterior (desde las 18:30).</li>
+<li>Solución general si falla la autenticación en Colab: <strong>Jupyter Lab local + Azure CLI</strong> (código compartido en el foro). El índice ya existía de antes y se continuó.</li>
+<li><strong>Subida con <code>SearchIndexingBufferedSender</code></strong> y <code>upload_documents</code>, una mejora frente a la clase anterior, que mandaba todo en una sola petición:</li>
+<li>divide los documentos en <strong>lotes</strong> (p. ej. de 20 o 25) y los <strong>envía en paralelo</strong>, lo que es <strong>más rápido</strong>;</li>
+<li><strong>no falla por tamaño</strong>: con muchos documentos, una petición única puede superar el máximo del protocolo;</li>
+<li>si falla un lote, <strong>lo detecta, espera y lo reenvía</strong>: "una fórmula más profesional y fiable";</li>
+<li>resultado: <strong>194 documentos</strong> indexados.</li>
+</ul>
+<h2 id="8-knowledge-source">8. Knowledge source</h2>
+<ul>
+<li><code>SearchIndexKnowledgeSource(name, description, search_index_parameters=SearchIndexKnowledgeSourceParameters(search_index_name, source_data_fields=[id, page_number]))</code>.</li>
+<li><strong>La descripción es muy importante</strong>: el agente consulta <strong>la descripción de todas las fuentes de conocimiento</strong> para saber en cuáles puede estar la respuesta. "La descripción <strong>no estaba en el servicio de búsqueda</strong>; está en el envoltorio."</li>
+<li><strong><code>source_data_fields</code></strong>: los campos que se incluyen en las <strong>referencias</strong> de la respuesta, como las de un asistente avanzado ("esto lo he sacado de aquí"). Aquí el <strong>id del documento</strong> y el <strong>número de página</strong>, para que el usuario pueda ir al libro y comprobarlo.</li>
+</ul>
+<h2 id="9-knowledge-base-el-motor-de-inteligencia-fotograma-02970s">9. Knowledge base: el "motor de inteligencia" (fotograma 02970s)</h2>
+<ul>
+<li>Cuando llega la pregunta, el agente de la base de conocimiento:
+  1. <strong>planifica la consulta</strong> y analiza <strong>la intención</strong> del usuario;
+  2. la <strong>reescribe</strong> (lo visto la clase anterior). Ejemplo: "Hola ChatGPT, ¿cómo estás hoy? Quería preguntarte en el libro de la NASA cómo un planeta sale por aquí…", con faltas de ortografía. El agente "quita toda la paja";
+  3. la divide en <strong>subconsultas</strong> dirigidas;
+  4. decide <strong>a qué fuentes</strong> lanzarlas, gracias a la <strong>descripción</strong>;
+  5. reúne los resultados, aplica el <strong>reordenamiento semántico</strong> (Transformers), <strong>elimina duplicados</strong> (vienen de consultas en paralelo) y los <strong>combina</strong>;
+  6. devuelve <strong>los resultados o directamente la respuesta</strong>, según la configuración, más <strong>el plan de ejecución</strong>.</li>
+<li>Configuración:</li>
+<li>nombre;</li>
+<li><strong>modelo del agente</strong> (gpt-5-mini, endpoint de Foundry y despliegue). El notebook avisa de que la clase <code>AzureOpenAIVectorizerParameters</code> "está mal elegida": parece un vectorizador, pero define el LLM interno;</li>
+<li><strong>fuentes de conocimiento</strong> accesibles;</li>
+<li><strong>modo de salida</strong>: <strong>ANSWER_SYNTHESIS</strong> (sintetiza una respuesta como un asistente) frente a <strong>EXTRACTIVE_DATA</strong> (solo los fragmentos, para que los use el asistente que habla con el usuario). Se eligió ANSWER_SYNTHESIS: "no quiero los resultados, quiero la respuesta";</li>
+<li><strong><code>answer_instructions</code></strong> = <strong>instrucciones de sistema del LLM interno</strong>: "responde con 2 frases concisas e informativas basadas en los documentos recuperados".</li>
+<li>Arquitectura <strong>en capas</strong>: la <em>knowledge base</em> envuelve el modelo y las <em>knowledge sources</em>, y estas envuelven el índice.</li>
+<li><strong>Histórico de conversación</strong>: como no hay asistente real "en el móvil", se <strong>simula</strong>. Se crean sus <em>system instructions</em> (las del asistente, no las del LLM interno) y la lista de mensajes.</li>
+</ul>
+<h2 id="10-pruebas">10. Pruebas</h2>
+<ul>
+<li>Una consulta con <strong>dos preguntas</strong> sobre el libro: por qué los cinturones suburbanos brillan más en diciembre que los centros urbanos, y por qué la cuadrícula de calles de Phoenix se ve tan nítida desde el espacio.</li>
+<li>Cliente <code>KnowledgeBaseRetrievalClient</code> (en un escenario real lo inicializaría el agente del móvil). La petición lleva:</li>
+<li><strong>todos los mensajes previos</strong> (la conversación);</li>
+<li>parámetros <strong>opcionales</strong> de la fuente de conocimiento ("podría prescindir de ellos", porque el agente ya conoce sus fuentes): <strong>incluir referencias</strong> con los <code>source_data_fields</code> y <strong><code>always_query_source</code></strong>, para que <strong>consulte siempre la fuente y no se invente la respuesta</strong>;</li>
+<li><strong><code>include_activity</code></strong>, que devuelve todo lo que ha hecho el agente interno;</li>
+<li><strong>esfuerzo de razonamiento</strong> alto, medio o bajo. Bajo consume pocos tokens y "no se lía"; alto razona más para dar con los resultados más exactos. Se puso <strong>bajo</strong>.</li>
+<li><strong>Respuesta</strong>: dos frases, una por pregunta, con <strong>citas a referencias</strong>: fragmentos 1 y 5 para la primera, 0 y 4 para la segunda.</li>
+<li><strong>Actividad</strong> (plan de ejecución):
+  1. <strong>query planning</strong> con <strong>gpt-5-mini</strong>;
+  2. <strong>dos búsquedas</strong>: las subconsultas reformuladas de forma "sintética y concisa", <strong>separando las dos preguntas</strong> ("ahí vemos un agente que está actuando: cuidado, son 2 preguntas");
+  3. <strong>model answer synthesis</strong>;
+  4. <strong>agentic reasoning: 46 256 tokens</strong>, con esfuerzo bajo.</li>
+<li><strong>Referencias</strong>: id, fragmento de texto y número de página de cada una. El aplicativo de negocio hace el "<em>mix and match</em>" entre citas y referencias para mostrarlo bien en la interfaz. "Este es el bajo nivel que nos muestra cómo sucede en realidad."</li>
+<li><strong>Segunda pregunta</strong> ("¿cómo encuentro lava de noche?"): sirve para mostrar que se usa <strong>el histórico de la conversación</strong>. Ejemplo oral: "¿capital de España?" → Madrid; "¿y en esa capital cuánta gente vive?" → el agente interno sustituye "esa capital" por Madrid.</li>
+<li>"Si alguien ha implementado alguna vez RAG, se habrá dado cuenta de <strong>lo difícil que es que funcione bien</strong>." Por eso Azure propone un <strong>agente intermedio</strong> que prepara la consulta: la recuperación agéntica es <strong>una evolución del RAG original</strong>.</li>
+</ul>
+<h2 id="11-evaluación-de-veracidad-y-relevancia-fotogramas-03860s-y-03910s">11. Evaluación de veracidad y relevancia (fotogramas 03860s y 03910s)</h2>
+<ul>
+<li>El <strong>gpt-4.1-mini</strong> actúa como tercero independiente. Aquí sí se usa <strong>API key</strong>, "para no complicar la cosa".</li>
+<li>Se empaquetan en un fichero las <strong>preguntas, las respuestas y los documentos (contexto)</strong>. Se llama a <code>evaluate()</code> con dos evaluadores, <strong>groundedness</strong> (veracidad) y <strong>relevance</strong> (relevancia), el endpoint de Foundry y las credenciales.</li>
+<li><strong>Resultados</strong> (DataFrame):</li>
+<li><strong>veracidad 5 y 4</strong> (umbral 3, ambas <em>pass</em>);</li>
+<li><strong>relevancia 5 y 5</strong> (<em>pass</em>);</li>
+<li>cada una con <strong>la explicación del razonamiento</strong> del evaluador ("Let's think step by step…") y los <strong>tokens</strong> consumidos.</li>
+<li>"Ha aprobado el examen": el gpt-5-mini respondió bien según el gpt-4.1-mini.</li>
+</ul>
+<h2 id="12-conclusión-y-limpieza">12. Conclusión y limpieza</h2>
+<ul>
+<li>Se ha construido <strong>una versión mejorada de RAG</strong>: un agente, <strong>la base de conocimiento</strong>, hace de <strong>intermediario entre el agente que habla con el usuario y la fuente de conocimiento</strong> (el servicio de búsqueda). Convierte las consultas del usuario en <strong>consultas muy dirigidas y precisas</strong>, incluso sustituyendo referencias de mensajes anteriores.</li>
+<li>⚠️ <strong>Eliminar los recursos al final</strong>: "consumen bastantes créditos". Hay código en la sección 06 o se puede hacer desde el portal.</li>
+<li>"Vamos subiendo el listón… es por vuestro beneficio."</li>
+</ul>
+<h2 id="13-dudas-de-alumnos">13. Dudas de alumnos</h2>
+<ul>
+<li><strong>José María, ¿las fuentes de conocimiento son los documentos con embeddings?</strong> → Sí: la fuente envuelve el índice con los documentos ya vectorizados.</li>
+<li><strong>Pregunta del profesor sin respuesta en la grabación</strong>: por qué fallaba la autenticación que horas antes funcionaba. Él lo atribuye al incidente de Microsoft 365.</li>
+</ul>
+<h2 id="14-para-el-examen">14. Para el examen</h2>
+<p><strong>Lo que dijo explícitamente que es importante</strong>
+- <strong>Distinguir el LLM interno del servicio de búsqueda del modelo o agente conversacional</strong> que hace de interfaz con el usuario ("muy importante la distinción").
+- <strong>Knowledge source frente a knowledge base</strong> ("casi lo más importante de todo lo que vamos a ver hoy"). La fuente envuelve el índice y tiene una <strong>descripción</strong> que usa el agente para elegirla. La base envuelve el <strong>LLM interno</strong> y las fuentes.
+- <strong>Seguridad a nivel de documento (ACL) y no reutilización de los datos para entrenar</strong>: "cruciales" en la empresa.
+- Requisitos: <strong>AI Search en Basic o superior</strong> y <strong>misma región</strong> para AI Search y Foundry.</p>
+<p><strong>Coincidencias con el TEX</strong> (<code>examen/01_preguntas_ejemplo_TEX.md</code>) y con las guías
+- <strong>TEX 5.8</strong> (Azure AI Search para información <strong>interna</strong>): es exactamente el papel de AI Search aquí, como repositorio de documentos propios para un agente.
+- <strong>TEX 6.3</strong> (paso <strong>opcional</strong> de la búsqueda vectorial: un modelo reevalúa los primeros resultados): es la <strong>configuración semántica</strong> con Transformers que usa la base de conocimiento.
+- <strong>TEX 6.4</strong> (push frente a pull): aquí los documentos se suben <strong>por API</strong> (<code>upload_documents</code>, en lotes), es decir, el <strong>modelo push</strong> de la guía. En la Semana 08 se usó el <em>pull</em> con indexador.
+- <strong>TEX 6.5</strong> (<code>exhaustive</code>): el índice usa <strong>HNSW</strong>, búsqueda <strong>aproximada</strong>; <code>exhaustive: true</code> la haría exacta.
+- <strong>TEX 5.6</strong> (planificar → ejecutar → evaluar): la base de conocimiento <strong>planifica</strong> la consulta, lanza subconsultas y combina. Es la misma lógica de agente que la guía T5.
+- Guía T6: la modalidad de búsqueda <strong>"con agentes"</strong> (6.2) y la <strong>búsqueda híbrida</strong> recomendada para RAG (test T6, pregunta 7). La guía <strong>no desarrolla</strong> knowledge source/base; ese detalle sale del notebook.
+- <strong>T7 (Copilot Studio)</strong>: la clase no lo cubre, y el TEX tiene 3 preguntas de ese tema: <strong>7.1</strong> agentes delegados, <strong>7.2</strong> nodos Question/Condition y <strong>7.3</strong> estado <em>Abandoned</em>. Hay que estudiarlo con la guía y la ficha <code>problemas/010_PR-MCS_asistentes_copilot_studio.md</code>. Lo único de la clase sobre T7 es que el profesor lo considera <strong>de muy alto nivel, para usuarios sin perfil técnico</strong>, que coincide con "low-code, más fácil y menos control" (T7, clave 1).</p>
+<p><strong>Preguntas posibles de respuesta libre</strong>
+- ¿Qué aporta la recuperación agéntica frente a un RAG clásico? → Un LLM interno que planifica y reescribe la consulta, la divide en subconsultas, elige fuentes, reordena y deduplica los resultados y puede sintetizar la respuesta con referencias.
+- ¿Qué diferencia hay entre <em>knowledge source</em> y <em>knowledge base</em>? → La source envuelve un índice con una descripción y los campos de referencia; la base es el agente (LLM interno) que agrupa y consulta una o varias sources.
+- ¿Por qué hay que dar a AI Search una identidad gestionada con el rol Cognitive Services OpenAI User? → Porque es el propio servicio de búsqueda, no el usuario, quien pide inferencia a los modelos desplegados en Foundry.
+- ¿Qué significa la seguridad a nivel de documento? → Que el agente respeta las ACL: no da respuestas basadas en documentos a los que el usuario no tiene acceso.
+- ANSWER_SYNTHESIS frente a EXTRACTIVE_DATA. → La primera devuelve una respuesta redactada; la segunda solo los fragmentos recuperados, para que la redacte el asistente.
+- ¿Para qué se usa un segundo modelo independiente al final? → Para evaluar la veracidad (respuesta frente a documentos) y la relevancia (respuesta frente a pregunta) del RAG.</p></div></body></html>

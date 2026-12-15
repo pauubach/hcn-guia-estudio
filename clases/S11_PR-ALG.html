@@ -1,0 +1,334 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 11 - PR-ALG</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 11 - PR-ALG</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#0-avisos-iniciales">0. Avisos iniciales</a></li>
+<li><a href="#1-planteamiento-casos-de-uso-en-lugar-de-problema">1. Planteamiento: casos de uso en lugar de problema</a></li>
+<li><a href="#2-crear-la-instancia-de-language-fotogramas-00530s-y-00540s">2. Crear la instancia de Language (fotogramas 00530s y 00540s)</a></li>
+<li><a href="#3-dos-portales-language-studio-y-foundry-fotogramas-00740s-y-00800s">3. Dos portales: Language Studio y Foundry (fotogramas 00740s y 00800s)</a></li>
+<li><a href="#4-extracción-de-información-personal-pii-fotogramas-01020s-y-01160s">4. Extracción de información personal (PII) (fotogramas 01020s y 01160s)</a></li>
+<li><a href="#5-extracción-de-expresiones-clave">5. Extracción de expresiones clave</a></li>
+<li><a href="#6-vinculación-de-entidades-a-una-base-de-conocimiento-tiene-más-enjundia-fotograma-01620s">6. Vinculación de entidades a una base de conocimiento ("tiene más enjundia") (fotograma 01620s)</a></li>
+<li><a href="#7-extracción-de-entidades-ner-general-fotograma-01900s">7. Extracción de entidades (NER general) (fotograma 01900s)</a></li>
+<li><a href="#8-información-sanitaria-text-analytics-for-health-fotograma-02260s">8. Información sanitaria: Text Analytics for Health (fotograma 02260s)</a></li>
+<li><a href="#9-análisis-de-sentimiento-y-de-opinión-funcionalidad-diferencial">9. Análisis de sentimiento y de opinión ("funcionalidad diferencial")</a></li>
+<li><a href="#10-detección-de-idioma">10. Detección de idioma</a></li>
+<li><a href="#11-qa-respuestas-a-preguntas">11. Q&amp;A: respuestas a preguntas</a></li>
+<li><a href="#12-generación-de-resúmenes-fotogramas-02960s-y-02980s">12. Generación de resúmenes (fotogramas 02960s y 02980s)</a></li>
+<li><a href="#13-modelos-personalizados-fotogramas-03170s-y-03240s">13. Modelos personalizados (fotogramas 03170s y 03240s)</a></li>
+<li><a href="#14-python-sdk">14. Python SDK</a></li>
+<li><a href="#15-segunda-hora-práctica-de-examen-108200">15. Segunda hora: práctica de examen (1:08–2:00)</a></li>
+<li><a href="#16-dudas-de-alumnos-primera-hora">16. Dudas de alumnos (primera hora)</a></li>
+<li><a href="#17-para-el-examen">17. Para el examen</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-11-pr-alg-pln-con-azure-ai-language-tips-de-examen">Clase Semana 11 — PR-ALG (PLN con Azure AI Language) + Tips de examen</h1>
+<p><strong>Fecha:</strong> viernes 20/11/2026 (según <code>examen/04_tips_examen_clase_S11.md</code>; las instancias de Language aparecen creadas el 19/11/2026 en el fotograma 00540s) · <strong>Duración:</strong> 2:00 (clase doble). Primera hora: AI Language, de 0:00 a 1:06. Pausa. Segunda hora: práctica de examen, de 1:08 a 2:00 · Notebook: en el Colab del profesor se llama <code>010 PR-ALG - Cómo procesar lenguaje natural de forma automatizada con Azure AI Language</code> (fotograma 01160s); en nuestras carpetas es el <code>011 PR-ALG</code> (ver <code>problemas/011_PR-ALG_azure_ai_language.md</code>)
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 18 de 107).</p>
+<p><strong>Estructura del notebook</strong> (<code>_raw/notebooks/011 PR-ALG…md</code>; fotogramas 01160s y 03240s):
+1. Definición del problema.
+2. Preparación del entorno.
+3. Recorrido por las funcionalidades del servicio: información personal, expresiones clave, vinculación de entidades, extracción de entidades, sentimiento, detección de idioma, Q&amp;A, resúmenes y modelos personalizados.
+4. Uso de Python SDK: resúmenes de texto y de conversaciones, PII, vinculación de entidades, idioma, expresiones clave y entidades.</p>
+<h2 id="0-avisos-iniciales">0. Avisos iniciales</h2>
+<ul>
+<li><strong>Actividad 3</strong>: ha <strong>vuelto a subir la hoja de respuestas</strong> porque las <strong>preguntas 9 y 10</strong> tenían una errata (un error de copia y pega) y no coincidían con la rúbrica. Ahora coinciden. <strong>Hay que descargar la última versión.</strong> Lo detectó un compañero.</li>
+<li>Para la segunda hora hay que tener <strong>las guías de estudio</strong> a mano: "la respuesta necesariamente va a estar en alguna parte de las guías".</li>
+<li>"Hoy tenemos una clase muy fácil": podéis estar "un poquito más desconectados, pero no mucho".</li>
+</ul>
+<h2 id="1-planteamiento-casos-de-uso-en-lugar-de-problema">1. Planteamiento: casos de uso en lugar de problema</h2>
+<ul>
+<li>Es "cómoda" porque <strong>los servicios de IA en la nube lo dan todo hecho</strong>: no hay que entrenar, elegir el corpus ni usar librerías de PLN, que es lo que se aprende en otras asignaturas.</li>
+<li>En vez de definir un problema, se ven <strong>casos de uso de cada funcionalidad</strong> "para despertar vuestra imaginación" y conectarlos con los propios proyectos.</li>
+<li>Mensaje de fondo (lo repite varias veces): las funcionalidades sueltas no impresionan, pero <strong>combinadas resuelven un proceso de negocio de extremo a extremo</strong>. Es "el perfil de diseñador" del que siempre habla.</li>
+</ul>
+<h2 id="2-crear-la-instancia-de-language-fotogramas-00530s-y-00540s">2. Crear la instancia de Language (fotogramas 00530s y 00540s)</h2>
+<ul>
+<li>Como siempre en Azure: buscar <strong>Language</strong> → <strong>Create</strong>.</li>
+<li><strong>Novedad: una pantalla previa de funcionalidades.</strong></li>
+<li>A la izquierda, con <em>check</em> verde, las que vienen <strong>por defecto</strong> (modelos preentrenados).</li>
+<li>A la derecha, las <strong>personalizadas</strong>: <em>fine-tuning</em>, reentrenamiento o parametrización con tus datos. No se marca ninguna.</li>
+<li>Después, lo habitual: <strong>grupo de recursos</strong> (la "carpeta"), <strong>región</strong>, <strong>nombre</strong> y <strong>capa de precios</strong>:</li>
+<li><strong>Free F0</strong>: hasta <strong>5.000 transacciones cada 30 días</strong>, para experimentar.</li>
+<li><strong>Standard S</strong>: <strong>1.000 llamadas por minuto</strong>, más propia de producción.</li>
+<li>⚠️ <strong>Hay que crearla en S</strong>: algunas funcionalidades no están en la gratuita y "da mucha rabia" tener que empezar de nuevo. Se carga a los créditos. El profesor cometió ese error: tiene <code>unir-language</code> (F0, East US) y <code>unir-language-paid</code> (S, Australia East).</li>
+<li><strong><em>Responsible AI Notice</em></strong> (nuevo; "lo vais a encontrar en todos los servicios de IA generativa"):</li>
+<li>Los proveedores tienen la obligación de comunicar aspectos de sus servicios: <strong>notas de transparencia</strong> o <em>Responsible use of AI</em>.</li>
+<li>Incluyen la descripción del servicio, sus funcionalidades, los casos de uso, las <strong>limitaciones</strong> y las <strong>precauciones de uso</strong>.</li>
+<li>Es un ejercicio de transparencia del proveedor y un compromiso de buen uso del cliente, porque el texto natural implica <strong>datos personales, sesgos y aspectos regulatorios</strong>.</li>
+<li>En el formulario hay enlaces para Text Analytics for Health, PII y Language, y una casilla de aceptación. Después, <em>Review + create</em>.</li>
+<li><strong>Keys and Endpoint</strong> (Resource Management): <strong>endpoint</strong> y <strong>clave de API</strong>, "los 2 datos que como mínimo necesitamos para consumir un servicio desde un lenguaje de programación".</li>
+</ul>
+<h2 id="3-dos-portales-language-studio-y-foundry-fotogramas-00740s-y-00800s">3. Dos portales: Language Studio y Foundry (fotogramas 00740s y 00800s)</h2>
+<ul>
+<li><strong>Language Studio</strong> (<code>language.cognitive.azure.com</code>), desde <em>Overview → Get started with Language Studio</em>, es el portal original solo de lenguaje.</li>
+<li>Un <em>banner</em> avisa de que las nuevas funciones están en <strong>Foundry</strong>: el portal se ha integrado en la sección <strong>Language</strong> de Microsoft Foundry (<code>ai.azure.com</code>, <em>Language Playground</em>), con las mismas categorías: Extract information, Classify text, Q&amp;A, Summarize, Translate.</li>
+<li><strong>Regla práctica del profesor:</strong></li>
+<li>si una funcionalidad está en Language Studio y no en Foundry, <strong>probablemente desaparecerá</strong>;</li>
+<li>si está en Foundry y no en Language Studio, <strong>es nueva</strong>.</li>
+<li>En clase, algunas fallaron en un portal y funcionaron en el otro.</li>
+<li>Al entrar por primera vez en Language Studio, un diálogo pide <strong>directorio, suscripción, tipo de recurso Language y nombre del recurso</strong>. Son portales distintos, así que <strong>hay que conectar los recursos</strong>, como con los proyectos de Foundry.</li>
+</ul>
+<h2 id="4-extracción-de-información-personal-pii-fotogramas-01020s-y-01160s">4. Extracción de información personal (PII) (fotogramas 01020s y 01160s)</h2>
+<ul>
+<li>Es un <strong>NER especializado</strong> en información sensible: los <strong>datos de carácter personal</strong>, los que permiten <strong>identificar a un individuo</strong>. En el mundo anglosajón se llama <strong><em>personally identifiable information</em></strong>.</li>
+<li>Además de identificar la entidad, da su <strong>categoría</strong>. Versión 2023-04-01, con opción <strong><em>Extract Protected Health Information</em></strong>.</li>
+<li>Resultado: nombres de personas y de empresas, fechas, número de la Seguridad Social, email…</li>
+<li>En el <strong>JSON</strong> (lo que recibiría una aplicación por la API) cada entidad trae:</li>
+<li>texto, <strong>categoría</strong> y subcategoría;</li>
+<li><strong>offset</strong> (posición desde el inicio del texto) y <strong>longitud</strong>;</li>
+<li><strong>confianza</strong>.</li>
+<li><strong><code>redactedText</code></strong>: el texto original con <strong>todos los datos personales enmascarados con asteriscos</strong>. En Foundry se configuran la <em>redaction policy</em> (CharacterMask), el carácter, los tipos que se incluyen (168) y valores excluidos (fotograma 02470s).</li>
+<li><strong>Casos de uso</strong> (de viva voz):</li>
+<li><strong>Trazas de auditoría</strong> sin datos personales (no puede aparecer el número de la Seguridad Social).</li>
+<li><strong>Ejercicios de auditoría</strong>: saber si una muestra contable, de controles financieros o de riesgo operativo tiene datos personales, sin expresiones regulares ni <em>keyword matching</em>.</li>
+<li><strong>Derecho al olvido</strong>: saber <strong>en qué repositorios</strong> están los datos de un cliente para borrarlos.</li>
+<li><strong>Enmascaramiento</strong> para generar datasets de <strong>desarrollo o preproducción</strong> (con asteriscos o con datos ficticios).</li>
+<li><strong>Monitorización de seguridad</strong>: correos, repositorios documentales o webs con datos personales.</li>
+<li>Uso <strong>preventivo</strong>: comprobar un correo que sale de la compañía antes de enviarlo.</li>
+</ul>
+<h2 id="5-extracción-de-expresiones-clave">5. Extracción de expresiones clave</h2>
+<ul>
+<li>Saca las palabras o grupos de palabras más importantes. Es "como un resumen", pero orientado a <strong>etiquetas</strong>: "eliminar la paja".</li>
+<li><strong>Casos de uso:</strong></li>
+<li><strong>etiquetar</strong> documentos o <em>posts</em> para la búsqueda posterior;</li>
+<li><strong>clasificación por temas</strong> (las etiquetas repetidas en un conjunto de documentos);</li>
+<li><strong>optimizar la búsqueda</strong> de texto completo, comparando la consulta solo con las etiquetas;</li>
+<li><strong>feedback de clientes</strong>: transcribir las llamadas del servicio de atención y sacar los temas recurrentes.</li>
+<li><strong>Conexión con Azure AI Search</strong>: en la indexación se podían <strong>enriquecer los documentos con metadatos</strong>, y uno era <strong><em>key phrases</em></strong>, que se implementa con esta funcionalidad.</li>
+</ul>
+<h2 id="6-vinculación-de-entidades-a-una-base-de-conocimiento-tiene-más-enjundia-fotograma-01620s">6. Vinculación de entidades a una base de conocimiento ("tiene más enjundia") (fotograma 01620s)</h2>
+<ul>
+<li>Hace <strong>dos cosas</strong>:
+  1. identifica entidades;
+  2. las <strong>enlaza a una base de conocimiento</strong>, que aquí es <strong>Wikipedia</strong>.</li>
+<li><strong>Lo fundamental no es el enlace</strong>, sino que el modelo <strong>analiza el contexto</strong> (las palabras de antes y de después) para saber <strong>a qué entidad se refiere</strong>:</li>
+<li><em>Windows</em>: ¿ventanas o el sistema operativo?</li>
+<li>En el ejemplo bancario: Credit card, restaurante, Los Ángeles, Swift code, número de la Seguridad Social.</li>
+<li><strong><em>Chicken parmigiana</em></strong> enlaza a la receta: "no es que estemos hablando de pollos".</li>
+<li><strong><em>Surf and turf</em></strong> enlaza a un plato (según el profesor, con bogavante), no a alguien surfeando.</li>
+<li>Ya <strong>no aparece en el catálogo de Foundry, pero sigue operativa</strong>.</li>
+<li><strong>Uso: los buscadores.</strong> Al indexar se identifican las entidades. Así, una búsqueda de "Barack Obama" devuelve los resultados que se refieren <strong>al presidente</strong> y omite a otras personas apellidadas Obama. Las entidades son "unos metadatos muy útiles" para dar resultados relevantes.</li>
+</ul>
+<h2 id="7-extracción-de-entidades-ner-general-fotograma-01900s">7. Extracción de entidades (NER general) (fotograma 01900s)</h2>
+<ul>
+<li>Es el <strong>NER "puro y duro"</strong>, sin especialización y con más alcance: URL, evento, producto, habilidad, dirección IP… El profesor cree que la IP también saldría como dato personal.</li>
+<li><em>Model version</em>: solo hay una opción, <strong>Generally Available</strong>. "Lo que hay detrás es la clase de modelos que habéis implementado en Procesamiento del Lenguaje Natural."</li>
+<li>Resultado: producto (las dos recetas), ubicaciones, cantidades, fechas, evento (un viaje), tipo de persona ("mi mujer").</li>
+<li><strong>Casos de uso:</strong></li>
+<li>extraer nombres de productos o servicios de las comunicaciones de clientes para <strong>redirigir el correo al departamento</strong> correcto;</li>
+<li>en el ámbito <strong>legal y financiero</strong>, para análisis de riesgos y <strong>cumplimiento normativo</strong>: confirmar fechas, alcances y cantidades, "los datos que le pueden arruinar la vida al que firma el contrato".</li>
+</ul>
+<h2 id="8-información-sanitaria-text-analytics-for-health-fotograma-02260s">8. Información sanitaria: Text Analytics for Health (fotograma 02260s)</h2>
+<ul>
+<li>Variante de extracción de entidades "particularmente útil". Para el lenguaje clínico (diagnósticos, síntomas, fármacos, dosis) <strong>no se usa el NER general, sino un modelo especializado</strong>.</li>
+<li>En Language Studio: versión 2023-11-15-preview, modelo 2023-12-01, plataformas <strong>contenedor Docker</strong> y nube, y opción de <strong>salida en estructura FHIR</strong>.</li>
+<li>⚠️ <strong>Fallo en directo</strong>: en el portal no funcionaba.</li>
+<li>Había borrado antes de la clase la instancia de Foundry, pero <strong>el proyecto de Foundry no se había borrado del todo</strong> (estaba "zombi").</li>
+<li>Solución: borrar el proyecto y <strong>crear uno nuevo</strong>, sobre el que Foundry crea la instancia.</li>
+<li>Con un informe de paciente detecta:</li>
+<li>fechas y horas;</li>
+<li>diagnósticos;</li>
+<li>un <strong>evento administrativo</strong> (la admisión);</li>
+<li>edad y género;</li>
+<li>pruebas diagnósticas (<em>examination name</em>);</li>
+<li><em>condition qualifier</em>;</li>
+<li>síntomas y estructuras del cuerpo.</li>
+<li>"Cuidado, esto funciona francamente bien." El portal de Foundry da además <strong>todas las categorías posibles</strong>: es "un poquito más completo que el original".</li>
+</ul>
+<h2 id="9-análisis-de-sentimiento-y-de-opinión-funcionalidad-diferencial">9. Análisis de sentimiento y de opinión ("funcionalidad diferencial")</h2>
+<ul>
+<li>Es positivo, negativo o neutro con porcentajes, "pero va un poquito más allá".</li>
+<li>Ejemplo: reseña de un pantalón (talla pequeña perfecta, cremallera difícil, color y material bonitos).</li>
+<li><strong>General</strong>: 75 % positivo y 25 % negativo.</li>
+<li><strong>Por cada frase</strong>.</li>
+<li><strong>Análisis de opinión</strong>: identifica el <strong>objeto concreto</strong> del que se opina (<em>target</em>) y lo <strong>conecta con su adjetivo</strong>: cremallera → dificultad; color y material → bonitos.</li>
+<li>"Nos abre un mundo infinito de posibilidades", porque permite un análisis exhaustivo más allá del sentimiento. <strong>Casos de uso:</strong></li>
+<li>descargar las opiniones de Amazon o Alibaba e identificar <strong>puntos fuertes y débiles</strong> del producto (qué defectos corregir y qué bondades resaltar en la descripción): "esto es imbatible";</li>
+<li>seguir la <strong>evolución del sentimiento en redes</strong> tras una campaña o en una <strong>crisis de marca</strong>;</li>
+<li><strong>priorizar las quejas</strong> urgentes;</li>
+<li>"seamos un poco malos": medir la <strong>reputación de los competidores</strong> y encontrar el hueco de mercado;</li>
+<li><strong>satisfacción de los empleados</strong> y problemas recurrentes.</li>
+</ul>
+<h2 id="10-detección-de-idioma">10. Detección de idioma</h2>
+<ul>
+<li>Trivial: un texto en francés da francés con confianza del 100 %. "Tiene casi más interés dónde aplicarlo."</li>
+<li><strong>Casos de uso:</strong></li>
+<li><strong>redirigir</strong> las comunicaciones al equipo que habla el idioma del cliente;</li>
+<li>que un <strong>asistente conversacional responda en el mismo idioma</strong>. Para el modelo, una vez en <em>embeddings</em>, "todos los idiomas son el mismo";</li>
+<li><strong>segmentar reseñas por idioma o país</strong> antes de analizarlas. P. ej., en Francia llega el embalaje roto y en España no;</li>
+<li><strong>buscadores</strong> que devuelven resultados en el idioma de la consulta;</li>
+<li><strong>reglas de moderación</strong>: si solo hay reglas en inglés y llega un texto en español, no se detecta nada. Detectando antes el idioma se aplican las reglas españolas.</li>
+</ul>
+<h2 id="11-qa-respuestas-a-preguntas">11. Q&amp;A: respuestas a preguntas</h2>
+<ul>
+<li>Es el <strong><em>chat with your data</em></strong> de hoy, como NotebookLM ("ahora se llama Gemini Notebooks", dijo).</li>
+<li>Ejemplo con la descripción del Surface Laptop 4: "¿cuál es el tamaño del dispositivo?" Devuelve una <strong>respuesta corta</strong> (13,5 y 15 pulgadas, el tamaño de pantalla), una <strong>respuesta larga</strong> y la <strong>confianza</strong>.</li>
+<li><strong>Casos de uso:</strong></li>
+<li>consultar repositorios documentales sin revisar "100.000 documentos": política de gastos, cómo reparar un dispositivo, cómo pedir una baja, la duda de un cliente;</li>
+<li>analistas que prefieren <strong>preguntar a los informes</strong> del <em>data warehouse</em> en lugar de escribir SQL;</li>
+<li><strong>documentos legales</strong> extensos: ¿qué cláusulas tratan esto?, ¿está contemplado este escenario?</li>
+</ul>
+<h2 id="12-generación-de-resúmenes-fotogramas-02960s-y-02980s">12. Generación de resúmenes (fotogramas 02960s y 02980s)</h2>
+<ul>
+<li>⚠️ En <strong>Language Studio falla</strong> porque el portal está configurado con <strong>una versión de la API de 2023</strong>. En <strong>Foundry funciona</strong> (API 2025-05-15-preview).</li>
+<li>Genera dos tipos de resumen:</li>
+<li><strong>Extractivo</strong>: saca las <strong>frases clave tal cual aparecen</strong> en el original.</li>
+<li><strong>Abstractivo</strong>: <strong>redacta desde cero</strong>. Es <strong>generativo</strong>: el texto no aparece en el original, pero lo resume.</li>
+<li><strong>Personalización:</strong></li>
+<li><strong>número de frases</strong> (con 2 salen 2 puntos en vez de 3);</li>
+<li><strong><em>keywords for summary focus</em></strong>: los aspectos en los que centrarse (p. ej., <em>politics</em> en un texto económico, social y político);</li>
+<li>tipo de resumen (ambos, o uno de ellos).</li>
+<li>Usos "bastante evidentes": no leer el documento completo, resumir <strong>hilos de correo</strong> o <strong>transcripciones de reuniones</strong>, escribir el <em>abstract</em> del TFM.</li>
+</ul>
+<h2 id="13-modelos-personalizados-fotogramas-03170s-y-03240s">13. Modelos personalizados (fotogramas 03170s y 03240s)</h2>
+<ul>
+<li>Desde Language Studio (p. ej., <em>Custom Text Classification → Create new project</em>). No se hizo: "nos llevaría otra clase entera" y no aporta mucho, porque ya se personalizó un modelo de visión de Google para piezas estropeadas de un vehículo.</li>
+<li><strong>Tipos de proyecto:</strong></li>
+<li><strong>clasificación de texto</strong> con categorías que no traen los modelos preentrenados;</li>
+<li><strong>extracción de entidades</strong> con categorías propias;</li>
+<li><strong>resúmenes</strong>: "un poco más cogida con alfileres", por si la funcionalidad estándar no encaja.</li>
+<li><strong>Pasos</strong> (los mismos que en visión):
+  1. crear el proyecto;
+  2. cargar los textos en <strong>Azure Blob Storage</strong>;
+  3. <strong>conectar el proyecto</strong> con esa cuenta de almacenamiento;
+  4. <strong>etiquetar manualmente</strong> en Language Studio (la categoría de cada documento, o la entidad en cada punto del texto);
+  5. lanzar el <strong>job de entrenamiento</strong>;
+  6. revisar las <strong>métricas</strong>;
+  7. crear un <strong>endpoint</strong> contra el que lanzar peticiones a nuestro modelo personalizado.</li>
+</ul>
+<h2 id="14-python-sdk">14. Python SDK</h2>
+<ul>
+<li>Se usan el <strong>endpoint</strong> y la <strong>clave</strong> (de la instancia de pago, "para que no nos dé ningún problema"). Se instala <strong><code>azure-ai-textanalytics</code></strong>. El <em>workflow</em> es siempre el mismo: importar clases → <strong>crear el cliente</strong> → documento → llamar al método → recorrer los resultados.</li>
+<li><strong>Resumen de texto</strong>: <code>begin_analyze_actions</code> con el documento y la acción <strong>resumen extractivo de 2 frases máximo</strong>. Es asíncrono: se espera el resultado, se comprueba si hay error y se unen las frases. Salen 2 frases.</li>
+<li><strong>Resumen de conversaciones</strong> ("funcionalidad más avanzada", ligada a la IA generativa):</li>
+<li>Paquete distinto, <strong><code>azure-ai-language-conversations</code></strong>, "una extensión de la anterior", con su propio cliente.</li>
+<li><strong><code>begin_conversation_analysis</code></strong> recibe una <strong>conversación con turnos</strong> (agente de atención al cliente / cliente) y unas <strong>tareas</strong>, que son "en qué te quieres enfocar". Aquí: <strong>problema</strong> y <strong>solución</strong>.</li>
+<li>Resultado:<ul>
+<li>problema: el cliente no sabe configurar la wifi de una cafetera;</li>
+<li>solución: mantener pulsado el botón de wifi 3 segundos, comprobar que parpadea, etc.</li>
+</ul>
+</li>
+<li>Le salió un resultado <strong>distinto del que tenía guardado</strong>: debajo hay <strong>modelos de IA generativa</strong>, no los de PLN tradicionales.</li>
+<li><strong>"Oro molido"</strong>, la cadena completa de un <em>call center</em>:<ol>
+<li><strong>transcripción de audio a texto</strong> (servicio ya visto);</li>
+<li>análisis de la conversación (problema y solución);</li>
+<li>volcado a una <strong>base de conocimiento o buscador</strong>;</li>
+<li><strong><em>chat with your data</em></strong> con <strong>recuperación agéntica</strong>.</li>
+</ol>
+</li>
+<li>Así, cualquier agente obtiene la solución que encontró otro, sin depender de la experiencia individual. "Nuestro foco no es construir los modelos, sino <strong>juntar todas las piezas</strong> para resolver un problema de negocio de extremo a extremo."</li>
+<li><strong>PII</strong>: <code>recognize_pii_entities</code> → <code>redactedText</code> y las entidades (empleado, número de la Seguridad Social, teléfono).</li>
+<li><strong>Vinculación</strong>: <code>recognize_linked_entities</code> sobre la fundación de Microsoft. Ejemplo destacado: <strong>BASIC</strong> (los intérpretes de BASIC para el Altair 8800) se enlaza al <strong>lenguaje de programación</strong>, no a "intérpretes básicos".</li>
+<li><strong>Idioma</strong>: <code>detect_language</code> → francés.</li>
+<li><strong>Expresiones clave</strong>: <code>extract_key_phrases</code> → 3 expresiones.</li>
+<li><strong>Entidades</strong>: <code>recognize_entities</code> con "I had a wonderful trip to Seattle last week" → ciudad, fecha y <strong>evento</strong> (<em>trip</em>).</li>
+<li>En español detecta la ciudad y la fecha, <strong>pero no el evento</strong>: "funciona mejor en inglés", aunque <strong>es multiidioma</strong>.</li>
+<li>⚠️ La ficha <code>problemas/011_…</code> dice que en español "funciona igual"; en clase no fue así.</li>
+<li>Próxima semana: el <strong>equivalente de Google Cloud</strong> (PR-GLG), para comparar.</li>
+</ul>
+<h2 id="15-segunda-hora-práctica-de-examen-108200">15. Segunda hora: práctica de examen (1:08–2:00)</h2>
+<p><strong>Está resumida en <code>examen/04_tips_examen_clase_S11.md</code></strong>: formato, estrategia, las 17 preguntas que hizo y los ejemplos de respuesta libre. Aquí solo va lo que <strong>falta</strong> en ese fichero:
+- <strong>Tiempo</strong>: el profesor dijo "tenéis <strong>90 min</strong>" para 10 preguntas de test y 5 de respuesta libre. El fichero de tips da 95 min según la web de Exámenes: comprobarlo.
+- <strong>Material</strong>: distinguió las dos modalidades:
+  - <strong>examen presencial</strong>: "<strong>sólo papel</strong>";
+  - <strong>examen online</strong>: papel y <strong>PDFs</strong> de lo que quieras, "como si quieres bajar toda la documentación técnica de Microsoft y de Google Cloud", pero <strong>sin navegador ni asistentes de IA</strong>.
+- <strong>Respuesta libre</strong>: "no tienen ninguna complicación, porque se pide <strong>una definición o una cuestión muy concreta</strong>". Basta con haber ido a clase y <strong>localizar el contenido en la guía</strong>.
+- <strong>Matices del razonamiento</strong> en preguntas ya listadas:
+  - <strong>DeepSeek (T1)</strong>: la opción del coste de entrenamiento es falsa porque <strong>el modelo ya está entrenado</strong>; la organización solo lo despliega y lo consume.
+  - <strong>On-premise (T1)</strong>:
+    - La nube es eficiente porque <strong>se paga por uso y casi nunca se usa al 100 %</strong>. Con un uso <strong>intensivo y continuo</strong>, el pago por uso <strong>se vuelve prohibitivo</strong>.
+    - Es "el único caso" en el que tiene que ser on-premise. Las empresas que cumplen todas las condiciones son <strong>Microsoft, Meta, Google y Amazon</strong>.
+    - A Francesc, que preguntó por la escala: la escala ayuda con <strong>capacidad fluctuante</strong>, no con un uso constante.
+  - <strong>Magic Quadrant (T1)</strong>: el propio profesor se equivocó leyendo las opciones (dijo A, luego B y al final <strong>D</strong>) y tuvo que ir al gráfico de la guía. Hay que mirar bien los ejes (<em>completeness of vision</em> frente a <em>ability to execute</em>). "Parece tremendamente fácil", pero si no sabes dónde está, "van pasando los minutos".
+  - <strong>Run (T5)</strong>: la opción C es falsa porque dice que el <em>run</em> usa <strong>solo el último mensaje</strong>. Usa <strong>toda la conversación</strong> del <em>thread</em>: "esta es la ventaja de trabajar con el componente de conversación".
+  - <strong>Instancia común a los servicios de visión (T4)</strong>: la opción "instalar el paquete azure-ai-vision-imageanalysis" es falsa porque <strong>solo vale para el análisis de imágenes</strong>, no para todos. "La expresión que más repito en esta asignatura es <strong>crear una instancia del recurso asociado al servicio</strong>."
+  - <strong>Skillset de AI Search (T6)</strong>: "<strong>esto no lo vimos en clase directamente</strong>… aparece en la guía de estudio". Puede caer contenido de la guía no tratado en clase.
+  - <strong>Code Interpreter (T5)</strong>: la opción de Microsoft Fabric era "la primera vez que escucho esto en la asignatura". Es un distractor por algo nunca visto.</p>
+<h2 id="16-dudas-de-alumnos-primera-hora">16. Dudas de alumnos (primera hora)</h2>
+<ul>
+<li><strong>¿Veis el chat en pantalla?</strong> → Lo preguntó para saber si quienes ven la grabación leen las preguntas del chat o si tiene que leerlas en voz alta.</li>
+<li>No hubo dudas sobre AI Language al final de la primera hora. Las de la segunda (Francesc, Koldo, David Franco, Álvaro) están en el fichero de tips.</li>
+</ul>
+<h2 id="17-para-el-examen">17. Para el examen</h2>
+<p><strong>Lo que recalcó el profesor (primera hora).</strong> No marcó nada como "pregunta de examen". Insistió en:
+- combinar funcionalidades para resolver <strong>un proceso de extremo a extremo</strong> (ejemplo: <em>call center</em>);
+- que la clave de la vinculación de entidades es <strong>la desambiguación por contexto</strong>;
+- que el análisis de opinión (objeto + adjetivo) es lo <strong>diferencial</strong> del sentimiento;
+- <strong>extractivo frente a abstractivo</strong>;
+- crear <strong>la instancia</strong>, con su <strong>capa de precios</strong>, y obtener el <strong>endpoint y la clave</strong>.</p>
+<p><strong>Relación con la guía (T08, apartado 8.5; ver <code>teoria/T08_moderacion_transcripcion_pln.md</code>).</strong>
+- La guía lista estos servicios:
+  - clasificación personalizada (casos: <strong>correos/tickets</strong> y <strong>buscadores semánticos</strong>);
+  - comprensión de lenguaje conversacional (alternativas: Bot Framework y Copilot Studio);
+  - entidades;
+  - idiomas (<strong>más de 100</strong>, como etapa de un <em>pipeline</em>);
+  - conceptos clave;
+  - <strong>PII con asteriscos</strong>, que incluye <strong>puesto, fechas, IP, organizaciones y configuración de Azure</strong>;
+  - tono y opiniones;
+  - resúmenes con <strong>modelos preentrenados</strong>, de documentos o conversaciones;
+  - textos clínicos.
+- La <strong>vinculación de entidades</strong> y el <strong>Q&amp;A</strong> se vieron en clase, pero <strong>no están en la tabla de la guía</strong> según nuestro resumen. Para el examen manda la guía.
+- <strong>AI Language no transcribe audio</strong>: eso es <strong>AI Speech</strong> (T08, test 5). En la cadena del <em>call center</em> son dos servicios distintos.</p>
+<p><strong>Coincidencias con preguntas TEX</strong> (<code>examen/01_preguntas_ejemplo_TEX.md</code>):
+- <strong>TEX 8.3</strong> (NER <em>prebuilt</em> frente a personalizado): la clase lo ilustra con el NER <em>Generally Available</em> frente al proyecto de extracción de entidades personalizado (Blob Storage → etiquetado → entrenamiento → endpoint).
+- <strong>TEX 6.1</strong> (enriquecimiento en AI Search: <em>document cracking</em> → <em>enriched document</em> → <em>skillset</em> → <em>skill outputs</em>): el profesor enlazó las <em>key phrases</em> con ese enriquecimiento.
+- <strong>TEX 6.2</strong> (<em>knowledge store</em> con entidades, frases clave y sentimiento): son las salidas de estas funcionalidades.
+- <strong>TEX 4.4</strong> (requisito común: crear una instancia del recurso): mismo patrón (instancia → endpoint y clave), que el profesor repitió aquí y en la segunda hora.
+- Preguntas de exámenes anteriores sobre AI Language (<code>examen/02_examenes_anteriores.md</code>):
+  - <strong>A-22</strong>: tipo de información que no detecta la PII;
+  - <strong>A-24</strong>: qué es la detección de entidades;
+  - <strong>B-22</strong>: casos de uso de la clasificación personalizada;
+  - <strong>D-02</strong>: qué es el análisis de sentimientos;
+  - <strong>D-23</strong>: los resúmenes usan <strong>modelos preentrenados</strong>;
+  - <strong>E-22</strong>: "clasificación de imágenes" no es de AI Language.</p>
+<p><strong>Posibles preguntas de respuesta libre:</strong>
+- <em>¿Qué devuelve la detección de PII además de las entidades?</em> → El texto con los datos personales enmascarados con asteriscos, y la categoría, el offset, la longitud y la confianza de cada entidad.
+- <em>¿Qué aporta la vinculación de entidades frente al NER?</em> → Desambigua por el contexto a qué entidad se refiere el texto y la enlaza a una base de conocimiento (Wikipedia).
+- <em>¿Diferencia entre resumen extractivo y abstractivo?</em> → El extractivo copia las frases más relevantes del original; el abstractivo genera un texto nuevo que resume las ideas.
+- <em>¿Qué añade el análisis de opinión al de sentimiento?</em> → Identifica el aspecto concreto del que se opina y el adjetivo que lo valora (p. ej. cremallera → difícil).
+- <em>¿Por qué se usa la detección de idioma como paso previo?</em> → Para enrutar el texto y aplicar el análisis o las reglas de moderación propias de cada idioma.
+- <em>¿Pasos para crear un modelo personalizado en AI Language?</em> → Proyecto en Language Studio, datos en Blob Storage conectados, etiquetado manual, entrenamiento, métricas y endpoint.</p></div></body></html>

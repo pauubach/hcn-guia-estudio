@@ -1,0 +1,605 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Las 50 preguntas TEX del profesor, resueltas</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Las 50 preguntas TEX del profesor, resueltas</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#0-recomendaciones-del-profesor-para-el-examen">0. Recomendaciones del profesor para el examen</a><ul>
+<li><a href="#qué-dice-literalmente-el-material">Qué dice literalmente el material</a></li>
+<li><a href="#método-de-consulta-deducido-de-cómo-están-construidas-las-50-preguntas">Método de consulta (deducido de cómo están construidas las 50 preguntas)</a></li>
+<li><a href="#trampas-detectadas">Trampas detectadas</a></li>
+</ul>
+</li>
+<li><a href="#tema-1-contexto-proveedores-y-servicios-de-ia-en-la-nube-7-preguntas">Tema 1 — Contexto, proveedores y servicios de IA en la nube (7 preguntas)</a><ul>
+<li><a href="#11-deepseek-r1-y-amenaza-al-dominio-de-los-grandes-proveedores">1.1 DeepSeek-R1 y amenaza al dominio de los grandes proveedores</a></li>
+<li><a href="#12-on-premise-vs-nube-con-uso-intensivo-y-alta-personalización">1.2 On premise vs nube con uso intensivo y alta personalización</a></li>
+<li><a href="#13-gartner-magic-quadrant-2024-qué-distingue-a-aws">1.3 Gartner Magic Quadrant 2024: qué distingue a AWS</a></li>
+<li><a href="#14-minimización-de-datos-qué-riesgo-mitiga">1.4 Minimización de datos: qué riesgo mitiga</a></li>
+<li><a href="#15-qué-combinación-distingue-a-google-cloud">1.5 Qué combinación distingue a Google Cloud</a></li>
+<li><a href="#16-responsabilidad-compartida-qué-es-del-cliente">1.6 Responsabilidad compartida: qué es del cliente</a></li>
+<li><a href="#17-servicios-de-ia-generativa-y-pln-resúmenes-código-asistente">1.7 Servicios de IA generativa y PLN (resúmenes, código, asistente)</a></li>
+</ul>
+</li>
+<li><a href="#tema-2-azure-machine-learning-7-preguntas">Tema 2 — Azure Machine Learning (7 preguntas)</a><ul>
+<li><a href="#21-recursos-que-se-crean-con-el-workspace">2.1 Recursos que se crean con el workspace</a></li>
+<li><a href="#22-data-store-data-asset">2.2 Data store + data asset</a></li>
+<li><a href="#23-ventajas-de-mltable">2.3 Ventajas de MLtable</a></li>
+<li><a href="#24-tipos-de-compute-vs-code-entrenamiento-masivo-producción-con-orquestación">2.4 Tipos de Compute: VS Code / entrenamiento masivo / producción con orquestación</a></li>
+<li><a href="#25-beneficio-principal-de-los-environments">2.5 Beneficio principal de los environments</a></li>
+<li><a href="#26-relación-jobsexperimentos">2.6 Relación jobs–experimentos</a></li>
+<li><a href="#27-endpoints-fraude-en-tiempo-real-previsión-nocturna-modelo-de-prueba-pago-por-petición">2.7 Endpoints: fraude en tiempo real / previsión nocturna / modelo de prueba pago por petición</a></li>
+</ul>
+</li>
+<li><a href="#tema-3-vertex-ai-google-cloud-5-preguntas">Tema 3 — Vertex AI / Google Cloud (5 preguntas)</a><ul>
+<li><a href="#31-transferir-500-gb-con-conexión-inestable-y-poco-ancho-de-banda">3.1 Transferir 500 GB con conexión inestable y poco ancho de banda</a></li>
+<li><a href="#32-métrica-de-optimización-para-regresiónseries-temporales-en-automl">3.2 Métrica de optimización para regresión/series temporales en AutoML</a></li>
+<li><a href="#33-bigquery-ml-qué-no-es-opción-de-create-model-sale-de-mlevaluate">3.3 BigQuery ML: qué NO es opción de CREATE MODEL (sale de ML.EVALUATE)</a></li>
+<li><a href="#34-tratamiento-de-variables-categóricas-en-vertex-ai-automl">3.4 Tratamiento de variables categóricas en Vertex AI AutoML</a></li>
+<li><a href="#35-evaluar-un-pca-en-bigquery-ml">3.5 Evaluar un PCA en BigQuery ML</a></li>
+</ul>
+</li>
+<li><a href="#tema-4-visión-artificial-en-azure-6-preguntas">Tema 4 — Visión artificial en Azure (6 preguntas)</a><ul>
+<li><a href="#41-defectos-no-catalogados-exportar-a-móvil">4.1 Defectos no catalogados + exportar a móvil</a></li>
+<li><a href="#42-document-intelligence-capacidad-distintiva-y-modelo-de-texto-en-bruto">4.2 Document Intelligence: capacidad distintiva y modelo de texto en bruto</a></li>
+<li><a href="#43-capacidad-exclusiva-de-video-indexer">4.3 Capacidad exclusiva de Video Indexer</a></li>
+<li><a href="#44-requisito-común-para-usar-cualquier-servicio-de-visión">4.4 Requisito común para usar cualquier servicio de visión</a></li>
+<li><a href="#45-document-intelligence-studio-vs-azure-ai-foundry-modelo-personalizado-anterior-al-30112024">4.5 Document Intelligence Studio vs Azure AI Foundry (modelo personalizado anterior al 30/11/2024)</a></li>
+<li><a href="#46-atributos-head_pose-mask-quality_for_recognition">4.6 Atributos HEAD_POSE, MASK, QUALITY_FOR_RECOGNITION</a></li>
+</ul>
+</li>
+<li><a href="#tema-5-agentes-con-azure-ai-foundry-agent-service-8-preguntas">Tema 5 — Agentes con Azure AI Foundry Agent Service (8 preguntas)</a><ul>
+<li><a href="#51-agente-regulado-que-accede-a-bd-on-premise-con-máximo-control-de-red">5.1 Agente regulado que accede a BD on premise con máximo control de red</a></li>
+<li><a href="#52-managed-compute-vs-provisioned-throughput">5.2 Managed Compute vs Provisioned Throughput</a></li>
+<li><a href="#53-secuencia-tras-un-nuevo-mensaje-papel-del-run">5.3 Secuencia tras un nuevo mensaje: papel del run</a></li>
+<li><a href="#54-clasificación-de-herramientas-api-de-reservas-documentos-internos">5.4 Clasificación de herramientas: API de reservas + documentos internos</a></li>
+<li><a href="#55-code-interpreter-con-csvxlsx-gráficos-y-función-en-c">5.5 Code Interpreter con CSV/xlsx, gráficos y función en C++</a></li>
+<li><a href="#56-agente-autónomo-flujo-tras-el-trigger">5.6 Agente autónomo: flujo tras el trigger</a></li>
+<li><a href="#57-temperature-y-top-k-para-respuestas-deterministas">5.7 Temperature y Top K para respuestas deterministas</a></li>
+<li><a href="#58-azure-ai-search-vs-grounding-with-bing-search">5.8 Azure AI Search vs Grounding with Bing Search</a></li>
+</ul>
+</li>
+<li><a href="#tema-6-azure-ai-search-y-bases-de-datos-vectoriales-7-preguntas">Tema 6 — Azure AI Search y bases de datos vectoriales (7 preguntas)</a><ul>
+<li><a href="#61-secuencia-de-enriquecimiento-skills">6.1 Secuencia de enriquecimiento (skills)</a></li>
+<li><a href="#62-datos-enriquecidos-para-power-bi-sin-consultar-el-índice">6.2 Datos enriquecidos para Power BI sin consultar el índice</a></li>
+<li><a href="#63-paso-opcional-en-la-búsqueda-vectorial">6.3 Paso opcional en la búsqueda vectorial</a></li>
+<li><a href="#64-indexar-millones-de-documentos-de-blob-storage-con-enriquecimiento-y-vectorización">6.4 Indexar millones de documentos de Blob Storage con enriquecimiento y vectorización</a></li>
+<li><a href="#65-exhaustive-true">6.5 "exhaustive": true</a></li>
+<li><a href="#66-faiss-indexflatl2">6.6 FAISS IndexFlatL2</a></li>
+<li><a href="#67-pinecone-frente-a-azure-ai-search">6.7 Pinecone frente a Azure AI Search</a></li>
+</ul>
+</li>
+<li><a href="#tema-7-microsoft-copilot-studio-3-preguntas">Tema 7 — Microsoft Copilot Studio (3 preguntas)</a><ul>
+<li><a href="#71-división-y-especialización-de-tareas-en-un-agente">7.1 División y especialización de tareas en un agente</a></li>
+<li><a href="#72-confirmación-síno-y-bifurcación-en-un-topic">7.2 Confirmación Sí/No y bifurcación en un topic</a></li>
+<li><a href="#73-sesiones-sin-resolución-ni-escalado">7.3 Sesiones sin resolución ni escalado</a></li>
+</ul>
+</li>
+<li><a href="#tema-8-content-safety-speech-y-language-3-preguntas">Tema 8 — Content Safety, Speech y Language (3 preguntas)</a><ul>
+<li><a href="#81-categorías-personalizadas-api-standard-vs-rapid">8.1 Categorías personalizadas: API Standard vs Rapid</a></li>
+<li><a href="#82-groundedness-detection">8.2 Groundedness detection</a></li>
+<li><a href="#83-ner-prebuilt-vs-personalizado">8.3 NER prebuilt vs personalizado</a></li>
+</ul>
+</li>
+<li><a href="#tema-9-mlops-2-preguntas">Tema 9 — MLOps (2 preguntas)</a><ul>
+<li><a href="#91-dos-aspectos-clave-del-paradigma-mlops">9.1 Dos aspectos clave del paradigma MLOps</a></li>
+<li><a href="#92-provisión-de-infraestructura-en-la-arquitectura-mlops-de-google-cloud">9.2 Provisión de infraestructura en la arquitectura MLOps de Google Cloud</a></li>
+</ul>
+</li>
+<li><a href="#tema-10-casos-de-uso-sectoriales-2-preguntas">Tema 10 — Casos de uso sectoriales (2 preguntas)</a><ul>
+<li><a href="#101-hospital-50-centros-3-países-gdprhipaa">10.1 Hospital: 50 centros, 3 países, GDPR/HIPAA</a></li>
+<li><a href="#102-asignación-de-pacientes-a-ensayos-preguntas-médicas-con-ia-generativa">10.2 Asignación de pacientes a ensayos + preguntas médicas con IA generativa</a></li>
+</ul>
+</li>
+<li><a href="#resumen-de-recuento">Resumen de recuento</a></li>
+</ul>
+</div>
+</nav><h1 id="preguntas-de-ejemplo-del-profesor-sesión-tex-resueltas-y-localizadas-en-las-guías">Preguntas de ejemplo del profesor (sesión TEX) — resueltas y localizadas en las guías</h1>
+<p>Fuente: <code>_raw/notebooks/TEX - Recomendaciones y preguntas de ejemplo para el examen.md</code> (50 preguntas con respuesta).
+Justificaciones localizadas en <code>_raw/pdf/B*T*.md</code> (B1T1 = Tema 1 … B5T10 = Tema 10).
+Complemento: <code>000 PR-INT - Presentación de la asignatura</code> y <code>001 PR-ENT</code> (reglas del examen).</p>
+<hr />
+<h2 id="0-recomendaciones-del-profesor-para-el-examen">0. Recomendaciones del profesor para el examen</h2>
+<h3 id="qué-dice-literalmente-el-material">Qué dice literalmente el material</h3>
+<ul>
+<li><strong>Sesión TEX</strong>: "En esta sesión tenemos que tener las <strong>Guías de Estudio</strong> de la asignatura abiertas. Vamos a formular preguntas de ejemplo y reproducir el <strong>método de consulta</strong> que podéis utilizar en el examen para determinar la respuesta correcta."</li>
+<li><strong>Presentación (000 PR-INT)</strong>:</li>
+<li>Examen <strong>tipo test + preguntas abiertas de 1–2 líneas</strong>.</li>
+<li><strong>Preguntas extraídas del contenido de las guías de estudio y de los ejercicios de cada tema.</strong></li>
+<li>"Cuestiones <strong>conceptuales y de diseño</strong>, características generales de los servicios."</li>
+<li>"<strong>Nunca</strong> sintaxis de comandos, configuraciones, o escribir código fuente."</li>
+<li>"El contenido de los <strong>ejercicios</strong> [del tema] <strong>puede ser objeto de pregunta de examen</strong>."</li>
+<li>Tests de tema: "la respuesta puede encontrarse en la propia guía de estudio".</li>
+<li><strong>Presencial: sin ordenador ni documentación digital, solo documentación impresa.</strong> Online: se permite documentación digital. En ningún caso webs ni herramientas de IA.</li>
+<li>Hay 1 clase de <em>tips</em> del examen y 1 de repaso.</li>
+<li><strong>001 PR-ENT</strong>: "El examen estará <strong>orientado a conceptos y diseño</strong>, no a los aspectos de detalle de implementación en un proveedor u otro."</li>
+</ul>
+<h3 id="método-de-consulta-deducido-de-cómo-están-construidas-las-50-preguntas">Método de consulta (deducido de cómo están construidas las 50 preguntas)</h3>
+<p>El cuaderno TEX no describe el método paso a paso por escrito (se hizo en vivo en clase), pero las preguntas muestran un patrón inequívoco: <strong>cada respuesta correcta es una paráfrasis casi literal de una frase concreta de la guía</strong>. De ahí el método:
+1. Identificar en el enunciado el <strong>tema</strong> (servicio/proveedor) y el <strong>término clave</strong> (p. ej. "Transfer Appliance", "MLtable", "exhaustive", "Abandoned").
+2. Ir al apartado de la guía donde se define ese término (índice del tema / búsqueda).
+3. Contrastar <strong>cada opción</strong> con la frase de la guía: la correcta la reproduce; los distractores cambian una palabra clave, mezclan servicios o añaden un absoluto ("único", "siempre", "exclusivamente").
+4. Revisar también el <strong>cuaderno de ejercicios</strong> y el <strong>test</strong> del tema: muchas preguntas TEX son versiones "de escenario" de preguntas del test (p. ej. DeepSeek, minimización de datos, métricas AutoML, Standard vs Rapid).</p>
+<h3 id="trampas-detectadas">Trampas detectadas</h3>
+<ul>
+<li><strong>Verdades parciales + absoluto</strong>: "es el <strong>único</strong> formato que permite múltiples fuentes… y carga <strong>simultánea</strong> en memoria" (MLtable carga <em>lazy</em>).</li>
+<li><strong>Intercambio de funciones</strong> entre componentes del mismo servicio (Key Vault ↔ Container Registry ↔ Application Insights; Managed Compute ↔ Provisioned Throughput; Question ↔ Condition; Action ↔ Knowledge).</li>
+<li><strong>Atribuir una característica a otro proveedor</strong> (TPU a AWS; Office 365 a Google).</li>
+<li><strong>Mezclar categorías de servicio</strong> (visión en una pregunta de PLN/IA generativa).</li>
+<li><strong>Orden en escenarios de 3 casos</strong> (Compute, Endpoints): las opciones son permutaciones de los mismos nombres.</li>
+<li><strong>Opciones "de sentido común" no respaldadas</strong> por la guía (p. ej. "entorno híbrido", "nube porque el pago por uso siempre se ajusta").</li>
+</ul>
+<hr />
+<h2 id="tema-1-contexto-proveedores-y-servicios-de-ia-en-la-nube-7-preguntas">Tema 1 — Contexto, proveedores y servicios de IA en la nube (7 preguntas)</h2>
+<h3 id="11-deepseek-r1-y-amenaza-al-dominio-de-los-grandes-proveedores">1.1 DeepSeek-R1 y amenaza al dominio de los grandes proveedores</h3>
+<ul>
+<li>A. Rendimiento aceptable con inversión mucho menor en hardware → viable desplegar <em>on premise</em>.</li>
+<li>B. El coste de DeepSeek-R1 (5,6 M$) sigue siendo demasiado elevado → dominio inalterado.</li>
+<li>C. Demuestra que el ML tradicional pesa más que la IA generativa.</li>
+<li>D. Solo funciona con hardware de código abierto.</li>
+<li><strong>Respuesta: A.</strong></li>
+<li>Justificación: "la dramática reducción de requisitos de hardware que trajo consigo la aparición de DeepSeek-R1 ha permitido a muchas empresas reemplazar parte de sus workloads de IA generativa desde servicios de terceros en la nube a infraestructura propia… este hito… representa la mayor amenaza al dominio de empresas como OpenAI, Azure o Google Cloud". C tergiversa otra frase del mismo párrafo (el ML tradicional "sigue teniendo un peso importante", no "más").</li>
+<li>Referencia: <strong>Tema 1, apartado 1.2</strong> (El mercado de servicios de IA en la nube — "Irrupción de DeepSeek"); test del Tema 1, pregunta 3.</li>
+</ul>
+<h3 id="12-on-premise-vs-nube-con-uso-intensivo-y-alta-personalización">1.2 On premise vs nube con uso intensivo y alta personalización</h3>
+<ul>
+<li>A. <em>On premise</em>: uso intensivo reduce el coste unitario y la personalización elevada se satisface construyendo <em>in-house</em>.</li>
+<li>B. Nube por modelos preentrenados y AutoML, aunque se pierda adaptación.</li>
+<li>C. Nube porque el pago por uso siempre se ajusta, independientemente de la personalización.</li>
+<li>D. Entorno híbrido.</li>
+<li><strong>Respuesta: A.</strong></li>
+<li>Justificación: "Si la infraestructura de IA va a utilizarse de forma intensiva, la opción on premise conduce a una importante optimización de costes. Si el grado de personalización que se requiere es elevado, la opción on premise es el camino a seguir." D (híbrido) suena razonable pero no está en la guía.</li>
+<li>Referencia: <strong>Tema 1, apartado 1.5</strong> (Ventajas e inconvenientes de la nube frente al <em>on premise</em>); test Tema 1, pregunta 5.</li>
+</ul>
+<h3 id="13-gartner-magic-quadrant-2024-qué-distingue-a-aws">1.3 Gartner Magic Quadrant 2024: qué distingue a AWS</h3>
+<ul>
+<li>A. Mayor completitud de visión por su foco en IA generativa.</li>
+<li>B. Único con aceleradores propios como las TPU.</li>
+<li>C. Cuota de mercado del 45 %.</li>
+<li>D. Posición más alta en capacidad de ejecución; preferente para quienes ya usan su ecosistema; llegó más tarde a la IA generativa.</li>
+<li><strong>Respuesta: D.</strong></li>
+<li>Justificación: "Ha alcanzado la posición más alta en cuanto a su capacidad de ejecución frente a Google y Azure. Se diferencia… en el grado de integración… es la elección preferente de aquellas empresas que llevan tiempo utilizando… AWS… es el proveedor que se ha incorporado más tarde a la carrera por la innovación en IA generativa." B atribuye a AWS las TPU (son de Google).</li>
+<li>Referencia: <strong>Tema 1, apartado 1.4</strong> (Principales proveedores — AWS).</li>
+</ul>
+<h3 id="14-minimización-de-datos-qué-riesgo-mitiga">1.4 Minimización de datos: qué riesgo mitiga</h3>
+<ul>
+<li>A. Variables irrelevantes que aumentan coste y pueden introducir sesgos contra colectivos/minorías.</li>
+<li>B. Falta de explicabilidad.</li>
+<li>C. Ausencia de validación integral.</li>
+<li>D. Conservación prolongada que aumenta la exposición a fugas.</li>
+<li><strong>Respuesta: A.</strong></li>
+<li>Justificación: test del Tema 1: la minimización "consiste en utilizar únicamente variables relevantes en el proceso de entrenamiento, evitando aquellas que puedan generar sesgos con perjuicio para las personas". B, C y D son otros principios (transparencia, validación, conservación/seguridad).</li>
+<li>Referencia: <strong>Tema 1, apartado 1.6</strong> (Aspectos de privacidad, Tabla 9 "Principios de privacidad para aplicaciones de IA" — tabla en imagen) y test Tema 1, pregunta 10.</li>
+</ul>
+<h3 id="15-qué-combinación-distingue-a-google-cloud">1.5 Qué combinación distingue a Google Cloud</h3>
+<ul>
+<li>A. Integración con Office 365 y VMs NCv4 (→ Azure).</li>
+<li>B. Mayor capacidad de ejecución, llegada tardía a la IA generativa, SageMaker (→ AWS).</li>
+<li>C. Liderazgo en I+D en IA + TPU + ML donde residen los datos (BigQuery ML).</li>
+<li>D. API de PaLM + Hugging Face + ISO 27018.</li>
+<li><strong>Respuesta: C.</strong></li>
+<li>Justificación: "Google Cloud se diferencia de los dos anteriores con sus aceleradores personalizados TPU…" y "BigQuery ML de Google Cloud se diferencia… por llevar las capacidades de machine learning directamente a donde residen los datos". La ISO 27018 es exigible a <strong>todos</strong> los proveedores (no diferencia).</li>
+<li>Referencia: <strong>Tema 1, apartado 1.4</strong> (comparativa final de proveedores) y 1.6 (ISO 27018).</li>
+</ul>
+<h3 id="16-responsabilidad-compartida-qué-es-del-cliente">1.6 Responsabilidad compartida: qué es del cliente</h3>
+<ul>
+<li>A. Segmentación de redes y definición de roles/privilegios (separación de privilegios).</li>
+<li>B. Cifrado AES-256 / TLS 1.3.</li>
+<li>C. Plan de respuesta a incidentes y auditorías periódicas del <em>cloud</em>.</li>
+<li>D. Redundancia y cumplimiento de SLAs.</li>
+<li><strong>Respuesta: A.</strong></li>
+<li>Justificación: la guía distingue "Requisitos de seguridad aplicables al proveedor" (Tabla 7) y "aplicables al cliente" (Tabla 8). Test Tema 1, pregunta 7: requisito del cliente = "establecer una correcta separación de privilegios para que cada usuario sólo tenga acceso a la información y funcionalidades que necesita". Redundancia/SLAs aparecen como obligación del proveedor ("redundancia acorde con dicho nivel").</li>
+<li>Referencia: <strong>Tema 1, apartado 1.6</strong> (Aspectos de seguridad; Tablas 7 y 8, en imagen) y test Tema 1, preguntas 6–7.</li>
+</ul>
+<h3 id="17-servicios-de-ia-generativa-y-pln-resúmenes-código-asistente">1.7 Servicios de IA generativa y PLN (resúmenes, código, asistente)</h3>
+<ul>
+<li>A. Bedrock, Azure Computer Vision, Google Vision AI.</li>
+<li>B. Comprehend, Azure OpenAI, Speech-to-Text.</li>
+<li>C. Amazon Bedrock, Azure OpenAI Services, Gemini / Vertex AI.</li>
+<li>D. Rekognition, Azure AI Speech, Vision AI.</li>
+<li><strong>Respuesta: C.</strong></li>
+<li>Justificación: la categoría "IA generativa y procesamiento de lenguaje natural" incluye "la creación de contenido completamente nuevo, como artículos, resúmenes, código fuente… Utilizan LLMs para… asistentes virtuales, chatbots". Las demás opciones mezclan servicios de visión y voz.</li>
+<li>Referencia: <strong>Tema 1, apartado 1.3</strong> (Portafolio de capacidades de IA — "IA generativa y PLN"; los servicios concretos por proveedor figuran en tablas del apartado).</li>
+</ul>
+<hr />
+<h2 id="tema-2-azure-machine-learning-7-preguntas">Tema 2 — Azure Machine Learning (7 preguntas)</h2>
+<h3 id="21-recursos-que-se-crean-con-el-workspace">2.1 Recursos que se crean con el workspace</h3>
+<ul>
+<li>A. Storage = data store; Key Vault = escalado; ACR = notebooks; App Insights = hiperparámetros.</li>
+<li>B. ACR publica imágenes Docker de entrenamiento/predicción; Key Vault almacena datos sensibles; Storage almacena código, modelos y experimentos; App Insights monitoriza consumo de recursos.</li>
+<li>C. ACR almacena logs y métricas; resto correcto.</li>
+<li>D. Funciones cruzadas.</li>
+<li><strong>Respuesta: B.</strong></li>
+<li>Justificación: literal: "Una cuenta de almacenamiento, que almacena código fuente, modelos y experimentos… Un Azure Key Vault, que almacena los datos sensibles (contraseñas, certificados)… Application Insights, para monitorizar el consumo de los recursos… Azure Container Registry… en el que se publican las imágenes que encapsulan la funcionalidad para realizar los procesos de entrenamiento o predicción." C es trampa de un solo componente cambiado.</li>
+<li>Referencia: <strong>Tema 2, apartado 2.2</strong> (Entorno de trabajo Workspace).</li>
+</ul>
+<h3 id="22-data-store-data-asset">2.2 Data store + data asset</h3>
+<ul>
+<li>A. Key Vault + data asset.</li>
+<li>B. <em>Data store</em> (capa de conexión segura al Blob Storage) seguido de <em>data asset</em> (abstracción versionada y reutilizable sobre ese data store).</li>
+<li>C. Data asset + data monitor.</li>
+<li>D. Pipeline + data store.</li>
+<li><strong>Respuesta: B.</strong></li>
+<li>Justificación: "Un almacén de datos… Actúan como una capa de conexión, permitiendo a los usuarios acceder a los datos de forma segura sin tener que exponer las credenciales… un data asset proporciona acceso a los datos almacenados en el origen al que apunta un data store."</li>
+<li>Referencia: <strong>Tema 2, apartado 2.4</strong> (Gestión de activos — Data assets y Almacenes de datos).</li>
+</ul>
+<h3 id="23-ventajas-de-mltable">2.3 Ventajas de MLtable</h3>
+<ul>
+<li>A. Solo binarios.</li>
+<li>B. Único formato multifuente y carga simultánea de todo en memoria.</li>
+<li>C. Funciona como un data store.</li>
+<li>D. Define declarativamente esquema y transformaciones antes de la carga, y carga <em>lazy</em>.</li>
+<li><strong>Respuesta: D.</strong></li>
+<li>Justificación: "Define el esquema de los datos, los tipos de columnas y las transformaciones de preprocesamiento (como el filtrado o el cambio de tipos) antes de la carga. Carga los datos de forma lazy (solo cuando se necesitan) y optimizada". B mezcla algo cierto (multifuente) con algo falso ("único", "simultánea").</li>
+<li>Referencia: <strong>Tema 2, apartado 2.4</strong> (Data assets — MLtable); test Tema 2, pregunta 2.</li>
+</ul>
+<h3 id="24-tipos-de-compute-vs-code-entrenamiento-masivo-producción-con-orquestación">2.4 Tipos de Compute: VS Code / entrenamiento masivo / producción con orquestación</h3>
+<ul>
+<li>A. Serverless, Attached, Compute Clusters. B. Compute Instances, Kubernetes, Attached. <strong>C. Compute Instances, Compute Clusters, Kubernetes Clusters.</strong> D. Clusters, Instances, Serverless.</li>
+<li><strong>Respuesta: C.</strong></li>
+<li>Justificación: <em>Compute instances</em> = "estaciones de trabajo en la nube… Jupyter notebooks o… Visual Studio Code"; <em>Compute clusters</em> = "procesos de entrenamiento que requieren… procesamiento en paralelo"; <em>Kubernetes clusters</em> = "despliegue de modelos para inferencia… garantizar la disponibilidad del servicio en producción".</li>
+<li>Referencia: <strong>Tema 2, apartado 2.5</strong> (Gestión de infraestructura).</li>
+</ul>
+<h3 id="25-beneficio-principal-de-los-environments">2.5 Beneficio principal de los <em>environments</em></h3>
+<ul>
+<li><strong>Respuesta: C</strong> (garantizar la reproducibilidad del experimento independientemente de la infraestructura).</li>
+<li>Distractores: A AutoML; B menor latencia; D aceleración de GPU/CPU.</li>
+<li>Justificación: "La ventaja principal de los entornos es que garantizan la reproducibilidad de un experimento, independientemente de la infraestructura en la que se realice."</li>
+<li>Referencia: <strong>Tema 2, apartado 2.4</strong> (Entornos / environments).</li>
+</ul>
+<h3 id="26-relación-jobsexperimentos">2.6 Relación jobs–experimentos</h3>
+<ul>
+<li>A. Siempre iguales en número. B. Un job puede existir sin experimento. <strong>C. Un experimento es una colección de ejecuciones relacionadas; todo job está siempre asociado a un experimento.</strong> D. Invierte la jerarquía.</li>
+<li><strong>Respuesta: C.</strong></li>
+<li>Justificación: "Cada job está vinculado a un experimento. Un experimento agrupa ejecuciones (jobs) relacionadas."</li>
+<li>Referencia: <strong>Tema 2, apartado 2.4</strong> (Jobs y experimentos).</li>
+</ul>
+<h3 id="27-endpoints-fraude-en-tiempo-real-previsión-nocturna-modelo-de-prueba-pago-por-petición">2.7 Endpoints: fraude en tiempo real / previsión nocturna / modelo de prueba pago por petición</h3>
+<ul>
+<li>A. Batch, Serverless, Real-time. B. Serverless, Real-time, Batch. C. Real-time, Batch, Compute Cluster. <strong>D. Real-time, Batch, Serverless.</strong></li>
+<li><strong>Respuesta: D.</strong></li>
+<li>Justificación: "real-time endpoints… inferencia síncrona con baja latencia y alta disponibilidad… batch endpoints… inferencia asíncrona en grandes volúmenes de datos, cuyos resultados se almacenan para su consulta posterior… serverless endpoints… no se requiere infraestructura dedicada… facturación… en el número de peticiones de inferencia". C mete un Compute Cluster (no es un endpoint).</li>
+<li>Referencia: <strong>Tema 2, apartado 2.4</strong> (Modelos y Endpoints).</li>
+</ul>
+<hr />
+<h2 id="tema-3-vertex-ai-google-cloud-5-preguntas">Tema 3 — Vertex AI / Google Cloud (5 preguntas)</h2>
+<h3 id="31-transferir-500-gb-con-conexión-inestable-y-poco-ancho-de-banda">3.1 Transferir 500 GB con conexión inestable y poco ancho de banda</h3>
+<ul>
+<li><strong>A. Transfer Appliance.</strong> B. gsutil -m. C. BigQuery Data Transfer Service. D. Storage Transfer Service.</li>
+<li><strong>Respuesta: A.</strong></li>
+<li>Justificación: "Transfer Appliance… appliance de almacenamiento físico… Sólo se utiliza para grandes volúmenes de datos o cuando no se dispone del ancho de banda suficiente." BigQuery DTS = transferencias programadas a BigQuery; Storage Transfer Service = entre nubes o nube–datacenter, pero por red.</li>
+<li>Referencia: <strong>Tema 3, apartado 3.2</strong> (Almacenamiento y transformación de conjuntos de datos — herramientas de transferencia).</li>
+</ul>
+<h3 id="32-métrica-de-optimización-para-regresiónseries-temporales-en-automl">3.2 Métrica de optimización para regresión/series temporales en AutoML</h3>
+<ul>
+<li>A. Precision at recall / no pertenece MAE. <strong>B. MAE / no pertenece AUC ROC.</strong> C. Precision / PRC. D. Recall / log loss.</li>
+<li><strong>Respuesta: B.</strong></li>
+<li>Justificación: "Las opciones disponibles para clasificación son: AUC ROC, log loss, PRC, precision at recall y recall at precision. En el caso de regresión son las siguientes: RMSE, MAE o RMSLE."</li>
+<li>Referencia: <strong>Tema 3, apartado 3.4</strong> (Creación de modelos con AutoML); test Tema 3, pregunta 5.</li>
+</ul>
+<h3 id="33-bigquery-ml-qué-no-es-opción-de-create-model-sale-de-mlevaluate">3.3 BigQuery ML: qué NO es opción de CREATE MODEL (sale de ML.EVALUATE)</h3>
+<ul>
+<li>A. Nº máximo de iteraciones. B. <em>model_type</em>. C. Regularización L1/L2. <strong>D. Ratio de varianza total explicada (resultado de evaluar un PCA).</strong></li>
+<li><strong>Respuesta: D.</strong></li>
+<li>Justificación: ML.EVALUATE "devuelve… las métricas correspondientes al tipo de modelo. Por ejemplo, para un modelo de tipo PCA genera la ratio de varianza total explicada (total_explained_variance_ratio)".</li>
+<li>Referencia: <strong>Tema 3, apartado 3.5</strong> (BigQuery ML — Evaluación de modelos e inferencia); test Tema 3, pregunta 7.</li>
+</ul>
+<h3 id="34-tratamiento-de-variables-categóricas-en-vertex-ai-automl">3.4 Tratamiento de variables categóricas en Vertex AI AutoML</h3>
+<ul>
+<li><strong>Respuesta: D</strong> (índice por valor + <em>embedding</em>; valores con &lt; 5 apariciones → categoría <em>unknown</em> con su propio índice y embedding).</li>
+<li>Distractores: A descartar; B one-hot; C label encoding.</li>
+<li>Justificación: "se genera un índice por cada valor, y un embedding asociado a cada índice. Los valores que aparecen menos de 5 veces en el dataset se asignan a la categoría unknown, que también tiene un índice y un embedding."</li>
+<li>Referencia: <strong>Tema 3, apartado 3.4</strong> (transformaciones automáticas de AutoML); test Tema 3, pregunta 6.</li>
+</ul>
+<h3 id="35-evaluar-un-pca-en-bigquery-ml">3.5 Evaluar un PCA en BigQuery ML</h3>
+<ul>
+<li>A. ML.EVALUATE() → <em>total_explained_variance_ratio</em>.</li>
+<li>B. ML.EVALUATE() → coeficiente de determinación.</li>
+<li>C. ML.PREDICT() → id del <em>centroid</em>.</li>
+<li>D. ML.PREDICT() → <em>total_explained_variance_ratio</em>.</li>
+<li><strong>Respuesta según el cuaderno TEX: B.</strong> ⚠️ <strong>Posible errata</strong>: la guía dice literalmente que para PCA ML.EVALUATE "genera la ratio de varianza total explicada (total_explained_variance_ratio)", lo que respalda <strong>A</strong>, y es coherente con la pregunta 3.3 del propio TEX. El coeficiente de determinación (R²) es métrica de regresión y no aparece asociado a PCA en la guía. En el examen, guiarse por la guía (A) salvo que el profesor aclare lo contrario.</li>
+<li>Referencia: <strong>Tema 3, apartado 3.5</strong> (Evaluación de modelos e inferencia).</li>
+</ul>
+<hr />
+<h2 id="tema-4-visión-artificial-en-azure-6-preguntas">Tema 4 — Visión artificial en Azure (6 preguntas)</h2>
+<h3 id="41-defectos-no-catalogados-exportar-a-móvil">4.1 Defectos no catalogados + exportar a móvil</h3>
+<ul>
+<li>A. AI Vision con fine-tuning y ONNX. B. Document Intelligence + Docker. <strong>C. Custom Vision, proyecto Object Detection, dominio Compacto → TensorFlow (Android) / Core ML (iOS).</strong> D. Video Indexer + ONNX.</li>
+<li><strong>Respuesta: C.</strong></li>
+<li>Justificación: Custom Vision entrena con imágenes propias; exportación "TensorFlow para Android, Core ML para iOS, ONNX para Windows o un contenedor Docker"; dominio "Compacto. Modelo de propósito general optimizado para correr en dispositivos con recursos limitados, como dispositivos móviles".</li>
+<li>Referencia: <strong>Tema 4, apartado 4.4</strong> (Azure AI Custom Vision) y <strong>4.8</strong> (Cuaderno de ejercicios, dominios).</li>
+</ul>
+<h3 id="42-document-intelligence-capacidad-distintiva-y-modelo-de-texto-en-bruto">4.2 Document Intelligence: capacidad distintiva y modelo de texto en bruto</h3>
+<ul>
+<li><strong>A. Extracción personalizada (texto, tablas, campos y valores de formulario); modelo <em>prebuilt-read</em>.</strong> B. Recibos / prebuilt-document. C. Estructura / prebuilt-layout. D. Manuscritos / prebuilt-ocr.</li>
+<li><strong>Respuesta: A.</strong></li>
+<li>Justificación: "Extracción personalizada. Es posible extraer texto, tablas, campos de formulario y valores de formulario…"; "se utiliza el modelo prebuilt-read, que es un modelo de propósito general para extracción de datos de texto". B y C citan otras características reales (recibos, estructura) con el modelo equivocado.</li>
+<li>Referencia: <strong>Tema 4, apartado 4.6</strong> (Azure AI Document Intelligence).</li>
+</ul>
+<h3 id="43-capacidad-exclusiva-de-video-indexer">4.3 Capacidad exclusiva de Video Indexer</h3>
+<ul>
+<li>A. Transcribir y traducir. B. Objetos/marcas/texto por fotograma. C. Frecuencia y frames de cada persona. <strong>D. Temas tratados, frecuencia y momentos exactos.</strong></li>
+<li><strong>Respuesta: D.</strong></li>
+<li>Justificación: Video Indexer "incorpora todos los mecanismos… de AI Vision, Face y… Document Intelligence, pero añade… de manera exclusiva a videos: Personas… Temas. Es capaz de identificar las temáticas de un video, la frecuencia con la que se tratan y en qué momentos… Tono… Transcripciones". Nota: la guía también lista Personas (C) y Transcripciones (A) como exclusivas; el matiz del enunciado ("no podría resolverse con AI Vision y AI Face analizando fotogramas por separado") descarta C (Face sobre fotogramas) y B; D es la que exige comprender el vídeo completo. Pregunta con cierto margen de ambigüedad.</li>
+<li>Referencia: <strong>Tema 4, apartado 4.7</strong> (Azure Video Indexer).</li>
+</ul>
+<h3 id="44-requisito-común-para-usar-cualquier-servicio-de-visión">4.4 Requisito común para usar cualquier servicio de visión</h3>
+<ul>
+<li><strong>Respuesta: C</strong> (crear una instancia del recurso: grupo de recursos, región, nombre y <em>pricing tier</em>; da endpoint y API key).</li>
+<li>Distractores: A Storage Account; B modelo personalizado; D instalar un paquete Python concreto (específico de AI Vision y del SDK).</li>
+<li>Justificación: "Para poder utilizar las capacidades de Azure AI Vision es necesario crear una instancia del servicio…"; mismo paso para Custom Vision ("donde se imputarán los costes"), Face y Document Intelligence ("es necesario crear previamente una instancia del recurso asociado").</li>
+<li>Referencia: <strong>Tema 4, apartados 4.3–4.6</strong> (subapartados "Implementación en … Studio").</li>
+</ul>
+<h3 id="45-document-intelligence-studio-vs-azure-ai-foundry-modelo-personalizado-anterior-al-30112024">4.5 Document Intelligence Studio vs Azure AI Foundry (modelo personalizado anterior al 30/11/2024)</h3>
+<ul>
+<li><strong>Respuesta: B</strong> (Document Intelligence Studio).</li>
+<li>Justificación: "Azure AI Foundry sólo debería utilizarse cuando se requieran los modelos preentrenados posteriores al 30 de noviembre de 2024… las funcionalidades publicadas con anterioridad a esa fecha (como la creación de modelos personalizados) sólo están disponibles desde Document Intelligence Studio."</li>
+<li>Referencia: <strong>Tema 4, apartado 4.8</strong> (Cuaderno de ejercicios, ejercicio 3). → Ejemplo claro de pregunta sacada de un ejercicio.</li>
+</ul>
+<h3 id="46-atributos-head_pose-mask-quality_for_recognition">4.6 Atributos HEAD_POSE, MASK, QUALITY_FOR_RECOGNITION</h3>
+<ul>
+<li><strong>Respuesta: C</strong> (orientación angular de la cara, si lleva máscara, y si la calidad basta para identificación posterior).</li>
+<li>Distractores: A (gafas, colores, estilo = AI Vision); B (emociones, edad, vello); D (rectángulo y confianza).</li>
+<li>Justificación: la guía describe la orientación de la cara (HEAD_POSE), "si la persona lleva o no una máscara (MASK), y si la calidad…" es suficiente para reconocimiento (QUALITY_FOR_RECOGNITION).</li>
+<li>Referencia: <strong>Tema 4, apartado 4.5</strong> (Azure AI Face).</li>
+</ul>
+<hr />
+<h2 id="tema-5-agentes-con-azure-ai-foundry-agent-service-8-preguntas">Tema 5 — Agentes con Azure AI Foundry Agent Service (8 preguntas)</h2>
+<h3 id="51-agente-regulado-que-accede-a-bd-on-premise-con-máximo-control-de-red">5.1 Agente regulado que accede a BD on premise con máximo control de red</h3>
+<ul>
+<li><strong>A. Standard con BYO Virtual Network</strong> (red virtual propia conectada al datacenter local). B. Provisioned. C. Basic. D. Standard (solo almacenamiento propio).</li>
+<li><strong>Respuesta: A.</strong></li>
+<li>Justificación: tipos de entorno Basic / Standard / Standard con BYO Virtual Network (Tabla 1, en imagen); en Basic "los recursos son públicamente accesibles"; el servicio permite integrar agentes "con recursos locales de almacenamiento, redes virtuales… los datos… nunca abandonan el perímetro de seguridad". "Provisioned" es un tipo de <strong>despliegue</strong>, no de entorno (trampa de categoría).</li>
+<li>Referencia: <strong>Tema 5, apartado 5.3</strong> (Creación de un agente — Tabla 1) y 5.2; test Tema 5, pregunta 2.</li>
+</ul>
+<h3 id="52-managed-compute-vs-provisioned-throughput">5.2 Managed Compute vs Provisioned Throughput</h3>
+<ul>
+<li><strong>Respuesta: B.</strong></li>
+<li>Justificación: "Managed Compute: el modelo se despliega en máquinas virtuales dedicadas… el usuario debe gestionar… el hardware… facturación… al número de horas en el que las máquinas virtuales están funcionando, independientemente de si se utiliza o no". "Provisioned Throughput: se despliega a nivel global… facturación… por capacidad reservada de tokens… por hora o por mes… independientemente de cuántos se consumen". A y D intercambian las definiciones; D describe además <em>Serverless API</em> (facturación por tokens).</li>
+<li>Referencia: <strong>Tema 5, apartado 5.3</strong> (despliegue del modelo LLM — tipos de despliegue).</li>
+</ul>
+<h3 id="53-secuencia-tras-un-nuevo-mensaje-papel-del-run">5.3 Secuencia tras un nuevo mensaje: papel del <em>run</em></h3>
+<ul>
+<li><strong>Respuesta: D</strong> (el <em>thread</em> almacena el mensaje; se inicia un <em>run</em>; con el histórico, las <em>instructions</em> y la configuración, el LLM decide: responder, invocar una herramienta o delegar).</li>
+<li>Justificación: "cada mensaje dentro de una thread desencadena un run. En cada… run, el agente utiliza el contenido del thread, las instrucciones… y los parámetros de configuración para tomar una decisión… Generar directamente una respuesta… Invocar una de las herramientas… Delegar la tarea a otro agente."</li>
+<li>Referencia: <strong>Tema 5, apartado 5.4</strong> (Gestión de conversaciones: Thread, Message, Run).</li>
+</ul>
+<h3 id="54-clasificación-de-herramientas-api-de-reservas-documentos-internos">5.4 Clasificación de herramientas: API de reservas + documentos internos</h3>
+<ul>
+<li><strong>Respuesta: D</strong> (Action para la reserva; Knowledge para documentos).</li>
+<li>Justificación: las tools permiten "recopilar información de un repositorio externo" (conocimiento) y "actuar en el mundo digital en nombre del usuario… interactuar con un sistema de reservas" (acción); se añaden desde las secciones Knowledge y Action. C las invierte.</li>
+<li>Referencia: <strong>Tema 5, apartado 5.5</strong> (Uso de herramientas — Tabla 2).</li>
+</ul>
+<h3 id="55-code-interpreter-con-csvxlsx-gráficos-y-función-en-c">5.5 Code Interpreter con CSV/xlsx, gráficos y función en C++</h3>
+<ul>
+<li><strong>Respuesta: A.</strong></li>
+<li>Justificación: Code Interpreter "permite al propio agente generar y ejecutar código fuente de forma dinámica, en Python… analizar datos de una hoja de cálculo"; "se le pueden proporcionar los ficheros"; "también es posible proporcionarle código en otros lenguajes (C, C++) para que lo compile y vincule al código Python". D (reescribir en Python) es la trampa. (El límite de 200 MB de la opción A no aparece en el texto extraído de la guía.)</li>
+<li>Referencia: <strong>Tema 5, apartado 5.5</strong> (Code Interpreter).</li>
+</ul>
+<h3 id="56-agente-autónomo-flujo-tras-el-trigger">5.6 Agente autónomo: flujo tras el <em>trigger</em></h3>
+<ul>
+<li><strong>Respuesta: C</strong> (el LLM planifica; bucle ejecutar → evaluar → replanificar hasta éxito o fallo terminal).</li>
+<li>Justificación: "el modelo LLM del agente genera una planificación de tareas… Tras la ejecución, el agente evalúa el resultado. Si… el objetivo no se ha completado, el modelo LLM vuelve a planificar… El bucle continúa hasta que el objetivo se considera completado o se alcanza una condición de fallo". D contradice el bucle (sin reintentos).</li>
+<li>Referencia: <strong>Tema 5, apartado 5.6</strong> (Consideraciones finales — Funcionamiento autónomo de agentes).</li>
+</ul>
+<h3 id="57-temperature-y-top-k-para-respuestas-deterministas">5.7 Temperature y Top K para respuestas deterministas</h3>
+<ul>
+<li><strong>Respuesta: C</strong> (Temperature ≈ 0 y Top K ≈ 1).</li>
+<li>Justificación: "Temperatura… Cuanto más cercano a 0, más repetitivas, acotadas y predecibles"; "Top K… Cuanto menor sea este valor, más deterministas". Ambos en <em>Model settings</em>.</li>
+<li>Referencia: <strong>Tema 5, apartado 5.6</strong> (Parámetros del modelo); test Tema 5, pregunta 9.</li>
+</ul>
+<h3 id="58-azure-ai-search-vs-grounding-with-bing-search">5.8 Azure AI Search vs Grounding with Bing Search</h3>
+<ul>
+<li><strong>Respuesta: B</strong> (AI Search para la circular interna —índices sobre documentos propios—; Bing para tendencias públicas en Internet).</li>
+<li>Justificación: "El servicio AI Search de Azure permite crear índices para almacenar el contenido de" ficheros de la organización; "Grounding with Bing Search" obtiene información de "Internet, a través del buscador Bing".</li>
+<li>Referencia: <strong>Tema 5, apartado 5.5</strong> (herramientas Azure AI Search y Grounding with Bing Search).</li>
+</ul>
+<hr />
+<h2 id="tema-6-azure-ai-search-y-bases-de-datos-vectoriales-7-preguntas">Tema 6 — Azure AI Search y bases de datos vectoriales (7 preguntas)</h2>
+<h3 id="61-secuencia-de-enriquecimiento-skills">6.1 Secuencia de enriquecimiento (skills)</h3>
+<ul>
+<li><strong>Respuesta: A</strong> (Document Cracking genera el <em>Enriched Document</em> → entrada del <em>Skillset</em> → <em>Skill Outputs</em>).</li>
+<li>Justificación: etapas "Document cracking… Field mappings… Skillset execution… Output field mappings. Esta etapa es necesaria para mapear la salida de los skills a los campos de destino en el índice" (Figura 4). B es falsa porque sí hacen falta los Output Field Mappings.</li>
+<li>Referencia: <strong>Tema 6, apartado 6.2</strong> (Conceptos clave — proceso de indexación, Figura 4).</li>
+</ul>
+<h3 id="62-datos-enriquecidos-para-power-bi-sin-consultar-el-índice">6.2 Datos enriquecidos para Power BI sin consultar el índice</h3>
+<ul>
+<li><strong>Respuesta: B</strong> (Knowledge Store).</li>
+<li>Justificación: "El knowledge store es un entorno de almacenamiento que se crea durante el proceso de indexación, de forma paralela… Estos datos se exportan o proyectan… en formato de tablas, objetos o archivos… cuadros de mando en Power BI."</li>
+<li>Referencia: <strong>Tema 6, apartado 6.2</strong> (Knowledge store); test Tema 6, pregunta 5.</li>
+</ul>
+<h3 id="63-paso-opcional-en-la-búsqueda-vectorial">6.3 Paso opcional en la búsqueda vectorial</h3>
+<ul>
+<li><strong>Respuesta: A</strong> (un LLM reevalúa y repuntúa los primeros resultados por significado semántico).</li>
+<li>Justificación: "Opcionalmente, un modelo LLM puede reevaluar los resultados principales para darles una nueva puntuación basada en el significado semántico." B y C pertenecen a la búsqueda por palabras clave (BM25, índice invertido); D es obligatorio en la vectorial.</li>
+<li>Referencia: <strong>Tema 6, apartado 6.2</strong> (búsqueda por palabras clave vs búsqueda vectorial).</li>
+</ul>
+<h3 id="64-indexar-millones-de-documentos-de-blob-storage-con-enriquecimiento-y-vectorización">6.4 Indexar millones de documentos de Blob Storage con enriquecimiento y vectorización</h3>
+<ul>
+<li><strong>Respuesta: C</strong> (modelo <em>pull</em> con indexadores; seguimiento automático de cambios y programación).</li>
+<li>Justificación: "El modelo pull utiliza indexadores para conectarse a una fuente de datos compatible (como Azure Blob storage o Azure SQL Database)… Es el método que permite aplicar técnicas de enriquecimiento con IA o vectorización integrada… seguimiento automático de cambios y la programación de actualizaciones." A, B y D invierten o restringen falsamente.</li>
+<li>Referencia: <strong>Tema 6, apartado 6.2</strong> (importación de datos push/pull); test Tema 6, pregunta 3.</li>
+</ul>
+<h3 id="65-exhaustive-true">6.5 <code>"exhaustive": true</code></h3>
+<ul>
+<li><strong>Respuesta: C</strong> (búsqueda de vecinos más cercanos <strong>exacta</strong> en lugar de aproximada).</li>
+<li>Justificación: "exhaustive: como está marcado a true, se utiliza un algoritmo de búsqueda de vecinos más cercanos exacto (exact nearest neighbor search) en lugar de… aproximado".</li>
+<li>Referencia: <strong>Tema 6, apartado 6.7</strong> (Cuaderno de ejercicios). → Pregunta sacada de un ejercicio.</li>
+</ul>
+<h3 id="66-faiss-indexflatl2">6.6 FAISS IndexFlatL2</h3>
+<ul>
+<li><strong>Respuesta: C</strong> (agilizar la búsqueda de vecinos más cercanos; L2 = distancia euclídea, mide disimilitud).</li>
+<li>Justificación: "se genera un índice en FAISS, para agilizar el retrieval… busca en el índice el fragmento de texto con mayor similitud (k=1)". La relación L2 = euclídea es conocimiento general; los distractores (Manhattan, BM25, coseno) son métricas de otros contextos.</li>
+<li>Referencia: <strong>Tema 6, apartado 6.6</strong> (Uso de FAISS).</li>
+</ul>
+<h3 id="67-pinecone-frente-a-azure-ai-search">6.7 Pinecone frente a Azure AI Search</h3>
+<ul>
+<li><strong>Respuesta: A</strong> (servicio gestionado desplegable en los principales proveedores, incluido AWS, sin mantener infraestructura).</li>
+<li>Justificación: "Pinecone es un servicio gestionado en la nube de base de datos vectorial… no es necesario provisionar ni mantener infraestructura, proporciona la escalabilidad… Los índices de Pinecone pueden desplegarse en cualquiera de los principales proveedores de nube: Azure, AWS, Google Cloud." C falla: Pinecone no es una librería <em>open source</em> (eso es FAISS).</li>
+<li>Referencia: <strong>Tema 6, apartado 6.6</strong> (Uso de Pinecone).</li>
+</ul>
+<hr />
+<h2 id="tema-7-microsoft-copilot-studio-3-preguntas">Tema 7 — Microsoft Copilot Studio (3 preguntas)</h2>
+<h3 id="71-división-y-especialización-de-tareas-en-un-agente">7.1 División y especialización de tareas en un agente</h3>
+<ul>
+<li><strong>Respuesta: D</strong> (Agentes delegados / subagentes).</li>
+<li>Justificación: "Agentes delegados. Son agentes de IA especializados que actúan como subagentes… El enfoque… se centra en la división y especialización de tareas… el agente principal puede desglosarla en partes más pequeñas y asignarlas a agentes delegados."</li>
+<li>Referencia: <strong>Tema 7, apartado 7.4</strong> (Conceptos clave de diseño de agentes — Agentes delegados).</li>
+</ul>
+<h3 id="72-confirmación-síno-y-bifurcación-en-un-topic">7.2 Confirmación Sí/No y bifurcación en un topic</h3>
+<ul>
+<li><strong>Respuesta: D</strong> (nodo Question que guarda la respuesta en variable → nodo Condition que bifurca).</li>
+<li>Justificación: "Este ejemplo incluye nodos Question y Condition para bifurcar la conversación en función de un dato proporcionado por el usuario." A y B intercambian los papeles.</li>
+<li>Referencia: <strong>Tema 7, apartado 7.4</strong> (Topics, canvas de autor, Tabla 1 de nodos); test Tema 7, pregunta 7.</li>
+</ul>
+<h3 id="73-sesiones-sin-resolución-ni-escalado">7.3 Sesiones sin resolución ni escalado</h3>
+<ul>
+<li><strong>Respuesta: D</strong> (estado <em>Abandoned</em> → tasa de abandono).</li>
+<li>Justificación: "Abandoned. Cuando no se alcanza el estado resolved o escalated en el plazo de tiempo máximo fijado." (Escalated = topic Escalate o nodo <em>Transfer to agent</em>; Resolved = <em>Confirmed success</em> o <em>End of conversation</em>.)</li>
+<li>Referencia: <strong>Tema 7, apartado 7.7</strong> (Cuaderno de ejercicios) y 7.5 (Analytics).</li>
+</ul>
+<hr />
+<h2 id="tema-8-content-safety-speech-y-language-3-preguntas">Tema 8 — Content Safety, Speech y Language (3 preguntas)</h2>
+<h3 id="81-categorías-personalizadas-api-standard-vs-rapid">8.1 Categorías personalizadas: API Standard vs Rapid</h3>
+<ul>
+<li><strong>Respuesta: D</strong> (Standard para la organización —modelo propio desde cero, preciso, horas de entrenamiento—; Rapid para el desarrollador —LLM, pocos ejemplos, multimodal—).</li>
+<li>Justificación: Standard: "mecanismo de moderación robusto, preciso y de alto rendimiento… entrenamiento de un modelo personalizado… puede tardar varias horas… únicamente para contenido de texto". Rapid: "responder de forma ágil… modelo LLM… a partir de unos ejemplos de texto o imágenes… Mientras que la API Standard entrena un modelo desde cero, la API Rapid aprovecha… un modelo LLM… con un mínimo de ejemplos".</li>
+<li>Referencia: <strong>Tema 8, apartado 8.3</strong> (Categorías personalizadas); test Tema 8, pregunta 1.</li>
+</ul>
+<h3 id="82-groundedness-detection">8.2 Groundedness detection</h3>
+<ul>
+<li><strong>Respuesta: B</strong> (comprobar que la respuesta es fiable respecto al contexto; mitigar alucinaciones).</li>
+<li>Justificación: "Implementa groundedness detection para comprobar si las respuestas proporcionadas por un modelo de IA generativa son fiables… minimiza el riesgo asociado a las alucinaciones". A = filtros de daño; C = material protegido; D = Prompt Shields.</li>
+<li>Referencia: <strong>Tema 8, apartado 8.3</strong> (Groundedness detection); test Tema 8, pregunta 2.</li>
+</ul>
+<h3 id="83-ner-prebuilt-vs-personalizado">8.3 NER prebuilt vs personalizado</h3>
+<ul>
+<li><strong>Respuesta: C</strong> (personalizado = entidades del dominio con etiquetado/entrenamiento; prebuilt = entidades comunes sin entrenamiento).</li>
+<li>Justificación: "El servicio incluye unas capacidades de detección de entidades de carácter general. Estas capacidades [pueden] ampliarse, mediante entrenamiento de modelos propios, para detectar otras entidades específicas del caso de uso." D lo invierte; A usa el dato de "más de 100 idiomas", que es de detección de idiomas.</li>
+<li>Referencia: <strong>Tema 8, apartado 8.5</strong> (Azure AI Language — Detección de entidades).</li>
+</ul>
+<hr />
+<h2 id="tema-9-mlops-2-preguntas">Tema 9 — MLOps (2 preguntas)</h2>
+<h3 id="91-dos-aspectos-clave-del-paradigma-mlops">9.1 Dos aspectos clave del paradigma MLOps</h3>
+<ul>
+<li><strong>Respuesta: B</strong> (automatización de tareas repetitivas mediante pipelines y registro exhaustivo y centralizado de experimentos).</li>
+<li>Justificación: "se automatizan las tareas repetitivas para evitar errores y agilizar el proceso, y se registran los resultados obtenidos en cada prueba… el proceso de MLOps no es one-shot". C y D son elementos concretos, no los dos pilares.</li>
+<li>Referencia: <strong>Tema 9, apartado 9.2</strong> (Características del proceso de MLOps).</li>
+</ul>
+<h3 id="92-provisión-de-infraestructura-en-la-arquitectura-mlops-de-google-cloud">9.2 Provisión de infraestructura en la arquitectura MLOps de Google Cloud</h3>
+<ul>
+<li><strong>Respuesta: D</strong> (Terraform).</li>
+<li>Justificación: "La provisión de la arquitectura de servicios… se realiza con Terraform. Esta es una plataforma de automatización de la gestión de infraestructura, compatible con Google Cloud." CDK es de AWS (distractor de otro proveedor).</li>
+<li>Referencia: <strong>Tema 9, apartado 9.6</strong> (Productización con Vertex AI MLOps — Implementación de arquitectura).</li>
+</ul>
+<hr />
+<h2 id="tema-10-casos-de-uso-sectoriales-2-preguntas">Tema 10 — Casos de uso sectoriales (2 preguntas)</h2>
+<h3 id="101-hospital-50-centros-3-países-gdprhipaa">10.1 Hospital: 50 centros, 3 países, GDPR/HIPAA</h3>
+<ul>
+<li><strong>Respuesta: A</strong> (escalabilidad + cumplimiento regulatorio embebido de forma transparente).</li>
+<li>Justificación: beneficios del cloud en salud: "Capacidad para escalar… de un experimento aislado… a… una población entera"; "Los mecanismos de cumplimiento regulatorio están embebidos de forma transparente en los servicios de IA". C falla por el absoluto ("elimina completamente"); D por "únicas".</li>
+<li>Referencia: <strong>Tema 10, apartado 10.2</strong> (Salud — Beneficios derivados de la implantación en cloud).</li>
+</ul>
+<h3 id="102-asignación-de-pacientes-a-ensayos-preguntas-médicas-con-ia-generativa">10.2 Asignación de pacientes a ensayos + preguntas médicas con IA generativa</h3>
+<ul>
+<li><strong>Respuesta: B</strong> (Azure Project Health Insights —Clinical Trial Matches— y Google MedLM).</li>
+<li>Justificación: test Tema 10: Project Health Insights "utiliza dos modelos preentrenados para detección del cáncer y la asignación de pacientes a ensayos clínicos"; "MedLM se utiliza para responder preguntas de carácter médico". A cita servicios de AWS (HealthScribe, HealthLake).</li>
+<li>Referencia: <strong>Tema 10, apartado 10.2</strong> (Salud — proyectos de los proveedores) y test Tema 10, preguntas 5–6.</li>
+</ul>
+<hr />
+<h2 id="resumen-de-recuento">Resumen de recuento</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Nº preguntas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Contexto y proveedores</td>
+<td>7</td>
+</tr>
+<tr>
+<td>2. Azure Machine Learning</td>
+<td>7</td>
+</tr>
+<tr>
+<td>3. Vertex AI / BigQuery ML</td>
+<td>5</td>
+</tr>
+<tr>
+<td>4. Visión artificial Azure</td>
+<td>6</td>
+</tr>
+<tr>
+<td>5. Agentes AI Foundry</td>
+<td>8</td>
+</tr>
+<tr>
+<td>6. Azure AI Search / vectoriales</td>
+<td>7</td>
+</tr>
+<tr>
+<td>7. Copilot Studio</td>
+<td>3</td>
+</tr>
+<tr>
+<td>8. Content Safety / Language</td>
+<td>3</td>
+</tr>
+<tr>
+<td>9. MLOps</td>
+<td>2</td>
+</tr>
+<tr>
+<td>10. Casos sectoriales</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>50</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Distribución de respuestas correctas: A = 12, B = 11, C = 14, D = 13 (no hay sesgo aprovechable).</p></div></body></html>

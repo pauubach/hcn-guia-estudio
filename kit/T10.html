@@ -1,0 +1,699 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Kit T10: índice, glosario, TEX → página y pares</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Kit T10: índice, glosario, TEX → página y pares</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#secciones">Secciones</a></li>
+<li><a href="#índice-de-localización">Índice de localización</a></li>
+<li><a href="#glosario-para-respuesta-libre">Glosario para respuesta libre</a></li>
+<li><a href="#preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</a></li>
+<li><a href="#pares-que-se-confunden">Pares que se confunden</a></li>
+</ul>
+</div>
+</nav><h1 id="t10-casos-de-uso-de-ia-en-entornos-de-computación-en-la-nube">T10 — Casos de uso de IA en entornos de computación en la nube</h1>
+<blockquote>
+<p>Guía B5T10. La Tabla 1 (proyectos de salud de Azure y Google, p. 13) es imagen (Ctrl+F no la encuentra en el PDF): su contenido está resumido aquí.</p>
+</blockquote>
+<h2 id="secciones">Secciones</h2>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10.1. Introducción y objetivos</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10.2. Aplicación de IA en la nube al sector de salud</td>
+<td>5</td>
+</tr>
+<tr>
+<td>› Casos de uso: Cuidado del paciente</td>
+<td>5</td>
+</tr>
+<tr>
+<td>› Análisis de imágenes médicas</td>
+<td>7</td>
+</tr>
+<tr>
+<td>› Investigación y desarrollo</td>
+<td>9</td>
+</tr>
+<tr>
+<td>› Gestión de procesos</td>
+<td>10</td>
+</tr>
+<tr>
+<td>› Beneficios derivados de la implantación en cloud</td>
+<td>11</td>
+</tr>
+<tr>
+<td>› Tabla 1 (proyectos de Azure y Google en salud) y portfolio de AWS para salud</td>
+<td>13</td>
+</tr>
+<tr>
+<td>10.3. Aplicaciones de IA en la nube al sector de energía</td>
+<td>15</td>
+</tr>
+<tr>
+<td>› Monitorización de plantas nucleares</td>
+<td>15</td>
+</tr>
+<tr>
+<td>› Extracción de crudo y gas</td>
+<td>16</td>
+</tr>
+<tr>
+<td>› Edificios y viviendas inteligentes</td>
+<td>17</td>
+</tr>
+<tr>
+<td>› Trading de energía</td>
+<td>18</td>
+</tr>
+<tr>
+<td>› Captura, uso y almacenamiento de carbono (CCUS)</td>
+<td>18</td>
+</tr>
+<tr>
+<td>› Almacenamiento de energía</td>
+<td>19</td>
+</tr>
+<tr>
+<td>› Predicción en energías renovables</td>
+<td>19</td>
+</tr>
+<tr>
+<td>› Mantenimiento predictivo</td>
+<td>20</td>
+</tr>
+<tr>
+<td>› Gestión de respuesta a la demanda (DRM)</td>
+<td>20</td>
+</tr>
+<tr>
+<td>› Beneficios derivados de la implantación en cloud (y proyectos Axpo, BP, Techem, Equinor)</td>
+<td>20</td>
+</tr>
+<tr>
+<td>10.4. Aplicaciones de IA en la nube al sector agrotech</td>
+<td>23</td>
+</tr>
+<tr>
+<td>› Optimización de la producción</td>
+<td>23</td>
+</tr>
+<tr>
+<td>› Control de plagas</td>
+<td>24</td>
+</tr>
+<tr>
+<td>› Bots conversacionales</td>
+<td>24</td>
+</tr>
+<tr>
+<td>› Beneficios derivados de la implantación en cloud (y proyectos de Google)</td>
+<td>25</td>
+</tr>
+<tr>
+<td>10.5. Otras aplicaciones de IA en la nube para resolver problemas de negocio (sector financiero)</td>
+<td>27</td>
+</tr>
+<tr>
+<td>10.6. Cuaderno de ejercicios</td>
+<td>29</td>
+</tr>
+<tr>
+<td>10.7. Referencias bibliográficas</td>
+<td>33</td>
+</tr>
+<tr>
+<td>A fondo (Coursera; NIHR 10 promising interventions)</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>37</td>
+</tr>
+</tbody>
+</table>
+<h2 id="índice-de-localización">Índice de localización</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Pág.</th>
+<th>Qué dice la guía (≤ 15 palabras)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADA Health</td>
+<td>6</td>
+<td>Chatbot de evaluación de síntomas para diagnóstico inicial sin médico; usa Google Cloud.</td>
+</tr>
+<tr>
+<td>Agricultura de precisión</td>
+<td>23, 24</td>
+<td>Cantidades óptimas de agua, fertilizante o pesticidas para maximizar la producción.</td>
+</tr>
+<tr>
+<td>AI in Mammography (Google)</td>
+<td>13</td>
+<td>Detección de cáncer de mama en imágenes; con Northwestern Medicine, Imperial College, NHS.</td>
+</tr>
+<tr>
+<td>Algoritmos de trading</td>
+<td>27</td>
+<td>Analizan el mercado más rápido que un humano; Trumid con AWS ML Solutions Lab.</td>
+</tr>
+<tr>
+<td>Almacenamiento de energía</td>
+<td>19</td>
+<td>Oferta, demanda, precios y red: cuándo almacenar o volcar a la red.</td>
+</tr>
+<tr>
+<td>Ama KrushAI</td>
+<td>25</td>
+<td>Chatbot: prácticas agrónomas, ayudas del gobierno, financiación de 40 bancos cooperativos (India).</td>
+</tr>
+<tr>
+<td>Amazon Comprehend Medical</td>
+<td>14</td>
+<td>Extracción de entidades según la ontología clínica del texto escrito por un médico.</td>
+</tr>
+<tr>
+<td>Amazon Transcribe Medical</td>
+<td>14</td>
+<td>Transcribe los audios de un médico a texto.</td>
+</tr>
+<tr>
+<td>Análisis de imágenes médicas</td>
+<td>7, 8, 37</td>
+<td>Cardiovasculares, neurológicas (Alzheimer 95 %), cáncer, fracturas, procedimiento quirúrgico óptimo.</td>
+</tr>
+<tr>
+<td>ARDA (Google)</td>
+<td>13</td>
+<td>Retinopatía diabética; entrenado con 100.000 imágenes de retina; 350 pacientes al día.</td>
+</tr>
+<tr>
+<td>Arterys</td>
+<td>8</td>
+<td>Resonancia magnética del flujo sanguíneo con deep learning en la nube: −70 % errores.</td>
+</tr>
+<tr>
+<td>Atención al cliente con chats conversacionales (finanzas)</td>
+<td>28</td>
+<td>Resolver dudas y captar clientes; Max Life Insurance con Dialogflow de Google Cloud.</td>
+</tr>
+<tr>
+<td>Automatización de procesos (finanzas)</td>
+<td>28</td>
+<td>Visión artificial en cloud para verificar documentos de identidad.</td>
+</tr>
+<tr>
+<td>AWS HealthImaging</td>
+<td>14</td>
+<td>Almacenar y analizar imágenes médicas en la escala de petabytes.</td>
+</tr>
+<tr>
+<td>AWS HealthLake</td>
+<td>13, 14</td>
+<td>Datalake con información individual y agregada de pacientes; se combina con QuickSight.</td>
+</tr>
+<tr>
+<td>AWS HealthOmics</td>
+<td>13</td>
+<td>Extraer información de datos genómicos.</td>
+</tr>
+<tr>
+<td>AWS HealthScribe</td>
+<td>14</td>
+<td>Extrae automáticamente la información clave de una conversación paciente-médico.</td>
+</tr>
+<tr>
+<td>Axpo (Azure Cognitive Search)</td>
+<td>21</td>
+<td>Mayor proveedor renovable suizo; buscador IA reduce 99 % el tiempo de detectar incidencias.</td>
+</tr>
+<tr>
+<td>Azure Data Lake Analytics</td>
+<td>21</td>
+<td>Transformaciones masivas mediante computación paralela a datos en la escala de petabytes.</td>
+</tr>
+<tr>
+<td>Azure Data Manager for Agriculture</td>
+<td>25</td>
+<td>Solución de Azure específica para el sector agrotech.</td>
+</tr>
+<tr>
+<td>Azure Data Manager for Energy</td>
+<td>22</td>
+<td>Plataforma de datos OSDU usada por Equinor: almacenar, intercambiar, consultar y analizar datos.</td>
+</tr>
+<tr>
+<td>Azure Databricks</td>
+<td>22</td>
+<td>Tratamiento masivo de datos y diseño de algoritmos; Techem, reducción de emisiones.</td>
+</tr>
+<tr>
+<td>Azure IoT Hub</td>
+<td>22</td>
+<td>BP ingesta y procesa 250 billones de mediciones al mes.</td>
+</tr>
+<tr>
+<td>Azure OpenAI + WhatsApp (India)</td>
+<td>25</td>
+<td>Ministerio de Electrónica e IT informa a granjeros de programas de ayuda.</td>
+</tr>
+<tr>
+<td>Azure Stream Analytics</td>
+<td>21</td>
+<td>Captura en tiempo real, cargas críticas; IA detecta anomalías en el flujo entrante.</td>
+</tr>
+<tr>
+<td>Bank of America</td>
+<td>31, 32</td>
+<td>PLN, analítica predictiva y ML, reconocimiento de voz, análisis de datos (ejercicio 5).</td>
+</tr>
+<tr>
+<td>Beneficios cloud en agrotech</td>
+<td>25</td>
+<td>Tiempo real desde ubicaciones distantes, almacenamiento masivo, consulta interactiva, algoritmos analíticos.</td>
+</tr>
+<tr>
+<td>Beneficios cloud en energía</td>
+<td>20, 21, 39</td>
+<td>Tiempo real, infraestructura en todas las geografías, escalar en minutos, análisis masivo.</td>
+</tr>
+<tr>
+<td>Beneficios cloud en salud</td>
+<td>11, 12, 37</td>
+<td>Escalar, garantías de seguridad, cumplimiento regulatorio embebido, preentrenados con fine-tuning.</td>
+</tr>
+<tr>
+<td>Bots conversacionales (agrotech)</td>
+<td>24, 25</td>
+<td>India (Azure OpenAI + WhatsApp), Ama KrushAI, Kissan (call-center IA generativa), FARMER.Chat.</td>
+</tr>
+<tr>
+<td>BP</td>
+<td>22</td>
+<td>Azure IoT Hub: 250 billones de mediciones/mes para modelado predictivo de emisiones.</td>
+</tr>
+<tr>
+<td>CCUS (captura, uso y almacenamiento de carbono)</td>
+<td>18</td>
+<td>IA analiza viabilidad geológica de una ubicación para almacenar el CO2.</td>
+</tr>
+<tr>
+<td>Chatbots (salud)</td>
+<td>5, 10, 30</td>
+<td>Automatizar diagnóstico o asistir al médico; dudas de facturación, recetas o citas.</td>
+</tr>
+<tr>
+<td>Control de plagas</td>
+<td>24, 39</td>
+<td>Visión artificial sobre imágenes satelitales de temperatura del suelo; racionaliza pesticidas.</td>
+</tr>
+<tr>
+<td>Cuidado del paciente</td>
+<td>5, 6</td>
+<td>Chatbots, auditoría, embarazo, triage, medicina personalizada, datos clínicos, robots cirugía, diagnóstico precoz.</td>
+</tr>
+<tr>
+<td>Cumplimiento regulatorio (finanzas)</td>
+<td>28</td>
+<td>Detectar en los datos desviaciones respecto a regulaciones bancarias.</td>
+</tr>
+<tr>
+<td>Cumplimiento regulatorio embebido (salud)</td>
+<td>12</td>
+<td>Trazas, monitorización, segregación de privilegios, backups: comunes a todos los porfolios.</td>
+</tr>
+<tr>
+<td>Deep Learning en forecasting eólico</td>
+<td>29</td>
+<td>Deep Belief Network (DBF), CNN, RNN, LSTM (ejercicio 2).</td>
+</tr>
+<tr>
+<td>Descubrimiento de nuevos fármacos</td>
+<td>9</td>
+<td>Detección del target, acelerar ensayos clínicos, formulación óptima, aceptación regulatoria.</td>
+</tr>
+<tr>
+<td>Edificios y viviendas inteligentes</td>
+<td>17</td>
+<td>Analizar consumo de energía; patrones y oportunidades para reducir coste.</td>
+</tr>
+<tr>
+<td>Enlitic</td>
+<td>8</td>
+<td>Analiza imágenes médicas: lectura un 21 % más rápida para radiólogos.</td>
+</tr>
+<tr>
+<td>Equinor</td>
+<td>22</td>
+<td>Azure Data Manager for Energy (OSDU); datos sísmicos reutilizados para almacenar carbono.</td>
+</tr>
+<tr>
+<td>Extracción de crudo y gas</td>
+<td>16, 17, 38</td>
+<td>Probabilidad de yacimientos con datos geológicos y sísmicos; robots en fondos marinos.</td>
+</tr>
+<tr>
+<td>FARMER.Chat</td>
+<td>25</td>
+<td>Información en tiempo real ante cambio climático; transcripción de llamadas y vídeos formativos.</td>
+</tr>
+<tr>
+<td>Finnomena</td>
+<td>28</td>
+<td>Robo-advisor tailandés: GKE, Cloud SQL, Cloud Dataflow, Cloud Dataproc, Cloud GPU.</td>
+</tr>
+<tr>
+<td>Gestión de procesos (salud)</td>
+<td>10</td>
+<td>RPA, chatbots, fraude a seguros médicos, investigación de mercado, ensayos clínicos.</td>
+</tr>
+<tr>
+<td>Gestión de respuesta a la demanda (DRM)</td>
+<td>20</td>
+<td>Analiza en tiempo real fluctuaciones de demanda y optimiza la producción.</td>
+</tr>
+<tr>
+<td>Gestión del riesgo</td>
+<td>27</td>
+<td>Histórico crediticio → probabilidad de devolución; Moody's con Azure (tecnología OpenAI).</td>
+</tr>
+<tr>
+<td>Healint</td>
+<td>10</td>
+<td>Descentraliza estudios clínicos; IA detecta patrones, p. ej. en migraña.</td>
+</tr>
+<tr>
+<td>Health Bot (Azure)</td>
+<td>13</td>
+<td>Chat IA generativa: síntomas, triage automático; certificado HIPAA, ISO 27001, ISO 27018, GDPR.</td>
+</tr>
+<tr>
+<td>Health Data Services (Azure)</td>
+<td>13</td>
+<td>Unificar datos clínicos en la nube; compatible con FHIR, DICOM y MedTech.</td>
+</tr>
+<tr>
+<td>Inbenta</td>
+<td>10, 30</td>
+<td>Chatbot hospitalario: agenda citas, resuelve dudas, automatiza pago de facturas.</td>
+</tr>
+<tr>
+<td>Inconvenientes IA en imagen cardiovascular</td>
+<td>29</td>
+<td>Sesgo, falta de interpretabilidad, responsabilidad ante decisión errónea (ejercicio 1).</td>
+</tr>
+<tr>
+<td>InnerEye (Azure)</td>
+<td>13</td>
+<td>Imágenes médicas tridimensionales; NHS en pacientes de cáncer; basado en Azure Machine Learning.</td>
+</tr>
+<tr>
+<td>Investigación y desarrollo (salud)</td>
+<td>9</td>
+<td>Nuevos fármacos, análisis y edición de genes, comparar eficacia de dispositivos y fármacos.</td>
+</tr>
+<tr>
+<td>IRRI (International Rice Research Institute)</td>
+<td>26</td>
+<td>Usa la IA de Google para variantes de arroz resistentes al clima.</td>
+</tr>
+<tr>
+<td>Mantenimiento predictivo</td>
+<td>20</td>
+<td>Anticipa fallos del equipamiento; reduce paradas y costes de reparación.</td>
+</tr>
+<tr>
+<td>Mastercard</td>
+<td>27</td>
+<td>Machine Learning de AWS para detectar fraude: el triple que sistemas tradicionales.</td>
+</tr>
+<tr>
+<td>Medicina personalizada</td>
+<td>6</td>
+<td>Tratamientos según historial clínico: mayor eficacia y menor coste.</td>
+</tr>
+<tr>
+<td>MedLM (Google)</td>
+<td>13, 38</td>
+<td>Familia de LLMs de IA generativa para responder preguntas de carácter médico.</td>
+</tr>
+<tr>
+<td>Monitorización de plantas nucleares</td>
+<td>15, 16</td>
+<td>Sensores y anomalías; evaluar condición física y mental (fatiga) de empleados.</td>
+</tr>
+<tr>
+<td>NuMedii</td>
+<td>9</td>
+<td>Plataforma analítica en la nube: terapéutica, diagnóstico de precisión, medicina personalizada.</td>
+</tr>
+<tr>
+<td>PlantVillage Warrior View</td>
+<td>26</td>
+<td>Google: ubicaciones idóneas para que pasten los animales.</td>
+</tr>
+<tr>
+<td>Predicción en energías renovables</td>
+<td>19, 39</td>
+<td>Equilibrar oferta y demanda; momento idóneo; VTT: 1 % error eólico ≈ 300.000 €.</td>
+</tr>
+<tr>
+<td>Prevención del fraude</td>
+<td>27</td>
+<td>Millones de transacciones: tarjetas de crédito y blanqueo; Mastercard con AWS.</td>
+</tr>
+<tr>
+<td>Project Health Insights (Azure)</td>
+<td>13, 38</td>
+<td>Modelos preentrenados Oncology Phenotype (cáncer) y Clinical Trial Matches (ensayos clínicos).</td>
+</tr>
+<tr>
+<td>Red eléctrica (aplicaciones IA)</td>
+<td>31</td>
+<td>Demanda del día siguiente, consumo por hogar, carga de vehículos, desastres (ejercicio 4).</td>
+</tr>
+<tr>
+<td>RetinAI</td>
+<td>8</td>
+<td>Datos del ojo: glaucoma, AMD, retinopatía diabética; servicios en la nube.</td>
+</tr>
+<tr>
+<td>Robo-advisors</td>
+<td>28</td>
+<td>Perfil inversor y mercado → mejores inversiones; Finnomena con Google Cloud.</td>
+</tr>
+<tr>
+<td>Robots de cirugía</td>
+<td>6, 37</td>
+<td>Identificar patrones con mejores resultados e incrementar la precisión de intervenciones.</td>
+</tr>
+<tr>
+<td>RPA (salud)</td>
+<td>10</td>
+<td>Tareas administrativas: formulario manuscrito al historial mediante reconocimiento de texto.</td>
+</tr>
+<tr>
+<td>Sector financiero (cifras)</td>
+<td>27</td>
+<td>85 % usa IA en sus procesos; 52 % comercializa productos con IA.</td>
+</tr>
+<tr>
+<td>Smart grids</td>
+<td>20</td>
+<td>Intercambio de información en ambas direcciones entre compañías y consumidores.</td>
+</tr>
+<tr>
+<td>Techem</td>
+<td>22</td>
+<td>Azure Databricks; escalabilidad ante volumen de datos fluctuante; reducir emisiones.</td>
+</tr>
+<tr>
+<td>Trading de energía</td>
+<td>18</td>
+<td>Predecir precios de la energía para adquirirla en el período óptimo.</td>
+</tr>
+<tr>
+<td>Trumid</td>
+<td>27</td>
+<td>AWS Machine Learning Solutions Lab: algoritmos para optimizar el trading con bonos.</td>
+</tr>
+<tr>
+<td>Wadhwani AI</td>
+<td>26</td>
+<td>Google: detección temprana de plagas; +20 % de beneficios a granjeros.</td>
+</tr>
+<tr>
+<td>Wellframe</td>
+<td>7</td>
+<td>App de salud: +29 % preventiva, −17 % ingresos, −9 % urgencias; Google Cloud.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glosario-para-respuesta-libre">Glosario para respuesta libre</h2>
+<ul>
+<li><strong>Medicina personalizada</strong>: asigna tratamientos específicos en función del historial clínico del paciente; deriva en mayor eficacia y menor coste. <em>(p. 6)</em></li>
+<li><strong>Triage (priorización de pacientes)</strong>: sistemas de IA que identifican qué pacientes de urgencias deben ser atendidos en primer lugar. <em>(p. 6)</em></li>
+<li><strong>RPA en salud</strong>: automatización de tareas administrativas repetitivas, p. ej. pasar un formulario manuscrito al historial con reconocimiento de texto. <em>(p. 10)</em></li>
+<li><strong>AWS HealthLake</strong>: lago de datos (datalake) de AWS que almacena información individual y agregada de pacientes. <em>(p. 13)</em></li>
+<li><strong>AWS HealthOmics</strong>: servicio de AWS para extraer información de datos genómicos. <em>(p. 13)</em></li>
+<li><strong>AWS HealthImaging</strong>: servicio de AWS para almacenar y analizar imágenes médicas en la escala de petabytes. <em>(p. 14)</em></li>
+<li><strong>AWS HealthScribe</strong>: extrae automáticamente la información clave de una conversación entre el paciente y el médico. <em>(p. 14)</em></li>
+<li><strong>Amazon Comprehend Medical</strong>: extracción de entidades según la ontología clínica del texto en lenguaje natural escrito por un médico. <em>(p. 14)</em></li>
+<li><strong>Amazon Transcribe Medical</strong>: transcribe los audios de un médico a texto para tratar la información más fácilmente. <em>(p. 14)</em></li>
+<li><strong>Project Health Insights</strong>: proyecto de Azure con modelos preentrenados para detectar cáncer en informes clínicos y asignar pacientes a ensayos clínicos. <em>(p. 13)</em></li>
+<li><strong>MedLM</strong>: familia de LLMs de Google basados en IA generativa para responder preguntas de carácter médico. <em>(p. 13)</em></li>
+<li><strong>CCUS</strong>: captura, uso y almacenamiento de carbono; la IA analiza la viabilidad geológica de la ubicación de almacenamiento. <em>(p. 18)</em></li>
+<li><strong>Mantenimiento predictivo</strong>: anticipar cuándo dejará de funcionar el equipamiento, reduciendo paradas y costes de reparación. <em>(p. 20)</em></li>
+<li><strong>DRM (gestión de respuesta a la demanda)</strong>: análisis en tiempo real de fluctuaciones de demanda para optimizar la producción y evitar despilfarro. <em>(p. 20)</em></li>
+<li><strong>Smart grids</strong>: redes que intercambian información entre compañías y consumidores en ambas direcciones, aportando más datos para ajustar oferta y demanda. <em>(p. 20)</em></li>
+<li><strong>Azure Stream Analytics</strong>: captura de información en tiempo real para cargas críticas; detecta anomalías en el propio flujo de datos. <em>(p. 21)</em></li>
+<li><strong>Azure Data Lake Analytics</strong>: transformaciones masivas mediante computación paralela sobre datos en la escala de petabytes. <em>(p. 21)</em></li>
+<li><strong>Azure IoT Hub</strong>: servicio con el que BP ingesta y procesa 250 billones de mediciones al mes. <em>(p. 22)</em></li>
+<li><strong>Azure Databricks</strong>: plataforma de tratamiento masivo de datos y diseño de algoritmos (Techem). <em>(p. 22)</em></li>
+<li><strong>OSDU</strong>: estándar de datos del sector energético para facilitar la interoperabilidad; base de Azure Data Manager for Energy. <em>(p. 22)</em></li>
+<li><strong>Agricultura de precisión</strong>: elección de cantidades óptimas de agua, fertilizante o pesticidas para maximizar la producción. <em>(p. 23)</em></li>
+<li><strong>Azure Data Manager for Agriculture</strong>: solución de Azure para agrotech: datos en tiempo real, almacenamiento masivo, consulta interactiva y algoritmos analíticos. <em>(p. 25)</em></li>
+<li><strong>Robo-advisor</strong>: robot que analiza el perfil inversor y el mercado para recomendar las mejores inversiones automáticamente. <em>(p. 28)</em></li>
+<li><strong>Dialogflow</strong>: tecnología de chatbots de Google Cloud; Max Life Insurance la usa para generar leads y atender clientes. <em>(p. 28)</em></li>
+</ul>
+<h2 id="preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</h2>
+<table>
+<thead>
+<tr>
+<th>TEX</th>
+<th>Respuesta correcta (≤ 12 palabras)</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10.1 Hospital 50 centros, 3 países, GDPR/HIPAA</td>
+<td>Escalabilidad + cumplimiento regulatorio embebido de forma transparente</td>
+<td>11, 12</td>
+</tr>
+<tr>
+<td>10.2 Asignar pacientes a ensayos + preguntas médicas</td>
+<td>Azure Project Health Insights (Clinical Trial Matches) y Google MedLM</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Test 1. Qué NO es caso de uso sanitario</td>
+<td>Elección de proveedores de dispositivos médicos</td>
+<td>5, 6</td>
+</tr>
+<tr>
+<td>Test 2. IA en robots quirúrgicos</td>
+<td>Patrones con mejores resultados e incrementar precisión</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Test 3. Enfermedades en imágenes médicas</td>
+<td>Cardiovasculares, neurológicas, oncológicas</td>
+<td>7, 8</td>
+</tr>
+<tr>
+<td>Test 4. Qué NO es beneficio cloud en salud</td>
+<td>Acceso a los servicios a través de una consola web</td>
+<td>11, 12</td>
+</tr>
+<tr>
+<td>Test 5. Project Health Insights</td>
+<td>Dos modelos preentrenados: cáncer y asignación a ensayos clínicos</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Test 6. MedLM frente a LLM convencional</td>
+<td>Responde preguntas de carácter médico</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Test 7. IA en extracción de crudo y gas</td>
+<td>Identificar yacimientos analizando datos geológicos</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Test 8. IA en energías renovables</td>
+<td>Equilibrar oferta y demanda; momento idóneo para generar</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Test 9. Qué capitaliza el sector energético</td>
+<td>Tiempo real, todas las geografías, escalabilidad, análisis de datos</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Test 10. IA en control de plagas</td>
+<td>Reducir el consumo de pesticidas</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pares-que-se-confunden">Pares que se confunden</h2>
+<ul>
+<li><strong>Project Health Insights (Azure) ↔ AI in Mammography (Google)</strong>: PHI detecta cáncer en informes clínicos y asigna ensayos; Mammography, cáncer de mama en imágenes. <em>(p. 13)</em></li>
+<li><strong>MedLM (Google) ↔ Health Bot (Azure)</strong>: MedLM = LLMs para preguntas médicas; Health Bot = chat con síntomas, triage y certificaciones. <em>(p. 13)</em></li>
+<li><strong>HealthScribe ↔ Transcribe Medical ↔ Comprehend Medical</strong>: info clave de la conversación paciente-médico ↔ audio del médico a texto ↔ entidades clínicas del texto. <em>(p. 14)</em></li>
+<li><strong>HealthLake ↔ HealthImaging ↔ HealthOmics</strong>: datalake de pacientes ↔ imágenes médicas (petabytes) ↔ datos genómicos. <em>(p. 13, 14)</em></li>
+<li><strong>Stream Analytics ↔ IoT Hub ↔ Data Lake Analytics</strong>: tiempo real con anomalías en el flujo ↔ ingesta de mediciones (BP) ↔ transformaciones masivas en paralelo. <em>(p. 21, 22)</em></li>
+<li><strong>Data Manager for Energy ↔ Data Manager for Agriculture</strong>: Energy = plataforma OSDU (Equinor); Agriculture = solución agrotech de Azure. <em>(p. 22, 25)</em></li>
+<li><strong>Reducir ↔ evitar pesticidas</strong>: la IA racionaliza el consumo, usándolos solo cuándo y dónde son necesarios; no lo elimina. <em>(p. 24)</em></li>
+<li><strong>Beneficios cloud salud ↔ energía</strong>: salud = escalar, seguridad, cumplimiento, preentrenados; energía = tiempo real, geografías, escalar, análisis masivo. Consola web en ninguno. <em>(p. 11, 12, 21)</em></li>
+<li><strong>Fatiga de empleados ↔ robots de cirugía</strong>: la evaluación de fatiga es de plantas nucleares; en cirugía, patrones y precisión. <em>(p. 16, 6)</em></li>
+<li><strong>Proveedor por proyecto</strong>: Google = ADA, Wellframe, Wadhwani, IRRI, PlantVillage, Max Life, Finnomena; Azure = Axpo, BP, Techem, Equinor, Moody's; AWS = Mastercard, Trumid. <em>(p. 6, 7, 21, 22, 26, 27, 28)</em></li>
+</ul></div></body></html>

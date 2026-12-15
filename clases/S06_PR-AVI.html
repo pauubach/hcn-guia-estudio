@@ -1,0 +1,178 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 06 - PR-AVI</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 06 - PR-AVI</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#1-avisos-iniciales">1. Avisos iniciales</a></li>
+<li><a href="#2-problema-de-negocio-de-viva-voz">2. Problema de negocio (de viva voz)</a></li>
+<li><a href="#3-crear-el-recurso-de-microsoft-foundry-parámetros-que-normalmente-se-saltan-fotograma-00410s">3. Crear el recurso de Microsoft Foundry: parámetros que normalmente se saltan (fotograma 00410s)</a></li>
+<li><a href="#4-azure-document-intelligence-extracción-de-texto-ocr-de-grano-fino">4. Azure Document Intelligence: extracción de texto (OCR "de grano fino")</a></li>
+<li><a href="#5-azure-ai-vision-análisis-de-imágenes">5. Azure AI Vision: análisis de imágenes</a></li>
+<li><a href="#6-azure-ai-content-understanding-multimodal-documento-imagen-audio-y-vídeo">6. Azure AI Content Understanding: multimodal (documento, imagen, audio y vídeo)</a></li>
+<li><a href="#7-conclusiones-del-profesor">7. Conclusiones del profesor</a></li>
+<li><a href="#8-dudas-de-alumnos">8. Dudas de alumnos</a></li>
+<li><a href="#9-preguntas-posibles-de-examen-salidas-de-esta-clase">9. Preguntas posibles de examen salidas de esta clase</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-06-pr-avi-visión-artificial-de-azure-en-microsoft-foundry">Clase Semana 06 — PR-AVI (visión artificial de Azure en Microsoft Foundry)</h1>
+<p><strong>Fecha:</strong> viernes 16/10/2026 (cabecera HTTP "Fri, 16 Oct 2026" en el fotograma 03510s) · <strong>Duración:</strong> 1:05 · Notebook: <code>007 PR-AVI</code> (ver <code>problemas/007_PR-AVI_vision_artificial_azure.md</code>)
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 61 de 394).</p>
+<p><strong>Estructura del notebook</strong> (fotograma 02620s):
+1. Descripción del problema.
+2. Preparación del entorno.
+3. Azure Document Intelligence: extracción de texto en imágenes.
+4. Azure AI Vision: análisis de imágenes (básico y avanzado).
+5. Azure AI Content Understanding: detección multimodal.
+6. Conclusiones.</p>
+<h2 id="1-avisos-iniciales">1. Avisos iniciales</h2>
+<ul>
+<li>El notebook está en <strong>Campus → Documentación → Problemas → 007 PR-AVI</strong> y <strong>se ha actualizado</strong> respecto al volcado de principio de curso (versiones de API y métodos que han cambiado). <strong>Hay que volver a descargarlo.</strong></li>
+<li>Esta vez el profesor <strong>no tenía los recursos creados de antemano</strong> (los borró a propósito) para recorrer la creación igual que tendrán que hacerla los alumnos.</li>
+<li>Había 10 asistentes.</li>
+</ul>
+<h2 id="2-problema-de-negocio-de-viva-voz">2. Problema de negocio (de viva voz)</h2>
+<p>La visión artificial sustituye tareas humanas <strong>repetitivas y/o tediosas</strong>: vigilar cámaras, etiquetar, clasificar o describir imágenes, detectar anomalías en imagen o vídeo (incluso imagen médica). Hay cuatro problemas cuando las hace una persona:
+- <strong>Fatiga</strong>: baja el rendimiento.
+- <strong>Criticidad</strong>: el error tiene un coste muy alto ("justo cuando deja de prestar atención es cuando pasa").
+- <strong>Coste</strong> de montar el servicio con un equipo humano (sueldos, medios).
+- <strong>Tiempo</strong>.</p>
+<p>"Me gustaría que volvierais a este punto: <strong>por qué</strong> estamos haciendo esto."</p>
+<h2 id="3-crear-el-recurso-de-microsoft-foundry-parámetros-que-normalmente-se-saltan-fotograma-00410s">3. Crear el recurso de Microsoft Foundry: parámetros que normalmente se saltan (fotograma 00410s)</h2>
+<p>Foundry es la plataforma de Azure que agrupa las capacidades más avanzadas de IA (generativa, despliegues de modelos, agentes), y ahí están las piezas de visión. En el portal aparece <em>Create a Foundry resource</em> con las pestañas Basics, Storage, Inbound/Outbound Networking, Identity, Encryption, Tags y Review + create.
+- <strong>Basics</strong>: suscripción <em>Azure for Students</em>, grupo de recursos y nombre.
+  - ⚠️ <strong>Región East US</strong>: Foundry no tiene todas las funcionalidades en todas las regiones. Si se elige otra, luego dice que <strong>no encuentra el recurso</strong> y "no vais a saber por qué: es por la región".
+  - <strong>Proyecto</strong> (<code>proj-default</code>): la "carpeta" contenedora de los recursos de Foundry, equivalente al grupo de recursos de Azure, porque Foundry es una plataforma independiente que necesita su propia estructura.
+- Esta vez <strong>no</strong> se fue directo a <em>Review + create</em>, para ver "lo que nos hemos perdido hasta ahora":
+  - <strong>Storage</strong>: permite elegir <strong>Key Vault</strong> (passwords, certificados), <strong>Application Insights</strong> (trazas, auditoría) y <strong>cuenta de almacenamiento</strong> (ficheros). Si no se elige nada, <strong>Foundry crea los suyos</strong>; se eligen unos existentes para compartirlos con otros proyectos o aprovechar datos ya almacenados. El profesor preguntó en el chat a qué sonaba y nadie contestó: <strong>es lo mismo que pasaba al crear el workspace de Azure ML</strong> ("no vamos a esperar a la clase de tips de examen").
+  - <strong>Inbound networking</strong>: por defecto, acceso desde todas las redes (Internet incluido). Lo habitual es <strong>limitarlo a las redes virtuales</strong> donde están los aplicativos que lo consumen. Con <strong>Disabled</strong> solo se accede por <strong>VPN</strong>, un canal exclusivo punto a punto que añade seguridad.
+  - <strong>Identity (identidad gestionada)</strong>: una "cuenta de usuario" para la instancia, con la que <strong>accede a otros servicios</strong> (Storage, Key Vault, App Insights) <strong>sin autenticarse sobre la marcha</strong> ni codificar passwords. Se da permiso a esa identidad en el servicio destino y este lo comprueba.
+    - Usar cuentas nominales en prototipos "es incorrecto".
+    - <strong>System assigned</strong>: identidad exclusiva de la instancia; <strong>se crea y se borra con ella</strong>.
+    - <strong>User assigned</strong>: identidad creada por fuera y asignada (puede compartirse con otros servicios); <strong>no se borra</strong> al borrar la instancia.
+    - Duda de Lucía (¿system assigned casi siempre?): <strong>para pruebas sí; en producción mejor user assigned</strong>, con una gestión de identidades robusta y control exhaustivo de qué cuentas hay y a qué acceden. Puede ser no compartida, pero <strong>gestionada por nosotros</strong>.
+  - <strong>Encryption</strong>: en Azure y en GCP todo se cifra; se puede usar la clave de Azure o una <strong>clave propia</strong> (<em>customer-managed key</em>).
+  - <strong>Tags</strong>: entorno (desarrollo, preproducción) o geografía.
+- Datos de conexión desde el portal de Foundry: <strong>clave de API</strong> y <strong>project endpoint</strong>. ⚠️ Al copiar el endpoint <strong>hay que quitarle el path</strong>; si no, da error.</p>
+<h2 id="4-azure-document-intelligence-extracción-de-texto-ocr-de-grano-fino">4. Azure Document Intelligence: extracción de texto (OCR "de grano fino")</h2>
+<ul>
+<li>¿Por qué no un único SDK "Foundry"? Porque las funcionalidades vienen de <strong>servicios previamente independientes</strong>, cada uno con <strong>su propio SDK</strong> histórico (Document Intelligence, AI Vision…).</li>
+<li>Funciones auxiliares <code>get_words</code> / <code>_in_span</code>: la respuesta no viene como páginas → líneas → palabras, sino como <strong>colecciones de palabras y líneas con su offset/span</strong>. Para iterar por líneas hay que comprobar qué palabras caen dentro del span de cada línea ("molesto, pero se hace una vez y se usa el resto de la vida").</li>
+<li><code>DocumentIntelligenceClient(endpoint, AzureKeyCredential(key))</code> → <strong><code>begin_analyze_document("prebuilt-layout", ...)</code></strong>:</li>
+<li><strong>prebuilt</strong> = modelo preentrenado; <strong>layout</strong> = modelo <strong>genérico</strong> para cualquier documento. Hay modelos más específicos (factura, carnet de conducir, documento de identidad, formularios de impuestos) para más precisión.</li>
+<li>Es <strong>asíncrono</strong> (<code>begin_…</code> + <code>.result()</code> bloquea). En una implementación real no se bloquearía el hilo principal, para no congelar interfaces.</li>
+<li><strong>Resultados</strong> sobre <code>sample-layout.pdf</code> (Form 10-Q de Microsoft):</li>
+<li><strong>Manuscrito</strong>: se comprueba en <code>styles</code> (<code>is_handwritten</code>). No hay texto manuscrito.</li>
+<li>Página 8,5 × 11 pulgadas. Línea 0 "UNITED STATES" con confianzas 0,997 y 0,998 (fotograma 01700s).</li>
+<li><strong>Bounding polygon = 8 valores</strong> (x,y de cada vértice). Con un rectángulo bastarían 2 puntos, pero un documento fotografiado puede estar inclinado. El profesor preguntó en el chat el nombre geométrico de esa forma.</li>
+<li><strong>Selection marks</strong> (casillas): la primera SELECTED y la segunda UNSELECTED, ambas con confianza 0,989; correcto.</li>
+<li><strong>Tablas</strong> (fotograma 01810s): tabla 0 de 5 × 3 ("Title of each class", "Trading Symbol"…) y tabla 1 de 2 × 2 ("Class", "Outstanding as of April 24, 2020"); correcto.</li>
+<li><code>MAX_PRINT_RESULTS</code> es una variable de conveniencia del profesor para no inundar la salida.</li>
+</ul>
+<h2 id="5-azure-ai-vision-análisis-de-imágenes">5. Azure AI Vision: análisis de imágenes</h2>
+<ul>
+<li>Se reutiliza <strong>la misma instancia de Foundry y la misma clave</strong>, pero con otro SDK (<code>azure-ai-vision-imageanalysis</code>). <code>ImageAnalysisClient</code> + <code>VisualFeatures</code> para elegir qué detectar.</li>
+<li><strong>Análisis básico</strong> (imagen <code>presentation.png</code>: un chico señalando una pantalla, fotograma 02090s), con <code>analyze_from_url</code> y features CAPTION + READ:</li>
+<li>Caption: "a man pointing at a screen", con confianza alta.</li>
+<li>READ: "9:35 AM", "Conference room…", "Town Hall", "9:00 AM – 10:00 AM". Detecta <strong>texto en una imagen que no es un documento</strong>, con polígono y confianza.</li>
+<li><strong><code>gender_neutral_caption</code></strong>: con True pasa a "a person pointing at a screen". Imagina que sirve por <strong>regulación</strong>.</li>
+<li><strong>Análisis avanzado</strong> (imagen leída en memoria con <code>analyze(image_data=...)</code> en vez de URL; todas las features):</li>
+<li><strong>Model version: 2023-10-01</strong> (fotograma 02460s). "Un modelo antiguo que funciona", que contrasta con los modelos recientes de Content Understanding.</li>
+<li>Caption (neutral): "a person pointing at a screen", 0,7771.</li>
+<li><strong>Dense captions</strong>: varias descripciones por región, como pedía Lucía, que preguntó si el detalle era ajustable: pantalla de ordenador, primer plano de una mesa, <em>back pocket</em>, planta, "persona con abrigo amarillo" (es un jersey) y "screen shot of a phone" (no la hay). El profesor cree que el panel vertical de la derecha tiene forma de captura de móvil; Lucía apuntó los iconos tipo app.</li>
+<li><strong>Tags</strong>: text, clothing, person, presentation device, indoor, wall, man, television, table… Es el etiquetado automático de redes sociales o de catálogos de e-commerce con miles de artículos.</li>
+<li><strong>Objects</strong> (fotograma 02530s): person 0,9050 y television 0,8080. El profesor echaba de menos la planta, que sí aparece en las dense captions.</li>
+<li><strong>People</strong>: 4 detecciones, pero solo una con confianza alta (0,9593; las otras 0,004, 0,0025 y 0,0011). "Trabajamos con modelos que se basan exclusivamente en probabilidades": 0,00 equivale a que no hay persona.</li>
+<li><strong>Smart crops</strong> con <code>smart_crops_aspect_ratios=[0.9, 1.33]</code> (ancho/alto): 0,9 → (476, 0, 484×538); 1,33 → (130, 0, 905×680). Al recortar, se queda con el chico y la pantalla y quita la planta (fotograma 02600s). Es como el recorte automático de la foto de perfil en redes sociales.</li>
+</ul>
+<h2 id="6-azure-ai-content-understanding-multimodal-documento-imagen-audio-y-vídeo">6. Azure AI Content Understanding: multimodal (documento, imagen, audio y vídeo)</h2>
+<ul>
+<li>Es un servicio "global y multimodal" con <strong>modelos recientes</strong>, lo que implica <strong>más complejidad y más coste</strong>.</li>
+<li>⚠️ Hay que <strong>borrar la instancia de East US y crear otra</strong> en una región compatible (validadas por el profesor: <strong>westus, swedencentral, australiaeast</strong>; fotograma 02720s). Si no, Content Understanding no localiza la instancia ni los modelos. Se creó en <strong>West US</strong>. Tarda más en borrar que en crear.</li>
+<li><strong>Conectar Content Understanding con Foundry</strong> (Content Understanding Studio → <em>Setup Azure resource</em> → <em>Add new connected resource</em>, fotograma 02930s): se elige la instancia y se marca <strong>"Enable auto-deployment for required models if no default deployment available"</strong>. Crea el <strong>set mínimo de despliegues</strong>:</li>
+<li><strong>gpt-5</strong>;</li>
+<li><strong>gpt-5-mini</strong>;</li>
+<li><strong>text-embedding-3-large</strong>.</li>
+<li>Se comprueba en Foundry → Modelos → Implementaciones (<em>deployments</em>): los 3 en estado <em>Succeeded</em>, tipo <strong>Estándar global</strong>, 16/10/26 (fotograma 03050s).</li>
+<li><strong>Llamadas REST directas con <code>curl</code></strong> (por si no hay SDK para el lenguaje o no está actualizado: "eso siempre funciona"). Cabecera <code>Ocp-Apim-Subscription-Key</code>, <code>api-version=2025-11-01</code>. Patrón <strong>asíncrono</strong>:
+  1. POST al analizador, que devuelve <code>Running</code> y un <strong>ID</strong>;
+  2. GET a <code>contentunderstanding/analyzerResults/{ID}</code> hasta <code>Succeeded</code>.</li>
+<li>Fallo en directo: no había re-ejecutado la celda de variables de entorno, y <code>curl</code> no tenía los valores nuevos.</li>
+<li><strong>Analizadores usados y resultados:</strong></li>
+<li><strong><code>prebuilt-invoice</code></strong> (factura de Contoso, fotograma 03230s): devuelve el contenido en <strong>markdown</strong> y <strong>campos estructurados</strong>: AmountDue 610 USD (confianza 0,341), BalanceForward 500 (<em>previous unpaid balance</em>), BillingAddress (123 Bill St, Redmond WA). Según el profesor, aquí "parece que no usa los modelos desplegados".</li>
+<li><strong><code>prebuilt-imageSearch</code></strong> (gráfico de tarta): "A 3D exploded pie chart divided into four segments… The largest purple segment… 60+ hours, 37 %". Al profesor la salida le "sonaba a GPT" y lo confirmó porque la respuesta informa de <strong>tokens de gpt-5-mini</strong> (input/output). Duda: no sabe si <code>prebuilt-imageSearch</code> es un modelo o un endpoint que elige internamente los modelos desplegados; "cambia la nomenclatura".</li>
+<li><strong><code>prebuilt-audioSearch</code></strong> (llamada a la agencia Woodgrove Travel, fotograma 03510s): <strong>identifica speakers</strong> (Speaker 1 = agente Isabella Taylor, Speaker 2 = cliente John Smith, vuelo Nueva York–Los Ángeles), da la transcripción en WEBVTT con <strong>marcas de tiempo en ms por palabra</strong> y un <strong>resumen</strong> de la conversación. Respuesta de la región West US. "No es una transcripción al uso: ahí hay 2 personas hablando."</li>
+<li><strong>Vídeo</strong> (Flight Simulator + Microsoft Azure AI, fotograma 03680s): descripción de escenas ("The video begins with a scenic aerial view…"), <strong>transcripción</strong>, <strong>key frames</strong> y <strong>cambios de cámara</strong>. Tarda más; usó un resultado precalculado.</li>
+</ul>
+<h2 id="7-conclusiones-del-profesor">7. Conclusiones del profesor</h2>
+<ul>
+<li><strong>Modelos tradicionales</strong> (Document Intelligence, AI Vision 2023): funcionan, son <strong>mucho más baratos</strong> y dan <strong>más control</strong> con una salida muy estructurada (objetos, etiquetas, polígonos).</li>
+<li><strong>Modelos recientes</strong> (Content Understanding con GPT): más ricos, "estilo GPT", <strong>algo menos estructurados</strong> aunque se pueden acotar.</li>
+<li>Del caso de uso al <strong>workflow con agentes</strong>: extraer datos de un documento → un <strong>LLM valida incoherencias</strong> (p. ej. ciudad Madrid y país Italia) → <strong>decisión</strong> (abrir un ticket, consultar una BD…). "Eso implica el uso de agentes", que se empiezan a ver <strong>la semana que viene</strong>.</li>
+<li>Más casos: monitorizar una fábrica (trabajador en el suelo, intrusos de madrugada), <strong>control de aforo</strong> contando personas, clasificación automática, detección de anomalías.</li>
+<li>Frente a otras asignaturas (diseñar una red convolucional): aquí se parte <strong>del proceso de negocio</strong> y se juntan las piezas que hacen falta para resolverlo.</li>
+</ul>
+<h2 id="8-dudas-de-alumnos">8. Dudas de alumnos</h2>
+<ul>
+<li><strong>Lucía, diferencia system assigned / user assigned</strong> → La primera se crea y se borra con la instancia y es exclusiva; la segunda se crea por fuera, puede compartirse y sobrevive a la instancia.</li>
+<li><strong>Lucía, ¿system assigned casi siempre?</strong> → En pruebas, sí; en producción, una identidad gestionada por fuera con control exhaustivo.</li>
+<li><strong>Lucía, ¿el detalle de la descripción es ajustable?</strong> → Sí, con dense captions (varias descripciones por región).</li>
+<li><strong>Lucía, ¿por qué detecta un teléfono o 4 personas?</strong> → Confusión con la forma del panel o los iconos tipo app; las detecciones extra tienen confianza ≈ 0.</li>
+</ul>
+<h2 id="9-preguntas-posibles-de-examen-salidas-de-esta-clase">9. Preguntas posibles de examen salidas de esta clase</h2>
+<ul>
+<li>¿Qué recursos asociados se pueden indicar al crear un recurso de Foundry y qué pasa si no se indican? → Key Vault, Application Insights y Storage; si no se indican, Foundry los crea (como en el workspace de Azure ML).</li>
+<li>¿Cómo restringir el acceso de red a una instancia de Foundry? → Limitarlo a redes virtuales concretas, o deshabilitar el acceso público y entrar solo por VPN.</li>
+<li>¿Para qué sirve la identidad gestionada? → Para que el recurso se autentique en otros servicios de Azure sin credenciales en el código.</li>
+<li>System assigned vs user assigned. → Ligada al ciclo de vida de la instancia vs creada por fuera, compartible y persistente; la segunda es la recomendada en producción.</li>
+<li>¿Qué significa <code>prebuilt-layout</code>? → Modelo preentrenado genérico de Document Intelligence para cualquier documento; hay <em>prebuilt</em> específicos (factura, ID…).</li>
+<li>¿Por qué el bounding polygon tiene 8 valores? → Son 4 vértices (x,y), porque el documento puede estar inclinado o fotografiado.</li>
+<li>¿Qué hace <code>gender_neutral_caption</code>? → Describe a "una persona" en lugar de "un hombre" o "una mujer".</li>
+<li>¿Para qué sirve el smart crop y su aspect ratio? → Recorta la zona más relevante de la imagen con la proporción ancho/alto indicada.</li>
+<li>¿Por qué hay que interpretar la confianza de las detecciones? → Porque son probabilidades: una detección con confianza ≈ 0 no es una detección real.</li>
+<li>¿Por qué Foundry obliga a instalar varios SDK? → Porque sus funcionalidades vienen de servicios antes independientes.</li>
+<li>¿Qué requiere Content Understanding que no requiere AI Vision? → Una región compatible y despliegues de modelos (GPT-5, GPT-5-mini, embeddings), que se pueden autodesplegar.</li>
+<li>¿Cómo funciona una llamada REST asíncrona a Content Understanding? → Un POST devuelve un ID y estado Running; con un GET a <code>analyzerResults/{ID}</code> se consulta hasta Succeeded.</li>
+<li>Modelos tradicionales vs Content Understanding. → Más baratos y estructurados vs más ricos, multimodales y caros.</li>
+</ul></div></body></html>

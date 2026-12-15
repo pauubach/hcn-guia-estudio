@@ -1,0 +1,736 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Kit T1: índice, glosario, TEX → página y pares</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Kit T1: índice, glosario, TEX → página y pares</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#secciones">Secciones</a></li>
+<li><a href="#índice-de-localización">Índice de localización</a></li>
+<li><a href="#glosario-para-respuesta-libre">Glosario para respuesta libre</a></li>
+<li><a href="#preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</a></li>
+<li><a href="#pares-que-se-confunden">Pares que se confunden</a></li>
+</ul>
+</div>
+</nav><h1 id="t1-introducción-contexto-y-características-de-proveedores-y-servicios-de-ia-en-la-nube">T1 — Introducción, contexto y características de proveedores y servicios de IA en la nube</h1>
+<blockquote>
+<p>Guía B1T1. Las tablas 1–9 del PDF son imágenes (Ctrl+F no las encuentra en el PDF): su contenido está resumido aquí con su página.</p>
+</blockquote>
+<h2 id="secciones">Secciones</h2>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1. Introducción y objetivos</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1.2. El mercado de servicios de Inteligencia Artificial en la nube</td>
+<td>6</td>
+</tr>
+<tr>
+<td>› Definición y características (flexible, ágil, escalable)</td>
+<td>6</td>
+</tr>
+<tr>
+<td>› Beneficios obtenidos</td>
+<td>7</td>
+</tr>
+<tr>
+<td>› El mercado en cifras (Wiz, AIaaS, Gartner)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>› Principales tendencias: Dominio de OpenAI</td>
+<td>11</td>
+</tr>
+<tr>
+<td>› Irrupción de DeepSeek</td>
+<td>13</td>
+</tr>
+<tr>
+<td>› Nuevos retos para la ciberseguridad (Tabla 1, incidentes)</td>
+<td>13</td>
+</tr>
+<tr>
+<td>1.3. Portafolio de capacidades de IA disponibles en la nube</td>
+<td>15</td>
+</tr>
+<tr>
+<td>› Plataformas de machine learning</td>
+<td>15</td>
+</tr>
+<tr>
+<td>› IA generativa y procesamiento de lenguaje natural</td>
+<td>16</td>
+</tr>
+<tr>
+<td>› Visión artificial</td>
+<td>17</td>
+</tr>
+<tr>
+<td>› Voz y speech</td>
+<td>17</td>
+</tr>
+<tr>
+<td>› Detección de anomalías y análisis de series temporales</td>
+<td>18</td>
+</tr>
+<tr>
+<td>› Servicios de recomendación</td>
+<td>18</td>
+</tr>
+<tr>
+<td>› Tabla 2 (categorías × servicios por proveedor)</td>
+<td>19</td>
+</tr>
+<tr>
+<td>1.4. Principales proveedores de servicios de inteligencia artificial en la nube</td>
+<td>20</td>
+</tr>
+<tr>
+<td>› Tablas 3 y 4 (cuotas de mercado)</td>
+<td>20</td>
+</tr>
+<tr>
+<td>› Amazon Web Services (AWS)</td>
+<td>21</td>
+</tr>
+<tr>
+<td>› Microsoft Azure</td>
+<td>22</td>
+</tr>
+<tr>
+<td>› Google Cloud</td>
+<td>24</td>
+</tr>
+<tr>
+<td>› Tabla 5 (proyectos con Vertex AI)</td>
+<td>26</td>
+</tr>
+<tr>
+<td>› Comparación de capacidades</td>
+<td>27</td>
+</tr>
+<tr>
+<td>1.5. Ventajas e inconvenientes de la nube frente al desarrollo de capacidades on premise</td>
+<td>28</td>
+</tr>
+<tr>
+<td>› Tabla 6 (nube vs on premise) y conclusiones</td>
+<td>29</td>
+</tr>
+<tr>
+<td>› Entornos híbridos</td>
+<td>31</td>
+</tr>
+<tr>
+<td>1.6. Aspectos de seguridad y privacidad de los entornos de nube</td>
+<td>32</td>
+</tr>
+<tr>
+<td>› Aspectos de seguridad (Tabla 7 proveedor, Tabla 8 cliente)</td>
+<td>32</td>
+</tr>
+<tr>
+<td>› Aspectos de privacidad (Tabla 9, ISO27018, EU AI Act)</td>
+<td>34</td>
+</tr>
+<tr>
+<td>1.7. Cuaderno de ejercicios</td>
+<td>39</td>
+</tr>
+<tr>
+<td>1.8. Referencias bibliográficas</td>
+<td>42</td>
+</tr>
+<tr>
+<td>A fondo (Wiz Research; Gartner Magic Quadrant)</td>
+<td>43</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>45</td>
+</tr>
+</tbody>
+</table>
+<h2 id="índice-de-localización">Índice de localización</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Pág.</th>
+<th>Qué dice la guía (≤ 15 palabras)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acuerdos de nivel de servicio (SLA)</td>
+<td>33, 40</td>
+<td>Proveedor: nivel de servicio, disponibilidad, penalizaciones y redundancia acorde (Tabla 7).</td>
+</tr>
+<tr>
+<td>Ágil (enfoque)</td>
+<td>6, 45</td>
+<td>Tiempos de provisión muy reducidos, en ocasiones de minutos.</td>
+</tr>
+<tr>
+<td>AIaaS (IA como servicio)</td>
+<td>9</td>
+<td>12,7 mil M$ en 2024 → 178,7 mil M$ en 2034; CAGR 30,6 %.</td>
+</tr>
+<tr>
+<td>Aliz (informe)</td>
+<td>27</td>
+<td>Compara plataformas: desarrollo, aceleración hardware, análisis de datos, servicios cognitivos.</td>
+</tr>
+<tr>
+<td>Amazon Bedrock AgentCore</td>
+<td>21</td>
+<td>Implementar y gestionar agentes de IA a gran escala, con memoria e infraestructura dedicada.</td>
+</tr>
+<tr>
+<td>Amazon Connect</td>
+<td>22</td>
+<td>Nuevas funciones de IA generativa para centros de atención al cliente.</td>
+</tr>
+<tr>
+<td>Amazon Nova (Nova Canvas)</td>
+<td>22</td>
+<td>Modelos multimodales de IA generativa contra OpenAI; Nova Canvas genera imágenes.</td>
+</tr>
+<tr>
+<td>Amazon Q</td>
+<td>22, 48</td>
+<td>Asistente de IA generativa que adquiere conocimiento de la información interna de la compañía.</td>
+</tr>
+<tr>
+<td>Amazon SageMaker</td>
+<td>19, 27</td>
+<td>Plataforma ML de AWS: todo el ciclo de vida; curva de aprendizaje más pronunciada.</td>
+</tr>
+<tr>
+<td>Amazon SageMaker Unified Studio</td>
+<td>22</td>
+<td>Integra en una única plataforma todas las herramientas de creación de modelos.</td>
+</tr>
+<tr>
+<td>APIs y SDKs</td>
+<td>16, 41</td>
+<td>Acceso programático; permiten incorporar IA a una aplicación de negocio (ejercicio 5).</td>
+</tr>
+<tr>
+<td>Autenticación y autorización</td>
+<td>34</td>
+<td>Cliente: autenticación segura y correcta separación de privilegios (Tabla 8).</td>
+</tr>
+<tr>
+<td>AutoML</td>
+<td>15, 7, 40</td>
+<td>Sin código: solo datos, problema (clasificación, regresión) y variable objetivo.</td>
+</tr>
+<tr>
+<td>AWS (perfil)</td>
+<td>21</td>
+<td>Líder Gartner; más alta capacidad de ejecución; integración con su ecosistema; último en IA generativa.</td>
+</tr>
+<tr>
+<td>Azure (perfil)</td>
+<td>22</td>
+<td>Visión más completa (Gartner); entorno más fácil; integración con suite de productividad Microsoft.</td>
+</tr>
+<tr>
+<td>Azure AI Foundry</td>
+<td>23</td>
+<td>Plataforma de alto nivel, soluciones paquetizadas; incluye Model Router y Azure AI Foundry Agent (multiagente).</td>
+</tr>
+<tr>
+<td>Azure AI Search (retrieval agentic)</td>
+<td>23</td>
+<td>RAG más potente: el LLM descompone la pregunta en subconsultas.</td>
+</tr>
+<tr>
+<td>Azure Machine Learning</td>
+<td>19, 27</td>
+<td>Plataforma ML de Azure: interfaces web fáciles e integración con productos Microsoft.</td>
+</tr>
+<tr>
+<td>Beneficios obtenidos</td>
+<td>7, 8</td>
+<td>Plazo, control de costes, eficiencia, reutilización, personal, SaaS, avances recientes.</td>
+</tr>
+<tr>
+<td>BigQuery ML</td>
+<td>27</td>
+<td>Google: lleva el machine learning directamente a donde residen los datos.</td>
+</tr>
+<tr>
+<td>Brecha de seguridad (ISO27018)</td>
+<td>37</td>
+<td>Si afecta a datos personales, informar inmediatamente a los propietarios.</td>
+</tr>
+<tr>
+<td>Cifrado</td>
+<td>33, 34</td>
+<td>Proveedor: AES 256, TLS 1.3, claves propias del cliente (T7); cliente: cifrar datos (T8).</td>
+</tr>
+<tr>
+<td>Comparativa nube vs on premise (Tabla 6)</td>
+<td>29</td>
+<td>Entorno, personalización, preentrenados, personal, integración, escalado, coste, regulación, privacidad, rendimiento.</td>
+</tr>
+<tr>
+<td>Control de costes</td>
+<td>7, 40</td>
+<td>Costes vinculados al consumo y capacidad requerida, frente a inversiones up front.</td>
+</tr>
+<tr>
+<td>Coste de la computación masiva y continua</td>
+<td>29</td>
+<td>Nube: muy elevado; on premise: menor, aunque exige inversión up front (Tabla 6).</td>
+</tr>
+<tr>
+<td>Costes de personal</td>
+<td>7, 40</td>
+<td>Menos personal especializado, especialmente con AutoML.</td>
+</tr>
+<tr>
+<td>Cuota de mercado en IA (Tabla 4, IoT Analytics)</td>
+<td>21</td>
+<td>Azure 45 %, AWS 34 %, GCP 17 %: distribución muy diferente.</td>
+</tr>
+<tr>
+<td>Cuota de mercado general (Tabla 3)</td>
+<td>20</td>
+<td>AWS 31-32 %, Azure 22-25 %, GCP 11 %, resto 32-35 %.</td>
+</tr>
+<tr>
+<td>Data gravity</td>
+<td>30, 29</td>
+<td>Los datos "atraen" hacia sí a las aplicaciones y servicios que los tratan.</td>
+</tr>
+<tr>
+<td>DeepSeek-R1</td>
+<td>13, 46</td>
+<td>Reducción dramática de hardware: workloads a infraestructura propia; mayor amenaza al dominio.</td>
+</tr>
+<tr>
+<td>Detección de anomalías y series temporales</td>
+<td>18</td>
+<td>AWS Lookout for Equipment/Forecast; Azure Anomaly Detector y Metrics Advisor (retirados 2026); Vertex AI.</td>
+</tr>
+<tr>
+<td>EC2 P4d (AWS) / NCv4 (Azure)</td>
+<td>27</td>
+<td>Aceleración hardware: EC2 P4d con NVIDIA A100; Azure serie NCv4 con GPU NVIDIA.</td>
+</tr>
+<tr>
+<td>Eficiencia en costes</td>
+<td>7</td>
+<td>Coste según necesidad real, frente a infraestructura sobredimensionada e infrautilizada.</td>
+</tr>
+<tr>
+<td>Entorno híbrido</td>
+<td>31, 28</td>
+<td>Si la regulación impide sacar datos o una actividad cuesta menos en el CPD.</td>
+</tr>
+<tr>
+<td>Escalable (enfoque)</td>
+<td>6</td>
+<td>El proveedor tiene mucha más capacidad de la que necesita cualquier organización.</td>
+</tr>
+<tr>
+<td>EU AI Act</td>
+<td>37, 38</td>
+<td>Clasificación por nivel de riesgo; áreas de control para aplicaciones de mayor riesgo.</td>
+</tr>
+<tr>
+<td>Experimentación o pruebas (fase)</td>
+<td>29</td>
+<td>Un proveedor de nube es siempre la mejor opción.</td>
+</tr>
+<tr>
+<td>Flexible (enfoque) / pago por uso</td>
+<td>6</td>
+<td>Coste según utilización, niveles de servicio y funcionalidades; o instancias ajustables dinámicamente.</td>
+</tr>
+<tr>
+<td>Gartner Magic Quadrant (Cloud AI Developer Services)</td>
+<td>9, 10, 21</td>
+<td>2024: Google, Microsoft y AWS líderes claros; IBM líder de menor peso.</td>
+</tr>
+<tr>
+<td>Google Cloud (perfil)</td>
+<td>24</td>
+<td>Liderazgo en I+D de IA; servicios más avanzados; orientado a perfiles técnicos.</td>
+</tr>
+<tr>
+<td>GPT-5 / GPT-image-1 (Azure)</td>
+<td>23</td>
+<td>GPT-5: inferencia 10 veces más rápida; GPT-image-1: multimodal, edición de imágenes.</td>
+</tr>
+<tr>
+<td>HuggingFace</td>
+<td>7, 12, 24</td>
+<td>Resta peso a la reutilización; open-source en auge; despliegue en Vertex AI con un click.</td>
+</tr>
+<tr>
+<td>IA generativa y procesamiento de lenguaje natural</td>
+<td>16, 17, 19</td>
+<td>LLMs. AWS Bedrock/Comprehend; Azure OpenAI Services; Gemini, Google AI Studio, Vertex AI.</td>
+</tr>
+<tr>
+<td>Incidentes de seguridad (Tabla 1)</td>
+<td>14, 13</td>
+<td>En nube: DeepSeek (ClickHouse expuesta), GPU de NVIDIA, SAP AI Core; fuera: Ollama.</td>
+</tr>
+<tr>
+<td>ISO27018</td>
+<td>36, 37</td>
+<td>Estándar de referencia en protección de datos personales en la nube; obligatorio para todos.</td>
+</tr>
+<tr>
+<td>Limitación de la retención de los datos</td>
+<td>36</td>
+<td>Conservar datos no necesarios aumenta exposición a fugas; eliminación segura (Tabla 9).</td>
+</tr>
+<tr>
+<td>Lock-in (facilidad para cambiar de proveedor)</td>
+<td>29</td>
+<td>Nube: muy reducida, los proveedores potencian el lock-in para no perder clientes.</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>24, 48</td>
+<td>Ajuste supervisado incluido en Vertex AI Model Builder.</td>
+</tr>
+<tr>
+<td>Minimización de datos</td>
+<td>36, 49</td>
+<td>Riesgo: variables irrelevantes y sesgos; medida: usar únicamente variables necesarias (Tabla 9).</td>
+</tr>
+<tr>
+<td>Model Router</td>
+<td>23</td>
+<td>Selecciona en tiempo real el modelo de IA óptimo para cada consulta o tarea.</td>
+</tr>
+<tr>
+<td>Modelo de responsabilidad compartida</td>
+<td>32</td>
+<td>La seguridad también involucra al cliente de los servicios.</td>
+</tr>
+<tr>
+<td>Modelos fundacionales</td>
+<td>11</td>
+<td>Entrenados a gran escala; abarcan lenguaje, visión y datos tabulares.</td>
+</tr>
+<tr>
+<td>On premise (cuándo elegirlo)</td>
+<td>30</td>
+<td>Uso intensivo, personalización elevada o presupuesto considerable por criticidad para el negocio.</td>
+</tr>
+<tr>
+<td>OpenAI (dominio) / PyTorch</td>
+<td>11, 12</td>
+<td>OpenAI líder indiscutible empresarial en la nube; PyTorch líder self-hosted.</td>
+</tr>
+<tr>
+<td>Plataformas de machine learning</td>
+<td>15, 16</td>
+<td>Ciclo de vida completo: datos, entrenamiento, despliegue, monitorización y reentrenamiento (MLOps).</td>
+</tr>
+<tr>
+<td>Predictibilidad del rendimiento</td>
+<td>29</td>
+<td>Nube: limitada, infraestructura compartida con otros clientes; on premise: completa.</td>
+</tr>
+<tr>
+<td>Presupuesto</td>
+<td>30</td>
+<td>Limitado en fases tempranas → nube; considerable por criticidad → valorar on premise.</td>
+</tr>
+<tr>
+<td>Principios de privacidad (Tabla 9)</td>
+<td>36</td>
+<td>Nueve principios: riesgo identificado y medida recomendada para aplicaciones de IA.</td>
+</tr>
+<tr>
+<td>Proyectos con Vertex AI (Tabla 5)</td>
+<td>26</td>
+<td>United Wholesale Mortgage, TBS, ADT, IHG, NewsCorp, Mayo Clinic y Vodafone.</td>
+</tr>
+<tr>
+<td>Redshift (AWS) / Synapse Analytics (Azure)</td>
+<td>27</td>
+<td>Integración de análisis de datos; BigQuery ML se diferencia de ambos.</td>
+</tr>
+<tr>
+<td>Requisitos de seguridad del cliente (Tabla 8)</td>
+<td>34</td>
+<td>Monitorización, cifrado, VPN, separación de entornos, firewall, autenticación, segmentación de red.</td>
+</tr>
+<tr>
+<td>Requisitos de seguridad del proveedor (Tabla 7)</td>
+<td>33, 40</td>
+<td>Estándares, auditorías, respuesta a incidentes, cifrado, backup, soberanía del dato, SLA.</td>
+</tr>
+<tr>
+<td>Reutilización</td>
+<td>7, 46</td>
+<td>Modelos preentrenados del proveedor; cada vez menos peso por HuggingFace.</td>
+</tr>
+<tr>
+<td>Separación de entornos</td>
+<td>34, 47</td>
+<td>Cliente: proteger entornos desarrollo, preproducción y producción (Tabla 8).</td>
+</tr>
+<tr>
+<td>Separación de privilegios</td>
+<td>34, 47</td>
+<td>Cliente: cada usuario sólo accede a la información y funcionalidades que necesita.</td>
+</tr>
+<tr>
+<td>Servicios de recomendación</td>
+<td>18</td>
+<td>Amazon Personalize; Azure AI Personalizer (retirado 2026); Vertex AI Search (antes Recommendations AI).</td>
+</tr>
+<tr>
+<td>Soberanía del dato</td>
+<td>33</td>
+<td>Proveedor cumple regulaciones de protección de datos de las regiones de almacenamiento.</td>
+</tr>
+<tr>
+<td>Software como servicio</td>
+<td>7</td>
+<td>Plataformas integradas para crear y gestionar modelos, sin mantener software propio.</td>
+</tr>
+<tr>
+<td>TPU (Tensor Processing Unit)</td>
+<td>27</td>
+<td>Aceleradores personalizados de Google; rendimiento superior en cargas específicas.</td>
+</tr>
+<tr>
+<td>Transparencia y explicabilidad</td>
+<td>36</td>
+<td>Riesgo: no explicar decisiones; medida: algoritmos que expliquen causas (Tabla 9).</td>
+</tr>
+<tr>
+<td>Uso intensivo</td>
+<td>30</td>
+<td>Tras experimentar, la nube resulta muy costosa; on premise optimiza costes.</td>
+</tr>
+<tr>
+<td>Vertex AI</td>
+<td>19, 12, 24</td>
+<td>Plataforma de IA de Google; también anomalías y series temporales.</td>
+</tr>
+<tr>
+<td>Vertex AI Agent Builder</td>
+<td>25, 39</td>
+<td>Asistentes conversacionales; datos vía Vertex AI Search, APIs RAG y Vector Search.</td>
+</tr>
+<tr>
+<td>Vertex AI Model Builder</td>
+<td>24</td>
+<td>Personalizar y supervisar: diseño de prompts, ajuste supervisado (LoRA), RLHF, destilación.</td>
+</tr>
+<tr>
+<td>Visión artificial</td>
+<td>17, 19</td>
+<td>Objetos, facial, escenas, OCR, moderación. Rekognition; Azure Computer Vision; Vertex AI Vision.</td>
+</tr>
+<tr>
+<td>Voz y speech</td>
+<td>17, 19</td>
+<td>Voz↔texto. Amazon Polly/Transcribe; Azure AI Speech; Cloud Speech-to-Text/Text-to-Speech.</td>
+</tr>
+<tr>
+<td>Wiz Research</td>
+<td>8, 43</td>
+<td>2025: 74 % usa IA de terceros; 85 % terceros o autogestionada; +4 %.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glosario-para-respuesta-libre">Glosario para respuesta libre</h2>
+<ul>
+<li><strong>AIaaS</strong>: IA como servicio o IA en la nube; mercado de 12,7 mil M$ en 2024 con CAGR del 30,6 %. <em>(p. 9)</em></li>
+<li><strong>AutoML</strong>: creación de modelos sin escribir código; solo se especifican datos de entrenamiento, problema (clasificación, regresión) y variable objetivo. <em>(p. 15)</em></li>
+<li><strong>Plataforma de machine learning</strong>: herramientas para gestionar todo el ciclo de vida de creación de modelos: preparación, entrenamiento, optimización, despliegue y monitorización. <em>(p. 15)</em></li>
+<li><strong>MLOps</strong>: monitorización y reentrenamiento continuo de los modelos desplegados para mantener su rendimiento a lo largo del tiempo. <em>(p. 15)</em></li>
+<li><strong>Enfoque flexible</strong>: servicios en pago por uso (coste según utilización, niveles de servicio y funcionalidades) o instancias ajustables dinámicamente. <em>(p. 6)</em></li>
+<li><strong>Enfoque ágil</strong>: tiempos de provisión de las capacidades muy reducidos, en ocasiones de minutos. <em>(p. 6)</em></li>
+<li><strong>Enfoque escalable</strong>: el proveedor dispone de mucha más capacidad de computación de la que puede necesitar cualquier organización. <em>(p. 6)</em></li>
+<li><strong>Modelos fundacionales</strong>: modelos entrenados a gran escala que abarcan lenguaje, visión y datos tabulares. <em>(p. 11)</em></li>
+<li><strong>Data gravity</strong>: los datos "atraen" hacia ellos mismos a las aplicaciones y servicios que los tratan. <em>(p. 30)</em></li>
+<li><strong>Entorno híbrido</strong>: componentes en la nube y en el centro de datos; útil por regulación o menor coste de una actividad. <em>(p. 28, 31)</em></li>
+<li><strong>Modelo de responsabilidad compartida</strong>: en la nube la seguridad la asume el proveedor y también involucra al cliente de los servicios. <em>(p. 32)</em></li>
+<li><strong>Soberanía del dato</strong>: el proveedor debe cumplir las regulaciones de protección de datos de las regiones donde se almacenan y procesan. <em>(p. 33)</em></li>
+<li><strong>Separación de privilegios</strong>: medida del cliente; cada usuario sólo tiene acceso a la información y funcionalidades que necesita. <em>(p. 34)</em></li>
+<li><strong>Minimización de datos</strong>: utilizar únicamente las variables necesarias para el propósito, evitando variables irrelevantes y sesgos contra colectivos o minorías. <em>(p. 36)</em></li>
+<li><strong>ISO27018</strong>: estándar de referencia en la protección de datos personales en la nube; lo deben cumplir todos los proveedores. <em>(p. 36)</em></li>
+<li><strong>EU AI Act</strong>: líneas maestras de una IA responsable en Europa; clasifica el nivel de riesgo de cada aplicación de IA. <em>(p. 37)</em></li>
+<li><strong>Amazon Q</strong>: asistente de IA generativa para empresas que adquiere el conocimiento de la información interna para aumentar la productividad. <em>(p. 22)</em></li>
+<li><strong>Amazon Bedrock AgentCore</strong>: herramienta de AWS para implementar y gestionar agentes de IA a gran escala, con memoria e infraestructura dedicada. <em>(p. 21)</em></li>
+<li><strong>Azure AI Foundry</strong>: plataforma de alto nivel de Azure (menos granular, soluciones paquetizadas) para crear soluciones de IA. <em>(p. 23)</em></li>
+<li><strong>Model Router</strong>: componente de Azure AI Foundry que selecciona en tiempo real el modelo de IA óptimo para cada consulta. <em>(p. 23)</em></li>
+<li><strong>Retrieval agentic (Azure AI Search)</strong>: RAG más potente; el LLM actúa como agente que descompone la pregunta en subconsultas más pequeñas. <em>(p. 23)</em></li>
+<li><strong>Vertex AI Model Builder</strong>: personaliza y supervisa modelos con diseño de prompts, ajuste supervisado (LoRA), RLHF y destilación. <em>(p. 24)</em></li>
+<li><strong>Vertex AI Agent Builder</strong>: crea asistentes conversacionales y los conecta a datos empresariales mediante Vertex AI Search, APIs RAG y Vector Search. <em>(p. 25)</em></li>
+<li><strong>BigQuery ML</strong>: servicio de Google Cloud que lleva las capacidades de machine learning directamente a donde residen los datos. <em>(p. 27)</em></li>
+<li><strong>TPU (Tensor Processing Unit)</strong>: aceleradores personalizados de Google Cloud con rendimiento superior en cargas de trabajo específicas. <em>(p. 27)</em></li>
+</ul>
+<h2 id="preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</h2>
+<table>
+<thead>
+<tr>
+<th>TEX</th>
+<th>Respuesta correcta (≤ 12 palabras)</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1 DeepSeek-R1 y amenaza a los grandes</td>
+<td>Menos hardware: viable desplegar on premise; amenaza su dominio</td>
+<td>13</td>
+</tr>
+<tr>
+<td>1.2 Uso intensivo + alta personalización</td>
+<td>On premise: optimiza costes y satisface personalización elevada</td>
+<td>30</td>
+</tr>
+<tr>
+<td>1.3 Gartner MQ: qué distingue a AWS</td>
+<td>Más alta capacidad de ejecución, ecosistema propio, tardío en IA generativa</td>
+<td>21</td>
+</tr>
+<tr>
+<td>1.4 Minimización de datos: qué riesgo mitiga</td>
+<td>Variables irrelevantes que introducen sesgos contra colectivos o minorías</td>
+<td>36</td>
+</tr>
+<tr>
+<td>1.5 Qué combinación distingue a Google Cloud</td>
+<td>Liderazgo en I+D, TPU y BigQuery ML (datos)</td>
+<td>24, 27</td>
+</tr>
+<tr>
+<td>1.6 Responsabilidad compartida: qué es del cliente</td>
+<td>Segmentación de redes y separación de roles y privilegios</td>
+<td>34</td>
+</tr>
+<tr>
+<td>1.7 Servicios de IA generativa y PLN</td>
+<td>Amazon Bedrock, Azure OpenAI Services, Gemini / Vertex AI</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Test 1. ¿Por qué es ágil?</td>
+<td>Capacidades de IA provisionables en minutos</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Test 2. Tendencia de adopción</td>
+<td>Ligero incremento (4 %): estabilización</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Test 3. Efecto de DeepSeek</td>
+<td>Cuestiona el dominio: rendimiento aceptable sin inversiones multimillonarias</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Test 4. Un beneficio de la nube</td>
+<td>Consumo de modelos preentrenados para problemáticas conocidas</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Test 5. Cuándo on premise</td>
+<td>Grado de personalización elevado</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Test 6. Requisito exigible al proveedor</td>
+<td>Cumplimiento de estándares y certificaciones de seguridad</td>
+<td>33</td>
+</tr>
+<tr>
+<td>Test 7. Requisito del cliente</td>
+<td>Correcta separación de privilegios</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Test 8. Ventaja de LoRA</td>
+<td>Opción B: ajusta proporción muy baja de parámetros (guía no lo explica)</td>
+<td>24, 48</td>
+</tr>
+<tr>
+<td>Test 9. Finalidad de Amazon Q</td>
+<td>Asistente que responde a empleados con información interna indexada</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Test 10. Minimización de datos</td>
+<td>Solo variables relevantes, evitando las que generen sesgos</td>
+<td>36</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pares-que-se-confunden">Pares que se confunden</h2>
+<ul>
+<li><strong>AWS ↔ Azure ↔ Google (Gartner)</strong>: AWS = capacidad de ejecución; Azure = visión más completa; Google = liderazgo en I+D. <em>(p. 21, 22, 24)</em></li>
+<li><strong>Cuota general (Tabla 3) ↔ cuota en IA (Tabla 4)</strong>: en general lidera AWS (31-32 %); en IA lidera Azure (45 %). <em>(p. 20, 21)</em></li>
+<li><strong>TPU ↔ EC2 P4d ↔ NCv4</strong>: TPU es de Google; EC2 P4d (NVIDIA A100) de AWS; NCv4 (GPU NVIDIA) de Azure. <em>(p. 27)</em></li>
+<li><strong>BigQuery ML ↔ Redshift ↔ Synapse Analytics</strong>: solo BigQuery ML lleva el ML a donde residen los datos. <em>(p. 27)</em></li>
+<li><strong>Requisitos del proveedor (Tabla 7) ↔ del cliente (Tabla 8)</strong>: certificaciones, auditorías, cifrado AES/TLS, SLA y redundancia = proveedor; privilegios, VPN, entornos, segmentación = cliente. <em>(p. 33, 34)</em></li>
+<li><strong>Nube ↔ on premise ↔ híbrido</strong>: experimentación, presupuesto limitado o preentrenados = nube; uso intensivo o personalización elevada = on premise; híbrido solo por regulación o coste de una actividad. <em>(p. 29, 30, 31)</em></li>
+<li><strong>Minimización ↔ limitación de la retención ↔ transparencia (Tabla 9)</strong>: variables irrelevantes y sesgos ↔ conservar datos innecesarios (fugas) ↔ no poder explicar decisiones. <em>(p. 36)</em></li>
+<li><strong>DeepSeek-R1 (mercado) ↔ DeepSeek (incidente)</strong>: R1 reduce requisitos de hardware; el incidente es una base ClickHouse expuesta públicamente. <em>(p. 13, 14)</em></li>
+<li><strong>ISO27018 ↔ EU AI Act</strong>: ISO27018 = datos personales en la nube, todos los proveedores; EU AI Act = IA responsable por nivel de riesgo. <em>(p. 36, 37)</em></li>
+<li><strong>Reutilización ↔ costes de personal</strong>: reutilización = modelos preentrenados; costes de personal = menos especialistas gracias a AutoML. <em>(p. 7)</em></li>
+</ul></div></body></html>

@@ -1,0 +1,604 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Tendencias: exámenes de 2025 frente al de 2027</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Tendencias: exámenes de 2025 frente al de 2027</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#0-conclusión">0. Conclusión</a></li>
+<li><a href="#1-frecuencia-por-tema-180-preguntas-de-test">1. Frecuencia por tema (180 preguntas de test)</a></li>
+<li><a href="#2-frecuencia-por-servicio-test-top-y-resto">2. Frecuencia por servicio (test, top y resto)</a></li>
+<li><a href="#3-qué-se-repite-entre-modelos-y-convocatorias">3. Qué se repite entre modelos y convocatorias</a></li>
+<li><a href="#4-tendencia-qué-pesa-más-y-qué-ha-entrado-nuevo">4. Tendencia: qué pesa más y qué ha entrado nuevo</a></li>
+<li><a href="#5-lo-que-nunca-ha-salido-temario-actual">5. Lo que nunca ha salido (temario actual)</a></li>
+<li><a href="#6-cuánto-se-puede-responder-de-memoria">6. ¿Cuánto se puede responder «de memoria»?</a></li>
+</ul>
+</div>
+</nav><h1 id="tendencias-de-los-exámenes-de-hcn-y-comparación-con-el-examen-del-09012027">Tendencias de los exámenes de HCN y comparación con el examen del 09/01/2027</h1>
+<p>Base: los 6 exámenes distintos de 2025 (C en enero; A, B, D, E y F en julio), con 180 preguntas de test y 25 abiertas (detalle en <code>02_examenes_anteriores.md</code>). Se comparan con las 50 preguntas TEX del profesor (<code>01_preguntas_ejemplo_TEX.md</code>) y con el formato confirmado en la clase de la semana 11 (<code>04_tips_examen_clase_S11.md</code>).
+Cada pregunta se asigna al <strong>tema de la guía actual (2026/27)</strong> donde está su concepto. «Fuera del temario» agrupa lo retirado: AWS SageMaker, Azure OpenAI Studio, LangChain/ChatGPT, generación de imágenes y Bot Framework.</p>
+<hr />
+<h2 id="0-conclusión">0. Conclusión</h2>
+<p><strong>Los exámenes antiguos conservan el esqueleto, pero ya no el estilo ni el contenido literal.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Exámenes de 2025</th>
+<th>Examen del 09/01/2027</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test</td>
+<td>30 × 0,2 = 6 pt (enero: 30 × 1, solo test)</td>
+<td><strong>10 × 0,6 = 6 pt</strong>, no restan</td>
+</tr>
+<tr>
+<td>Abiertas</td>
+<td>5 × 0,8 = 4 pt, <strong>leer código</strong> en 4 líneas</td>
+<td><strong>5 × 0,8 = 4 pt</strong>, <strong>definición de una línea</strong></td>
+</tr>
+<tr>
+<td>Duración y material</td>
+<td>120 min, papel</td>
+<td><strong>95 min online</strong>, PDFs locales, sin navegador ni IA</td>
+</tr>
+<tr>
+<td>Origen</td>
+<td>Copia literal del test de cada tema (A, B, C, 1/3 de D) más preguntas de detalle (E, F)</td>
+<td><strong>Guías de estudio</strong>, en preguntas de <strong>escenario con palabra trampa</strong> (estilo TEX)</td>
+</tr>
+<tr>
+<td>Estilo</td>
+<td>«¿Qué es X?», «¿para qué sirve Y?», enunciados de una línea</td>
+<td>Caso de empresa de 3–6 líneas, opciones largas con un «porque», distractores con papeles cruzados</td>
+</tr>
+<tr>
+<td>Temario</td>
+<td>3 proveedores (con AWS), LangChain, Bot Framework, Azure OpenAI Studio</td>
+<td>2 proveedores; Foundry Agent Service, AI Search (más Agentic Retrieval, 010 PR-AGR), Copilot Studio, Content Safety</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Sigue igual:</strong> la nota 6 + 4, las 5 abiertas de 0,8, que no se resta y que las preguntas salen de las guías.</li>
+<li><strong>Ha cambiado:</strong> cada pregunta de test vale el triple (un fallo cuesta 0,6), las preguntas son de escenario y las abiertas son definiciones, no código.</li>
+<li><strong>El examen ha pasado al estilo TEX.</strong> Ninguna de las 50 TEX está literal en los exámenes antiguos, y las 17 que el profesor hizo en clase en la semana 11 son todas TEX. Además, el profesor dijo que los tests de tema de Campus (de donde salían A, B y C) son «mucho más fáciles» que el examen.</li>
+</ul>
+<p><strong>Cuánto del banco antiguo sigue siendo útil</strong></p>
+<table>
+<thead>
+<tr>
+<th>Uso</th>
+<th>Preguntas</th>
+<th>% del banco (180)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responder <strong>de memoria y literal</strong> en 2027</td>
+<td>≈ 0</td>
+<td><strong>≈ 0 %</strong> (lo indican las 50 TEX y las 17 de clase)</td>
+</tr>
+<tr>
+<td><strong>Concepto vigente</strong> en la guía actual (sirve como lista de comprobación)</td>
+<td>104</td>
+<td><strong>58 %</strong></td>
+</tr>
+<tr>
+<td>Además, siguen <strong>literales en los tests de tema actuales</strong> (práctica, más fáciles que el examen)</td>
+<td>50</td>
+<td>28 %</td>
+</tr>
+<tr>
+<td>Su concepto ya aparece <strong>reformulado como escenario en el TEX</strong> (máximo valor)</td>
+<td>11 (+4 relacionadas)</td>
+<td>6 % (8 %)</td>
+</tr>
+<tr>
+<td>Contenido <strong>retirado</strong> del temario: descartar</td>
+<td>61</td>
+<td>34 %</td>
+</tr>
+<tr>
+<td>En temas vigentes, pero con un concepto que ya no está en la guía (AzCopy, Horovod, DataDriftDetector, DLP…)</td>
+<td>15</td>
+<td>8 %</td>
+</tr>
+</tbody>
+</table>
+<p>De las abiertas, <strong>11 de 17 (65 %)</strong> tratan conceptos vigentes (compute cluster, endpoint, grid search, data asset, GCS, temperatura, <code>end_run</code>, <code>log_artifact</code>, Document Intelligence, Face y Speech). Su formato (leer código) ya no es el del examen, así que valen para preparar definiciones de una línea.</p>
+<hr />
+<h2 id="1-frecuencia-por-tema-180-preguntas-de-test">1. Frecuencia por tema (180 preguntas de test)</h2>
+<table>
+<thead>
+<tr>
+<th>Tema actual</th>
+<th>Total</th>
+<th>%</th>
+<th>Enero 25 (C, 30)</th>
+<th>Julio 25 (150)</th>
+<th>Abiertas jul-25 (25)</th>
+<th>Concepto vigente</th>
+<th>TEX (50)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fuera del temario</strong></td>
+<td><strong>61</strong></td>
+<td><strong>33,9 %</strong></td>
+<td>11</td>
+<td>50</td>
+<td>7</td>
+<td>—</td>
+<td>0</td>
+</tr>
+<tr>
+<td>T3 Vertex / GCS / BigQuery ML</td>
+<td>25</td>
+<td>13,9 %</td>
+<td>4</td>
+<td>21</td>
+<td>3</td>
+<td>22</td>
+<td>5</td>
+</tr>
+<tr>
+<td>T10 Casos de uso</td>
+<td>19</td>
+<td>10,6 %</td>
+<td>3</td>
+<td>16</td>
+<td>0</td>
+<td>19</td>
+<td>2</td>
+</tr>
+<tr>
+<td>T9 MLOps y MLflow</td>
+<td>18</td>
+<td>10,0 %</td>
+<td>3</td>
+<td>15</td>
+<td>2</td>
+<td>17</td>
+<td>2</td>
+</tr>
+<tr>
+<td>T2 Azure ML</td>
+<td>17</td>
+<td>9,4 %</td>
+<td>3</td>
+<td>14</td>
+<td>6</td>
+<td>10</td>
+<td>7</td>
+</tr>
+<tr>
+<td>T1 Mercado, seguridad y privacidad</td>
+<td>12</td>
+<td>6,7 %</td>
+<td>2</td>
+<td>10</td>
+<td>0</td>
+<td>12</td>
+<td>7</td>
+</tr>
+<tr>
+<td>T4 Visión Azure</td>
+<td>9</td>
+<td>5,0 %</td>
+<td>3</td>
+<td>6</td>
+<td>4</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr>
+<td>T8 Content Safety, Speech y Language</td>
+<td>8</td>
+<td>4,4 %</td>
+<td>0</td>
+<td>8</td>
+<td>1</td>
+<td>7</td>
+<td>3</td>
+</tr>
+<tr>
+<td>T7 Copilot Studio</td>
+<td>8</td>
+<td>4,4 %</td>
+<td>0</td>
+<td>8</td>
+<td>0</td>
+<td>6</td>
+<td>3</td>
+</tr>
+<tr>
+<td>T6 AI Search y bases vectoriales</td>
+<td>2</td>
+<td>1,1 %</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td><strong>7</strong></td>
+</tr>
+<tr>
+<td>T5 Foundry Agent Service</td>
+<td>1</td>
+<td>0,6 %</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td><strong>8</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Por modelo, cada tema aparece en bloques de 3 preguntas, y la estructura se repite en todos:</p>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>C</th>
+<th>A</th>
+<th>B</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>3</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Fuera</td>
+<td>11</td>
+<td>12</td>
+<td>9</td>
+<td>10</td>
+<td>9</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-frecuencia-por-servicio-test-top-y-resto">2. Frecuencia por servicio (test, top y resto)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Servicio / bloque</th>
+<th>Total</th>
+<th>Enero</th>
+<th>Julio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AWS SageMaker (retirado)</td>
+<td>18</td>
+<td>3</td>
+<td>15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LangChain / ChatGPT / Hugging Face (retirado)</td>
+<td>15</td>
+<td>3</td>
+<td>12</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MLOps: Azure DevOps, Vertex Pipelines, CDK</td>
+<td>11</td>
+<td>0</td>
+<td>11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Azure OpenAI / IA generativa (≈ T5)</td>
+<td>10</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Azure Bot Framework (retirado)</td>
+<td>10</td>
+<td>3</td>
+<td>7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Mercado, beneficios y seguridad</td>
+<td>9</td>
+<td>2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Copilot Studio</td>
+<td>8</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr>
+<td>8</td>
+<td>AI Vision / Custom Vision / Face</td>
+<td>7</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>9</td>
+<td>MLflow</td>
+<td>7</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Azure AI Language</td>
+<td>7</td>
+<td>0</td>
+<td>7</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Casos: salud 6 · energía 6 · agrotech 4 · finanzas 3</td>
+<td>19</td>
+<td>3</td>
+<td>16</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Generación de imágenes 6 · Explicabilidad 5 · HyperDrive 5 · Azure ML datos/pipelines 5 · entrenamiento distribuido 5 · AutoML 5</td>
+<td>31</td>
+<td>4</td>
+<td>27</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Embeddings/vector stores 4 · Hiperparámetros/NAS 4 · BigQuery ML 4 · Vertex AutoML 3 · Jupyter 3 · Serv. cognitivos 3 · GCS 2 · Form Recognizer 2 · Azure ML AutoML 2 · Speech 1</td>
+<td>28</td>
+<td>4</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<p>Agrupando MLOps y MLflow, el T9 suma 18 (empatado con SageMaker).</p>
+<hr />
+<h2 id="3-qué-se-repite-entre-modelos-y-convocatorias">3. Qué se repite entre modelos y convocatorias</h2>
+<ul>
+<li><strong>Test, literal:</strong> <strong>0 de 180</strong> (0 %), tanto entre enero y julio como entre los cinco modelos de julio. Se explica porque cada modelo toma un tramo distinto del mismo test de tema: C las preguntas 4-3-2, B las 7-6-5, A las 10-9-8 y D la 1. En 2025 salieron, entre las dos convocatorias, <strong>todas las preguntas</strong> de cada test de tema.</li>
+<li><strong>Test, con variaciones</strong> (mismo concepto con otras palabras): <strong>23 de 180 (12,8 %)</strong>, en 11 grupos y todas dentro de julio, entre A/B y D/E/F: <code>evaluation_interval</code>, optimización bayesiana, Horovod, Feature Store (2), modelado rápido de Data Wrangler, plantillas de LangChain, Kubeflow/TFX, service principal, fallback de Copilot Studio y lenguajes de Bot Framework. Con las 5 de test que reaparecen como abierta (temperatura, <code>guidance_scale</code>, Pydantic, <code>log_artifact</code>, <code>detect_with_url</code>) son <strong>28 (15,6 %)</strong>.</li>
+<li><strong>Abiertas:</strong> 17 distintas en 25 apariciones. <strong>8 de las 25 (32 %) son repeticiones</strong>: GCS en 3 de 5 modelos; Model.deploy, compute cluster, temperatura 0, <code>guidance_scale</code>, FormRecognizer y <code>detect_with_url</code>, en 2 cada una.</li>
+<li><strong>Enero frente a julio de 2025:</strong> comparten la estructura de 10 bloques y la fuente (los tests de tema), pero <strong>ninguna pregunta</strong>. Julio añade las abiertas con código y preguntas de detalle (modelos E y F): Copilot Studio (0 → 8), AI Language (0 → 7), MLOps DevOps/pipelines (0 → 11), explicabilidad (0 → 5), entrenamiento distribuido (0 → 5), generación de imágenes (0 → 6), BigQuery ML (0 → 4), energía y agrotech (0 → 10).</li>
+<li><strong>Hacia 2027</strong>, la tendencia sigue al estilo de las 50 TEX: los conceptos de T1–T4, T9 y T10 reaparecen <strong>reformulados</strong>, nunca literales.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>TEX</th>
+<th>Pregunta antigua con el mismo concepto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.2 on-premise con uso intensivo</td>
+<td>B-03</td>
+</tr>
+<tr>
+<td>1.4 minimización de datos</td>
+<td>A-01</td>
+</tr>
+<tr>
+<td>1.6 responsabilidad del cliente</td>
+<td>B-01</td>
+</tr>
+<tr>
+<td>2.2 data store + data asset</td>
+<td>C-08</td>
+</tr>
+<tr>
+<td>2.5 environments</td>
+<td>D-07</td>
+</tr>
+<tr>
+<td>3.2 MAE / AUC ROC</td>
+<td>B-06</td>
+</tr>
+<tr>
+<td>3.3 CREATE MODEL frente a ML.EVALUATE</td>
+<td>B-04</td>
+</tr>
+<tr>
+<td>3.4 categóricas en AutoML</td>
+<td>B-05</td>
+</tr>
+<tr>
+<td>9.1 dos aspectos de MLOps</td>
+<td>D-25</td>
+</tr>
+<tr>
+<td>10.1 beneficios del cloud en salud</td>
+<td>C-28</td>
+</tr>
+<tr>
+<td>10.2 Health Insights + MedLM</td>
+<td>B-29, B-30</td>
+</tr>
+<tr>
+<td>Relacionadas: 2.6 jobs/experimentos (H-3) · 4.6 atributos de Face (B-24) · 5.7 temperatura (B-15) · 6.7 Pinecone (A-17)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Es decir, <strong>11 de las 50 TEX (22 %)</strong> reformulan una pregunta antigua (15, el 30 %, contando las relacionadas). De las 17 preguntas hechas en clase en la semana 11, <strong>5</strong> tienen antecedente directo (on-premise, Datastore/Data Asset, environments, MAE y ML.EVALUATE).</p>
+<hr />
+<h2 id="4-tendencia-qué-pesa-más-y-qué-ha-entrado-nuevo">4. Tendencia: qué pesa más y qué ha entrado nuevo</h2>
+<ol>
+<li><strong>Peso histórico (2025):</strong> T3 &gt; T10 ≈ T9 &gt; T2 &gt; T1 &gt; T4 &gt; T7 ≈ T8, con T5 y T6 casi a cero. Un tercio del examen era contenido hoy retirado.</li>
+<li><strong>Peso en el TEX (2026/27):</strong> T5 (8), T1 (7), T2 (7), T6 (7), T4 (6), T3 (5), T7 (3), T8 (3), T9 (2), T10 (2). <strong>El peso pasa a Foundry Agent Service y AI Search</strong>, que no tienen historial, y baja en MLOps y casos de uso, donde el banco antiguo es más fuerte.</li>
+<li><strong>Con solo 10 preguntas de test</strong>, lo más probable es que salga <strong>1 por tema</strong>. Es una inferencia por la estructura de bloques de 2025 y el reparto del TEX, no lo ha dicho el profesor. En ese caso, unos 4 de los 10 temas (T1, T3, T9 y T10) tienen buena cobertura en el banco antiguo, T2, T4 y T8 la tienen parcial, y <strong>T5, T6 y T7 no tienen ninguna pregunta previa útil</strong>.</li>
+<li><strong>Nuevo en esta edición:</strong> Foundry Agent Service (despliegues, thread/run, tools, entornos Basic/Standard/BYO VNet), AI Search con Agentic Retrieval (010 PR-AGR), Content Safety, Document Intelligence Studio frente a Foundry, Video Indexer, Transfer Appliance, MLtable, DeepSeek y Gartner 2024/2025. Se han retirado los notebooks de Copilot Studio (PR-MCS) y de Vertex VDP, pero <strong>la guía T7 sigue y el profesor dio PR-MCS en la semana 10</strong>: Copilot Studio sigue siendo examinable desde la guía.</li>
+<li><strong>Estilo:</strong> de «definición corta» a «escenario + palabra trampa + opción con porqué». Las trampas típicas son papeles cruzados (Key Vault ↔ ACR, Managed Compute ↔ Provisioned), opciones con absolutos, el servicio de otro proveedor y la opción «híbrida» o «de consultor». Ver <code>00_patrones_examen.md</code>.</li>
+</ol>
+<hr />
+<h2 id="5-lo-que-nunca-ha-salido-temario-actual">5. Lo que nunca ha salido (temario actual)</h2>
+<ul>
+<li><strong>T1:</strong> cifras del mercado (Wiz, AIaaS), Gartner Magic Quadrant, DeepSeek, LoRA, Amazon Q, EU AI Act, principios de privacidad (salvo minimización), tabla de servicios por proveedor.</li>
+<li><strong>T2:</strong> los 4 recursos del workspace (Storage, Key Vault, App Insights, ACR), herramientas (Designer, Prompt flow), MLtable, monitores de datos, components, tipos de endpoint (real-time, batch, serverless), tipos de compute en test, formatos de modelo registrado, política Bandit.</li>
+<li><strong>T3:</strong> Transfer Appliance, Storage Transfer Service, BigQuery DTS, Data Fusion y Dataflow, contenedores personalizados, ejecución programada de cuadernos, transformaciones de AutoML para texto, números y fechas, confidence threshold y matriz de confusión, traffic split y nodos de despliegue, TRANSFORM, ML.EVALUATE, Gaussian process bandits, Agent Platform y LAB01/LAB02.</li>
+<li><strong>T4:</strong> Document Intelligence (modelos prebuilt, Studio frente a Foundry), Video Indexer, dominios y exportación de Custom Vision, liveness, landmarks, crear la instancia del recurso.</li>
+<li><strong>T5, entero:</strong> entornos de agente, tipos de despliegue (Global Standard, Serverless API, Managed Compute, Provisioned Throughput), thread/message/run, instructions, tools (Code Interpreter, AI Search, Bing, Functions), agentes autónomos y delegados, Model Router, CrewAI. Solo hay un precedente lejano, la temperatura (B-15).</li>
+<li><strong>T6, casi entero:</strong> indexación frente a consulta, push y pull, indexers, skillsets, document cracking, knowledge store, BM25, búsqueda vectorial, híbrida y semántica, search units, particiones y réplicas, <code>exhaustive</code>, Agentic Retrieval. Solo salieron FAISS/Pinecone (A-17), embeddings (C-14) y la ventaja del buscador semántico (H-7).</li>
+<li><strong>T7:</strong> orquestación generativa, agentes delegados, nodos (Question/Condition…), knowledge, tools y MCP, analítica (estados de sesión, tasas), canales y autenticación, prompts sugeridos.</li>
+<li><strong>T8:</strong> <strong>Content Safety, entero</strong> (categorías y severidad, umbrales, groundedness, material protegido, Prompt Shields, Standard frente a Rapid), detección de idioma, textos clínicos, caso del call-center.</li>
+<li><strong>T9:</strong> Terraform, Cloud Build y Artifact Registry, los 3 pipelines de Azure DevOps, usuario Build Service, stack MLflow en AWS (S3/RDS/Fargate/ELB/ECR; solo salió CDK).</li>
+<li><strong>T10:</strong> portfolio AWS de salud (HealthLake, HealthScribe…), cifras (Wellframe, Arterys, Enlitic), nuclear, CCUS, trading, almacenamiento de energía, proyectos con nombre (Axpo, Techem, Equinor, Wadhwani, Mastercard, Moody's, Finnomena).</li>
+</ul>
+<hr />
+<h2 id="6-cuánto-se-puede-responder-de-memoria">6. ¿Cuánto se puede responder «de memoria»?</h2>
+<ul>
+<li><strong>En 2025 sí funcionaba:</strong> 100 de las 180 preguntas de test (56 %) eran copia literal de los tests de tema. En los modelos A, B y C, memorizar esos tests daba el 100 % del test, y además la correcta era la B en el 92 % de los casos.</li>
+<li><strong>En 2027, no:</strong> con preguntas de escenario sacadas de la guía, la repetición literal esperada es <strong>≈ 0 %</strong>. Lo útil es saber <strong>dónde está cada concepto</strong> en los PDFs (el profesor lo dijo así: «saber dónde está cada cosa, no la respuesta de memoria»).</li>
+<li><strong>Uso recomendado del banco:</strong>
+  1. Los <strong>104 conceptos vigentes (58 %)</strong> como lista de comprobación: si no sabes ubicar uno en la guía, búscalo.
+  2. Los <strong>50 que siguen en los tests de tema</strong> como calentamiento (son más fáciles que el examen).
+  3. Las <strong>11 parejas antiguo ↔ TEX</strong> para ver cómo convierte el profesor una definición en un escenario con trampa.
+  4. <strong>Ignorar los 61 de contenido retirado.</strong>
+  5. Dedicar el tiempo ganado a <strong>T5, T6 (con Agentic Retrieval), T7 y Content Safety</strong>, que pesan en el TEX y no tienen historial.</li>
+<li><strong>Abiertas:</strong> preparar definiciones de una línea de los términos clave de cada guía (workspace, job, environment, data store, data asset, endpoint, compute cluster, GCS frente a BigQuery, thread/run, skillset, knowledge store, groundedness…). Las 11 abiertas antiguas con concepto vigente sirven de semilla.</li>
+</ul></div></body></html>

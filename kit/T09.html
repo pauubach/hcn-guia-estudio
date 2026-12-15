@@ -1,0 +1,644 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Kit T9: índice, glosario, TEX → página y pares</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Kit T9: índice, glosario, TEX → página y pares</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#secciones">Secciones</a></li>
+<li><a href="#índice-de-localización">Índice de localización</a></li>
+<li><a href="#glosario-para-respuesta-libre">Glosario para respuesta libre</a></li>
+<li><a href="#preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</a></li>
+<li><a href="#pares-que-se-confunden">Pares que se confunden</a></li>
+</ul>
+</div>
+</nav><h1 id="t9-implantación-de-mlops-a-través-de-servicios-en-la-nube">T9 — Implantación de MLOps a través de servicios en la nube</h1>
+<h2 id="secciones">Secciones</h2>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9.1. Introducción y objetivos</td>
+<td>4</td>
+</tr>
+<tr>
+<td>9.2. Características del proceso de MLOps</td>
+<td>5</td>
+</tr>
+<tr>
+<td>9.3. Uso de MLflow como plataforma de productización en la nube</td>
+<td>7</td>
+</tr>
+<tr>
+<td>9.3 › Introducción</td>
+<td>7</td>
+</tr>
+<tr>
+<td>9.3 › Creación de experimentos</td>
+<td>8</td>
+</tr>
+<tr>
+<td>9.3 › Registro de métricas y artefactos</td>
+<td>11</td>
+</tr>
+<tr>
+<td>9.3 › Acceso a la interfaz web</td>
+<td>12</td>
+</tr>
+<tr>
+<td>9.3 › Carga y despliegue de modelos</td>
+<td>12</td>
+</tr>
+<tr>
+<td>9.4. Productización de modelos con SageMaker MLOps</td>
+<td>14</td>
+</tr>
+<tr>
+<td>9.5. Productización de modelos con Azure Machine Learning</td>
+<td>17</td>
+</tr>
+<tr>
+<td>9.5 › Introducción</td>
+<td>17</td>
+</tr>
+<tr>
+<td>9.5 › MLOps con Azure DevOps</td>
+<td>17</td>
+</tr>
+<tr>
+<td>9.5 › Configuración inicial</td>
+<td>18</td>
+</tr>
+<tr>
+<td>9.5 › Despliegue de infraestructura</td>
+<td>21</td>
+</tr>
+<tr>
+<td>9.5 › Entrenamiento de modelos</td>
+<td>22</td>
+</tr>
+<tr>
+<td>9.5 › Despliegue de modelos</td>
+<td>23</td>
+</tr>
+<tr>
+<td>9.6. Productización de modelos con Vertex AI MLOps</td>
+<td>25</td>
+</tr>
+<tr>
+<td>9.6 › Introducción</td>
+<td>25</td>
+</tr>
+<tr>
+<td>9.6 › Creación del entorno MLOps</td>
+<td>26</td>
+</tr>
+<tr>
+<td>9.6 › Implementación de arquitectura</td>
+<td>26</td>
+</tr>
+<tr>
+<td>9.6 › Definición de pipeline de entrenamiento</td>
+<td>28</td>
+</tr>
+<tr>
+<td>9.6 › Configuración de CI/CD</td>
+<td>32</td>
+</tr>
+<tr>
+<td>9.6 › Conclusiones</td>
+<td>35</td>
+</tr>
+<tr>
+<td>9.7. Cuaderno de ejercicios</td>
+<td>36</td>
+</tr>
+<tr>
+<td>9.8. Referencias bibliográficas</td>
+<td>42</td>
+</tr>
+<tr>
+<td>A fondo</td>
+<td>44</td>
+</tr>
+<tr>
+<td>Test (10 preguntas)</td>
+<td>46</td>
+</tr>
+</tbody>
+</table>
+<h2 id="índice-de-localización">Índice de localización</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Pág.</th>
+<th>Qué dice la guía (≤ 15 palabras)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artifact Registry</td>
+<td>26</td>
+<td>Plataforma de registro de las imágenes Docker (Google)</td>
+</tr>
+<tr>
+<td>Artifact store (S3)</td>
+<td>14</td>
+<td>S3 implementa el artifact store de MLflow en SageMaker</td>
+</tr>
+<tr>
+<td>Azure DevOps</td>
+<td>17</td>
+<td>Plataforma de automatización del MLOps de Azure, junto con GitHub Actions</td>
+</tr>
+<tr>
+<td>Azure DevOps: organización</td>
+<td>18</td>
+<td>Equivalente al workspace de Azure ML: entorno dedicado del servicio</td>
+</tr>
+<tr>
+<td>Azure DevOps: requisitos</td>
+<td>17, 18</td>
+<td>Suscripción de Azure y organización creada en Azure DevOps</td>
+</tr>
+<tr>
+<td>Azure Machine Learning (registro de trazas)</td>
+<td>17</td>
+<td>Componente de registro de trazas de experimentos en el MLOps de Azure</td>
+</tr>
+<tr>
+<td>Azure Resource Manager (ARM)</td>
+<td>18, 19</td>
+<td>Servicio que realiza la provisión; se elige al crear la service connection</td>
+</tr>
+<tr>
+<td>Backend store (RDS)</td>
+<td>14</td>
+<td>RDS implementa el backend store de MLflow en SageMaker</td>
+</tr>
+<tr>
+<td>BigQuery</td>
+<td>26, 28</td>
+<td>Almacenamiento de los datasets; dataset con los datos de entrenamiento</td>
+</tr>
+<tr>
+<td>Build Service (usuario)</td>
+<td>20</td>
+<td>Gestiona el repositorio: Contribute, Create branch (Allow) y Edit build pipeline</td>
+</tr>
+<tr>
+<td>cdk bootstrap / cdk deploy</td>
+<td>15</td>
+<td>Construyen la imagen Docker de MLflow, la suben a ECR y despliegan</td>
+</tr>
+<tr>
+<td>CDK (Cloud Development Kit)</td>
+<td>14</td>
+<td>Recibe la definición de un stack de servicios y automatiza su despliegue</td>
+</tr>
+<tr>
+<td>CDK: requisitos</td>
+<td>15</td>
+<td>Cuenta de AWS, Docker local y clon del repositorio Git</td>
+</tr>
+<tr>
+<td>Cloud Build</td>
+<td>26</td>
+<td>Plataforma CI/CD; genera imágenes Docker desde el código del repositorio</td>
+</tr>
+<tr>
+<td>Commit en la rama master</td>
+<td>33</td>
+<td>Evento habitual que dispara el pipeline; si el modelo mejora, reemplaza al anterior</td>
+</tr>
+<tr>
+<td>Contenedores del quickstart de Google</td>
+<td>34</td>
+<td>CI/CD, Vertex (entrenamiento), Dataflow (datos para TFX), Model Card (resumen)</td>
+</tr>
+<tr>
+<td>Contenedores Docker (en MLOps)</td>
+<td>6</td>
+<td>La infraestructura se explota con contenedores, cada uno especializado en una función</td>
+</tr>
+<tr>
+<td>Cuentas de servicio (Google)</td>
+<td>28</td>
+<td>Vertex y Dataflow se autentican con ellas; otra para GitHub</td>
+</tr>
+<tr>
+<td>curl /invocations</td>
+<td>13</td>
+<td>Peticiones al endpoint con lista de diccionarios JSON de entradas</td>
+</tr>
+<tr>
+<td>Dataflow</td>
+<td>27, 34</td>
+<td>Fuente de datos; red privada con Vertex; contenedor usado por TFX</td>
+</tr>
+<tr>
+<td>Deployment (Azure)</td>
+<td>24</td>
+<td>Se crea con el endpoint; cada deployment se refiere a una versión del modelo</td>
+</tr>
+<tr>
+<td>DevOps frente a MLOps</td>
+<td>5</td>
+<td>MLOps adapta DevOps; los resultados dependen del código y de los datos</td>
+</tr>
+<tr>
+<td>ECR</td>
+<td>14, 15</td>
+<td>Gestión de imágenes Docker; Docker Registry de AWS</td>
+</tr>
+<tr>
+<td>ELB (balanceador de carga)</td>
+<td>14, 16</td>
+<td>Su URL da acceso a la interfaz web de MLflow</td>
+</tr>
+<tr>
+<td>end_run()</td>
+<td>8</td>
+<td>Confirma la finalización de la ejecución para no mezclar trazas</td>
+</tr>
+<tr>
+<td>Entornos dev / staging / prod (Google)</td>
+<td>26, 27</td>
+<td>Tres entornos con servicios similares; un script Terraform por entorno</td>
+</tr>
+<tr>
+<td>Experimentos (MLflow)</td>
+<td>7, 8</td>
+<td>Paquete con modelos y sus métricas de rendimiento asociadas</td>
+</tr>
+<tr>
+<td>Fargate</td>
+<td>14</td>
+<td>Infraestructura del despliegue de MLflow en SageMaker</td>
+</tr>
+<tr>
+<td>Ficheros YAML de pipelines Azure</td>
+<td>21, 22, 23</td>
+<td>cli-ado-deploy-infra.yml, deploy-model-training-pipeline.yml, deploy-online-endpoint-pipeline.yml</td>
+</tr>
+<tr>
+<td>Frameworks soportados por MLflow</td>
+<td>7</td>
+<td>scikit-learn, TensorFlow/Keras, PyTorch, ONNX, LangChain, H2O, LightGBM, entre otros</td>
+</tr>
+<tr>
+<td>GitHub Actions</td>
+<td>17, 34</td>
+<td>Framework de creación de workflows de GitHub; automatización en Azure y Google</td>
+</tr>
+<tr>
+<td>Google Cloud Storage (GCS)</td>
+<td>26, 27</td>
+<td>Almacena artefactos de Cloud Build y Vertex AI; buckets</td>
+</tr>
+<tr>
+<td>infer_signature (ejercicio 2)</td>
+<td>38</td>
+<td>Extrae la firma del modelo a partir de los datos</td>
+</tr>
+<tr>
+<td>Kubeflow Pipelines (kfp)</td>
+<td>29</td>
+<td>Componente de Kubeflow para definir y ejecutar pipelines de ML</td>
+</tr>
+<tr>
+<td>Kubernetes</td>
+<td>29</td>
+<td>Plataforma de orquestación de aplicaciones basada en contenedores</td>
+</tr>
+<tr>
+<td>load_model()</td>
+<td>12</td>
+<td>Carga el modelo registrado de un run para realizar predicciones</td>
+</tr>
+<tr>
+<td>log_artifact()</td>
+<td>11</td>
+<td>Registra los gráficos generados como artefactos de MLflow</td>
+</tr>
+<tr>
+<td>log-batch (REST API, ejercicio 1)</td>
+<td>36</td>
+<td>JSON con run_id, metrics y params registrados de forma conjunta</td>
+</tr>
+<tr>
+<td>log_input() (ejercicio 4)</td>
+<td>39</td>
+<td>Registra un dataset en MLflow indicando contexto training</td>
+</tr>
+<tr>
+<td>log_metric()</td>
+<td>11</td>
+<td>Registra valores de métricas de rendimiento en entrenamiento o validación</td>
+</tr>
+<tr>
+<td>log_model()</td>
+<td>8, 9</td>
+<td>Registra el modelo; implementación distinta según el framework</td>
+</tr>
+<tr>
+<td>log_param() (ejercicio 2)</td>
+<td>37</td>
+<td>Registra parámetros del modelo (criterion, splitter)</td>
+</tr>
+<tr>
+<td>MLflow</td>
+<td>7, 4</td>
+<td>Plataforma open-source de MLOps; on premise o con un proveedor cloud</td>
+</tr>
+<tr>
+<td>mlflow deployments predict (ejercicio 3)</td>
+<td>38</td>
+<td>Predicción con un deployment creado en SageMaker</td>
+</tr>
+<tr>
+<td>MLflow en los proveedores</td>
+<td>7</td>
+<td>AWS lo hospeda y opera; Google y Azure ofrecen plataformas similares</td>
+</tr>
+<tr>
+<td>MLflow: funciones</td>
+<td>7</td>
+<td>Experimentos, runs, comparar métricas, registro de modelos y despliegue</td>
+</tr>
+<tr>
+<td>mlflow models serve</td>
+<td>12</td>
+<td>Despliega en endpoint indicando identificador del run y nombre del modelo</td>
+</tr>
+<tr>
+<td>MLflow Tracking API</td>
+<td>16</td>
+<td>Registra hiperparámetros, modelos, métricas, gráficas y otros artefactos</td>
+</tr>
+<tr>
+<td>mlflow ui</td>
+<td>12</td>
+<td>Lanza el servidor web con experimentos, runs y métricas</td>
+</tr>
+<tr>
+<td>MLOps de Azure: dos componentes</td>
+<td>17</td>
+<td>Automatización vía DevOps (Azure DevOps o GitHub Actions) y trazas en Azure ML</td>
+</tr>
+<tr>
+<td>MLOps de Google</td>
+<td>25</td>
+<td>Similar a Azure: pipelines y registro de trazas en Vertex AI</td>
+</tr>
+<tr>
+<td>MLOps de SageMaker</td>
+<td>14</td>
+<td>Aproximación de AWS SageMaker basada en MLflow</td>
+</tr>
+<tr>
+<td>MLOps: dos principios clave</td>
+<td>5, 31</td>
+<td>Automatización de tareas repetitivas y registro de trazas de experimentos</td>
+</tr>
+<tr>
+<td>MLOps: no es one-shot</td>
+<td>5</td>
+<td>No termina al desplegar; nuevas versiones de forma iterativa</td>
+</tr>
+<tr>
+<td>MLOps (paradigma)</td>
+<td>5</td>
+<td>Crear y desplegar modelos de forma repetible y controlada</td>
+</tr>
+<tr>
+<td>mlops-v2-ado-demo</td>
+<td>17</td>
+<td>Repositorio quickstart de Azure para acelerar el despliegue de MLOps</td>
+</tr>
+<tr>
+<td>Pasos de cada pipeline de Vertex (Tabla 1)</td>
+<td>30</td>
+<td>Tabla de steps kfp y tfx (es imagen; sin texto en la transcripción)</td>
+</tr>
+<tr>
+<td>Pipeline de despliegue de infraestructura</td>
+<td>21, 22</td>
+<td>Grupo de recursos, workspace AML y cluster; reproducibilidad y control de cambios</td>
+</tr>
+<tr>
+<td>Pipeline de despliegue de modelos</td>
+<td>23, 24</td>
+<td>Crea el endpoint y el deployment asociado</td>
+</tr>
+<tr>
+<td>Pipeline de entrenamiento (Azure)</td>
+<td>22, 23</td>
+<td>Registra datos, crea experimento y registra el modelo; reproducible y automatizado</td>
+</tr>
+<tr>
+<td>Pipeline maestro</td>
+<td>6</td>
+<td>Pipeline que crea los propios pipelines anteriores</td>
+</tr>
+<tr>
+<td>Pipelines de Azure (3)</td>
+<td>17</td>
+<td>Provisión de infraestructura, creación de modelos y despliegue en endpoint</td>
+</tr>
+<tr>
+<td>Pipelines (MLOps)</td>
+<td>6</td>
+<td>Diagramas de tareas secuenciales o paralelas para completar una etapa</td>
+</tr>
+<tr>
+<td>Pipelines: usos</td>
+<td>6</td>
+<td>Provisionar infraestructura, entrenar y validar, desplegar en endpoint, pipeline maestro</td>
+</tr>
+<tr>
+<td>Recursos provisionados con Terraform</td>
+<td>27, 28</td>
+<td>Proyecto GCP, red privada, buckets GCS, dataset BigQuery, cuentas de servicio</td>
+</tr>
+<tr>
+<td>Registro de modelos (MLflow)</td>
+<td>7</td>
+<td>Sigue la evolución del modelo en un historial de versiones</td>
+</tr>
+<tr>
+<td>Repos › Import Repository</td>
+<td>19</td>
+<td>Importa el repositorio Git con código, datos, configuraciones y artefactos</td>
+</tr>
+<tr>
+<td>Runs (ejecuciones)</td>
+<td>7, 9</td>
+<td>Resultados de un modelo dentro del experimento; uno por combinación de hiperparámetros</td>
+</tr>
+<tr>
+<td>search_runs (ejercicio 5)</td>
+<td>40</td>
+<td>Filtra runs por experimento, run_id, métricas y parámetros</td>
+</tr>
+<tr>
+<td>Service connection</td>
+<td>18, 19</td>
+<td>Conecta Azure DevOps a servicios de Azure mediante un service principal</td>
+</tr>
+<tr>
+<td>Service principal</td>
+<td>18</td>
+<td>Cuenta para autenticarse en Azure desde Azure DevOps; uno por entorno</td>
+</tr>
+<tr>
+<td>set_experiment()</td>
+<td>8</td>
+<td>Selecciona el experimento; si no existe, lo crea</td>
+</tr>
+<tr>
+<td>set_tracking_uri()</td>
+<td>16</td>
+<td>En scripts de SageMaker, apunta a la URI del balanceador de carga</td>
+</tr>
+<tr>
+<td>start_run()</td>
+<td>8, 9</td>
+<td>Lanza una ejecución (run); se suele embeber en un bucle de combinaciones</td>
+</tr>
+<tr>
+<td>TensorFlow Extended (tfx)</td>
+<td>29</td>
+<td>Misma función que Kubeflow Pipelines, diseñado específicamente para TensorFlow</td>
+</tr>
+<tr>
+<td>Terraform</td>
+<td>26, 27</td>
+<td>Automatización de la gestión de infraestructura compatible con Google Cloud</td>
+</tr>
+<tr>
+<td>Vertex AI Pipelines</td>
+<td>26, 28, 29</td>
+<td>Define e implementa pipelines; soporta de forma nativa kfp y tfx</td>
+</tr>
+<tr>
+<td>Vertex Model Registry</td>
+<td>34</td>
+<td>Origen del modelo que despliega el workflow de despliegue</td>
+</tr>
+<tr>
+<td>Workflows del repositorio de Google</td>
+<td>34</td>
+<td>Crear contenedores, construir (compilar) el pipeline en GCS y desplegar el modelo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glosario-para-respuesta-libre">Glosario para respuesta libre</h2>
+<ul>
+<li><strong>MLOps</strong>: paradigma para crear y desplegar modelos de forma repetible y controlada, automatizando tareas repetitivas y registrando los resultados de cada prueba. <em>(p. 5)</em></li>
+<li><strong>Principios clave de MLOps</strong>: la automatización de las tareas repetitivas mediante pipelines y el registro de trazas de cada experimento. <em>(p. 31)</em></li>
+<li><strong>Pipeline (MLOps)</strong>: diagrama de tareas ejecutadas de forma secuencial o paralela para completar una etapa del proceso. <em>(p. 6)</em></li>
+<li><strong>MLflow</strong>: plataforma open-source para implementar el paradigma MLOps, on premise o desplegada con un proveedor cloud. <em>(p. 7)</em></li>
+<li><strong>Experimento (MLflow)</strong>: paquete que incluye modelos y sus métricas de rendimiento asociadas. <em>(p. 7)</em></li>
+<li><strong>Run (ejecución)</strong>: los resultados específicos obtenidos para un modelo dentro del experimento. <em>(p. 7)</em></li>
+<li><strong>Registro de modelos (MLflow)</strong>: permite seguir la evolución del modelo desde su creación, a lo largo de un historial de versiones. <em>(p. 7)</em></li>
+<li><strong>Despliegue de modelos (MLflow)</strong>: poner en marcha un servidor de inferencias para predecir sobre nuevos datos, es decir, operacionalizar el modelo. <em>(p. 7)</em></li>
+<li><strong>set_experiment()</strong>: selecciona el experimento al que se asocian las ejecuciones; si aún no existe, lo crea. <em>(p. 8)</em></li>
+<li><strong>end_run()</strong>: confirma la finalización de la ejecución actual, de manera que no se mezclen las trazas de diferentes ejecuciones. <em>(p. 8)</em></li>
+<li><strong>log_metric()</strong>: registra valores de métricas de rendimiento durante el entrenamiento o la validación. <em>(p. 11)</em></li>
+<li><strong>log_artifact()</strong>: registra como artefactos de MLflow los ficheros generados, como los gráficos de la validación. <em>(p. 11)</em></li>
+<li><strong>set_tracking_uri()</strong>: indica en los scripts de entrenamiento la URI del servidor MLflow (balanceador) donde registrar las trazas. <em>(p. 16)</em></li>
+<li><strong>CDK (Cloud Development Kit)</strong>: servicio de AWS que recibe la definición de un stack de servicios y automatiza su despliegue. <em>(p. 14)</em></li>
+<li><strong>Service principal</strong>: cuenta de usuario para autenticarse en Azure desde Azure DevOps; se crea uno por entorno. <em>(p. 18)</em></li>
+<li><strong>Service connection</strong>: conecta Azure DevOps a servicios de Azure a través de un service principal para automatizar la provisión. <em>(p. 18)</em></li>
+<li><strong>Organización (Azure DevOps)</strong>: equivalente al workspace de Azure ML; proporciona un entorno dedicado del servicio. <em>(p. 18)</em></li>
+<li><strong>Deployment (Azure)</strong>: despliegue asociado al endpoint; cada deployment se refiere a una versión del modelo. <em>(p. 24)</em></li>
+<li><strong>Terraform</strong>: plataforma de automatización de la gestión de infraestructura, compatible con Google Cloud. <em>(p. 26)</em></li>
+<li><strong>Cloud Build</strong>: plataforma de CI/CD que genera las imágenes Docker necesarias a partir del código fuente del repositorio. <em>(p. 26)</em></li>
+<li><strong>Vertex AI Pipelines</strong>: servicio para definir e implementar pipelines; soporta de forma nativa Kubeflow Pipelines y TensorFlow Extended. <em>(p. 28)</em></li>
+<li><strong>Kubeflow Pipelines</strong>: componente de Kubeflow para definir y ejecutar pipelines de machine learning, de forma secuencial o paralela. <em>(p. 29)</em></li>
+<li><strong>TensorFlow Extended</strong>: componente de TensorFlow con la misma función que Kubeflow Pipelines, pero diseñado específicamente para TensorFlow. <em>(p. 29)</em></li>
+<li><strong>GitHub Actions</strong>: framework de creación de workflows que proporciona GitHub, usado para automatizar el proceso MLOps. <em>(p. 34)</em></li>
+<li><strong>Model card</strong>: resumen de resultados del modelo, creado con su contenedor específico. <em>(p. 34)</em></li>
+</ul>
+<h2 id="preguntas-tex-dónde-está-la-respuesta">Preguntas TEX → dónde está la respuesta</h2>
+<table>
+<thead>
+<tr>
+<th>TEX</th>
+<th>Respuesta correcta (≤ 12 palabras)</th>
+<th>Pág.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9.1 Dos aspectos clave del paradigma MLOps</td>
+<td>B: automatización con pipelines y registro de experimentos</td>
+<td>5, 31</td>
+</tr>
+<tr>
+<td>9.2 Provisión de infraestructura en MLOps de Google Cloud</td>
+<td>D: Terraform</td>
+<td>26</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pares-que-se-confunden">Pares que se confunden</h2>
+<ul>
+<li><strong>log_metric() ↔ log_artifact()</strong>: valores numéricos de métricas frente a ficheros como gráficos o imágenes. <em>(p. 11)</em></li>
+<li><strong>set_experiment() ↔ start_run() ↔ end_run()</strong>: elige o crea el experimento / lanza un run / lo cierra sin mezclar trazas. <em>(p. 8)</em></li>
+<li><strong>Experimento ↔ Run</strong>: el experimento agrupa modelos y métricas; el run es el resultado concreto de un modelo dentro de él. <em>(p. 7)</em></li>
+<li><strong>Service principal ↔ Service connection</strong>: la cuenta que se autentica en Azure frente a la conexión de Azure DevOps que la usa. <em>(p. 18)</em></li>
+<li><strong>Backend store ↔ Artifact store</strong>: en MLflow sobre SageMaker, RDS es el backend store y S3 el artifact store. <em>(p. 14)</em></li>
+<li><strong>CDK ↔ ARM ↔ Terraform</strong>: provisión en AWS (SageMaker) / en Azure (vía service connection) / en Google Cloud. <em>(p. 14, 18, 26)</em></li>
+<li><strong>Kubeflow Pipelines ↔ TensorFlow Extended</strong>: pipelines de ML sobre Kubernetes frente a la misma función específica para TensorFlow. <em>(p. 29)</em></li>
+<li><strong>Cloud Build ↔ Artifact Registry ↔ GCS</strong>: CI/CD que genera imágenes / registro de imágenes Docker / almacén de artefactos. <em>(p. 26)</em></li>
+<li><strong>MLflow en AWS ↔ en Azure y Google</strong>: AWS hospeda y opera MLflow; Azure y Google ofrecen plataformas con funciones similares. <em>(p. 7)</em></li>
+<li><strong>DevOps ↔ MLOps</strong>: MLOps adapta DevOps; sus resultados dependen del código y también de los datos de entrenamiento. <em>(p. 5)</em></li>
+</ul></div></body></html>
