@@ -1,0 +1,112 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 014 PR-GVC</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 014 PR-GVC</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema">Problema</a></li>
+<li><a href="#servicios-y-conceptos">Servicios y conceptos</a></li>
+<li><a href="#pasos-clave-vibe-coding">Pasos clave (vibe coding)</a></li>
+<li><a href="#resultados-y-limitaciones">Resultados y limitaciones</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="014-pr-gvc-cómo-utilizar-las-capacidades-de-google-ai-studio-para-vibe-coding">014 PR-GVC — Cómo utilizar las capacidades de Google AI Studio para vibe coding</h1>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/014 PR-GVC - Cómo utilizar las capacidades de Google AI Studio para vibe coding.md</code>. Sin lab de Google Skills: se usa https://aistudio.google.com con cuenta personal.</p>
+</blockquote>
+<h2 id="problema">Problema</h2>
+<p>1) Recorrer <strong>Google AI Studio</strong>, la plataforma de Google que aglutina las <strong>capacidades de IA generativa</strong> (equivalente a <strong>AI Foundry</strong> de Azure, "pero más limitada"). 2) Construir una app con <strong>vibe coding</strong> = usar <strong>modelos especializados en generación de código</strong> para construir una <strong>aplicación funcional</strong> de forma <strong>iterativa</strong>. App: versión embrionaria de <strong>Google Drive</strong> ("Gemini Drive": subir ficheros, notas, buscador) con autenticación <strong>Firebase</strong>.</p>
+<h2 id="servicios-y-conceptos">Servicios y conceptos</h2>
+<ul>
+<li><strong>AI Studio</strong>: plataforma de <strong>experimentación</strong>; <strong>sin provisión de recursos ni activación de APIs</strong>. Secciones <strong>Explore/Playground</strong> (IA generativa no-código) y <strong>Build</strong> (vibe coding, <em>New app</em>).</li>
+<li><strong>Modelos Gemini</strong> (conversación/razonamiento; p. ej. Gemini 3.1 Pro Preview, transversal: multimodal + razonamiento). Parámetros:
+  | Parámetro | Qué hace |
+  |---|---|
+  | <strong>Temperatura</strong> | Creatividad vs determinismo |
+  | <strong>Thinking level</strong> | Nivel de razonamiento (<em>chain-of-thought</em>): más alto = más preciso y más cómputo; más bajo = más rápido, menos preciso |
+  | <strong>Structured outputs</strong> | Formato de respuesta con un <strong>schema basado en OpenAPI</strong> → facilita la <strong>integración en aplicaciones de negocio</strong> |
+  | <strong>Code execution</strong> | Genera y ejecuta código en un <strong>sandbox</strong> (matemáticas, análisis de datos) |
+  | <strong>Function calling</strong> | El modelo invoca funciones y usa su resultado; en AI Studio solo se <strong>prueban definiciones</strong>, la ejecución real va en script/notebook |
+  | <strong>Grounding with Google Search</strong> / <strong>Google Maps</strong> | Información actualizada → <strong>evitar alucinaciones</strong> |
+  | <strong>URL context</strong> | Se pasa una URL con el contenido en vez de pegarlo en el prompt |
+  | <strong>System instructions</strong> | Comportamiento, tono y requisitos para todas las respuestas |</li>
+<li><strong>Imágenes – Nano Banana 2</strong>: texto legible multi-idioma, edición conversacional con coherencia, control de iluminación/ángulo, <strong>fusión de hasta 14 imágenes</strong>, grounding en tiempo real, hasta <strong>4K</strong> (Pro). Parámetros: output format (Images &amp; text), temperature, aspect ratio, resolución, thinking level, grounding con Google Search, <strong>Image search</strong> (patrones visuales).</li>
+<li><strong>Vídeo – Veo 3.1</strong>: hasta 4K, realismo, física, control de cámara/luz/estilo; clips de <strong>4–8 s</strong> para usuarios; animar imágenes, continuar vídeos, insertar/eliminar objetos, foley, diálogos, bandas sonoras. Parámetros: nº resultados, aspecto, duración, <strong>24 fps fijo</strong>, 720p–4K.</li>
+<li><strong>Audio</strong>: TTS (Gemini 2.5 Pro Preview TTS, Gemini 3.1 Flash TTS Preview — los mismos del notebook 006 vía API) y música (<strong>Lyria</strong>).</li>
+<li><strong>Live</strong>: interacción por <strong>voz en tiempo real</strong>; se puede <strong>interrumpir</strong>, mantiene <strong>contexto</strong>, <strong>cámara</strong> y <strong>compartir pantalla</strong>; <strong>Gemini 3.5 Live Translate Preview</strong>: traducción simultánea en <strong>&gt; 70 idiomas</strong>.</li>
+<li><strong>API key</strong>: por defecto <strong>capa gratuita</strong> con limitaciones; para quitarlas → <strong>Create API key</strong> (crea internamente un proyecto de Google Cloud que no aparece en la consola) + <strong>Set up billing</strong>, o <strong>importar un proyecto existente</strong> para repercutir el consumo en su facturación.</li>
+<li><strong>SDK Python</strong>: clave en <strong>GEMINI_API_KEY</strong>; inicializar cliente y usar sus métodos, p. ej. <strong><code>generate_content()</code></strong> con Gemini 2.5 Flash.</li>
+<li><strong>Firebase</strong>: plataforma de desarrollo de apps móviles/web: BD en tiempo real (<strong>Cloud Firestore</strong>, Realtime Database), <strong>autenticación</strong>, almacenamiento, hosting, <strong>Cloud Functions</strong> (serverless), analítica.</li>
+<li><strong>Cloud Run</strong>: destino del <strong>Publish</strong> (contenedores serverless escalables; requiere proyecto con <strong>billing account</strong>).</li>
+</ul>
+<h2 id="pasos-clave-vibe-coding">Pasos clave (vibe coding)</h2>
+<ol>
+<li>Build → New app (modelo por defecto <strong>Gemini 3.5 Flash</strong>); elegir <strong>System instructions template</strong> = framework: <strong>Angular, React, Next.js, Android</strong>.</li>
+<li>Prompt inicial con requisitos funcionales y de diseño (subir, filtrar por tipo/fecha/nombre, notas, ordenar por fecha, preview, light mode). El modelo genera la estructura de ficheros, ofrece <strong>opciones de diseño</strong> (<em>Select this design</em>) y <strong>se autodepura</strong>. Preview/Code; comprobar que es <strong>responsive</strong> (Mobile/Tablet).</li>
+<li>Iteración: iconos por extensión usando una librería vía CDN (el prompt se recortó tras varias iteraciones por resultados inconsistentes).</li>
+<li>Firebase: crear <strong>proyecto</strong> (contenedor de apps; Gemini y Analytics desactivados) → <strong>Add app → Web</strong> → guardar el <strong>snippet de configuración</strong> → <strong>Authentication</strong>: proveedores <strong>Email/Password</strong> y <strong>Google</strong> (usuario <strong>federado</strong>, sin registro). La configuración de autenticación es <strong>del proyecto</strong>, no de la app.</li>
+<li>Prompts sucesivos: login/registro con Firebase (pasando el snippet), mensaje de usuario existente, <strong>verificación de email</strong> ("no implementes Firestore", para que no guarde el estado en BD), <strong>password reset</strong>, notas tras subir, borrar ficheros.</li>
+<li><strong>Publish</strong> → despliegue en <strong>Cloud Run</strong> vinculado a un proyecto con billing.</li>
+</ol>
+<h2 id="resultados-y-limitaciones">Resultados y limitaciones</h2>
+<ul>
+<li>App funcional con autenticación real (usuarios visibles en Firebase → Users). Subida de ficheros <strong>simulada</strong> (en el navegador); queda pendiente <strong>Firestore</strong>.</li>
+<li><strong>Limitación clave</strong>: el vibe coding de AI Studio solo genera <strong>frontend</strong>; el backend solo vía <strong>llamadas API a terceros</strong> (Firebase, Firestore, Gemini). <strong>No</strong> genera un backend en Python o Java.</li>
+<li>Los emails de verificación pueden ir a spam por el <strong>dominio dinámico</strong> por defecto; en producción, dominio estático fiable.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ul>
+<li>¿Qué es el vibe coding? → Construir una app funcional iterativamente con modelos de generación de código mediante prompts.</li>
+<li>¿Cuál es la principal limitación del vibe coding en AI Studio? → Solo frontend; backend únicamente vía APIs de terceros.</li>
+<li>¿Qué plataforma de Azure es equivalente a AI Studio? → AI Foundry (AI Studio es más limitada).</li>
+<li>¿Para qué sirve Structured outputs? → Forzar un formato de salida (schema OpenAPI) para integrar resultados en aplicaciones.</li>
+<li>Diferencia entre function calling y code execution → el primero invoca funciones externas definidas; el segundo ejecuta código generado en un sandbox interno.</li>
+<li>¿Qué mecanismos reducen alucinaciones? → Grounding con Google Search/Maps, URL context.</li>
+<li>¿Qué hace el parámetro thinking level? → Regula el razonamiento: precisión vs coste/latencia.</li>
+<li>¿Qué hay que hacer para salir de la capa gratuita? → Crear API key asociada a un proyecto con facturación.</li>
+<li>¿Dónde se despliega una app publicada desde AI Studio? → Cloud Run.</li>
+<li>¿Qué ofrece Firebase? → Autenticación, BD en tiempo real (Firestore), almacenamiento, hosting, Cloud Functions, analítica.</li>
+<li>¿Qué capacidades distinguen Gemini Live? → Voz en tiempo real, interrupciones, contexto, cámara, compartir pantalla, traducción simultánea.</li>
+</ul></div></body></html>

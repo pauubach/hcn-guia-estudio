@@ -1,0 +1,158 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 012 PR-GLG</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 012 PR-GLG</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema-planteado">Problema planteado</a></li>
+<li><a href="#entorno">Entorno</a></li>
+<li><a href="#pasos-clave-y-resultados">Pasos clave y resultados</a><ul>
+<li><a href="#1-análisis-de-entidades-analyzeentities">1. Análisis de entidades (analyzeEntities)</a></li>
+<li><a href="#2-análisis-de-sentimiento-analyzesentiment">2. Análisis de sentimiento (analyzeSentiment)</a></li>
+<li><a href="#3-sentimiento-por-entidad-analyzeentitysentiment">3. Sentimiento por entidad (analyzeEntitySentiment)</a></li>
+<li><a href="#4-análisis-sintáctico-analyzesyntax">4. Análisis sintáctico (analyzeSyntax)</a></li>
+<li><a href="#5-entidades-multiidioma">5. Entidades multiidioma</a></li>
+<li><a href="#6-python-sdk">6. Python SDK</a></li>
+</ul>
+</li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="012-pr-glg-cómo-utilizar-la-api-de-procesamiento-de-lenguaje-natural-de-google-cloud">012 PR-GLG – Cómo utilizar la API de procesamiento de lenguaje natural de Google Cloud</h1>
+<blockquote>
+<p>Relacionado con el tema 8 (PLN) como alternativa de Google a Azure AI Language. ⚠️ Las capturas del laboratorio no están transcritas.</p>
+</blockquote>
+<h2 id="problema-planteado">Problema planteado</h2>
+<p>Problemáticas de negocio donde el PLN ayuda:
+- Reseñas, redes sociales, encuestas o <em>tickets</em> → <strong>satisfacción y sentimiento del cliente</strong>.
+- <strong>Insights accionables</strong> de noticias, informes del sector y competidores.
+- Documentos, contratos, formularios (facturas, pólizas, historiales médicos) → <strong>extraer información clave</strong>.
+- Filtrar miles de <strong>CVs</strong> según requisitos.
+- Detectar <strong>actividades sospechosas o fraudulentas</strong> en correos, reclamaciones o documentación legal/financiera.</p>
+<p><strong>Cloud Natural Language API</strong> ofrece:</p>
+<table>
+<thead>
+<tr>
+<th>Funcionalidad</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Análisis de entidades</strong></td>
+<td>Identificar entidades y etiquetarlas por tipo (persona, organización, fecha…).</td>
+</tr>
+<tr>
+<td><strong>Sentimiento de entidades</strong></td>
+<td>Cuantificar el sentimiento asociado a cada entidad.</td>
+</tr>
+<tr>
+<td><strong>Análisis sintáctico</strong></td>
+<td>Tokens y frases, partes de la oración (<em>part of speech</em>) y <strong>árboles de dependencias</strong>.</td>
+</tr>
+<tr>
+<td><strong>Clasificación de contenido</strong></td>
+<td>Categorías de contenido de un texto.</td>
+</tr>
+<tr>
+<td><strong>Moderación de texto</strong></td>
+<td>Categorías dañinas o sensibles presentes (mencionada; no se practica en el notebook).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="entorno">Entorno</h2>
+<ul>
+<li>Laboratorio de <strong>Google Skills</strong> (plan <em>No cost</em>: <strong>35 créditos/mes</strong>); abrir el lab en <strong>modo incógnito</strong> para no mezclar la cuenta temporal con la personal.</li>
+<li>Crear una <strong>API key</strong> en <em>APIs &amp; Services → Credentials</em>; es <strong>obligatorio restringirla</strong> a las APIs permitidas (Cloud Natural Language API; si no aparece, activarla en <em>Library</em>).</li>
+<li>Una <strong>VM (linux-instance)</strong> hace de "aplicación de negocio figurada"; conexión <strong>SSH desde el navegador</strong> (evita gestionar claves pública/privada). Llamadas a la API con <strong>curl</strong> (petición JSON: tipo de documento <strong>PLAIN_TEXT o HTML</strong>, contenido y codificación <strong>UTF8</strong>).</li>
+<li>Para el SDK de Python fuera del lab: <strong>free tier</strong> de Natural Language, pero requiere <strong>billing account</strong>; crear proyecto, activar API y crear API key.</li>
+</ul>
+<h2 id="pasos-clave-y-resultados">Pasos clave y resultados</h2>
+<h3 id="1-análisis-de-entidades-analyzeentities">1. Análisis de entidades (<em>analyzeEntities</em>)</h3>
+<ul>
+<li>Tipos detectables: personas, lugares/direcciones, empresas/instituciones, eventos/festividades, productos, obras (películas, libros, canciones), fechas, valores numéricos, cantidades monetarias, direcciones postales, teléfonos, emails.</li>
+<li>Por entidad: <strong>nombre</strong>, <strong>tipo</strong>, <strong>metadatos</strong> (URL de <strong>Wikipedia</strong> e identificador único de Google <strong>mid</strong>), <strong>salience</strong> (importancia en el texto) y <strong>menciones</strong> (variantes, <em>offset</em> y tipo <strong>PROPER/COMMON</strong>).</li>
+<li>Ejemplo J. K. Rowling: la entidad <em>Joanne Rowling</em> (PERSON, salience ≈0,80) agrupa menciones "Rowling", "novelist" (común) y el seudónimo "Robert Galbraith". <em>Harry Potter</em> → WORK_OF_ART con Wikipedia.</li>
+</ul>
+<h3 id="2-análisis-de-sentimiento-analyzesentiment">2. Análisis de sentimiento (<em>analyzeSentiment</em>)</h3>
+<ul>
+<li><strong>score</strong> entre <strong>-1 y 1</strong> (dirección) y <strong>magnitude</strong> de <strong>0 a infinito</strong> (intensidad, independiente de la dirección); a nivel de <strong>documento</strong> y de cada <strong>frase</strong>.</li>
+<li>"Harry Potter is the best book. I think everyone should read it." → documento score 0,9, magnitude 1,9 (cada frase 0,9/0,9). Nota del profesor: los valores generales parecen obtenerse <strong>sumando</strong> los de las frases (magnitude).</li>
+</ul>
+<h3 id="3-sentimiento-por-entidad-analyzeentitysentiment">3. Sentimiento por entidad (<em>analyzeEntitySentiment</em>)</h3>
+<ul>
+<li>"I liked the sushi but the service was terrible." → <em>sushi</em> (CONSUMER_GOOD) score 0; <em>service</em> score <strong>-0,7</strong>, magnitude 0,7. Incluye sentimiento por entidad y por mención.</li>
+</ul>
+<h3 id="4-análisis-sintáctico-analyzesyntax">4. Análisis sintáctico (<em>analyzeSyntax</em>)</h3>
+<ul>
+<li>Por token: contenido, <em>offset</em>, <strong>part of speech</strong> (tag: nombre, verbo, adjetivo…; aspect, case, form, gender, mood, number, person, proper, reciprocity, tense, voice), <strong>dependency edge</strong> (índice del token del que depende + etiqueta de rol) y <strong>lemma</strong> (de <em>is</em> → <em>be</em>).</li>
+<li>Etiquetas: <strong>NSUBJ</strong> sujeto, <strong>DOBJ/OBJ</strong> complemento directo, <strong>IOBJ</strong> indirecto, <strong>ROOT</strong> verbo principal, <strong>AMOD</strong> adjetivo que modifica a un nombre, <strong>NMOD</strong> nombre que modifica a otro.</li>
+<li>Observación: algunas relaciones del grafo <strong>pueden no ser correctas</strong>.</li>
+<li>Casos de uso: <strong>inteligencia competitiva</strong> (quién hizo qué a quién en notas de prensa) y <strong>gestión de contratos</strong> (partes obligadas y obligaciones).</li>
+</ul>
+<h3 id="5-entidades-multiidioma">5. Entidades multiidioma</h3>
+<ul>
+<li>Texto en <strong>japonés</strong> sin indicar idioma → detecta <code>ja</code> y entidades (Japón, Google, Tokio, Roppongi Hills) con enlaces a Wikipedia. Errores visibles: <em>Roppongi Hills</em> clasificado como PERSON; <em>beginOffset</em> = -1 (no se indicó codificación).</li>
+</ul>
+<h3 id="6-python-sdk">6. Python SDK</h3>
+<ul>
+<li><strong>Clasificación de contenido</strong> (<em>classify_text</em>): texto sobre un actor de TV/Hollywood → categorías jerárquicas <code>/Arts &amp; Entertainment/TV &amp; Video/TV Shows &amp; Programs</code> (0,54), Movies, Celebrities… <strong>V2Model</strong> (frente al modelo V1 de 2017, mejor rendimiento y contexto) y taxonomía <strong>ContentCategoriesVersion.V2</strong> (2022, más amplia y granular).</li>
+<li><strong>Sentimiento</strong> en español (sinopsis de una película de terror): frase 0 → +0,4; frase 1 → -0,5; global <strong>score 0,0, magnitude 1,0</strong> (sentimientos opuestos se compensan en score pero suman en magnitude).</li>
+<li><strong>Sintaxis</strong> en español ("OpenAI declara la bancarrota y arrastra a sus principales proveedores"): <em>declara</em> ROOT (voz activa, presente, lema <em>declarar</em>), <em>OpenAI</em> NSUBJ, <em>bancarrota</em> DOBJ, <em>arrastra</em> CONJ…</li>
+<li><strong>Entidades</strong> (API v2) en texto médico español ("Tras la biopsia, la estenosis reveló un carcinoma…"): biopsia → EVENT, carcinoma y estenosis → OTHER, con <strong>probabilidad</strong> por mención.</li>
+<li>Si no se especifica idioma, <strong>se autodetecta</strong>.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ol>
+<li>¿Qué funcionalidades ofrece Google Cloud Natural Language API?</li>
+<li>Diferencia entre <strong>score</strong> y <strong>magnitude</strong> en el análisis de sentimiento; ¿qué significa score≈0 con magnitude alta? → Texto con sentimientos mezclados que se compensan.</li>
+<li>¿Qué es la <strong>salience</strong> de una entidad? ¿Qué metadatos puede aportar (Wikipedia, mid)?</li>
+<li>¿Qué diferencia hay entre una mención PROPER y COMMON?</li>
+<li>¿Qué aporta el análisis de sentimiento <strong>por entidad</strong> frente al sentimiento global? (ej. sushi vs servicio).</li>
+<li>¿Qué información da el análisis sintáctico (part of speech, dependency edge, lemma) y para qué casos de negocio sirve?</li>
+<li>¿Qué tipos de documento acepta la API? → Texto plano y HTML.</li>
+<li>Buenas prácticas con la API key (restringirla a APIs concretas).</li>
+<li>Diferencias V1/V2 en clasificación de contenido.</li>
+<li>¿Qué servicio equivalente existe en Azure? → Azure AI Language (NER, sentimiento, etc.).</li>
+</ol></div></body></html>

@@ -1,0 +1,205 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 009 PR-ASR</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 009 PR-ASR</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#qué-problema-plantea">Qué problema plantea</a></li>
+<li><a href="#servicios-y-conceptos-usados">Servicios y conceptos usados</a></li>
+<li><a href="#pasos-clave">Pasos clave</a><ul>
+<li><a href="#a-búsqueda-de-texto-portal">A. Búsqueda de texto (portal)</a></li>
+<li><a href="#b-búsqueda-vectorial-python">B. Búsqueda vectorial (Python)</a></li>
+<li><a href="#c-modos-de-búsqueda-probados">C. Modos de búsqueda probados</a></li>
+<li><a href="#d-dudas-de-alumnos">D. Dudas de alumnos</a></li>
+</ul>
+</li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="009-pr-asr-cómo-construir-buscadores-basados-en-ia-con-azure-ai-search">009 PR-ASR — Cómo construir buscadores basados en IA con Azure AI Search</h1>
+<blockquote>
+<p>Relacionado con: Tema 6. ⚠️ Las capturas (tabla de capacidades/precios, wizard, Search management, demo app) no están transcritas.</p>
+</blockquote>
+<h2 id="qué-problema-plantea">Qué problema plantea</h2>
+<p>Implementar un <strong>buscador con Azure AI Search</strong> y experimentar con sus modos: <strong>palabras clave</strong> (portal, dataset de hoteles), <strong>vectorial</strong>, <strong>híbrida</strong>, <strong>semántica (re-ranking)</strong> y <strong>reescritura de consultas</strong> (Python, dataset de servicios de Azure).</p>
+<p>Escenarios de negocio citados:
+- <strong>Gestión de conocimiento empresarial</strong>: consolidar contenido heterogéneo (Word, PDF, manuales, emails) en un índice único.
+- <strong>E-commerce</strong>: búsqueda híbrida ("zapatos de deporte" por keywords o "algo cómodo para correr" por semántica).
+- <strong>Asistentes IA</strong>: chatbot que busca en FAQ, manuales y documentos técnicos.
+- <strong>Análisis de documentos</strong>: OCR, entidades, resúmenes (sector legal/financiero).</p>
+<p><strong>Búsqueda semántica</strong> (definición del notebook): sistemas de búsqueda potenciados por IA que obtienen resultados relevantes <strong>comprendiendo el significado</strong> de la consulta, no por coincidencia de palabras.</p>
+<h2 id="servicios-y-conceptos-usados">Servicios y conceptos usados</h2>
+<ul>
+<li><strong>Azure AI Search</strong> (1 partición + 1 réplica = <strong>1 search unit</strong>). La <strong>región</strong> de AI Search debe coincidir con la de AI Foundry y los despliegues.</li>
+<li><strong>Particiones</strong> (más documentos/índice más grande, indexación más rápida) vs <strong>réplicas</strong> (más consultas; 1P+3R triplica la capacidad de consulta).</li>
+<li><strong>Usage</strong>: <em>Vector index quota usage</em> = RAM para vectores (% de la cuota). <strong>Aliases</strong>: apuntan a un índice → reconstruir un índice nuevo en background y cambiar el alias → <strong>zero downtime</strong>.</li>
+<li><strong>Storage account</strong> (staging): <strong>Azure Blob Storage</strong> (idóneo para apps y desarrollo, frente a <strong>Azure Files</strong>, que es una carpeta compartida), rendimiento <strong>Standard</strong> (no hace falta baja latencia en staging), misma región.</li>
+<li><strong>JSON</strong>: formato preferido, el que usa internamente; otros formatos se convierten a JSON antes de indexar.</li>
+<li><strong>Microsoft Foundry</strong> + modelo de embeddings <strong>text-embedding-3-large</strong> (1024 dimensiones en el ejercicio).</li>
+<li><strong>Lucene</strong> (motor de texto completo por defecto): <strong>tokenización</strong>, eliminación de <strong>stopwords</strong>, <strong>normalización</strong> de mayúsculas/minúsculas, <strong>lematización/stemming</strong>.</li>
+<li><strong>HNSW</strong> (Hierarchical Navigable Small World): algoritmo <strong>ANN</strong> (vecino más cercano aproximado), eficiente para grandes conjuntos de vectores.</li>
+<li><strong>Vectorizador</strong>: genera el embedding de la <strong>consulta</strong> del usuario con el <strong>mismo modelo</strong> que en indexación (solo se usa para la consulta).</li>
+<li><strong>Perfil de búsqueda vectorial</strong>: une campos vectoriales con algoritmo (HNSW) y vectorizador.</li>
+<li><strong>Semantic configuration / semantic ranking</strong>: define qué campos (título, keywords, contenido) se usan para <strong>re-clasificar</strong> los resultados con modelos de <strong>deep learning</strong> (mejora de relevancia a posteriori).</li>
+<li><strong>Skillset</strong>: habilidades reutilizables añadidas a un <strong>indexer</strong> para enriquecer/transformar datos en la ingesta; para vectorización integrada: skill de <strong>división de texto</strong> + skill de <strong>generación de embeddings</strong>.</li>
+</ul>
+<h2 id="pasos-clave">Pasos clave</h2>
+<h3 id="a-búsqueda-de-texto-portal">A. Búsqueda de texto (portal)</h3>
+<ol>
+<li>Crear recurso AI Search (grupo de recursos, nombre, región, capacidad).</li>
+<li>Crear storage account y <strong>contenedor</strong>; subir <strong>HotelsData_toAzureBlobs.json</strong> (lista de documentos JSON, 50 hoteles).</li>
+<li><strong>Import data (new)</strong> → origen <strong>Azure Blob Storage</strong> → configuración <strong>keyword search</strong> → parsing <strong>JSON array</strong> (para imágenes sería <em>Default</em> + skill de embeddings de imagen) → sin extracción de frases clave/entidades/chunking.</li>
+<li><strong>Atributos de campo</strong>: <strong>Key</strong> (identifica unívocamente; HotelId, si no el Document count se queda en 1), <strong>Retrievable</strong> (se muestra en resultados), <strong>Filterable</strong>, <strong>Sortable</strong>, <strong>Facetable</strong> (agregados automáticos, orientado a cuadros de mando), <strong>Searchable</strong> (entra en la consulta). Analizador: <strong>Lucene</strong>.</li>
+<li>Sin semantic ranker; <strong>Schedule indexing: Once</strong> (programar sirve para sincronizar datos nuevos).</li>
+<li>Resultado del wizard, 3 elementos en <strong>Search management</strong>: <strong>índice</strong> (almacena documentos), <strong>indexador</strong> (indexa los actuales y futuros), <strong>fuente de datos</strong> (origen actual y futuro). Comprobar <strong>Document count = 50</strong>.</li>
+<li><strong>Search Explorer</strong> (vista JSON): consultas con filtros (Rating gt 4, ParkingIncluded), filtro <strong>geoespacial</strong> (geo.distance ≤ 5), <code>queryType: full</code> con <strong>fuzzy search</strong> (<code>seatle~</code> encuentra Seattle: tolera errores tipográficos).</li>
+</ol>
+<h3 id="b-búsqueda-vectorial-python">B. Búsqueda vectorial (Python)</h3>
+<ol>
+<li>Crear recurso <strong>Foundry</strong> y desplegar <strong>text-embedding-3-large</strong>.</li>
+<li>Generar los embeddings <strong>antes de indexar</strong> (de title y content) en vez de dejar que AI Search los genere con skills → <strong>más control</strong> y posible <strong>ahorro de costes</strong> (aunque en el ejercicio se usa la nube).</li>
+<li>Crear el índice: campos id (key), title, content, category (filterable), <strong>titleVector</strong> y <strong>contentVector</strong> (1024 dims, perfil HNSW) + configuración vectorial (algoritmo, perfil, vectorizador) + configuración semántica.</li>
+<li>Subir <strong>108 documentos</strong> (esperar a que aparezcan en <em>Vector count</em>).</li>
+</ol>
+<h3 id="c-modos-de-búsqueda-probados">C. Modos de búsqueda probados</h3>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Idea clave</th>
+<th>Resultado observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vectorización <strong>manual</strong> de la consulta</td>
+<td>El cliente genera el embedding; k = 50 vecinos, top = 3</td>
+<td>"tools for software development" → Azure DevOps, DevTest Labs, Service Fabric</td>
+</tr>
+<tr>
+<td>Vectorización <strong>automática</strong></td>
+<td>La consulta es texto y la vectoriza el <strong>vectorizador</strong> del índice</td>
+<td>Mismos resultados</td>
+</tr>
+<tr>
+<td><strong>Multiidioma</strong></td>
+<td>Los embeddings conservan el significado independientemente del idioma</td>
+<td>"herramienta de datos" → Data Explorer, Data Box, Data Catalog</td>
+</tr>
+<tr>
+<td><strong>Exhaustiva</strong></td>
+<td>KNN <strong>exacto</strong> (compara con todos los vectores) en vez de aproximado</td>
+<td>Mismos top 3</td>
+</tr>
+<tr>
+<td><strong>Varios campos</strong> en una consulta</td>
+<td>Mismo embedding contra varios campos → deben compartir <strong>modelo/perfil</strong></td>
+<td>Mismos top, scores de fusión (~0,033)</td>
+</tr>
+<tr>
+<td><strong>Varios campos en paralelo</strong></td>
+<td>Dos consultas independientes cuyas listas se <strong>combinan</strong>; los campos podrían usar <strong>modelos distintos</strong> (un perfil por campo)</td>
+<td>Mismos top</td>
+</tr>
+<tr>
+<td><strong>Paralelo con pesos</strong></td>
+<td><code>weight</code> da más importancia a una lista (título 2, contenido 0,5)</td>
+<td>Scores mayores (~0,042)</td>
+</tr>
+<tr>
+<td><strong>Filtros</strong></td>
+<td>Condición por keywords; <strong>PRE_FILTER</strong> (antes de la búsqueda vectorial) o <strong>POST_FILTER</strong> (después)</td>
+<td>category = Developer Tools → DevOps, DevTest Labs, App Configuration</td>
+</tr>
+<tr>
+<td><strong>Híbrida</strong></td>
+<td><code>search_text</code> = consulta + consulta vectorial</td>
+<td>"scalable storage solution" → Azure Storage, File Storage, Table Storage / Data Lake Storage</td>
+</tr>
+<tr>
+<td><strong>Híbrida con pesos</strong></td>
+<td>Peso vectorial 0,2 &lt; keywords; los pesos dependen del <strong>caso de uso</strong></td>
+<td>Cambia el orden (p. ej. Table Storage primero)</td>
+</tr>
+<tr>
+<td><strong>Híbrida + semántica</strong></td>
+<td>Re-ranking con la semantic configuration; <strong>semantic answers</strong>, <strong>captions</strong> y <strong>highlights</strong>; <strong>EXTRACTIVE</strong> = basado en fragmentos <strong>literales</strong> (no generativo)</td>
+<td>"what is azure search?" → Azure Cognitive Search, reranker score ≈ 3,14, answer score ≈ 0,97</td>
+</tr>
+<tr>
+<td><strong>Reescritura de consulta</strong> (preview)</td>
+<td>Un modelo <strong>generativo</strong> crea variantes de la consulta (<code>generative|count-5</code> → hasta 5)</td>
+<td>Reescrituras: "what does Azure Search do", "definition of Azure Search"…</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Semantic answers</strong>: respuesta concisa y directa a una pregunta, mostrada arriba; solo aparecen si la consulta es una <strong>pregunta</strong> y se encuentra un <em>highlight</em> que funciona como respuesta.</li>
+<li><code>@search.score</code> = relevancia <strong>inicial</strong>; <code>@search.reranker_score</code> = relevancia tras la <strong>re-clasificación semántica</strong> (orden final).</li>
+<li><strong>Create demo app</strong>: frontend HTML de prueba; usa <strong>solo búsqueda de texto tradicional</strong>.</li>
+</ul>
+<h3 id="d-dudas-de-alumnos">D. Dudas de alumnos</h3>
+<ul>
+<li><strong>Documentos de texto/PDF</strong> en lugar de JSON: el wizard <em>Import data (new)</em> lee de Blob, crea un índice con campos <strong>troceados y vectorizados</strong> y añade un <strong>vectorizador</strong> con el mismo modelo de embeddings usado en la indexación.</li>
+<li><strong>Evitar bots maliciosos</strong>: <strong>Web Application Firewall (WAF)</strong> con <strong>Azure Application Gateway</strong> o <strong>Azure Front Door</strong>; <strong>Bot Protection Ruleset</strong> (bloquear IPs maliciosas conocidas según threat intelligence de Microsoft; mitigar <strong>scraping</strong>, escaneo de vulnerabilidades y consumo excesivo).</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ul>
+<li>Diferencia entre búsqueda por palabras clave, vectorial, híbrida y semántica (re-ranking).</li>
+<li>¿Qué aportan particiones y réplicas? ¿Cuántas search units son 1P+1R? (1.)</li>
+<li>¿Para qué sirve un alias de índice? (Actualizaciones sin downtime.)</li>
+<li>¿Qué tres elementos crea el wizard de importación? (Índice, indexador, fuente de datos.)</li>
+<li>Significado de los atributos key, retrievable, filterable, sortable, facetable, searchable.</li>
+<li>¿Qué hace el analizador Lucene? (Tokeniza, elimina stopwords, normaliza mayúsculas/minúsculas, stemming.) ¿Qué es fuzzy search (~)?</li>
+<li>¿Qué es HNSW y en qué se diferencia de una búsqueda exhaustiva? (ANN aproximado vs KNN exacto.)</li>
+<li>¿Qué función tiene el vectorizador del índice? (Vectorizar la consulta con el mismo modelo usado en indexación.)</li>
+<li>Ventajas de generar embeddings antes de indexar frente a skills integradas. (Control, coste.)</li>
+<li>¿Por qué funciona una consulta en español sobre documentos en inglés? (Los embeddings capturan significado, no palabras.)</li>
+<li>Diferencia entre PRE_FILTER y POST_FILTER.</li>
+<li>Varios campos en una misma consulta vs consultas en paralelo (mismo modelo vs modelos distintos por perfil).</li>
+<li>¿Qué son las semantic answers, captions y highlights? ¿Qué significa EXTRACTIVE?</li>
+<li>¿Qué es la reescritura de consultas? (Un modelo generativo crea variantes de la consulta; preview.)</li>
+<li>¿Por qué Blob Storage Standard para staging? (Adecuado para apps; no hace falta baja latencia.)</li>
+<li>¿Cómo proteger un buscador público frente a bots? (WAF con Application Gateway/Front Door, Bot Protection Ruleset.)</li>
+</ul></div></body></html>

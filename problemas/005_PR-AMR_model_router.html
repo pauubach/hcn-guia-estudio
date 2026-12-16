@@ -1,0 +1,144 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 005 PR-AMR</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 005 PR-AMR</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema-planteado">Problema planteado</a></li>
+<li><a href="#servicios-y-conceptos-usados">Servicios y conceptos usados</a></li>
+<li><a href="#pasos-clave">Pasos clave</a></li>
+<li><a href="#resultados-relevantes">Resultados relevantes</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="005-pr-amr-cómo-optimizar-el-acceso-a-modelos-con-model-router">005 PR-AMR — Cómo optimizar el acceso a modelos con Model Router</h1>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/005 PR-AMR - Cómo optimizar el acceso a modelos con Model Router.md</code>. Relacionado con <strong>Tema 5</strong> (Microsoft/Azure AI Foundry: proyecto, despliegues de modelos, Responses API) y <strong>Tema 1</strong> (Model Router citado como pieza de Azure AI Foundry que elige en tiempo real el modelo óptimo para cada consulta). Las capturas (portal Foundry, diagrama) no están transcritas.</p>
+</blockquote>
+<h2 id="problema-planteado">Problema planteado</h2>
+<ul>
+<li>Usar <strong>Model Router</strong> en <strong>Microsoft Foundry</strong> para que, en lugar de fijar un LLM concreto, la plataforma <strong>seleccione en tiempo real el mejor LLM para cada prompt</strong>, evaluando su <strong>complejidad</strong>.</li>
+<li>Objetivo: <strong>aumentar la precisión de las respuestas</strong> o <strong>ahorrar costes</strong>, según la configuración.</li>
+<li>Experimento: lanzar el mismo prompt ("In one sentence, name the most popular tourist destination in Seattle") con los <strong>3 modos de enrutamiento</strong> y comparar a qué modelo se enruta, la respuesta y los tokens consumidos; después repetirlo con otro SDK/API.</li>
+</ul>
+<h2 id="servicios-y-conceptos-usados">Servicios y conceptos usados</h2>
+<ul>
+<li><strong>Microsoft Foundry</strong>: plataforma de IA generativa de Microsoft. Se crea un <strong>recurso</strong> y, dentro, un <strong>proyecto</strong> que agrupa recursos de IA generativa relacionados.</li>
+<li><strong>Model Router</strong>: <strong>modelo de IA desplegable</strong> (se despliega y se usa <strong>igual que cualquier otro modelo</strong>, con su nombre de despliegue <code>model-router</code>).</li>
+<li><strong>Despliegue (deployment)</strong>: equivalente a una <strong>instancia</strong> disponible para nosotros del modelo elegido.</li>
+<li><strong>Modos de enrutamiento (Routing mode)</strong>:</li>
+<li><strong>Quality</strong>: máxima precisión y capacidad de razonamiento, <strong>sin importar coste ni latencia</strong>.</li>
+<li><strong>Cost</strong>: eficiencia económica y velocidad; minimizar el gasto en <strong>tokens</strong>.</li>
+<li><strong>Balanced</strong>: punto óptimo entre rendimiento, velocidad y coste. <strong>Opción por defecto</strong>.</li>
+<li><strong>Project endpoint</strong> vs <strong>Azure OpenAI endpoint</strong>: el primero da acceso a <strong>todas las funcionalidades del proyecto</strong> Foundry (incluidos modelos); el segundo <strong>solo a los modelos de OpenAI hospedados en Azure</strong>.</li>
+<li><strong>Chat Completions API</strong> (Azure OpenAI): lo más parecido a un <strong>LLM puro</strong>, sin abstracciones ni funcionalidades avanzadas; respuesta a un prompt. Autenticación con <strong>API key</strong>.</li>
+<li><strong>Responses API</strong> (vía <strong>Azure AI Projects SDK</strong>, <code>AIProjectClient</code>): más avanzada, <strong>stateful</strong>, permite <strong>orquestar agentes</strong> y tiene soporte nativo de <strong>tools integradas en Azure</strong>. Autenticación con credenciales de <strong>Azure CLI</strong> (<code>az login</code>, <code>DefaultAzureCredential</code>).</li>
+<li>Entorno local: Azure CLI, <em>virtual environment</em> + <em>kernel</em> propio en Jupyter Lab; paquetes <code>openai</code>, <code>azure-ai-projects</code>, <code>azure-identity</code>.</li>
+</ul>
+<h2 id="pasos-clave">Pasos clave</h2>
+<ol>
+<li>Crear el recurso de <strong>Foundry</strong> en Azure (<strong>Create a resource</strong>, datos habituales) → se crea un <strong>proyecto</strong> dentro de Foundry → entrar en el <strong>portal de Foundry</strong> con el proyecto seleccionado.</li>
+<li><strong>Desplegar Model Router</strong>: Build → Models → Deploy → Deploy a base model → <strong>model-router</strong> → Deploy → <strong>Default settings</strong>.</li>
+<li>Preparar entorno (venv, kernel, <code>%pip install</code> para que instale en el kernel correcto) y recoger del portal: <strong>API key</strong>, <strong>Project endpoint</strong>, <strong>Azure OpenAI endpoint</strong> (quitando <code>openai/v1</code> para evitar un 404) y nombre del despliegue.</li>
+<li><strong>Ejercicio 1 — Chat Completions</strong> con el cliente <code>AzureOpenAI</code>: se envía el prompt al despliegue <code>model-router</code> y se imprime <code>response.model</code> (modelo al que se ha enrutado), la respuesta y el uso de tokens. Se repite cambiando el modo en el portal: Models → Deployments → model-router → <strong>Edit</strong> → <strong>Routing mode</strong> (tarda unos minutos en aplicarse).</li>
+<li><strong>Ejercicio 2 — Responses API</strong> con <strong>Azure AI Projects SDK</strong>: <code>AIProjectClient</code> sobre el Project endpoint → <code>get_openai_client()</code> → <code>responses.create(model="model-router", input=...)</code>.</li>
+</ol>
+<h2 id="resultados-relevantes">Resultados relevantes</h2>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Modelo al que enruta</th>
+<th>Respuesta</th>
+<th>Tokens (prompt + completion = total)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Balanced</strong></td>
+<td>grok-4-1-fast-reasoning</td>
+<td>The Space Needle</td>
+<td>19 + 13 = 202</td>
+</tr>
+<tr>
+<td><strong>Quality</strong></td>
+<td>gpt-5.5-2026-04-24</td>
+<td>Pike Place Market</td>
+<td>29 + 55 = 84</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>gpt-5.6-luna-2026-07-09</td>
+<td>The Space Needle</td>
+<td>29 + 14 = 43</td>
+</tr>
+<tr>
+<td>Responses API (SDK)</td>
+<td>gpt-5.6-luna-2026-07-09</td>
+<td>Pike Place Market</td>
+<td>29 + 15 = 44</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>El <strong>mismo prompt</strong> se enruta a <strong>modelos distintos</strong> (incluso de proveedores distintos: Grok, GPT) según el modo.</li>
+<li><strong>Cost</strong> elige un modelo pequeño/barato y consume menos tokens; <strong>Quality</strong> elige un modelo más potente (más tokens de salida).</li>
+<li>En Balanced el total (202) es mucho mayor que prompt + completion: el modelo elegido es de <strong>razonamiento</strong> (<em>fast-reasoning</em>). El notebook no explica la diferencia.</li>
+<li>El código cliente <strong>no cambia</strong> entre modos: el modo se configura en el <strong>despliegue</strong>, no en la petición.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ol>
+<li>¿Qué es Model Router? → Un modelo desplegable de Microsoft Foundry que elige en tiempo real el mejor LLM para cada prompt según su complejidad.</li>
+<li>¿Qué dos beneficios principales persigue? → Mayor precisión de las respuestas o ahorro de costes.</li>
+<li>¿Qué modos de enrutamiento existen y cuál es el de por defecto? → Quality, Cost y Balanced (por defecto).</li>
+<li>¿Qué prioriza el modo Quality? → Máxima precisión y razonamiento, sin importar coste ni latencia.</li>
+<li>¿Qué prioriza el modo Cost? → Minimizar el gasto en tokens y maximizar la velocidad.</li>
+<li>¿Cómo se consume Model Router desde una aplicación? → Igual que cualquier otro modelo, usando su nombre de despliegue.</li>
+<li>¿Dónde se cambia el modo de enrutamiento? → En la configuración del despliegue (Edit → Routing mode), no en el código.</li>
+<li>¿Cómo se sabe qué modelo ha respondido realmente? → Por el campo <code>model</code> de la respuesta.</li>
+<li>Diferencia entre Project endpoint y Azure OpenAI endpoint → Todas las funcionalidades del proyecto Foundry vs solo modelos de OpenAI hospedados en Azure.</li>
+<li>Diferencia entre Chat Completions API y Responses API → Completions: LLM puro, sin estado; Responses: stateful, orquestación de agentes y tools integradas.</li>
+<li>¿Qué es un despliegue (deployment) en Foundry? → Una instancia del modelo elegido disponible para el proyecto.</li>
+<li>¿Qué es un proyecto en Foundry? → Agrupación de recursos de IA generativa relacionados dentro de un recurso Foundry.</li>
+</ol></div></body></html>

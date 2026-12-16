@@ -1,0 +1,160 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 004 PR-VAM</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 004 PR-VAM</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema">Problema</a></li>
+<li><a href="#servicios-y-conceptos">Servicios y conceptos</a></li>
+<li><a href="#pasos-clave">Pasos clave</a></li>
+<li><a href="#resultados-relevantes">Resultados relevantes</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+<li><a href="#novedades-de-la-versión-cómo-construir-modelos-con-google-cloud-agent-platform-a-través-de-automl">Novedades de la versión "Cómo construir modelos con Google Cloud Agent Platform a través de AutoML"</a></li>
+</ul>
+</div>
+</nav><h1 id="004-pr-vam-cómo-construir-modelos-con-vertex-ai-a-través-de-automl">004 PR-VAM — Cómo construir modelos con Vertex AI a través de AutoML</h1>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/004 PR-VAM - Cómo construir modelos con Vertex AI a través de AutoML.md</code>. Lab de Google Skills (focus 22020). Tema relacionado: <strong>T03</strong> (3.2 almacenamiento, 3.4 AutoML y despliegue).</p>
+</blockquote>
+<h2 id="problema">Problema</h2>
+<p>Crear y poner en producción un modelo <strong>AutoML</strong> que <strong>identifique qué pieza de un vehículo está dañada</strong> a partir de una fotografía (clasificación de imágenes con <strong>una sola etiqueta</strong>; clases: bumper, engine_compartment, hood, lateral, windshield):
+- <strong>sin programación</strong>, <strong>sin provisionar infraestructura</strong> y <strong>sin desplegar el modelo</strong> manualmente.</p>
+<h2 id="servicios-y-conceptos">Servicios y conceptos</h2>
+<table>
+<thead>
+<tr>
+<th>Servicio / concepto</th>
+<th>Papel en el ejercicio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Skills</strong></td>
+<td>Entorno de laboratorio (cuenta <em>student</em>, ventana de incógnito)</td>
+</tr>
+<tr>
+<td><strong>Cloud Shell</strong></td>
+<td>CLI en la nube, preconfigurada (Git, Docker, lenguajes); <code>gcloud auth list</code>, <code>gcloud config list project</code></td>
+</tr>
+<tr>
+<td><strong>Proyecto</strong> de Google Cloud</td>
+<td>Agrupa recursos; <strong>parcela aislada</strong> de permisos y <strong>facturación</strong></td>
+</tr>
+<tr>
+<td><strong>Cloud Storage</strong> (bucket)</td>
+<td>Almacenar imágenes y CSV. Bucket = contenedor con <strong>nombre único global</strong>, con control de acceso y retención</td>
+</tr>
+<tr>
+<td><strong>Storage class Standard</strong></td>
+<td>Acceso <strong>frecuente</strong> y <strong>baja latencia</strong>; ubicación <strong>multirregional</strong> (varias regiones de una zona geográfica extensa) o <strong>regional</strong> (varias zonas de una región); <strong>políticas de ciclo de vida</strong> para mover datos a clases más baratas</td>
+</tr>
+<tr>
+<td><strong>Vertex AI Dataset</strong></td>
+<td><em>Encapsula</em> los datos del origen para gestionarlos independientemente de él; se crea <strong>en una región</strong> (protección de datos, cercanía)</td>
+</tr>
+<tr>
+<td><strong>Import file vs annotation set</strong></td>
+<td>Import file = solo rutas a las imágenes; <strong>annotation set</strong> = rutas <strong>+ etiquetas</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini Code Assist</strong> (API Cloud AI Companion)</td>
+<td>Análisis exploratorio del CSV desde el <strong>Editor</strong> de Cloud Shell ("Explain this" + prompt con rol)</td>
+</tr>
+<tr>
+<td><strong>AutoML (Vertex AI)</strong></td>
+<td>Entrenamiento con <strong>presupuesto de horas de cómputo</strong>, sin elegir infraestructura</td>
+</tr>
+<tr>
+<td><strong>Model Registry / Endpoint</strong></td>
+<td>Despliegue: Deploy and test → Deploy to endpoint</td>
+</tr>
+<tr>
+<td><strong>Cloud Run</strong></td>
+<td>Aloja el <em>proxy</em> al modelo ya entrenado (contenedores Docker gestionados, pago por uso)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pasos-clave">Pasos clave</h2>
+<ol>
+<li>Arrancar el lab, activar <strong>Cloud Shell</strong>, verificar cuenta y proyecto.</li>
+<li>Crear bucket (falla en europe-west4 por política de ubicación → se usa la <strong>región por defecto</strong> del proyecto, <strong>us-central1</strong>).</li>
+<li>Copiar imágenes desde un <strong>bucket público</strong> al propio (una carpeta por clase). Otras vías de carga citadas: subida manual en GCS, gcloud desde el PC, <strong>SDK de GCS (Python)</strong>, <strong>Storage Transfer Service</strong> (otras nubes/datacenter), FTP/SFTP, <strong>appliance físico</strong>.</li>
+<li>Descargar <code>data.csv</code> (columnas: <strong>conjunto train/validation/test</strong>, <strong>ruta de la imagen</strong>, <strong>etiqueta</strong>), sustituir la ruta del bucket original por la propia y subirlo al bucket.</li>
+<li>Vertex AI → <strong>Enable all recommended APIs</strong> (sin ello no funciona) → crear <strong>Dataset</strong> tipo clasificación de imágenes de etiqueta única, en una región → importar desde el CSV de GCS.</li>
+<li>Revisar nº de imágenes por conjunto y que ninguna quede sin etiqueta (se pueden añadir/gestionar etiquetas en Vertex AI). Opcional: <strong>Gemini Code Assist</strong> analiza splits, distribución de clases y <strong>desequilibrio</strong>.</li>
+<li><strong>Entrenar</strong>: Analyze recomienda <strong>≥ 100 imágenes por clase</strong>; nuevo modelo o <strong>versión</strong> de uno existente (paradigma <strong>MLOps</strong>); split <strong>Manual</strong> (porque el CSV ya indica el conjunto) o por porcentajes; opción de <strong>entrenamiento incremental</strong> (mejorar un modelo con datos nuevos); se fija <strong>presupuesto de horas de nodo</strong>.</li>
+<li><strong>Desplegar</strong> en un <strong>Endpoint</strong> (Model Registry → Deploy and test → Deploy to endpoint). En clase se usa un <strong>proxy en Cloud Run</strong> a un modelo gemelo ya entrenado (proyecto qwiklabs-resources). Cloud Run muestra peticiones, latencia, nº de contenedores, tiempo de uso (coste), networking/seguridad; un modelo desplegado en Vertex AI da métricas equivalentes porque internamente es un contenedor Docker.</li>
+<li><strong>Predicción</strong>: JSON con <code>instances</code> (imagen en <strong>Base64</strong>) y <code>parameters</code> (<strong>confidenceThreshold 0,5</strong>, <strong>maxPredictions</strong>), enviado con curl → devuelve <strong>bumper</strong> (correcto) con su confianza, id y versión del modelo.</li>
+</ol>
+<h2 id="resultados-relevantes">Resultados relevantes</h2>
+<ul>
+<li>Modelo construido y puesto en producción <strong>sin código</strong> y sin gestionar infraestructura.</li>
+<li>AutoML en Google <strong>no deja elegir infraestructura</strong>: se da un <strong>presupuesto de horas</strong>; poca transparencia sobre cómo se gestiona; con pocos datos puede tardar <strong>más que un PC</strong> (infraestructura <strong>compartida</strong>).</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ul>
+<li>¿Qué diferencia hay entre un <em>import file</em> y un <em>annotation set</em>? → El segundo incluye también las etiquetas.</li>
+<li>¿Por qué se crea el Dataset de Vertex AI en una región concreta? → Cumplimiento de protección de datos / cercanía a los consumidores.</li>
+<li>¿Qué recurso de infraestructura especifica el usuario al entrenar con AutoML en Vertex AI? → Ninguno: solo un <strong>presupuesto de horas de cómputo</strong>.</li>
+<li>¿Qué significa elegir split <strong>Manual</strong>? → Cada instancia se asigna a train/validation/test según una columna del CSV.</li>
+<li>¿Qué es el entrenamiento incremental? → Partir de un modelo existente y mejorarlo con datos nuevos.</li>
+<li>¿Qué hace el <code>confidenceThreshold</code> en la petición de predicción? → Solo se devuelven clases con confianza ≥ umbral (0,5); <code>maxPredictions</code> limita el nº de clases devueltas.</li>
+<li>¿Qué caracteriza a la storage class Standard? → Acceso frecuente y baja latencia; regional o multirregional; ciclo de vida para abaratar.</li>
+<li>¿Qué es Cloud Run? → Servicio de Google Cloud para desplegar contenedores Docker en infraestructura gestionada, pago por uso.</li>
+<li>¿Qué recomienda Vertex AI sobre el tamaño del dataset de imágenes? → Al menos 100 imágenes por clase.</li>
+<li>¿Qué aporta Gemini Code Assist en este flujo? → Análisis exploratorio del manifiesto (splits, clases, desequilibrio) sin notebook.</li>
+</ul>
+<h2 id="novedades-de-la-versión-cómo-construir-modelos-con-google-cloud-agent-platform-a-través-de-automl">Novedades de la versión "Cómo construir modelos con Google Cloud Agent Platform a través de AutoML"</h2>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/004 PR-VAM - Cómo construir modelos con Google Cloud Agent Platform a través de AutoML.md</code>. Mismo problema, dataset y flujo; los cambios son sobre todo de nombres, comandos y del resultado de la predicción.
+- <strong>Vertex AI pasa a llamarse Agent Platform</strong> en todo el notebook (consola: <strong>Agent Platform → Studio</strong> para <em>Enable all recommended APIs</em>; Datasets en <strong>Models → Datasets</strong>).
+- Comandos de Cloud Storage: <strong><code>gsutil</code> se sustituye por <code>gcloud storage</code></strong> (<code>gcloud storage buckets create ... --default-storage-class=standard --location=...</code>, <code>gcloud storage cp</code>).
+- Región del bucket: ya no se afirma que europe-west4 falle; dice que <strong>podría</strong> fallar sin permiso y que, si persiste, se use la <strong>región por defecto</strong> del proyecto (us-central1 en la captura).
+- Import: se elige explícitamente <strong>Select import files from Cloud Storage</strong> (<em>import file</em> = CSV con rutas a las imágenes); si además incluye la clase de cada imagen se llama <strong>annotation set</strong>. Desaparecen las alternativas de subir imágenes desde el PC o <em>Upload import files from your computer</em>.
+- Comprobar imágenes sin etiqueta en la sección <strong>Unlabeled</strong>.
+- <strong>Gemini Code Assist</strong>: ahora se añade <code>data.csv</code> con botón derecho → <em>Add file to Gemini context</em> y se escribe "Explain this". Se elimina el segundo uso de Gemini para explicar <code>payload.json</code> y el comando curl.
+- Entrenamiento: pasos más detallados de la UI (<strong>Train new model</strong> → <strong>AutoML</strong> → <strong>Advanced options</strong> para el split → <strong>Training options</strong>).
+- <strong>Proxy</strong>: ahora se dice que <strong>simula</strong> la conexión a un modelo ya entrenado (ya no "modelo gemelo idéntico"; se elimina la referencia al proyecto qwiklabs-resources). Cloud Run en <strong>europe-west4</strong>; métricas en <strong>Observability → Metrics</strong>.
+- <strong>Predicción</strong>: <code>curl -X POST</code> al proxy con <code>prediction.json</code> → devuelve <strong>engine_compartment</strong> (confianza <strong>0,985</strong>), con <code>deployedModelId</code>, <code>model</code>, <code>modelDisplayName</code> y <code>modelVersionId</code>. Nota: <strong>puede asignar una clase incorrecta</strong> porque el modelo se está simulando a través del proxy. (La versión antigua devolvía <em>bumper</em>.)</p>
+</blockquote></div></body></html>

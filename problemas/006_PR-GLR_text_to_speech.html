@@ -1,0 +1,134 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 006 PR-GLR</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 006 PR-GLR</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema">Problema</a></li>
+<li><a href="#servicios-y-conceptos">Servicios y conceptos</a></li>
+<li><a href="#pasos-clave">Pasos clave</a></li>
+<li><a href="#resultados-relevantes">Resultados relevantes</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="006-pr-glr-cómo-explotar-la-generación-de-locuciones-realistas-con-google-cloud">006 PR-GLR — Cómo explotar la generación de locuciones realistas con Google Cloud</h1>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/006 PR-GLR - Cómo explotar la generación de locuciones realistas con Google Cloud.md</code>. Lab de Google Skills (focus 1290). Relacionado con los temas de servicios cognitivos de voz y con Gemini/Agent Platform.</p>
+</blockquote>
+<h2 id="problema">Problema</h2>
+<p>Generar <strong>locuciones</strong> a partir de texto con IA (<strong>Cloud Text-to-Speech</strong>) para casos de negocio: <strong>vídeos corporativos</strong>, <strong>mensajes automáticos de atención al cliente</strong>, <strong>interfaces de voz</strong>, <strong>contenidos web</strong>. Se usa la API con distintas configuraciones (curl) y <strong>Python</strong> como base para integrar en una aplicación.</p>
+<h2 id="servicios-y-conceptos">Servicios y conceptos</h2>
+<table>
+<thead>
+<tr>
+<th>Servicio / concepto</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cloud Shell</strong></td>
+<td>Trabajo íntegro por línea de comandos; <strong>hereda la sesión autenticada</strong> de la web (hay que pulsar Authorize)</td>
+</tr>
+<tr>
+<td><strong>Cloud Text-to-Speech API</strong></td>
+<td>Texto → audio. <strong>No confundir</strong> con <strong>Cloud Speech-to-Text</strong> (audio → texto)</td>
+</tr>
+<tr>
+<td><strong>Entorno virtual Python (venv)</strong></td>
+<td>Buena práctica: evita <strong>conflictos de dependencias</strong> y facilita la <strong>portabilidad</strong> (<code>pip freeze &gt; requirements.txt</code> para replicar en staging/producción)</td>
+</tr>
+<tr>
+<td><strong>Cuenta de servicio</strong></td>
+<td>Diferencia las acciones de un <strong>usuario</strong> de las de una <strong>aplicación</strong> (curl, scripts)</td>
+</tr>
+<tr>
+<td><strong>Application Default Credentials (ADC)</strong></td>
+<td>Variable de entorno <strong>GOOGLE_APPLICATION_CREDENTIALS</strong> apunta al JSON de la clave de la cuenta de servicio</td>
+</tr>
+<tr>
+<td><strong>Token OAuth 2.0</strong> (<code>print-access-token</code>)</td>
+<td>Autenticación: las APIs comprueban la identidad y aplican las <strong>políticas IAM</strong></td>
+</tr>
+<tr>
+<td><strong>Voces</strong> (endpoint <code>voices</code>)</td>
+<td>Nombre, género (ssmlGender), tono, idiomas, frecuencia natural (Hz, p. ej. 24000); filtrable por <code>language_code</code>; familias Standard, Wavenet</td>
+</tr>
+<tr>
+<td><strong>SSML</strong></td>
+<td>Speech Synthesis Markup Language para controlar la locución</td>
+</tr>
+<tr>
+<td><strong>Gemini TTS</strong> (<code>gemini-2.5-flash-tts</code>)</td>
+<td>Conversaciones <strong>multi-turno</strong> con varias voces; requiere API de <strong>Agent Platform (antiguo Vertex AI)</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="pasos-clave">Pasos clave</h2>
+<ol>
+<li>Activar <strong>Cloud Text-to-Speech API</strong> (APIs &amp; Services); crear venv; crear <strong>cuenta de servicio</strong> y su <strong>clave JSON</strong>; exportar GOOGLE_APPLICATION_CREDENTIALS (también en el <strong>Terminal del Editor</strong>, que es distinto de Cloud Shell).</li>
+<li><strong>Listar voces</strong> con curl (endpoint <code>voices</code>) y con el SDK Python (<code>TextToSpeechClient().list_voices()</code>).</li>
+<li><strong>Síntesis básica</strong>: JSON con <code>input.text</code>, <code>voice</code> (idioma, nombre, género) y <code>audioConfig.audioEncoding</code> (<strong>MP3</strong>) → endpoint <strong><code>text:synthesize</code></strong> → respuesta con <strong><code>audioContent</code> en Base64</strong> → script Python decodifica y guarda el MP3 → se escucha vía <code>index.html</code> servido en el <strong>puerto 8080</strong> con <strong>Web Preview</strong>. Equivalente con el SDK (<code>SynthesisInput</code>, <code>VoiceSelectionParams</code>, <code>AudioConfig</code>, <code>synthesize_speech</code>); también hay SDK para <strong>Node.js</strong> y <strong>Java</strong>.</li>
+<li><strong>SSML</strong> (locución realista): <code>speak</code> (delimita), <code>s</code> (frase), <code>emphasis</code>, <code>break</code> (pausa, strength), <code>prosody</code> (rate, pitch, volume), <code>sub</code> (alias: "LINEAR16" → "linear sixteen"), <code>say-as interpret-as="characters"</code> (deletrear).</li>
+<li><strong>Otras opciones</strong> (endpoint v1beta1): <code>speakingRate</code> (1,15), <code>pitch</code> (semitonos, −2), codificación <strong>OGG_OPUS</strong>, <strong>effectsProfileId</strong> (optimización por dispositivo: relojes, móviles, <strong>auriculares</strong>, altavoces inteligentes, vehículos, smart TV, <strong>IVR telefónico</strong>).</li>
+<li><strong>Multi-turno con Gemini TTS</strong>: activar Agent Platform; salir de la cuenta de servicio (necesitaría permisos específicos) y usar la cuenta de usuario (<code>gcloud auth application-default login</code> + <code>set-quota-project</code> si hay <em>permission denied</em>). <code>MultiSpeakerVoiceConfig</code> (voces por participante: <strong>speaker_id</strong> = voz de Google, p. ej. Fenrir/Orus; <strong>speaker_alias</strong> = nombre que usamos en el prompt), <code>MultiSpeakerMarkup</code> (turnos del diálogo), un <strong>prompt</strong> ("Read the following dialogue…") y salida <strong>LINEAR16 (WAV)</strong>.</li>
+</ol>
+<h2 id="resultados-relevantes">Resultados relevantes</h2>
+<ul>
+<li>Tres audios comparables: texto plano, SSML y con ajustes de audio; SSML materializa énfasis, pausas y pronunciación.</li>
+<li>Conclusión del profesor: la IA en la nube resuelve tareas que antes requerían <strong>especialistas humanos</strong>, con <strong>ahorro de tiempo y costes</strong>.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ul>
+<li>¿Qué diferencia hay entre Text-to-Speech y Speech-to-Text? → Texto→audio vs audio→texto.</li>
+<li>¿Por qué usar una cuenta de servicio en vez de la cuenta de usuario? → Distinguir acciones de aplicaciones y de personas; asignar permisos IAM específicos.</li>
+<li>¿Qué es Application Default Credentials? → Mecanismo por el que las librerías/gcloud localizan las credenciales (variable GOOGLE_APPLICATION_CREDENTIALS → JSON de la cuenta).</li>
+<li>¿Qué es SSML y para qué sirve? → Lenguaje de marcado para controlar énfasis, pausas, velocidad/tono/volumen, alias y deletreo.</li>
+<li>¿En qué formato devuelve el audio la API REST? → Base64 en <code>audioContent</code>, que hay que decodificar.</li>
+<li>¿Qué parámetros permiten ajustar la locución sin SSML? → speakingRate, pitch (semitonos), codificación (MP3, OGG_OPUS, LINEAR16) y perfil de dispositivo.</li>
+<li>¿Para qué sirve el <code>effectsProfileId</code>? → Optimizar el audio para un tipo de dispositivo (auriculares, IVR, coche…).</li>
+<li>¿Qué se necesita para generar diálogos multi-voz con Gemini TTS? → API de Agent Platform activa, configuración multi-speaker (voz + alias) y markup de turnos.</li>
+<li>¿Por qué es buena práctica un entorno virtual? → Aísla dependencias y facilita replicar el entorno.</li>
+<li>Diferencia speaker_id vs speaker_alias → voz de Google vs nombre del participante en el prompt.</li>
+</ul></div></body></html>

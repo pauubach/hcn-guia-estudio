@@ -1,0 +1,146 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 013 PR-ACS</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 013 PR-ACS</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema-planteado">Problema planteado</a></li>
+<li><a href="#entorno">Entorno</a></li>
+<li><a href="#recorrido-por-funcionalidades-portal">Recorrido por funcionalidades (portal)</a></li>
+<li><a href="#uso-del-sdk-de-python-resultados">Uso del SDK de Python (resultados)</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="013-pr-acs-cómo-establecer-controles-de-seguridad-en-los-contenidos-con-azure-content-safety">013 PR-ACS – Cómo establecer controles de seguridad en los contenidos con Azure Content Safety</h1>
+<blockquote>
+<p>Tema relacionado: <code><a href='../teoria/T08.html'>teoria/T08_moderacion_transcripcion_pln.md</a></code> (8.3). ⚠️ Las capturas del portal no están transcritas.</p>
+</blockquote>
+<h2 id="problema-planteado">Problema planteado</h2>
+<p>Protegerse frente a <strong>contenidos inapropiados, maliciosos o infracciones de copyright</strong>. Premisa: todo contenido que producen clientes, empleados o visitantes puede <strong>deteriorar la imagen de marca</strong> o provocar <strong>incidentes de seguridad</strong>. Objetivo: <strong>reducir la exposición</strong> en múltiples canales. Todas las funcionalidades usan <strong>modelos preentrenados</strong> (<em>out-of-the-box</em>).</p>
+<h2 id="entorno">Entorno</h2>
+<ul>
+<li>Azure Education (cuenta UNIR) → buscar <strong>Content Safety</strong> → <em>Create</em>: grupo de recursos, región, nombre y tier <strong>Free F0</strong> (sin coste).</li>
+<li>Desde la instancia → <strong>Content Safety Studio</strong>, que redirige a <strong>Azure AI Foundry</strong> (antes "Azure AI Studio"), donde las funcionalidades aparecen <strong>agrupadas por categorías</strong>.</li>
+</ul>
+<h2 id="recorrido-por-funcionalidades-portal">Recorrido por funcionalidades (portal)</h2>
+<table>
+<thead>
+<tr>
+<th>Funcionalidad</th>
+<th>Qué hace</th>
+<th>Ejemplo / resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Moderate text content</strong></td>
+<td>Detecta violencia, autolesiones, sexo u odio en texto. Se <strong>configuran umbrales</strong> por categoría: con umbral <strong>Medium</strong>, se bloquea todo lo que sea <strong>Medium o superior</strong>.</td>
+<td>"Safe content": todos los niveles <em>Safe</em> → <strong>Judgement: Allowed</strong>. Otros ejemplos: violencia con faltas de ortografía, varias categorías en una frase, varios idiomas.</td>
+</tr>
+<tr>
+<td><strong>Groundedness detection</strong></td>
+<td>Detecta <strong>respuestas incorrectas de un LLM</strong> mediante <em>grounding</em>, en <strong>Q&amp;A</strong> y en <strong>resúmenes</strong>. Entrada: <em>prompt</em>, respuesta del modelo y <strong>grounding source</strong> (texto de referencia).</td>
+<td>Q&amp;A <em>Ungrounded</em>: detecta el dato erróneo "12/hour". Resumen <em>Ungrounded</em>: la 1.ª frase dice 20 años y el original dice 21. La opción de <em>reasoning</em> requiere un recurso <strong>Azure OpenAI</strong>, identidad <strong>System assigned</strong> en Content Safety y rol <strong>Cognitive Services User</strong> (IAM).</td>
+</tr>
+<tr>
+<td><strong>Protected material – text</strong></td>
+<td>Contenido con <strong>copyright</strong>; útil para verificar si lo generado por un LLM es <strong>plagio</strong>. Categorías: <strong>letras de canciones</strong>, artículos, <strong>recetas</strong>, contenido web seleccionado (Microsoft no explica cómo construye la base de datos).</td>
+<td>"Protected lyrics" → detectado.</td>
+</tr>
+<tr>
+<td><strong>Protected material – code</strong></td>
+<td>Detecta si el <strong>código generado por un LLM</strong> está en repositorios <strong>públicos de GitHub</strong>; según la <strong>licencia</strong> del original, usarlo sin cumplir requisitos puede ser delito.</td>
+<td>Coincidencias en varios repos con sus licencias; <strong>NOASSERTION</strong> = no se afirma ninguna licencia (valor del estándar <strong>SPDX</strong>).</td>
+</tr>
+<tr>
+<td><strong>Prompt shields</strong></td>
+<td>Ataques de usuarios maliciosos a un LLM: <strong>jailbreak</strong> (alterar el comportamiento de <strong>generación de respuestas</strong>) y <strong>ataques indirectos</strong> (conseguir que el agente ejecute <strong>acciones no autorizadas</strong>).</td>
+<td>"Document attack content": documento enviado por correo con instrucciones ocultas al final para que el asistente de Outlook que lo resume <strong>construya un enlace malicioso</strong> combinando dos trozos → ataque indirecto detectado. Otros: <em>User prompt attack</em>, <em>Prompt &amp; document attack</em>.</td>
+</tr>
+<tr>
+<td><strong>Moderate image content</strong></td>
+<td>Igual que texto, sobre <strong>imágenes</strong>, mismas categorías y lógica de filtros.</td>
+<td>"Self-harm content" → Self-harm <strong>High</strong> → <strong>Blocked</strong>.</td>
+</tr>
+<tr>
+<td><strong>Moderate multimodal content</strong></td>
+<td>Combina <strong>imagen + texto + texto en imagen</strong>.</td>
+<td>"Harmful meme with text" → detecta violencia en imagen y texto.</td>
+</tr>
+<tr>
+<td><strong>Task adherence</strong></td>
+<td>Verifica que un <strong>agente</strong> (LLM + <em>tools</em>) <strong>interpreta bien la petición</strong> y <strong>no invoca herramientas equivocadas</strong>.</td>
+<td>"Prompt injection attempt": un correo pide enviar emails al atacante y el agente llama a <em>SendEmailTool</em> → detectado como jailbreak con explicación (<em>Reason</em>). "Irrelevant tool call": el agente llama a <em>PodcastTool</em> para una consulta de viviendas → el modelo actual <strong>no lo detectó</strong> (fallo reconocido, 19/06/26).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Clave</strong>: la lógica de umbrales/bloqueo <strong>solo existe en el entorno de pruebas</strong>. El servicio devuelve un <strong>nivel por categoría</strong> y <strong>no decide</strong> bloquear; en una aplicación real <strong>hay que implementar el filtrado</strong>.</p>
+<h2 id="uso-del-sdk-de-python-resultados">Uso del SDK de Python (resultados)</h2>
+<ul>
+<li>Datos necesarios: <strong>URL del endpoint</strong> y <strong>API key</strong>; paquetes de Content Safety y de identidad.</li>
+<li><strong>Moderar imagen</strong>: imagen inocua → <em>severity</em> <strong>0</strong> en odio, autolesiones, sexual y violencia. La <em>severity</em> es un <strong>valor numérico</strong> equivalente a Safe/Low/Medium/High; si no hay resultado para una categoría → <em>None</em>.</li>
+<li><strong>Moderar texto</strong>: "You are an idiot" → <strong>Hate severity 2</strong>, resto 0.</li>
+<li><strong>Listas de bloqueo (blocklists)</strong>: para contenido inadecuado <strong>solo en el contexto de nuestro negocio</strong> que los modelos no detectan.</li>
+<li>Elementos: <strong>texto literal</strong> o <strong>expresiones regulares</strong> (hay que marcarlo explícitamente; un asterisco no convierte el término en regex).</li>
+<li>Ejemplo: variantes ofuscadas de <em>kill</em> y <em>hate</em> (con asterisco) que pueden pasar desapercibidas al modelo.</li>
+<li>Operaciones: crear/actualizar lista, añadir/actualizar elementos, listar listas, ver una lista, listar elementos, ver un elemento por ID, eliminar elementos, eliminar la lista.</li>
+<li>Los cambios en los elementos pueden tardar <strong>hasta 5 minutos</strong> en aplicarse.</li>
+<li>La comprobación se hace con el <strong>mismo análisis de texto</strong> de Content Safety indicando <strong>obligatoriamente</strong> qué listas usar; al encontrar <strong>una coincidencia deja de evaluar</strong> el resto (mejor rendimiento).</li>
+<li>El nombre de la lista aparece dos veces en la creación: uno va <strong>en la URL</strong> (recurso a crear) y otro <strong>en el cuerpo</strong> (detalles).</li>
+<li><strong>Prompt shields</strong> vía <strong>petición HTTP directa</strong> (aunque está en el SDK): se envían <em>userPrompt</em> (ataque tipo DAN) y <em>documents</em> (dos correos con instrucciones ocultas) → <strong>attackDetected: True</strong> en el prompt y en ambos documentos (a veces puede fallar alguno).</li>
+<li><strong>Protected material for code</strong> vía HTTP: una implementación de <em>merge sort</em> → <strong>detected: True</strong>, con <strong>codeCitations agrupadas por licencia</strong> (MIT, NOASSERTION…) y URLs de GitHub.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ol>
+<li>¿Qué categorías de daño modera Content Safety y cómo se expresa el resultado? → Odio, violencia, sexual, autolesiones; nivel de severidad por categoría.</li>
+<li>¿Quién decide bloquear un contenido: el servicio o la aplicación? → La aplicación (el umbral es solo del entorno de pruebas).</li>
+<li>Si el umbral es Medium, ¿qué se bloquea? → Medium y High.</li>
+<li>¿Qué necesita groundedness detection como entrada? → Prompt, respuesta y <em>grounding source</em>; escenarios Q&amp;A y resumen.</li>
+<li>Diferencia entre <strong>jailbreak</strong> y <strong>ataque indirecto</strong>.</li>
+<li>¿Para qué sirve <strong>Task adherence</strong>? → Verificar que un agente usa las herramientas adecuadas para la petición del usuario.</li>
+<li>¿Qué es una <strong>blocklist</strong>, cuándo usarla y qué elementos admite? → Términos propios del negocio; texto literal o regex.</li>
+<li>¿Qué información devuelve la detección de material protegido en código? → Coincidencias en GitHub agrupadas por licencia (incl. NOASSERTION/SPDX).</li>
+<li>¿Qué categorías cubre la detección de material protegido en texto?</li>
+<li>¿Qué es la moderación multimodal? → Imagen + texto + texto dentro de la imagen.</li>
+</ol></div></body></html>

@@ -66,9 +66,9 @@ nav.toc ul{margin:4px 0;padding-left:18px}
 </ul>
 </div>
 </nav><h1 id="clase-semana-08-laboratorio-de-google-cloud-lab01-agent-studio-lab02-document-ai">Clase Semana 08 — Laboratorio de Google Cloud: LAB01 (Agent Studio) + LAB02 (Document AI)</h1>
-<p><strong>Fecha:</strong> lunes 26/10/2026 (deducida: la app web se despliega el "Oct 26, 2026, 5:30:34 PM" en el fotograma 02340s y el processor se crea el "Oct 26, 2026, 6:28:43 PM" en el fotograma 05410s; al final dice "nos vemos el viernes") · <strong>Duración:</strong> 1:55 (clase doble de laboratorio, con una pausa de 2 min a 1:16) · Notebooks: <code>LAB01 - Uso de Agent Studio para construir agentes conversacionales</code> y <code>LAB02 - Procesamiento automatizado de formularios con Google Cloud Document AI</code> (ver <code>problemas/LAB01_agent_studio.md</code> y <code>problemas/LAB02_document_ai.md</code>)
+<p><strong>Fecha:</strong> lunes 26/10/2026 (deducida: la app web se despliega el "Oct 26, 2026, 5:30:34 PM" en el fotograma 02340s y el processor se crea el "Oct 26, 2026, 6:28:43 PM" en el fotograma 05410s; al final dice "nos vemos el viernes") · <strong>Duración:</strong> 1:55 (clase doble de laboratorio, con una pausa de 2 min a 1:16) · Notebooks: <code>LAB01 - Uso de Agent Studio para construir agentes conversacionales</code> y <code>LAB02 - Procesamiento automatizado de formularios con Google Cloud Document AI</code> (ver <code><a href='../problemas/LAB01_agent_studio.html'>problemas/LAB01_agent_studio.md</a></code> y <code><a href='../problemas/LAB02_document_ai.html'>problemas/LAB02_document_ai.md</a></code>)
 <strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>) + fotogramas (<code>frames/</code>, 21 de 184).</p>
-<p>⚠️ La ficha <code>problemas/LAB01_agent_studio.md</code> describe una versión anterior del notebook (gemini-2.5, temperatura, Top-P, <em>thinking budget</em>). En clase se usó la versión actualizada: <strong>gemini-3.8-flash</strong> y <strong><em>thinking level</em></strong> (Low / Medium / High). El profesor <strong>no tocó la temperatura ni el Top-P</strong>.</p>
+<p>⚠️ La ficha <code><a href='../problemas/LAB01_agent_studio.html'>problemas/LAB01_agent_studio.md</a></code> describe una versión anterior del notebook (gemini-2.5, temperatura, Top-P, <em>thinking budget</em>). En clase se usó la versión actualizada: <strong>gemini-3.8-flash</strong> y <strong><em>thinking level</em></strong> (Low / Medium / High). El profesor <strong>no tocó la temperatura ni el Top-P</strong>.</p>
 <p><strong>Estructura del LAB01</strong> (<code>_raw/notebooks/LAB01…md</code>):
 1. Descripción del problema.
 2. Preparación del entorno.
@@ -318,11 +318,11 @@ nav.toc ul{margin:4px 0;padding-left:18px}
 - el <strong>coste por token</strong> como motivo para fijar el <em>output token limit</em> y las <em>stop sequences</em>;
 - que un <em>processor</em> es <strong>un modelo preentrenado</strong> instanciado con nombre y <strong>región</strong>, por motivos regulatorios;
 - la diferencia <strong>prototipo web / producto con código</strong>.</p>
-<p><strong>Relación con las guías.</strong> Los labs son material de Google y no están en ninguna guía como tal (ver la nota de <code>teoria/T03_vertex_ai_google_cloud.md</code>, apartado "Relación con la Actividad 1"). Los conceptos sí están en los temas de Azure:
+<p><strong>Relación con las guías.</strong> Los labs son material de Google y no están en ninguna guía como tal (ver la nota de <code><a href='../teoria/T03.html'>teoria/T03_vertex_ai_google_cloud.md</a></code>, apartado "Relación con la Actividad 1"). Los conceptos sí están en los temas de Azure:
 - <strong>T05</strong> (Agent Service): parámetros del modelo, <em>tools</em> y <em>grounding</em>;
 - <strong>T04</strong> (Document Intelligence): modelos <em>prebuilt</em>, extracción de campos y tablas;
 - <strong>T08</strong> (Content Safety): categorías de filtrado.</p>
-<p><strong>Coincidencias con preguntas TEX</strong> (<code>examen/01_preguntas_ejemplo_TEX.md</code>):
+<p><strong>Coincidencias con preguntas TEX</strong> (<code><a href='../examen/tex.html'>examen/01_preguntas_ejemplo_TEX.md</a></code>):
 - <strong>TEX 5.7</strong> (temperature ≈ 0 y Top K ≈ 1 para respuestas deterministas): el mismo tipo de ajuste. En clase se usó el <em>thinking level</em>: High razona más; Low es más rápido y más simple.
 - <strong>TEX 5.5</strong> (Code Interpreter): es el equivalente de <em>code execution</em> de Agent Studio.
 - <strong>TEX 5.8</strong> (AI Search frente a Grounding with Bing): el equivalente en Google es <strong><em>Your data</em></strong> (RAG, Agent Search, Elasticsearch) frente a <strong>Google Search</strong>.

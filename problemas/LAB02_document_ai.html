@@ -1,0 +1,138 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook LAB02 document</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook LAB02 document</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema">Problema</a></li>
+<li><a href="#servicios-y-conceptos">Servicios y conceptos</a></li>
+<li><a href="#pasos-clave">Pasos clave</a></li>
+<li><a href="#resultados-relevantes">Resultados relevantes</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="lab02-procesamiento-automatizado-de-formularios-con-google-cloud-document-ai">LAB02 — Procesamiento automatizado de formularios con Google Cloud Document AI</h1>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/LAB02 - Procesamiento automatizado de formularios con Google Cloud Document AI.md</code>. Lab de Google Skills (focus 67856; alternativa: Codelab "docai-form-parser-v1-python").</p>
+</blockquote>
+<h2 id="problema">Problema</h2>
+<p>Automatizar el procesamiento de <strong>grandes volúmenes de formularios</strong> impresos o <strong>manuscritos</strong>. Escenarios: <strong>financiero</strong> (préstamos, hipotecas, cuentas, tarjetas, reclamaciones de seguros), <strong>público</strong> (impuestos, ayudas, censos), <strong>salud</strong> (admisión, ensayos, facturación a aseguradoras), <strong>educación</strong> (admisiones, inscripciones, exámenes), <strong>RR. HH.</strong> (CV, onboarding, encuestas). Beneficios: <strong>agilizar trámites</strong>, <strong>reducir costes</strong>, <strong>mejorar la calidad de los datos</strong> y liberar tiempo para <strong>tareas de más valor</strong>.</p>
+<h2 id="servicios-y-conceptos">Servicios y conceptos</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Skills</strong></td>
+<td>Suscripción <strong>No cost</strong> = <strong>35 créditos/mes</strong>; el lab dice 10 min pero dura <strong>60 min</strong></td>
+</tr>
+<tr>
+<td><strong>Cloud Shell / gcloud</strong></td>
+<td>Verificar cuenta y proyecto; activar <strong>Cloud Document AI API</strong> (<code>documentai.googleapis.com</code>) por CLI o en APIs &amp; Services → Library (si ya está activa aparece <strong>Manage</strong> en vez de Enable)</td>
+</tr>
+<tr>
+<td><strong>SDK</strong> <code>google-cloud-documentai</code> + <strong>pandas</strong></td>
+<td>Implementación en Python</td>
+</tr>
+<tr>
+<td><strong>Processor</strong></td>
+<td>Modelo de IA <strong>especializado</strong> en un tipo de documento <strong>o de propósito general</strong>. Catálogo de Google o <strong>propio</strong></td>
+</tr>
+<tr>
+<td><strong>Processor propio</strong></td>
+<td>Cargar documentos, <strong>etiquetarlos</strong> y entrenar a partir de un modelo base de Google con <strong>few-shot learning</strong> o <strong>fine-tuning</strong> (ajuste de pesos de las últimas capas)</td>
+</tr>
+<tr>
+<td><strong>Form Parser</strong></td>
+<td>Processor de la sección <strong>General</strong>, el que mejor funciona para <strong>formularios</strong></td>
+</tr>
+<tr>
+<td><strong>Ubicación</strong> del processor</td>
+<td>Clave por requisitos regulatorios: se puede procesar <strong>íntegramente en la UE</strong></td>
+</tr>
+<tr>
+<td><strong>Prediction endpoint</strong></td>
+<td>El que usa internamente el SDK</td>
+</tr>
+<tr>
+<td><strong>Encryption type</strong></td>
+<td><strong>Google-managed</strong></td>
+</tr>
+<tr>
+<td><strong>Manage versions</strong></td>
+<td>Confirma que son modelos preentrenados; versiones <strong>Google Stable</strong> o <strong>Google Release Candidate</strong></td>
+</tr>
+<tr>
+<td><strong>Text anchor</strong></td>
+<td>Indica en qué <strong>segmentos</strong> del texto completo del documento está un contenido (offset inicio/fin)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pasos-clave">Pasos clave</h2>
+<ol>
+<li>Arrancar lab, Cloud Shell, activar API, instalar pandas y google-cloud-documentai.</li>
+<li><strong>Consola de Document AI</strong> (View all products → Artificial Intelligence) → Explore processors → <strong>Form Parser</strong> → nombre (<code>lab-form-parser</code>) y ubicación → My processors → detalles (endpoint, cifrado, versiones) → <strong>Upload test document</strong> con un formulario <strong>manuscrito</strong> → extracción en <strong>pares clave-valor</strong>.</li>
+<li><strong>SDK – formularios</strong>: copiar <code>intake-form.pdf</code> desde un bucket público de <strong>Cloud Storage</strong> a Cloud Shell; en el <strong>Editor</strong> crear <code>form_parser.py</code>: <code>online_process()</code> (endpoint regional <code>{location}-documentai.googleapis.com</code>, cliente <code>DocumentProcessorServiceClient</code>, ruta del processor, leer PDF en bytes → <strong>RawDocument</strong> con mime type → <strong>ProcessRequest</strong> → <code>process_document</code> → <code>result.document</code>); recorrer <code>pages</code> → <code>form_fields</code> → nombre, valor y <strong>confianza</strong> de cada uno → DataFrame. Parámetros: PROJECT_ID, LOCATION, PROCESSOR_ID (en Processor details → Basic information → ID). Primer error por nombre de fichero incorrecto.</li>
+<li><strong>SDK – tablas</strong>: <code>form_with_tables.pdf</code>; <code>get_table_data()</code> (lista de filas, cada fila lista de celdas) y <code>text_anchor_to_text()</code>; por página y tabla: DataFrame con <strong>cabecera</strong> (header_rows) y <strong>cuerpo</strong> (body_rows) → guarda un <strong>CSV</strong> por tabla.</li>
+</ol>
+<h2 id="resultados-relevantes">Resultados relevantes</h2>
+<ul>
+<li>El processor preentrenado extrae <strong>campos clave-valor con grado de confianza</strong> de formularios incluso manuscritos y <strong>tablas estructuradas</strong> exportables a CSV, sin entrenar nada.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ul>
+<li>¿Qué es un processor en Document AI? → Modelo de IA (preentrenado o propio) especializado en un tipo de documento o de propósito general.</li>
+<li>¿Qué processor es el más adecuado para formularios? → Form Parser (sección General).</li>
+<li>¿Cómo se crea un processor propio? → Cargando y etiquetando documentos y entrenando sobre un modelo base de Google (few-shot / fine-tuning de últimas capas).</li>
+<li>¿Por qué es importante la ubicación del processor? → Requisitos regulatorios de ubicación del procesamiento (p. ej., todo en la UE).</li>
+<li>¿Qué información devuelve Form Parser por cada campo? → Nombre, valor y grado de confianza de ambos.</li>
+<li>¿Qué es el text anchor? → Referencia a los segmentos (offsets) del texto completo donde está el contenido de un elemento.</li>
+<li>¿Qué significa Google Stable vs Release Candidate? → Versión estable del modelo vs candidata a nueva versión.</li>
+<li>¿Qué beneficios de negocio aporta automatizar formularios? → Rapidez, menor coste, mejor calidad de datos, empleados en tareas de más valor.</li>
+<li>¿Cuál es el tipo de cifrado por defecto del processor? → Google-managed.</li>
+</ul></div></body></html>

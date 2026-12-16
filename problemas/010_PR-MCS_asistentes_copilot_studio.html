@@ -1,0 +1,125 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 010 PR-MCS</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 010 PR-MCS</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#qué-problema-plantea">Qué problema plantea</a></li>
+<li><a href="#servicios-y-conceptos-usados">Servicios y conceptos usados</a></li>
+<li><a href="#pasos-clave">Pasos clave</a></li>
+<li><a href="#resultados-relevantes">Resultados relevantes</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="010-pr-mcs-cómo-construir-asistentes-conversacionales-para-la-empresa-con-microsoft-copilot-studio">010 PR-MCS — Cómo construir asistentes conversacionales para la empresa con Microsoft Copilot Studio</h1>
+<blockquote>
+<p>Relacionado con: Tema 7. ⚠️ Las capturas del portal (configuración, canvas de topics, canales, analytics, facturación) no están transcritas.</p>
+</blockquote>
+<h2 id="qué-problema-plantea">Qué problema plantea</h2>
+<p>Las <strong>políticas de gastos</strong> se publican en documentos que los empleados no leen; en su lugar preguntan al departamento responsable, lo que consume tiempo y reduce su productividad. Se construye un <strong>chatbot con Copilot Studio</strong> ("Expense Copilot Agent") que responda como lo haría un empleado de ese departamento.</p>
+<h2 id="servicios-y-conceptos-usados">Servicios y conceptos usados</h2>
+<ul>
+<li><strong>Microsoft Copilot Studio</strong> (https://copilotstudio.microsoft.com): alternativa a AI Foundry Agent Service, <strong>más fácil de usar</strong> y con <strong>menos control</strong>. <strong>1.500 conectores</strong>; integración nativa con Teams, SharePoint, Outlook, Dynamics 365.</li>
+<li>Orquestación <strong>clásica</strong> (frases de trigger manuales) vs <strong>generativa</strong> (múltiples intenciones, pregunta lo que falta, combina topics/tools/respuestas generativas, responde lo no programado).</li>
+<li>LLM del agente: <strong>GPT-5 Chat</strong>.</li>
+<li>Topics (sistema y personalizados), nodos, <strong>Conversational boosting</strong>, <strong>Knowledge</strong>, <strong>Tools</strong> (incluido <strong>MCP</strong>), canales, autenticación, Analytics, facturación.</li>
+<li>Trial de cuenta UNIR: permite <strong>crear agentes pero no publicarlos</strong> (ampliable con <em>Extend trial</em> 30 días).</li>
+</ul>
+<h2 id="pasos-clave">Pasos clave</h2>
+<ol>
+<li><strong>Crear el agente</strong>: desde plantilla (<em>Start with agent template</em>, más útil como formación) o <strong>Create blank agent</strong> (nombre: <em>Expense Copilot Agent</em>). Alternativa: describirlo en lenguaje natural en Home ("Create a copilot to help employees with expense claims") → un Copilot especializado genera las <strong>Instructions</strong> automáticamente; aun así habría que personalizar y añadir tools (p. ej. abrir un ticket en el sistema de gastos).</li>
+<li><strong>Instructions</strong>: tono amistoso y profesional; <strong>no usar sitios web públicos</strong>; <strong>no dar asesoramiento fiscal</strong>.</li>
+<li><strong>Idioma secundario</strong> (español): Settings → Languages → Add.</li>
+<li><strong>Desactivar Web Search</strong> (bajo Knowledge): si no, usaría políticas de gastos de otras organizaciones de Internet. Cada cambio requiere <strong>New test session</strong>.</li>
+<li><strong>Pruebas iniciales</strong>: saludo correcto; preguntas sobre contacto y límite de hotel → respuestas <strong>genéricas</strong> (conocimiento general del LLM); pregunta fiscal → <strong>respeta las instrucciones</strong>; "cuéntame un chiste" → se <strong>excede en sus funciones</strong> (implicaciones de <strong>imagen</strong> y de <strong>coste</strong>, porque cada interacción se factura).</li>
+<li><strong>Topics</strong>:
+   - Personalizados por defecto: <strong>Goodbye</strong>, <strong>Greeting</strong>, <strong>Thank you</strong>, <strong>Start over</strong>.
+   - Triggers: <strong>On redirect</strong> (solo se activa si lo llama otro topic); <strong>The agent chooses</strong> (el agente decide que es el topic adecuado).
+   - De sistema: <strong>Conversation start</strong> (saludo), <strong>End of Conversation</strong> (comprobar resolución, pedir valoración o escalar), <strong>Escalate</strong> (por defecto indica que no está disponible), <strong>Fallback</strong> (pide reformular, hasta <strong>3 intentos</strong> antes de escalar), <strong>Multiple Topics Matched</strong> (ofrece la lista para elegir; si ninguno, Fallback), <strong>On Error</strong> (mensaje detallado en test y genérico en producción; usa Condition con <em>Conversation.InTestMode</em>), <strong>Reset conversation</strong> (borra variables y la <strong>pila de topics</strong> activos).
+   - Topic Goodbye: nodo <strong>Question</strong> guarda la respuesta como <strong>booleano</strong> (la plataforma mapea la respuesta a variable binaria) y nodos <strong>Condition</strong> bifurcan (End of Conversation o seguir).</li>
+<li><strong>Nodos</strong>:
+   - <strong>Variable management</strong> (fijar, gestionar, borrar variables; p. ej. Question de opción múltiple → variable <em>Product</em> de tipo choice).
+   - <strong>Topic management</strong> (finalizar topics, ir a otro topic). <strong>Escalate es un topic</strong>; <strong>Transfer conversation es un nodo</strong> de acción.
+   - <strong>Tools</strong>: devuelven variables (texto, número, booleano u objetos complejos como JSON/tabla). Opciones: <strong>New Agent flow</strong> (grafo/workflow con lógica, memoria y acciones; equivalente a <strong>LangGraph</strong>), <strong>New prompt</strong> (llamada a un LLM para clasificar/extraer; <strong>no usa Knowledge</strong>), <strong>Perform a custom search</strong> (busca en las fuentes de Knowledge), <strong>Generate a search query</strong> (el LLM crea primero la consulta óptima), <strong>Upload a skill</strong> (<strong>legacy</strong>, sustituido por conectar otros agentes en la sección <strong>Agents → Add an agent</strong>).
+   - <strong>Advanced</strong>: <strong>Generative answers</strong> (con conocimiento del LLM o de Knowledge), <strong>Send HTTP request</strong> (APIs externas sin conector estándar), <strong>Log a custom telemetry event</strong> (Azure <strong>Application Insights</strong>), <strong>Send an event/activity</strong> (comunicación con la app/canal contenedor), <strong>Authenticate</strong> (acceso a datos protegidos, p. ej. Outlook del usuario), <strong>Sign out user</strong>.</li>
+<li><strong>Conversational boosting</strong>: topic de <strong>último recurso</strong>, trigger <strong>Unknown intent</strong>; usa el nodo <strong>Generative answers</strong> con fuentes propias que <strong>tienen prioridad sobre Knowledge</strong> general. Evita programar cientos de topics. Si no encuentra respuesta → <strong>Fallback</strong> → tras 3 intentos → <strong>Escalate</strong>.</li>
+<li><strong>Topic personalizado desde descripción</strong>: "Ask about expenses contact" → responder que se escriba a finance@contoso.com. Copilot Studio genera trigger (descripción textual para que el LLM decida si es el topic correcto) y flujo. La pregunta ahora da una respuesta <strong>específica</strong>.</li>
+<li><strong>Knowledge</strong>: subir <strong>Expenses_Policy.docx</strong>; esperar a que el <strong>Status</strong> deje de estar <em>In progress</em>. Puede requerir activar en Conversational boosting <em>Allow the AI to use its own general knowledge (preview)</em>, o bien añadir el documento al propio topic y marcar <strong>Search only selected sources</strong>. <strong>Content moderation level</strong>: más nivel exige respuestas más relevantes. Resultados: límite de hotel, vuelos y gastos de representación respondidos según el documento; en el panel se ve <strong>Search sources</strong>. En español funciona (puede requerir añadir a Instructions que responda en el idioma del usuario).</li>
+<li><strong>Tools</strong>: sección Tools → <em>Add a tool</em> → p. ej. <strong>Add new MCP</strong> (servidor MCP).</li>
+<li><strong>Publicación</strong> (no posible en el trial):<ul>
+<li><strong>Autenticación</strong> (Security → Authentication): <strong>pública</strong> sin autenticación, <strong>Entra ID</strong> (estándar de Microsoft) o <strong>manual</strong> (servicio externo como <strong>Keycloak</strong>).</li>
+<li><strong>Channels</strong> → Publicar. Canales: <strong>Telefonía</strong> (voz), <strong>Microsoft 365 and Teams</strong> (Activar Teams → Abrir copiloto → agregar en Teams; otros usuarios lo buscan por nombre), <strong>Demo website</strong> (personalizable: título y ejemplos), <strong>Web app</strong> (cadena de conexión para integrarlo en el portal corporativo con Python, JavaScript, .NET).</li>
+<li>Transferencia a <strong>agente humano</strong> (p. ej. ServiceNow) con el canal correspondiente y el nodo <strong>Transfer conversation</strong> en un topic como Escalate; el humano recibe <strong>la conversación previa</strong>.</li>
+</ul>
+</li>
+<li><strong>Analytics</strong> (requiere agente publicado): p. ej. <strong>índice de interacción</strong> = % de sesiones con conversación significativa. <strong>Facturación</strong>: se factura <strong>por sesiones/conversaciones</strong>.</li>
+<li><strong>Seguridad</strong>:<ul>
+<li>Documento de SharePoint subido a <strong>Knowledge</strong>: el agente <strong>sí</strong> lo mostraría a un usuario sin permisos, porque <strong>no se heredan las ACL</strong>. Solución: añadir <strong>SharePoint</strong> como fuente en el nodo <strong>Generative answers</strong> de un topic → usa el <strong>token del usuario</strong>.</li>
+<li>Contenido indexado en <strong>Azure AI Search</strong>: por defecto también se expone; hay que configurar <strong>Security Filters</strong> (si el usuario no pertenece a los grupos autorizados en los metadatos, devuelve 0 resultados).</li>
+</ul>
+</li>
+</ol>
+<h2 id="resultados-relevantes">Resultados relevantes</h2>
+<ul>
+<li>Sin Knowledge, el agente da respuestas genéricas del LLM; con un topic personalizado o con el documento de política da respuestas <strong>específicas de la organización</strong>.</li>
+<li>Las fuentes de conocimiento reducen drásticamente el número de topics a programar.</li>
+<li>Hay que acotar el agente (instrucciones, desactivar Web Search) por imagen y coste.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ul>
+<li>¿Cuándo elegir Copilot Studio frente a Agent Service? (Facilidad/low-code vs control.)</li>
+<li>Diferencia entre orquestación clásica y generativa.</li>
+<li>¿Por qué desactivar Web Search en un agente de políticas internas? (Evitar respuestas basadas en políticas de otras organizaciones.)</li>
+<li>¿Qué riesgos tiene un agente que responde a todo? (Imagen y coste por interacción.)</li>
+<li>Diferencia entre topics de sistema y personalizados; ejemplos de cada uno.</li>
+<li>¿Qué hacen los topics Fallback, Escalate, Multiple Topics Matched, Reset conversation y On Error?</li>
+<li>Triggers <em>On redirect</em> vs <em>The agent chooses</em>.</li>
+<li>¿Qué es Conversational boosting y qué prioridad tienen sus fuentes frente a Knowledge?</li>
+<li>Diferencia entre Escalate (topic) y Transfer conversation (nodo).</li>
+<li>Diferencia entre New prompt y Generative answers. (Knowledge solo en Generative answers.)</li>
+<li>¿Qué es un Agent flow? (Workflow en grafo, equivalente a LangGraph.)</li>
+<li>Opciones de autenticación al publicar (pública, Entra ID, manual/Keycloak) y canales (Teams, demo website, web app, telefonía…).</li>
+<li>¿Cómo se factura Copilot Studio? (Por sesiones/conversaciones.)</li>
+<li>¿Respeta el agente los permisos de SharePoint si el documento se sube a Knowledge? (No: no hereda las ACL; usar SharePoint en Generative answers con el token del usuario.) ¿Y con Azure AI Search? (Security Filters.)</li>
+</ul></div></body></html>

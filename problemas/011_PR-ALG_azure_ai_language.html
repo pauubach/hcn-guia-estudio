@@ -1,0 +1,156 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 011 PR-ALG</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 011 PR-ALG</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema-planteado">Problema planteado</a></li>
+<li><a href="#preparación-del-entorno">Preparación del entorno</a></li>
+<li><a href="#funcionalidades-y-casos-de-uso">Funcionalidades y casos de uso</a><ul>
+<li><a href="#modelos-personalizados">Modelos personalizados</a></li>
+</ul>
+</li>
+<li><a href="#uso-del-sdk-de-python-resultados-relevantes">Uso del SDK de Python (resultados relevantes)</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="011-pr-alg-cómo-procesar-lenguaje-natural-de-forma-automatizada-con-azure-ai-language">011 PR-ALG – Cómo procesar lenguaje natural de forma automatizada con Azure AI Language</h1>
+<blockquote>
+<p>Tema relacionado: <code><a href='../teoria/T08.html'>teoria/T08_moderacion_transcripcion_pln.md</a></code> (8.5). ⚠️ Las capturas de Language Studio no están transcritas.</p>
+</blockquote>
+<h2 id="problema-planteado">Problema planteado</h2>
+<p>No hay un problema concreto: se recorren las funcionalidades de <strong>Azure AI Language</strong> y sus <strong>casos de uso más populares</strong>, primero en <strong>Language Studio</strong> y después integradas con el <strong>SDK de Python</strong>.</p>
+<h2 id="preparación-del-entorno">Preparación del entorno</h2>
+<ul>
+<li>Azure Education con cuenta UNIR → buscar <strong>Language</strong> → <em>Create</em>. Utilizable desde la <strong>consola de Azure</strong> o desde <strong>AI Foundry</strong>.</li>
+<li>Por defecto incluye funcionalidades con <strong>modelos preentrenados</strong>; se pueden <strong>personalizar</strong> (no se hace en la práctica: se usa la funcionalidad <em>out-of-the-box</em>).</li>
+<li>Parámetros: grupo de recursos, nombre, región y precios → <strong>Free F0 = 5.000 transacciones mensuales</strong>.</li>
+<li>Hay que confirmar la lectura de las <strong><em>transparency notes</em></strong>: documentación de Microsoft sobre cómo funciona cada capacidad, para que el servicio <strong>no se perciba como una caja negra</strong>.</li>
+<li>Endpoint y clave en <em>Resource Management → Keys and endpoint</em>.</li>
+<li><strong>Language Studio</strong> (language.cognitive.azure.com): herramienta demostrativa para <strong>probar antes de integrar</strong>; se selecciona directorio, suscripción, tipo de recurso <em>Language</em> e instancia.</li>
+</ul>
+<h2 id="funcionalidades-y-casos-de-uso">Funcionalidades y casos de uso</h2>
+<table>
+<thead>
+<tr>
+<th>Funcionalidad</th>
+<th>Qué hace</th>
+<th>Casos de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Extracción de información personal (PII)</strong></td>
+<td>Modelo NER preentrenado que identifica información que podría <strong>identificar a un individuo</strong> y la clasifica (fechas, perfil de la persona, organización, nombre, dirección, nº Seguridad Social, email). El JSON incluye el texto con <strong>PII enmascarada</strong> (asteriscos) y la posición de cada entidad.</td>
+<td><strong>Auditoría</strong> (dónde y cuánta PII hay), <strong>solicitudes de derechos</strong> (acceso, rectificación, supresión/"derecho al olvido"), <strong>enmascaramiento</strong> de datos de prueba, <strong>monitorización de seguridad</strong> (bloquear envíos con PII fuera de la organización), <strong>protección de datos</strong> (evitar subir PII a ubicaciones inseguras).</td>
+</tr>
+<tr>
+<td><strong>Extracción de expresiones clave</strong></td>
+<td>Expresiones más importantes del texto (subrayadas en el original).</td>
+<td><strong>Etiquetado</strong> de contenido, <strong>clasificación por temas</strong>, <strong>optimización de búsqueda</strong> interna, análisis de <strong>feedback de clientes</strong>.</td>
+</tr>
+<tr>
+<td><strong>Vinculación de entidades (entity linking)</strong></td>
+<td>Entidades con enlace a una base de conocimiento: <strong>Wikipedia</strong>. <strong>Elimina ambigüedades</strong> por contexto y <strong>enriquece</strong> el contenido.</td>
+<td>Ej.: <em>chicken parmigiana</em> / <em>surf and turf</em> como recetas; <em>Windows</em> sistema operativo vs ventanas. Motores de búsqueda que entienden que <em>Obama</em> y <em>Barack H. Obama</em> son la misma entidad.</td>
+</tr>
+<tr>
+<td><strong>Extracción de entidades (NER)</strong></td>
+<td><strong>Generalización</strong> de la de PII. Tipos: persona, ubicación, organización, fecha y hora, cantidad, URL, e-mail, dirección postal, teléfono, evento, producto, <strong>habilidad</strong>, dirección IP. Categoría + <strong>confianza</strong>. Versión de modelo: solo <em>Generally Available</em>.</td>
+<td>Enrutar consultas al departamento adecuado; fechas/cantidades/partes en documentos legales o financieros (<strong>riesgo, cumplimiento</strong>); fármacos/síntomas/enfermedades para <strong>bases de datos estructuradas</strong> (<strong>Text Analytics for Health</strong>).</td>
+</tr>
+<tr>
+<td><strong>Análisis de sentimiento</strong></td>
+<td>Positivo/negativo/neutro a nivel de <strong>frase</strong> y <strong>documento</strong> (mix calculado a partir de las frases) + confianza. Versiones recientes: <strong>análisis de opinión</strong> (atributo, p. ej. <em>color</em>, y cualidad, p. ej. <em>bonito</em>).</td>
+<td>Detectar <strong>crisis de marca</strong> o campañas exitosas en redes; priorizar quejas en encuestas; <strong>comparar con competidores</strong>; clima laboral.</td>
+</tr>
+<tr>
+<td><strong>Detección de idioma</strong></td>
+<td>Idioma + confianza; asigna el <strong>idioma mayoritario</strong> del texto.</td>
+<td>Enrutar al agente que habla el idioma; chatbot que responde en el mismo idioma; separar reseñas <strong>antes del análisis de sentimiento</strong>; priorizar resultados de búsqueda; paso previo a <strong>reglas de moderación</strong> por país.</td>
+</tr>
+<tr>
+<td><strong>Q&amp;A (question answering)</strong></td>
+<td>"<strong>Hablar con los datos</strong>" (<em>chat with data</em>, como NotebookLM): respuesta <strong>larga y corta</strong> + confianza.</td>
+<td>Preguntas de negocio sin SQL (recuperando antes datos del BI como texto), manuales y guías, <strong>cláusulas en contratos</strong>, buscar presentaciones/notas de reuniones.</td>
+</tr>
+<tr>
+<td><strong>Generación de resúmenes</strong></td>
+<td>Resumen de <strong>texto o conversación</strong>; se indica <strong>nº de frases</strong> y <strong>propósito/aspectos</strong>. Tipos: <strong>Extractive</strong> (frases originales sin modificar), <strong>Abstractive</strong> (frases nuevas), <strong>Both</strong>. En el portal usa una API antigua → se prueba con Python.</td>
+<td>Leer informes/documentos legales más rápido, resumir <strong>hilos de correo</strong>, <em>abstracts</em>, resúmenes de <strong>transcripciones de reuniones</strong> (temas, decisiones, acciones).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="modelos-personalizados">Modelos personalizados</h3>
+<p>Cuando los modelos <em>out-of-the-box</em> no encajan. Tipos: <strong>clasificación de textos</strong> (etiqueta única o múltiple), <strong>extracción de entidades</strong> (categorías no contempladas), <strong>resúmenes</strong> (criterios propios). Pasos:
+1. Crear proyecto en <strong>Language Studio</strong>.
+2. Cargar ficheros en <strong>Azure Blob Storage</strong> y conectar el proyecto a esa ubicación.
+3. <strong>Etiquetar manualmente</strong> (clasificación: etiquetas; NER: subrayar y asignar tipo).
+4. Lanzar el <em>job</em> de entrenamiento indicando el <strong>split</strong> de datos.
+5. Revisar <strong>métricas de evaluación</strong>.
+6. Crear un <strong>endpoint</strong> para consumir el modelo vía API de AI Language.</p>
+<h2 id="uso-del-sdk-de-python-resultados-relevantes">Uso del SDK de Python (resultados relevantes)</h2>
+<ul>
+<li>Se usa <strong>Text Analytics</strong> (componente de AI Language para texto) y <strong>Language Conversations</strong> (conversaciones con turnos).</li>
+<li><strong>Resumen extractivo</strong> de un texto: devuelve las frases clave originales (limitado por nº máximo de frases).</li>
+<li><strong>Resumen de conversación</strong> (chat de soporte de una cafetera): se envían dos <strong>tareas</strong> con aspectos distintos → resumen del <strong>issue</strong> ("el cliente no puede configurar el wifi…") y de la <strong>resolution</strong> (pasos que siguió el agente).</li>
+<li><strong>PII</strong>: "The employee's SSN is 859-98-0987" → texto redactado con asteriscos; entidades <em>PersonType</em> (employee), <em>USSocialSecurityNumber</em>, <em>PhoneNumber</em>, con confianza, <em>offset</em> y longitud.</li>
+<li><strong>Entity linking</strong>: Microsoft, Bill Gates (también la mención "Gates"), Paul Allen, April 4, BASIC, Altair 8800 → URL de Wikipedia, fuente <em>Wikipedia</em>, coincidencias con confianza.</li>
+<li><strong>Detección de idioma</strong>: "Ce document est rédigé en Français" con una <strong>pista de país falsa ('us')</strong> → detecta <strong>French</strong> igualmente.</li>
+<li><strong>Frases clave</strong>: "Dr. Smith has a very modern medical office…" → <em>modern medical office</em>, <em>Dr. Smith</em>, <em>great staff</em>.</li>
+<li><strong>Entidades</strong>: "I had a wonderful trip to Seattle last week" → <em>trip</em> (Event), <em>Seattle</em> (Location/City), <em>last week</em> (DateTime/DateRange). En español ("Madrid", "semana pasada") funciona igual.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ol>
+<li>¿Qué son las <em>transparency notes</em> y por qué las exige Microsoft?</li>
+<li>¿Qué ofrece el tier Free F0 de Language? → 5.000 transacciones/mes.</li>
+<li>Diferencia entre <strong>extracción de entidades (NER)</strong>, <strong>PII</strong> y <strong>entity linking</strong>.</li>
+<li>¿Qué base de conocimiento usa el entity linking y qué problema resuelve? → Wikipedia; desambiguación por contexto.</li>
+<li>¿A qué niveles se calcula el sentimiento? ¿Qué añade el análisis de opinión?</li>
+<li>Diferencia entre resumen <strong>extractivo</strong> y <strong>abstractivo</strong>; ¿qué se puede resumir? (textos y conversaciones; en conversaciones por aspectos como <em>issue</em> y <em>resolution</em>).</li>
+<li>Cita casos de uso de la detección de PII en cumplimiento normativo (auditoría, derecho al olvido, enmascaramiento…).</li>
+<li>¿Por qué la detección de idioma suele ser un paso previo en un pipeline? (antes del sentimiento, moderación, enrutado).</li>
+<li>Pasos para crear un modelo personalizado en Language Studio (Blob Storage, etiquetado, split, métricas, endpoint).</li>
+<li>¿Qué funcionalidad de AI Language implementa el patrón "chat with data"? → Q&amp;A.</li>
+</ol></div></body></html>

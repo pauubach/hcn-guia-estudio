@@ -1,0 +1,214 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 015 PR-TEN</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 015 PR-TEN</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#qué-plantea">Qué plantea</a></li>
+<li><a href="#01-beneficios-de-la-ia-en-la-nube-igual-que-t1">01 – Beneficios de la IA en la nube (igual que T1)</a></li>
+<li><a href="#02-estado-actual-igual-que-t1">02 – Estado actual (igual que T1)</a></li>
+<li><a href="#03-tendencias-y-desarrollos-futuros">03 – Tendencias y desarrollos futuros</a><ul>
+<li><a href="#infraestructura">Infraestructura</a></li>
+<li><a href="#robótica-embodied-ai">Robótica: Embodied AI</a></li>
+<li><a href="#small-language-models-slm">Small Language Models (SLM)</a></li>
+<li><a href="#certificaciones">Certificaciones</a></li>
+</ul>
+</li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="015-pr-ten-cuáles-son-las-principales-tendencias-y-desarrollos-futuros-en-el-sector-de-ia-en-la-nube">015 PR-TEN – Cuáles son las principales tendencias y desarrollos futuros en el sector de IA en la nube</h1>
+<blockquote>
+<p>Temas relacionados: <code><a href='../teoria/T01.html'>teoria/T01_introduccion_mercado_proveedores_ia_nube.md</a></code> (beneficios, cifras, tendencias) y, para LoRA/destilación, la pregunta 8 del test del T1. ⚠️ Imágenes y vídeo (gráficas, chips, robots ALOHA/Apollo, diagramas de MoE, destilación, LoRA, temario y preguntas de las certificaciones) no transcritos.</p>
+</blockquote>
+<h2 id="qué-plantea">Qué plantea</h2>
+<p>Repaso del <strong>estado actual</strong> del sector (recapitula el T1) y de las <strong>tendencias futuras</strong>: nueva generación de <strong>chips</strong>, <strong>inferencia</strong> especializada, <strong>refrigeración</strong> de datacenters, <strong>GPU-as-a-Service</strong>, <strong>robótica (Embodied AI)</strong>, <strong>Small Language Models</strong> y su impacto en la nube, y <strong>certificaciones</strong> profesionales. No hay ejercicio de código.</p>
+<h2 id="01-beneficios-de-la-ia-en-la-nube-igual-que-t1">01 – Beneficios de la IA en la nube (igual que T1)</h2>
+<p>Reducción del plazo de adopción · Control de costes · Eficiencia en costes · Reutilización (cada vez menos peso por <strong>HuggingFace</strong>) · Costes de personal (<strong>AutoML</strong> o <strong>Copilot Studio</strong> — añadido respecto al PDF) · Software como servicio · Acceso a los últimos avances.</p>
+<h2 id="02-estado-actual-igual-que-t1">02 – Estado actual (igual que T1)</h2>
+<ul>
+<li>Wiz 2025: <strong>74 %</strong> usa IA de terceros, <strong>85 %</strong> terceros o autogestionada; +4 % 2024→2025 → <strong>estabilización</strong>.</li>
+<li>Mercado <strong>12,7 mil M$ (2024) → 178,7 mil M$ (2034)</strong>, CAGR <strong>30,6 %</strong>. Amazon y Google disparan inversiones.</li>
+<li>Gartner MQ Cloud AI Developer Services 2024: Microsoft y Google líderes <strong>5.º año consecutivo</strong>; nuevos modelos fundacionales; auge GenAI; dificultad para equilibrar experimentación con costes, gobernanza y rendimiento.</li>
+<li><strong>Dominio de OpenAI</strong>; <strong>open source</strong> (LangChain, HuggingFace) gana terreno; <strong>DeepSeek-R1</strong> reduce requisitos de hardware → workloads vuelven a infraestructura propia.</li>
+</ul>
+<h2 id="03-tendencias-y-desarrollos-futuros">03 – Tendencias y desarrollos futuros</h2>
+<h3 id="infraestructura">Infraestructura</h3>
+<p><strong>Carrera del silicio</strong>: competencia entre proveedores cloud y fabricantes de hardware por chips optimizados para IA; necesaria porque el rendimiento de los modelos fundacionales (entrenamiento e inferencia) depende de la eficiencia del hardware.</p>
+<table>
+<thead>
+<tr>
+<th>Chip / tecnología</th>
+<th>Empresa</th>
+<th>Claves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trillium = Cloud TPU v6e</strong></td>
+<td>Google Cloud</td>
+<td>6.ª generación de <strong>TPU</strong> (ASIC de Google). El <strong>cuello de botella</strong> al entrenar grandes modelos es la <strong>velocidad de acceso a memoria</strong>, más que los FLOPS. Duplica la memoria <strong>HBM</strong> por TPU (<strong>32 GB</strong>) y el ancho de banda de interconexión <strong>ICI</strong> (<strong>3.200 Gbps</strong>).</td>
+</tr>
+<tr>
+<td><strong>Blackwell Ultra</strong></td>
+<td>NVIDIA</td>
+<td><strong>208.000 M de transistores</strong> (2,6× su predecesor); <strong>mayor rendimiento por vatio</strong> → <strong>menor TCO</strong> en entrenamiento a gran escala; nueva precisión <strong>NVFP4</strong> (decimales en <strong>4 bits</strong> en vez de 16/32) y memoria <strong>HBM3E</strong> → modelos más grandes sin sacrificar velocidad.</td>
+</tr>
+<tr>
+<td><strong>LPU (Language Processing Unit)</strong></td>
+<td><strong>Groq</strong></td>
+<td>ASIC <strong>específico para inferencia</strong>. Arquitectura <strong>Tensor Streaming Processor (TSP)</strong>, <strong>determinista</strong> (sabe cuándo llegan los datos y dónde colocarlos; sin cachés grandes) → <strong>ultrabaja latencia</strong>, clave para <strong>IA de voz conversacional</strong> en tiempo real.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Foco en la inferencia</strong>: separación entre arquitecturas para <strong>entrenamiento</strong> (GPU/TPU) y para <strong>inferencia de baja latencia</strong> (p. ej. LPU).</li>
+</ul>
+<p><strong>Cuestiones medioambientales – refrigeración</strong>
+- La mayor <strong>densidad de potencia (kW por rack)</strong> hace <strong>insuficiente la refrigeración por aire</strong> → se impone la <strong>refrigeración líquida</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Cómo funciona</th>
+<th>Pros / contras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inmersión</strong></td>
+<td>Servidores sumergidos en <strong>fluidos dieléctricos</strong> no conductores</td>
+<td><strong>Más eficaz</strong>, absorbe calor uniformemente; <strong>mayor coste</strong>: reestructuración y tanques especializados</td>
+</tr>
+<tr>
+<td><strong>Liquid-to-chip</strong></td>
+<td>Refrigerante directamente sobre la superficie del chip</td>
+<td><strong>Se adapta a racks existentes</strong> con infraestructura de aire</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Además resuelven el <strong>consumo de agua</strong> de la refrigeración por aire, que usa <strong>enfriamiento por evaporación</strong> (grandes volúmenes de agua) → <strong>conflictos hídricos</strong> con comunidades locales (caso <strong>Microsoft en West Des Moines</strong>).</li>
+</ul>
+<p><strong>Proveedores especializados: GPU-as-a-Service</strong>
+- Tendencia a la <strong>hiper-especialización</strong>. <strong>CoreWeave</strong>: benchmarks varias veces más rápidos en inferencia y transferencia de datos que los proveedores generalistas, gracias a la integración óptima hardware-software:
+  - <strong>NVLink</strong> (interconexión NVIDIA): <strong>72 GPUs Blackwell + 36 CPUs Grace</strong> por rack con memoria unificada → un <strong>"súper-chip" a escala de rack</strong>.
+  - Entre racks: redes <strong>NVIDIA Quantum-2 InfiniBand</strong> sin pérdidas (<strong>≥ 400 Gb/s</strong>); ejemplo de uso: <strong>Mistral</strong> con miles de GPUs.</p>
+<h3 id="robótica-embodied-ai">Robótica: Embodied AI</h3>
+<ul>
+<li>De robots programados para tareas concretas a robots con <strong>razonamiento y contexto amplio</strong>; requieren <strong>conexión constante y de baja latencia</strong> con modelos fundacionales en la nube.</li>
+<li><strong>Gemini Robotics</strong>: modelo multimodal <strong>VLA (Vision, Language, Action)</strong>:</li>
+<li><strong>Visión</strong>: percibir entorno, objetos, ubicación 3D y estado.</li>
+<li><strong>Lenguaje</strong>: comprender instrucciones complejas ("organiza estos libros en la estantería").</li>
+<li><strong>Acción</strong>: razonar y generar un plan paso a paso para ejecutarlo físicamente.</li>
+<li>Diferencias clave: aprende nuevas tareas con <strong>unas pocas decenas de demostraciones</strong> (frente a miles); funciona en <strong>entornos desconocidos</strong> con objetos nuevos; <strong>no limitado a un tipo de robot</strong> (doble brazo <strong>ALOHA</strong> de Google, humanoide <strong>Apollo</strong> de Apptronik).</li>
+<li><strong>Integración con Google Cloud vía Vertex AI</strong>: entrenamiento en su infraestructura escalable; <strong>ciclo de vida completo</strong> (registro, versionado, despliegue para flotas de robots); servicios de alto nivel (predicción, clasificación, análisis). Los robots <strong>llaman al modelo desplegado en la nube</strong>.</li>
+<li><strong>Gemini Robotics On-Device</strong>: liberar al robot de la dependencia de la nube: <strong>procesamiento local</strong>, <strong>latencia cero</strong>, <strong>fiabilidad sin conexión</strong> (almacenes, túneles, zonas remotas). Usa <strong>versiones optimizadas y reducidas</strong> de los modelos entrenados en la nube.</li>
+<li><strong>Entrenamiento</strong>: mezcla de <strong>datos de Internet</strong> (imágenes, textos, vídeos → razonamiento generalista) y <strong>datos de demostración robótica</strong>. <strong>Uso</strong>: entrada = imágenes del entorno + instrucción en lenguaje natural → salida = <strong>secuencia de tokens de acción</strong> que el sistema de bajo nivel convierte en movimientos (p. ej. efector final a X, Y, Z con ángulo de pinza A). Un <strong>diffusion transformer</strong> parte de tokens de acción <strong>ruidosos</strong> y los "limpia" usando las demás entradas.</li>
+</ul>
+<h3 id="small-language-models-slm">Small Language Models (SLM)</h3>
+<ul>
+<li><strong>Menos parámetros (&lt; 10.000 M)</strong> frente a LLMs (GPT-4, Claude 3: cientos de miles de millones o billones). <strong>Optimizados y especializados</strong> en tareas/dominios, con <strong>rendimiento comparable</strong> a un LLM en esas tareas y mucho menor coste y tamaño.</li>
+<li>Destacan los <strong>modelos Phi de Azure</strong>.</li>
+<li><strong>Ventajas frente a LLMs</strong>: (1) <strong>menor coste</strong> de inferencia, entrenamiento y fine-tuning; (2) <strong>más rápidos</strong> (tiempo real); (3) despliegue en <strong>dispositivos con recursos limitados</strong> (móviles, servidores on premise, <strong>edge</strong>); (4) ejecución <strong>local</strong> o en nube privada → <strong>datos sensibles</strong> dentro de la infraestructura del usuario.</li>
+</ul>
+<p><strong>Métodos de entrenamiento</strong> (el notebook indica que es <strong>información complementaria</strong>, no específica de SLM en la nube):</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Idea clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pre-entrenamiento desde cero</strong></td>
+<td>Corpus más pequeño y enfocado o arquitecturas eficientes como <strong>Mixture of Experts (MoE)</strong>: una <strong>gating network</strong> elige para cada token <strong>qué expertos</strong> son relevantes → muchos parámetros totales pero <strong>solo una pequeña parte se activa</strong> por inferencia.</td>
+</tr>
+<tr>
+<td><strong>Destilación de conocimiento</strong></td>
+<td>Un LLM <strong>profesor</strong> genera salidas (<strong>soft targets</strong>: distribuciones de probabilidad, incluidas respuestas "casi correctas") que sirven de <strong>etiquetas</strong> para entrenar al SLM <strong>estudiante</strong>; se minimiza la <strong>distillation loss</strong>. Dataset = {(input original, soft target del profesor)}.</td>
+</tr>
+<tr>
+<td><strong>Fine-tuning</strong></td>
+<td>Entrenar el modelo base preentrenado con datos <strong>específicos y de alta calidad</strong> (legales, código) para especializarlo.</td>
+</tr>
+<tr>
+<td><strong>Instruction-tuning</strong></td>
+<td>Convierte un modelo base (predice la siguiente palabra) en un asistente que <strong>sigue instrucciones</strong>; datos con estructura <strong>instrucción / entrada / salida deseada</strong>; tras el pre-entrenamiento, a menudo combinado con fine-tuning.</td>
+</tr>
+<tr>
+<td><strong>LoRA (Low-Rank Adaptation)</strong></td>
+<td>Los cambios de pesos durante el fine-tuning tienen <strong>rango intrínseco bajo</strong> → la matriz de actualización se representa como <strong>producto de dos matrices pequeñas (A y B)</strong>. Pesos originales <strong>W₀ congelados</strong>; <strong>solo se entrenan A y B</strong>. Ventajas: <strong>menos parámetros entrenables → entrenamiento más rápido</strong>; cambiar la especialización en la nube cargando/descargando el <strong>pequeño archivo de adaptadores</strong> sin recargar el modelo base.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Impacto de los SLM en los servicios de IA en la nube</strong>
+- <strong>Amenazas</strong>: (1) <strong>menor dependencia de la nube para inferencia</strong> (ejecución en edge → menos consumo de GPU/TPU → menos ingresos); (2) <strong>reducción de costes operativos</strong> (SLM on premise); (3) <strong>más privacidad y cumplimiento</strong> (p. ej. <strong>GDPR</strong>; los datos no salen del entorno).
+- <strong>Oportunidades</strong>: (1) los SLM se crean a menudo por <strong>destilación</strong> desde LLMs → vender plataformas como <strong>Azure Machine Learning</strong> o <strong>Vertex AI</strong> para ello; (2) <strong>despliegues híbridos nube + edge</strong> con servicios como <strong>Azure IoT Edge</strong> o <strong>Google Distributed Cloud Edge</strong> (gestión, monitorización y actualización remota de SLMs en millones de dispositivos); (3) <strong>venta de SLMs propios y curados</strong> (vuelta al modelo de <strong>licencias</strong>, como Windows/Office).</p>
+<h3 id="certificaciones">Certificaciones</h3>
+<ul>
+<li><strong>Microsoft Certified: Azure AI Engineer Associate</strong>.</li>
+<li><strong>Google Cloud Professional Machine Learning Engineer</strong>.</li>
+<li>⚠️ Temario y preguntas de ejemplo solo en imágenes.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ul>
+<li>¿Cuál es el principal cuello de botella al entrenar grandes modelos según Google (Trillium)? → La <strong>velocidad de acceso a memoria</strong> / movimiento de datos, más que los FLOPS.</li>
+<li>¿Qué es Trillium? → <strong>Cloud TPU v6e</strong>, 6.ª generación de TPU (ASIC de Google) con el doble de HBM (32 GB) y de ancho de banda ICI.</li>
+<li>¿Qué ventaja aporta Blackwell Ultra a los clientes cloud? → Más <strong>rendimiento por vatio</strong> → <strong>menor TCO</strong> en entrenamiento; precisión <strong>NVFP4</strong> (4 bits).</li>
+<li>¿Qué diferencia a la LPU de Groq de una GPU/TPU? → Es un ASIC para <strong>inferencia</strong> con arquitectura <strong>determinista (TSP)</strong> → <strong>ultrabaja latencia</strong> (voz conversacional).</li>
+<li>¿Por qué se impone la refrigeración líquida y qué ventaja tiene liquid-to-chip frente a inmersión? → La densidad de potencia hace insuficiente el aire; liquid-to-chip <strong>se adapta a racks existentes</strong> (la inmersión es más eficaz pero más cara).</li>
+<li>¿Qué problema ambiental tiene la refrigeración por aire? → <strong>Consumo de agua</strong> por enfriamiento evaporativo (conflictos hídricos).</li>
+<li>¿Qué es GPU-as-a-Service y qué ejemplo se cita? → Proveedores <strong>hiper-especializados</strong> en cómputo GPU; <strong>CoreWeave</strong> (NVLink + InfiniBand).</li>
+<li>¿Qué significa VLA en Gemini Robotics? → <strong>Vision, Language, Action</strong>.</li>
+<li>¿Qué aporta Gemini Robotics On-Device? → Procesamiento local, latencia cero y funcionamiento <strong>sin conexión</strong>, con modelos reducidos.</li>
+<li>¿Qué servicio de Google Cloud integra el ciclo de vida de Gemini Robotics? → <strong>Vertex AI</strong>.</li>
+<li>¿Qué es un SLM y qué ventajas tiene? → &lt; 10.000 M parámetros, especializado; más barato, más rápido, desplegable en edge/local (privacidad). Ejemplo: <strong>Phi</strong> (Azure).</li>
+<li>¿Por qué los SLM amenazan a los proveedores cloud? → Menos inferencia en la nube, menos coste on premise, más privacidad local.</li>
+<li>¿Qué oportunidades abren a los proveedores? → Plataformas para <strong>destilación</strong>, despliegues <strong>híbridos nube-edge</strong> (Azure IoT Edge, Google Distributed Cloud Edge), <strong>venta/licencia de SLMs</strong>.</li>
+<li>¿En qué consiste la destilación de conocimiento? → Un LLM profesor genera soft targets con los que se entrena un modelo estudiante más pequeño.</li>
+<li>¿Cuál es la ventaja de LoRA? → Solo se entrenan dos matrices pequeñas (pesos base congelados) → <strong>ajuste rápido</strong> y adaptadores intercambiables.</li>
+<li>¿Qué es MoE? → Arquitectura con varios expertos y una <strong>gating network</strong> que activa solo los relevantes por token.</li>
+</ul></div></body></html>

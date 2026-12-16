@@ -1,0 +1,103 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 001 PR-ENT</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 001 PR-ENT</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema-planteado">Problema planteado</a></li>
+<li><a href="#ideas-generales-sobre-los-entornos-de-ia-en-la-nube">Ideas generales sobre los entornos de IA en la nube</a></li>
+<li><a href="#consideraciones-del-profesor">Consideraciones del profesor</a></li>
+<li><a href="#microsoft-azure-azure-for-students">Microsoft Azure – Azure for Students</a></li>
+<li><a href="#google-cloud-gear-google-skills">Google Cloud – GEAR + Google Skills</a></li>
+<li><a href="#resultados-relevantes">Resultados relevantes</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="001-pr-ent-cómo-crear-entornos-de-laboratorio-para-experimentación-en-la-nube">001 PR-ENT – Cómo crear entornos de laboratorio para experimentación en la nube</h1>
+<blockquote>
+<p>Tema relacionado: <code><a href='../teoria/T01.html'>teoria/T01_introduccion_mercado_proveedores_ia_nube.md</a></code>. ⚠️ Las capturas (portal de Azure for Students, catálogo <em>free tier</em>, Google GEAR / Skills, catálogos de labs) no están transcritas.</p>
+</blockquote>
+<h2 id="problema-planteado">Problema planteado</h2>
+<p>Dar de alta <strong>entornos gratuitos</strong> en los dos hiperescaladores de la asignatura (<strong>Microsoft Azure</strong> y <strong>Google Cloud</strong>) para experimentar, aprender los servicios de IA de forma práctica y replicar los ejercicios de clase.</p>
+<h2 id="ideas-generales-sobre-los-entornos-de-ia-en-la-nube">Ideas generales sobre los entornos de IA en la nube</h2>
+<ul>
+<li><strong>Funcionalidad similar</strong>, <strong>enfoques de implementación diferentes</strong>.</li>
+<li><strong>Rápida evolución</strong> para imitar a los competidores.</li>
+<li><strong>Costes elevados al escalar</strong>, pero <strong>evitan la inversión en infraestructura</strong> (conecta con T1: nube ideal en experimentación, on premise con uso intensivo).</li>
+</ul>
+<h2 id="consideraciones-del-profesor">Consideraciones del profesor</h2>
+<ul>
+<li>Se trabaja con <strong>2 proveedores (hiperescaladores): Google Cloud y Microsoft Azure</strong>.</li>
+<li>Recomendación: practicar con los <strong>labs de Google Cloud</strong> (foco en Google Cloud).</li>
+<li><strong>Azure cambia a menudo</strong> las condiciones de sus cuentas estándar y de estudiante y las <strong>regiones</strong> donde están disponibles los servicios → posibles errores al provisionar recursos.</li>
+<li>En clase se verán ejercicios completos con ambos proveedores.</li>
+<li>El examen está <strong>orientado a conceptos y diseño</strong>, no a detalles de implementación de un proveedor.</li>
+</ul>
+<h2 id="microsoft-azure-azure-for-students">Microsoft Azure – Azure for Students</h2>
+<ul>
+<li>La <strong>suscripción</strong> es lo que da acceso a los servicios de Azure.</li>
+<li><strong>Crédito de 100 USD durante 12 meses</strong>; renovable tras un año.</li>
+<li>Se verifica el estado académico con el <strong>correo de la organización</strong> (en UNIR: dominio <strong>@comunidadunir.net</strong>).</li>
+<li>Puede llegar una <strong>factura</strong> con el uso del mes anterior, pero <strong>no hay que pagarla</strong>.</li>
+<li><strong>Free tier</strong>: cada servicio tiene características y límites gratuitos; si se superan (o se usan otras características), <strong>se consumen los créditos</strong>.</li>
+<li><strong>Todos los servicios de IA y ML permiten experimentar desde el free tier</strong>.</li>
+<li>Se puede crear gratis un <strong>workspace de Azure Machine Learning</strong>, acceso a la <strong>principal plataforma de IA de Microsoft Azure</strong>.</li>
+</ul>
+<h2 id="google-cloud-gear-google-skills">Google Cloud – GEAR + Google Skills</h2>
+<ul>
+<li>Alta en el programa <strong>Google Developer Program – GEAR</strong>.</li>
+<li>Después, en <strong>Google Skills</strong> (skills.google) → <em>Subscriptions</em> → opción <strong>No cost</strong>: <strong>35 créditos mensuales</strong> gratuitos para laboratorios.</li>
+<li>Catálogo de laboratorios de <strong>machine learning</strong>, <strong>Inteligencia Artificial</strong> y <strong>GenAI</strong>.</li>
+</ul>
+<h2 id="resultados-relevantes">Resultados relevantes</h2>
+<p>No hay outputs de código (solo montaje de Drive y capturas). El resultado es disponer de: suscripción Azure for Students con crédito + workspace de Azure ML, y créditos mensuales de labs en Google Cloud.</p>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ul>
+<li>¿Qué da acceso a los servicios de Azure? → Una <strong>suscripción</strong> (p. ej. Azure for Students: 100 USD durante 12 meses).</li>
+<li>¿Qué ocurre si se superan los límites del free tier en Azure? → Empiezan a <strong>consumirse los créditos</strong> asignados.</li>
+<li>¿Cuál es la principal plataforma de IA de Azure y cómo se accede? → <strong>Azure Machine Learning</strong>, a través de un <strong>workspace</strong>.</li>
+<li>¿Qué tienen en común y en qué difieren las plataformas de IA de los distintos proveedores? → Funcionalidad similar con implementaciones distintas; evolucionan rápido imitándose entre sí.</li>
+<li>¿Cuál es el principal inconveniente económico de la nube y su principal ventaja? → <strong>Costes elevados al escalar</strong>; <strong>evita la inversión en infraestructura</strong>.</li>
+<li>¿Por qué pueden fallar las provisiones de recursos en cuentas de estudiante de Azure? → Cambian a menudo las condiciones y las <strong>regiones</strong> en las que están disponibles los servicios.</li>
+</ul></div></body></html>

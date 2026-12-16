@@ -1,0 +1,149 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 003 PR-ADP</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 003 PR-ADP</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema-planteado">Problema planteado</a></li>
+<li><a href="#servicios-y-conceptos-usados">Servicios y conceptos usados</a></li>
+<li><a href="#pasos-clave">Pasos clave</a><ul>
+<li><a href="#1-creación-del-workspace-por-sdk">1. Creación del workspace por SDK</a></li>
+<li><a href="#2-data-asset-por-sdk">2. Data asset por SDK</a></li>
+<li><a href="#3-nueva-versión-del-data-asset-preparación-de-datos">3. Nueva versión del data asset (preparación de datos)</a></li>
+<li><a href="#4-environment">4. Environment</a></li>
+<li><a href="#5-script-de-entrenamiento-mainpy-con-mlflow">5. Script de entrenamiento (main.py) con MLflow</a></li>
+<li><a href="#6-job-de-entrenamiento">6. Job de entrenamiento</a></li>
+<li><a href="#7-resultados-en-studio">7. Resultados en Studio</a></li>
+<li><a href="#8-limpieza">8. Limpieza</a></li>
+</ul>
+</li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="003-pr-adp-cómo-construir-modelos-con-azure-machine-learning-a-través-de-desarrollos-propios-sdk-python-v2">003 PR-ADP — Cómo construir modelos con Azure Machine Learning a través de desarrollos propios (SDK Python v2)</h1>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/003 PR-ADP - Cómo construir modelos con Azure Machine Learning a través de desarrollos propios.md</code>. Relacionado con <strong>Tema 2</strong> (Azure ML) y <strong>Tema 9</strong> (MLflow/MLOps). Capturas no transcritas.</p>
+</blockquote>
+<h2 id="problema-planteado">Problema planteado</h2>
+<ul>
+<li>Integrar un <strong>modelo construido por nuestra cuenta</strong> (p. ej. en JupyterLab/Colab) en el ecosistema de <strong>Azure Machine Learning</strong>, usando el <strong>SDK de Python</strong> (API de Azure ML) en lugar de la UI.</li>
+<li>Caso: predecir el <strong>impago (default) de un crédito en la siguiente cuota</strong> a partir del perfil del cliente (edad, sexo, estudios, estado civil…) y del historial de pagos. Dataset <strong>"default of credit card clients"</strong>: <strong>30.000 filas × 25 columnas</strong> (ID, LIMIT_BAL, SEX, EDUCATION, MARRIAGE, AGE, PAY_0…PAY_6, BILL_AMT1–6, PAY_AMT1–6 y objetivo <code>default payment next month</code>).</li>
+</ul>
+<h2 id="servicios-y-conceptos-usados">Servicios y conceptos usados</h2>
+<p>Paquetes <strong>azure-identity</strong> (credenciales/autenticación), <strong>azure-mgmt-resource</strong> (gestión de recursos: resource group), <strong>azure-ai-ml</strong> (toda la interacción con Azure ML: workspace, data, environments, jobs); autenticación interactiva por <strong>device code</strong>; <strong>MLClient</strong>; workspace (<strong>HBI</strong>); data asset (URI_FILE) y versionado; datastore <strong>workspaceblobstore</strong>; <strong>Parquet</strong>; <strong>environment</strong> (conda + imagen Docker Ubuntu 20.04); job <strong>command</strong>; <strong>MLflow</strong> (autolog, log_metric, log_model, save_model); registro de modelo; borrado de recursos.</p>
+<h2 id="pasos-clave">Pasos clave</h2>
+<h3 id="1-creación-del-workspace-por-sdk">1. Creación del workspace por SDK</h3>
+<ul>
+<li>Parámetros: ID de <strong>suscripción</strong>, <strong>resource group</strong> (<code>unir-azure-ml</code>), <strong>ubicación</strong>, nombre del workspace.</li>
+<li>Autenticación con <strong>DeviceCodeCredential</strong> (URL + código de un solo uso).</li>
+<li><strong>ResourceManagementClient</strong> → crea el resource group (solo requiere ubicación).</li>
+<li><strong>MLClient</strong> (credenciales + suscripción + resource group) → define el <strong>Workspace</strong> (nombre, ubicación, display name, descripción, <code>hbi_workspace=False</code>).</li>
+<li><strong>HBI (High Business Impact)</strong>: configuración de seguridad que implica <strong>reducción de telemetría</strong> (no exponer información sensible) y <strong>cifrado adicional</strong> (discos temporales de las VMs cifrados en reposo).</li>
+<li>Output de creación (despliegue vía <strong>ARM</strong>, ~1 min): se crean <strong>Storage Account, Key Vault, Log Analytics Workspace, AzureML Workspace, Application Insights</strong> (tiempo total 1m 3s / 1m 19s). (Observación: en este output no aparece el Container Registry; en el tema se cita como recurso asociado.)</li>
+<li>Error posible: <em>"Soft-deleted workspace exists. Please purge or recover it"</em> → purgar el workspace borrado de forma no definitiva.</li>
+</ul>
+<h3 id="2-data-asset-por-sdk">2. Data asset por SDK</h3>
+<ul>
+<li><strong>Data asset</strong> = abstracción que representa un conjunto de datos y apunta a: un <strong>datastore</strong> (conexión a un origen con autenticación, para no manejar credenciales), una ruta de <strong>Azure Storage</strong> (<strong>Datastore URI</strong>) o una <strong>URL</strong> (<strong>Storage URI</strong>).</li>
+<li>Se crea un data asset <code>credit-card</code>, versión <strong><code>initial</code></strong>, tipo <strong>URI_FILE</strong> (fichero; la alternativa es carpeta), desde un CSV local que <strong>al crearse se sube a Azure Storage</strong>.</li>
+<li><strong>Versionado</strong> → trazabilidad de con qué datos exactos se entrenó un modelo. Se comprueba si ya existe esa nombre+versión (<code>get</code>) y si no, <code>create_or_update</code> (sirve para <strong>crear o versionar</strong>).</li>
+<li><strong>Datastore</strong> = configuración de conexión a una cuenta de almacenamiento; <strong>data asset</strong> = ubicación concreta dentro del datastore. Internamente se usa el datastore por defecto <strong>workspaceblobstore</strong> (contenedor de Azure Blob Storage).</li>
+</ul>
+<h3 id="3-nueva-versión-del-data-asset-preparación-de-datos">3. Nueva versión del data asset (preparación de datos)</h3>
+<ul>
+<li>Problemas detectados en el CSV: <strong>doble cabecera</strong>, columna <strong>ID</strong> inútil, <strong>espacios</strong> en el nombre de la variable objetivo.</li>
+<li>Correcciones: quedarse con la 2ª cabecera, renombrar objetivo a <code>default</code>, eliminar ID, y <strong>convertir a Parquet</strong>.</li>
+<li><strong>Ventajas de Parquet frente a CSV</strong>:</li>
+<li><strong>Compresión y codificación por columna</strong> (p. ej. diccionario para categóricas) → reduce tamaño <strong>75–80%</strong> (aquí 2,90 MB → 1,58 MB).</li>
+<li><strong>Almacenamiento columnar</strong> → cargar solo las variables necesarias.</li>
+<li><strong>Schema y metadatos</strong> dentro del fichero → tipos de datos correctos.</li>
+<li>Matiz: <code>to_parquet()</code> <strong>infiere</strong> los tipos, menos consistente que una definición explícita.</li>
+<li>Nueva versión con nombre basado en <strong>timestamp</strong> (<code>cleaned&lt;fecha&gt;</code>), descripción y <strong>tags</strong> (<code>training_data: true</code>, <code>format: parquet</code>). El data asset apunta ahora a la <strong>última versión</strong> y se conservan todas.</li>
+</ul>
+<h3 id="4-environment">4. Environment</h3>
+<ul>
+<li><strong>Environment</strong> = <strong>definición de una imagen Docker</strong> (SO, software, librerías). La imagen se construye <strong>al crear el entorno o cuando lo invoca un job</strong>; luego se convierte en <strong>contenedor</strong> en el compute de entrenamiento.</li>
+<li>Fichero <strong>conda.yaml</strong>: canal <strong>conda-forge</strong> (canal comunitario), Python 3.8, numpy, scikit-learn 1.0.2, pandas…, y paquetes <strong>pip</strong> (mlflow 2.8.0, azureml-mlflow, inference-schema…).</li>
+<li>Environment <code>aml-scikit-learn</code> con conda file + imagen base <strong><code>openmpi4.1.0-ubuntu20.04</code></strong> (Ubuntu 20.04) y tags. Registrado como <strong>versión 1</strong>; los environments son <strong>versionables</strong>.</li>
+<li>La imagen la construye el job <strong>prepare_image</strong>.</li>
+</ul>
+<h3 id="5-script-de-entrenamiento-mainpy-con-mlflow">5. Script de entrenamiento (main.py) con MLflow</h3>
+<ul>
+<li>Parámetros: ruta de datos (<code>azureml:&lt;data asset&gt;</code>), ratio test (0,25 por defecto), <strong>n_estimators</strong> (nº de etapas de boosting, 100), <strong>learning_rate</strong> (cuánto se reduce la contribución de cada nuevo árbol, 0,1), nombre del modelo a registrar.</li>
+<li>Flujo: <code>mlflow.start_run()</code> (experimento por defecto: Azure lo llama <strong>"content"</strong>) → <strong><code>mlflow.sklearn.autolog()</code></strong> → lectura CSV → <strong>log_metric</strong> de num_samples y num_features → split → <strong>GradientBoostingClassifier</strong> → classification_report → <strong><code>log_model()</code></strong> (empaqueta el modelo como artefacto <strong>y lo registra en Azure ML</strong>) → <strong><code>save_model()</code></strong> (solo guarda el fichero; útil si el modelo fuera entrada de un pipeline posterior) → <code>end_run()</code>.</li>
+</ul>
+<h3 id="6-job-de-entrenamiento">6. Job de entrenamiento</h3>
+<ul>
+<li>Job tipo <strong>command</strong>: inputs (data asset <code>azureml:credit-card:initial</code>, test_train_ratio=0,2, learning_rate=0,25, nombre de modelo <code>credit_defaults_model</code>), carpeta de código, comando, environment <strong><code>aml-scikit-learn@latest</code></strong> (@latest = última versión), display name.</li>
+<li><strong>No se indica compute</strong> → Azure decide <strong>cuántos nodos y de qué tipo</strong> (serverless; en el output <code>compute: None</code>, tipo <code>amlctrain</code>).</li>
+<li>Output: experimento <strong>content</strong>, estado <em>Starting</em>, enlace a Studio; <strong>servicio de Tracking MLflow</strong> del workspace (<code>azureml://…/mlflow/v1.0/...</code>); salida por defecto en el datastore <strong>workspaceartifactstore</strong>; input montado en modo <strong>ro_mount</strong>, output <strong>rw_mount</strong>.</li>
+<li>(Observación: el job usa la versión <code>initial</code> —CSV original, leído con header=1 e index_col=0—, no la versión Parquet limpia.)</li>
+</ul>
+<h3 id="7-resultados-en-studio">7. Resultados en Studio</h3>
+<ul>
+<li><strong>Inputs/outputs</strong> del job: data asset credit-card:initial (un input "dataset" es <em>dummy</em>). El artefacto del modelo aparece <strong>dos veces</strong> por usar <strong>autolog() y log_model()</strong>.</li>
+<li><strong>Metrics</strong>: métricas registradas. <strong>Images</strong>: gráficas por defecto de MLflow para Gradient Boosting: <strong>matriz de confusión, precision-recall, curva ROC</strong>. ⚠️ Valores concretos solo en capturas.</li>
+<li><strong>Outputs + logs</strong>: <code>std_log.txt</code> con los print().</li>
+<li>Modelo registrado en <strong>Models</strong>.</li>
+</ul>
+<h3 id="8-limpieza">8. Limpieza</h3>
+<ul>
+<li>Borrar el workspace <strong>con sus recursos dependientes</strong> y el resource group → <strong>evitar consumo innecesario</strong>.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ol>
+<li>¿Qué ventaja aporta usar el SDK de Python frente a Studio UI? → Reproducibilidad, trazabilidad y reutilización de código (automatizar).</li>
+<li>¿Qué papel tienen azure-identity, azure-mgmt-resource y azure-ai-ml? → Autenticación / gestión de recursos (resource group) / interacción con Azure ML.</li>
+<li>¿Qué implica marcar un workspace como HBI? → Menos telemetría y cifrado adicional de discos temporales de las VMs.</li>
+<li>¿Qué recursos se crean junto con un workspace? → Storage Account, Key Vault, Application Insights (+ Log Analytics), Container Registry.</li>
+<li>¿Por qué versionar data assets? → Trazabilidad exacta de los datos con que se entrenó cada modelo.</li>
+<li>Diferencia datastore / data asset → conexión (con credenciales) a la cuenta de almacenamiento vs ubicación concreta de unos datos dentro de ella.</li>
+<li>Ventajas de Parquet frente a CSV → compresión por columna (−75-80%), formato columnar, schema embebido.</li>
+<li>¿Qué es un environment y cuándo se construye su imagen? → Definición de imagen Docker (SO + librerías); al crearlo o al invocarlo un job (job prepare_image).</li>
+<li>¿Qué pasa si no se especifica compute en un job? → Azure decide nº y tipo de nodos (serverless).</li>
+<li>Diferencia entre <code>log_model()</code> y <code>save_model()</code> de MLflow → registrar el modelo como artefacto en el workspace vs solo guardarlo en fichero.</li>
+<li>¿Qué hace <code>autolog()</code>? → Registra automáticamente parámetros, métricas, gráficas (matriz de confusión, PR, ROC) y el modelo.</li>
+<li>¿Cómo se relaciona Azure ML con MLflow? → El workspace expone un servidor de tracking MLflow; los runs quedan en experimentos de Azure ML.</li>
+<li>¿Por qué eliminar los recursos al final? → Evitar costes por consumo innecesario.</li>
+</ol></div></body></html>

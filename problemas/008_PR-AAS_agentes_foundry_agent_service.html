@@ -1,0 +1,114 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 008 PR-AAS</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 008 PR-AAS</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#qué-problema-plantea">Qué problema plantea</a></li>
+<li><a href="#servicios-y-conceptos-usados">Servicios y conceptos usados</a></li>
+<li><a href="#pasos-clave">Pasos clave</a></li>
+<li><a href="#resultados-relevantes">Resultados relevantes</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+<li><a href="#novedades-de-la-versión-cómo-diseñar-agentes-inteligentes-con-azure-ai-foundry-agent-service-sin-2026-new-foundry">Novedades de la versión "Cómo diseñar agentes inteligentes con Azure AI Foundry Agent Service" (sin "2026 - new Foundry")</a></li>
+</ul>
+</div>
+</nav><h1 id="008-pr-aas-cómo-diseñar-agentes-inteligentes-con-azure-ai-foundry-agent-service-versión-2026-new-foundry">008 PR-AAS — Cómo diseñar agentes inteligentes con Azure AI Foundry Agent Service (versión 2026, "new Foundry")</h1>
+<blockquote>
+<p>Relacionado con: Tema 5. ⚠️ Las capturas del notebook (portal, Agent2Agent, monitorización, publicación) no están transcritas.</p>
+</blockquote>
+<h2 id="qué-problema-plantea">Qué problema plantea</h2>
+<p>Crear varios agentes en <strong>Azure AI Foundry Agent Service</strong>, cada uno para un escenario típico de una organización, <strong>de forma programática</strong> (Python), de modo que puedan integrarse en cualquier aplicación de negocio. Escenarios: agente conversacional básico, agente que consulta documentos (File Search), agente con llamada a funciones, agente con Code Interpreter; más multiagente (Agent2Agent), monitorización y publicación.</p>
+<h2 id="servicios-y-conceptos-usados">Servicios y conceptos usados</h2>
+<ul>
+<li><strong>Microsoft/Azure AI Foundry</strong> (portal https://ai.azure.com, descrito como <strong>wrapper</strong> de los servicios de IA de Azure): <strong>recurso</strong> → <strong>proyecto</strong> (agrupa recursos de IA relacionados) → <strong>model deployments</strong>.</li>
+<li>Modelo <strong>gpt-5.4-mini</strong>, despliegue <strong>Global Standard</strong> (por defecto): recursos globales <strong>no dedicados</strong>, facturación <strong>por tokens</strong>, límite <strong>150.000 tokens/min</strong> (la guía del Tema 5 indica 50 000 con gpt-4o). Alternativa <strong>Provisioned Throughput</strong>: capacidad reservada por hora o mes.</li>
+<li>Al desplegar: <strong>versión</strong> (siempre por fecha) y <strong>política de actualización</strong> (con nueva versión / cuando la actual quede obsoleta / manual). El modelo incluye <strong>filtrado de contenidos</strong> (prompts y respuestas).</li>
+<li><strong>Project endpoint</strong> para acceder al proyecto. La API de agentes <strong>no admite API key</strong> → autenticación interactiva (<strong>DeviceCodeCredential</strong>, porque DefaultAzureCredential requiere el cliente <code>az</code>, no disponible en Colab). La autenticación es <strong>lazy</strong> (se pide al primer uso).</li>
+<li>SDK: paquetes de proyectos de AI Foundry, identidad (autenticación) y OpenAI.</li>
+<li>Tools: <strong>FileSearchTool</strong> (vector store), <strong>FunctionTool</strong>, <strong>CodeInterpreterTool</strong>.</li>
+</ul>
+<h2 id="pasos-clave">Pasos clave</h2>
+<ol>
+<li><strong>Crear proyecto</strong> en Foundry: nombre del proyecto, nombre del recurso AI Foundry, suscripción, región, grupo de recursos (un par de minutos).</li>
+<li><strong>Desplegar el modelo</strong> (Build → Deployments / Discover → Models).</li>
+<li><strong>Interacción directa con el modelo</strong> (chat completions con system message "writing assistant" + prompt "poema sobre flores"): aquí <strong>solo se usa el LLM, no hay agente</strong>.</li>
+<li><strong>Primer agente</strong>: definición con modelo + <strong>instructions</strong>; se crea una <strong>versión</strong> del agente con un nombre; se crea una <strong>conversación</strong> (almacena los mensajes usuario-agente); las peticiones se envían <strong>referenciando al agente</strong> (las procesa el agente, no el LLM directamente). Pregunta "tamaño de Francia en millas²" → ~248.600; después "¿y la capital?" → <strong>Paris</strong>: demuestra que la conversación mantiene <strong>contexto</strong>. El agente aparece en la sección <strong>Agents</strong> del portal. Se <strong>borra</strong> para evitar consumos.</li>
+<li><strong>Agente con documentos (File Search)</strong>: se sube un fichero (product_info_1.md) a un <strong>vector store</strong> (BD vectorial que indexa el contenido para recuperar fragmentos relevantes ante una query del LLM sobre información que no conoce). El agente, con FileSearchTool, responde "Tell me about Contoso products" → <strong>TrailMaster X4 Tent</strong>, 250 $, 4 personas, 3 estaciones, garantía 2 años… Se borran agente y vector store.</li>
+<li><strong>Llamada a funciones</strong>: función local <code>get_horoscope</code>. <strong>El código de la función no se envía a la nube</strong>, solo <strong>nombre, descripción y esquema de parámetros</strong>. El agente <strong>decide</strong> a partir de la descripción si la tool resuelve la tarea y devuelve un item <strong>function_call</strong>; el cliente ejecuta la función <strong>localmente</strong> y devuelve el resultado (function_call_output); el agente construye la respuesta final ("Aquarius: Next Tuesday you will befriend a baby otter.").</li>
+<li><strong>Code Interpreter</strong>: se sube un CSV (resultados trimestrales NIFTY 500); petición: gráfico de barras del beneficio operativo del sector TRANSPORTATION. El agente <strong>genera y ejecuta Python dinámicamente</strong>, produce un PNG que llega como <strong>annotation</strong> (container_file_citation) y se descarga desde el <strong>contenedor</strong>. En el <strong>Playground</strong> puede verse el código generado.</li>
+<li><strong>Agent2Agent (multiagente)</strong>: conectar agentes especializados al principal; cada uno tiene una <strong>descripción</strong> que permite al principal <strong>decidir cuándo invocarlo</strong>. Enfoque <strong>modular</strong>, más mantenible que un <strong>superagente monolítico</strong>.</li>
+<li><strong>Monitorización</strong>: sección <strong>Operate</strong> del portal.</li>
+<li><strong>Publicación</strong>: lo habitual es integrar el agente en una <strong>aplicación de negocio</strong>; los <strong>conversacionales</strong> pueden publicarse en <strong>Microsoft 365</strong> o <strong>Microsoft Teams</strong>.</li>
+</ol>
+<h2 id="resultados-relevantes">Resultados relevantes</h2>
+<ul>
+<li>Diferencia práctica entre <strong>llamar al modelo</strong> y <strong>usar un agente</strong> (instrucciones persistentes, conversación con contexto, tools).</li>
+<li>El agente con File Search responde con datos que el LLM no conoce (RAG sobre vector store).</li>
+<li>En function calling la ejecución es <strong>local</strong>; la nube solo decide y formula la llamada.</li>
+<li>Buenas prácticas de coste: <strong>borrar</strong> agentes, vector stores y conversaciones al terminar.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ul>
+<li>¿Qué diferencia hay entre enviar un prompt al modelo desplegado y enviarlo a un agente? (El agente añade instrucciones, conversación con contexto y tools; la petición se procesa por el agente.)</li>
+<li>¿Qué almacena una conversación/thread y por qué permite responder "¿y la capital?"? (Histórico de mensajes → contexto.)</li>
+<li>¿Cómo se incorpora conocimiento de documentos propios a un agente? (File Search → vector store/BD vectorial que indexa y recupera fragmentos relevantes.)</li>
+<li>En function calling, ¿se envía el código de la función a Azure? (No: solo nombre, descripción y esquema de parámetros; se ejecuta en local.)</li>
+<li>¿Quién decide invocar una tool y en base a qué? (El agente/LLM, a partir de la descripción de la tool y la tarea.)</li>
+<li>¿Qué permite Code Interpreter y cómo se obtiene un fichero generado? (Genera/ejecuta Python; el fichero llega como anotación y se descarga del contenedor.)</li>
+<li>¿Qué tipo de despliegue es Global Standard y cómo factura? (Global, no dedicado, por tokens, con límite TPM.) ¿Y Provisioned Throughput? (Capacidad reservada.)</li>
+<li>¿Por qué no se usa API key con la API de agentes en el ejercicio? (No la soporta; autenticación Entra interactiva.)</li>
+<li>Ventaja de Agent2Agent frente a un superagente. (Modularidad, mantenimiento; la descripción de cada agente guía la delegación.)</li>
+<li>¿Dónde se publica un agente conversacional de Foundry? (Microsoft 365 / Teams; lo habitual, integrarlo en una app de negocio.)</li>
+</ul>
+<h2 id="novedades-de-la-versión-cómo-diseñar-agentes-inteligentes-con-azure-ai-foundry-agent-service-sin-2026-new-foundry">Novedades de la versión "Cómo diseñar agentes inteligentes con Azure AI Foundry Agent Service" (sin "2026 - new Foundry")</h2>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/008 PR-AAS - Cómo diseñar agentes inteligentes con Azure AI Foundry Agent Service.md</code>. Prácticamente igual a la versión resumida (mismos ejercicios, modelo y resultados equivalentes); cambian detalles de navegación y algunas aclaraciones conceptuales:
+- Creación del proyecto: <strong>Create an agent → Create a new project</strong> (o <strong>Create project</strong> si ya hay uno). Despliegues en <strong>Build → Models → Deployments</strong>.
+- Paquetes: proyectos de AI Foundry, <strong>API de modelos de OpenAI</strong> y autenticación.
+- Se recalca que el primer agente usa la <strong>Responses API</strong> (referenciando <strong>conversación y agente</strong>), mientras que la interacción directa con el modelo usa <strong>Chat Completions</strong> (<code>chat.completions.create</code>).
+- <strong>File Search (aclaración nueva)</strong>: el LLM recibe como contexto la <strong>lista de tools</strong> disponibles y por eso sabe cuándo consultar el vector store; <strong>la llamada al vector store no la hace el LLM sino el agente</strong>, a partir de la petición que formula el LLM, y el agente devuelve los fragmentos al LLM para que componga la respuesta. El identificador del vector store se pasa como argumento de la tool.
+- Function calling: quien decide invocar la función es el agente, "en realidad el <strong>LLM</strong>".
+- Agent2Agent: la descripción de cada agente se denomina <strong>agent card</strong>.
+- Se retrasa el borrado de recursos para ver datos en <strong>Operate</strong>; publicación en M365/Teams vía <strong>Build → Agents → MyAgent → Publish</strong>.</p>
+</blockquote></div></body></html>

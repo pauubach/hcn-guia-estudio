@@ -1,0 +1,162 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 007 PR-AVI</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 007 PR-AVI</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema-planteado">Problema planteado</a></li>
+<li><a href="#servicios-y-conceptos-usados">Servicios y conceptos usados</a></li>
+<li><a href="#pasos-clave">Pasos clave</a><ul>
+<li><a href="#1-preparación-del-entorno-recurso-microsoft-foundry">1. Preparación del entorno (recurso Microsoft Foundry)</a></li>
+<li><a href="#2-document-intelligence-sdk-python">2. Document Intelligence (SDK Python)</a></li>
+<li><a href="#3-ai-vision-image-analysis-sdk-python">3. AI Vision – Image Analysis (SDK Python)</a></li>
+<li><a href="#4-azure-ai-content-understanding-api-rest-con-curl">4. Azure AI Content Understanding (API REST con curl)</a></li>
+</ul>
+</li>
+<li><a href="#resultados-conclusiones-del-notebook">Resultados / conclusiones del notebook</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="007-pr-avi-cómo-integrar-las-capacidades-de-visión-artificial-de-azure-en-aplicaciones-de-negocio">007 PR-AVI – Cómo integrar las capacidades de visión artificial de Azure en aplicaciones de negocio</h1>
+<blockquote>
+<p>Tema relacionado: <code><a href='../teoria/T04.html'>teoria/T04_vision_artificial_azure.md</a></code>. ⚠️ Las capturas de pantalla del notebook no están transcritas.</p>
+</blockquote>
+<h2 id="problema-planteado">Problema planteado</h2>
+<p><strong>Optimizar procesos mediante visión artificial</strong>: suprimir tareas humanas <strong>repetitivas y tediosas</strong> (vigilar cámaras, clasificar/describir colecciones de imágenes, detectar anomalías en imágenes o vídeo). Justificación:
+- Provocan <strong>fatiga</strong> → baja el rendimiento y la calidad con el tiempo.
+- Algunas son <strong>críticas</strong> (coste de un error humano muy alto).
+- Hacerlas a mano <strong>dispara el coste</strong> e impide crecer y crear empleo cualificado.
+- Una IA las hace en un <strong>tiempo drásticamente inferior</strong>.</p>
+<h2 id="servicios-y-conceptos-usados">Servicios y conceptos usados</h2>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Uso en la práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microsoft Foundry</strong> (recurso <strong>multi-servicio</strong>)</td>
+<td>Un único recurso/endpoint da acceso a imagen, vídeo, audio y texto.</td>
+</tr>
+<tr>
+<td><strong>Azure Document Intelligence</strong></td>
+<td>Extracción de texto, casillas y tablas de un PDF (modelo <strong>prebuilt-layout</strong>).</td>
+</tr>
+<tr>
+<td><strong>Azure AI Vision – Image Analysis</strong></td>
+<td>Caption, OCR (read), tags, objetos, personas, dense captions, smart crops.</td>
+</tr>
+<tr>
+<td><strong>Azure AI Content Understanding</strong></td>
+<td>Análisis <strong>multimodal</strong> de documento, imagen, audio y vídeo con analizadores preconstruidos vía API REST.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pasos-clave">Pasos clave</h2>
+<h3 id="1-preparación-del-entorno-recurso-microsoft-foundry">1. Preparación del entorno (recurso Microsoft Foundry)</h3>
+<ul>
+<li>Se crea un recurso <strong>multi-servicio</strong> indicando suscripción, grupo de recursos, región y <strong>nombre del proyecto</strong>.</li>
+<li><strong>Proyecto</strong>: agrupa recursos relacionados (p. ej. <em>Deployed Models</em> para agentes) en una unidad independiente; cada proyecto puede corresponder a un caso de uso o entorno.</li>
+<li><strong>Recurso</strong>: comparte configuración común (seguridad, acceso a datos, herramientas conectadas) entre todos los proyectos.</li>
+<li>Debe crearse en <strong>East US</strong> para tener la versión de API de Document Intelligence usada por el SDK.</li>
+<li><strong>Storage</strong>: se pueden indicar <strong>fuentes externas</strong> en lugar del almacenamiento interno por defecto.</li>
+<li><strong>Network</strong>: por defecto acceso desde Internet; en producción se puede <strong>restringir a redes virtuales o VPN</strong>.</li>
+<li><strong>Identidad gestionada</strong>: permite que el recurso <strong>se autentique en otros recursos de Azure</strong> (Key Vault, Storage Account) sin código de autenticación específico.</li>
+<li><strong>System assigned</strong>: ligada al recurso (se elimina con él) → la usada.</li>
+<li><strong>User assigned</strong>: reutilizable por <strong>múltiples recursos</strong> con necesidades de acceso similares.</li>
+<li><strong>Cifrado</strong>: datos en tránsito y en reposo <strong>cifrados automáticamente</strong>; opción de <strong>clave propia</strong> para que Microsoft no pueda acceder.</li>
+</ul>
+<h3 id="2-document-intelligence-sdk-python">2. Document Intelligence (SDK Python)</h3>
+<ul>
+<li>Se instala el SDK, se configuran <strong>URL del endpoint y API key</strong> (del portal) y se analiza un PDF local con <strong>prebuilt-layout</strong> (análisis asíncrono).</li>
+<li>Se comprueba si hay <strong>texto manuscrito</strong> → resultado: no.</li>
+<li>Por página: tamaño (8,5 × 11 <strong>pulgadas</strong>), <strong>líneas</strong> (con <em>bounding polygon</em>) y <strong>palabras</strong> con confianza (≈0,99), <strong>casillas de verificación</strong> (<em>selection marks</em>: SELECTED / UNSELECTED).</li>
+<li>La API devuelve <strong>palabras y líneas por separado</strong> → se necesita una función auxiliar para asignar palabras a cada línea por su <em>span</em>.</li>
+<li><strong>Tablas</strong>: nº filas/columnas, ubicación y contenido de cada celda (tabla 0: 5×3; tabla 1: 2×2).</li>
+<li><em>Bounding polygon</em> = <strong>8 valores</strong> (4 vértices: sup. izq., sup. der., inf. der., inf. izq.).</li>
+</ul>
+<h3 id="3-ai-vision-image-analysis-sdk-python">3. AI Vision – Image Analysis (SDK Python)</h3>
+<ul>
+<li>Se <strong>reutilizan endpoint y key</strong> del recurso Foundry (multi-servicio).</li>
+<li><strong>Análisis básico</strong> (imagen por URL): características <strong>CAPTION</strong> y <strong>READ</strong> → caption <em>"a man pointing at a screen"</em> (confianza 0,78) y líneas de texto de la pantalla con coordenadas respecto a la esquina superior izquierda. Parámetro <em>gender_neutral_caption</em>: con True la descripción pasa a <em>"a person pointing at a screen"</em>.</li>
+<li><strong>Análisis avanzado</strong> (imagen local): TAGS, OBJECTS, CAPTION, DENSE_CAPTIONS, READ, SMART_CROPS, PEOPLE.</li>
+<li>Metadatos: 692 × 1038 px, versión de modelo 2023-10-01.</li>
+<li><strong>Dense captions</strong>: ~10 descripciones, cada una con su región (<em>bounding box</em>).</li>
+<li><strong>Tags</strong>: text, clothing, person, display device, indoor… con confianza.</li>
+<li><strong>Objetos</strong>: person (0,905) y television (0,808).</li>
+<li><strong>Personas</strong>: solo una detección con confianza alta (0,96); el resto ≈0.</li>
+<li><strong>Smart crops</strong> con <em>aspect ratios</em> 0,9 y 1,33 → se genera la imagen recortada y se comprueba la proporción.</li>
+</ul>
+<h3 id="4-azure-ai-content-understanding-api-rest-con-curl">4. Azure AI Content Understanding (API REST con curl)</h3>
+<ul>
+<li>Nuevo recurso Foundry en una <strong>región que soporte Content Understanding</strong>: westus, swedencentral, australiaeast.</li>
+<li>Mecánica <strong>asíncrona</strong>: petición POST al analizador → respuesta <strong>202</strong> con <strong>request-id</strong> (<em>operation-location</em>) → consulta GET del estado (<em>Running</em> → <em>Succeeded</em>) → resultado JSON.</li>
+<li>Analizadores preconstruidos:</li>
+<li><strong>prebuilt-documentAnalyzer</strong> (factura PDF): contenido en <strong>markdown</strong>, campo <strong>Summary</strong>, páginas, palabras, líneas, párrafos (con roles como <em>title</em>), secciones y tablas.</li>
+<li><strong>prebuilt-imageAnalyzer</strong> (gráfico de tarta): <strong>Summary</strong> textual describiendo el gráfico y sus porcentajes.</li>
+<li><strong>prebuilt-audioAnalyzer</strong> (llamada a un call-center): transcripción <strong>WEBVTT</strong> con <strong>identificación de hablantes</strong> (Speaker 1/2), marcas de tiempo por frase y palabra, y <strong>Summary</strong>.</li>
+<li><strong>prebuilt-videoAnalyzer</strong>: segmentos con descripción, transcripción, <strong>key frames</strong>, tiempos de <strong>cambio de plano</strong> (<em>camera shots</em>), dimensiones.</li>
+<li>La versión de API preview usada anuncia su retirada (cabecera de <em>deprecating</em>).</li>
+</ul>
+<h2 id="resultados-conclusiones-del-notebook">Resultados / conclusiones del notebook</h2>
+<ul>
+<li>Azure ofrece servicios de visión para <strong>casos de uso comunes</strong>; también se pueden <strong>entrenar modelos personalizados</strong> para escenarios no contemplados.</li>
+<li><strong>Todos los servicios tienen API REST</strong>; algunos ofrecen <strong>SDK</strong> para varios lenguajes.</li>
+<li><strong>Facturación por consumo</strong> y según el <strong>tier</strong> elegido.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ol>
+<li>¿Qué ventaja tiene un recurso <strong>multi-servicio</strong> (Microsoft Foundry) frente a instancias separadas? → Un único endpoint/credencial para varias capacidades (imagen, vídeo, audio, texto) y configuración común (seguridad, datos, herramientas) compartida entre proyectos.</li>
+<li>Diferencia entre <strong>proyecto</strong> y <strong>recurso</strong> en Foundry.</li>
+<li>Diferencia entre identidad gestionada <strong>System assigned</strong> y <strong>User assigned</strong>.</li>
+<li>¿Qué opción de seguridad impide que Microsoft acceda a los datos cifrados? → Clave de cifrado propia.</li>
+<li>¿Qué elementos extrae Document Intelligence con el modelo <em>layout</em>? → Líneas, palabras, casillas de verificación, tablas, detección de manuscrito.</li>
+<li>¿Qué diferencia hay entre <em>caption</em> y <em>dense captions</em>? ¿Para qué sirve <em>smart crop</em>?</li>
+<li>¿Qué efecto tiene la opción de <em>caption</em> neutra en género?</li>
+<li>¿Cómo funciona una petición a Content Understanding? → Asíncrona: POST devuelve request-id (202) y se consulta el estado hasta <em>Succeeded</em>.</li>
+<li>¿Qué tipos de contenido cubre Content Understanding y qué aporta en audio? → Documento, imagen, audio y vídeo; en audio transcripción con diarización (hablantes) y resumen.</li>
+<li>¿Cómo se factura el uso de estos servicios? → Por consumo y según el tier.</li>
+</ol></div></body></html>

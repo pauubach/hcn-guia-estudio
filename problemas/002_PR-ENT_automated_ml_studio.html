@@ -1,0 +1,154 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 002 PR-ENT</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 002 PR-ENT</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema-planteado">Problema planteado</a></li>
+<li><a href="#servicios-y-conceptos-usados">Servicios y conceptos usados</a></li>
+<li><a href="#pasos-clave">Pasos clave</a><ul>
+<li><a href="#1-preparación-del-entorno">1. Preparación del entorno</a></li>
+<li><a href="#2-creación-del-data-asset">2. Creación del data asset</a></li>
+<li><a href="#3-creación-del-modelo-automated-ml-job">3. Creación del modelo (Automated ML job)</a></li>
+<li><a href="#4-resultados">4. Resultados</a></li>
+<li><a href="#5-registro-del-modelo">5. Registro del modelo</a></li>
+<li><a href="#6-despliegue">6. Despliegue</a></li>
+</ul>
+</li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="002-pr-ent-primer-ejercicio-con-automated-ml-azure-ml-studio-sin-código">002 PR-ENT — Primer ejercicio con Automated ML (Azure ML Studio, sin código)</h1>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/002 PR-ENT - Primer ejercicio con Automated ML.md</code>. Relacionado con <strong>Tema 2</strong> (Azure Machine Learning). Las capturas (imágenes) no están transcritas; se resume el texto que las acompaña.</p>
+</blockquote>
+<h2 id="problema-planteado">Problema planteado</h2>
+<ul>
+<li>Entrenar y desplegar un modelo de <strong>clasificación</strong> con <strong>Automated ML</strong> usando solo la interfaz web <strong>Azure ML Studio (Studio UI)</strong>: <strong>sin escribir código</strong>, sin elegir algoritmo ni ajustar hiperparámetros.</li>
+<li>Dataset: <strong>Bank Marketing</strong> (UCI), <code>bank-full.csv</code> renombrado a <code>bank_marketing_train_data.csv</code>.</li>
+<li><strong>Variable objetivo <code>y</code></strong>: si el cliente <strong>contrató o no un depósito a plazo fijo</strong>. Las demás variables describen el perfil del cliente (age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, pdays, previous, poutcome).</li>
+<li>Utilidad de negocio: orientar las campañas comerciales a los clientes con más probabilidad de contratar.</li>
+</ul>
+<h2 id="servicios-y-conceptos-usados">Servicios y conceptos usados</h2>
+<p>Workspace, Azure ML Studio, Resource Providers, resource group, Storage Account, Key Vault, Application Insights, Log Analytics, Container Registry, data asset, MLtable, datastore (workspaceblobstore), Automated ML job, experimento, compute serverless / cluster, data guardrails, registro de modelos (MLflow/Triton), artifact store, real-time endpoint, deployment, environment (imagen Docker), tráfico Canary / A/B, REST endpoint + claves.</p>
+<h2 id="pasos-clave">Pasos clave</h2>
+<h3 id="1-preparación-del-entorno">1. Preparación del entorno</h3>
+<ul>
+<li><strong>Cuota Azure for Students: máximo 1 workspace</strong>. Comprobar también <strong>Recently deleted</strong> en cada región y hacer <strong>Purge</strong> de workspaces borrados (soft-delete).</li>
+<li>Activar <strong>Resource Providers</strong> en la suscripción (Microsoft.MachineLearningServices, ContainerRegistry, ContainerService, ContainerInstance, ManagedIdentity, Monitor, EventGrid, Web, Quota, etc.): habilitan las funcionalidades de Azure necesarias.</li>
+<li>Crear el workspace (servicio <strong>Machine Learning</strong> → Create) con: <strong>suscripción</strong> (facturación), <strong>grupo de recursos</strong> (carpeta de recursos del proyecto), <strong>nombre</strong>, <strong>región</strong> (España: Spain Central; LATAM: Brazil South).</li>
+<li>Recursos asociados al workspace:</li>
+<li><strong>Cuenta de almacenamiento</strong>: gestor de "unidades en la nube" (contenedores) para ficheros del workspace.</li>
+<li><strong>Almacén de claves</strong> (Key Vault): contraseñas, certificados, datos sensibles.</li>
+<li><strong>Application Insights</strong>: datos de monitorización de los <strong>modelos desplegados</strong>.</li>
+<li><strong>Registro de contenedores</strong>: imágenes de los entornos de ejecución de entrenamiento y despliegue.</li>
+<li>Se crea además un <strong>Log Analytics workspace</strong>. Diferencia:</li>
+<li><strong>Log Analytics</strong> = repositorio <strong>centralizado de telemetría de toda la infraestructura</strong> de Azure.</li>
+<li><strong>Application Insights</strong> = herramientas enfocadas en <strong>trazas del código y rendimiento del software</strong>.</li>
+<li>Acceso a todo con <strong>Launch studio</strong>.</li>
+</ul>
+<h3 id="2-creación-del-data-asset">2. Creación del data asset</h3>
+<ul>
+<li>En Azure ML <strong>hay que crear un data asset</strong> que representa/apunta al dataset: todos los datos son data assets <strong>independientemente de su origen y formato</strong> → uso uniforme en el workspace.</li>
+<li>Tipo <strong>Tabular</strong> (CSV). En la API v2 sería <strong>Table</strong>; en ambos casos se genera una <strong>MLtable</strong> (fichero de configuración: patrón de ficheros, delimitador, codificación, cabecera).</li>
+<li>Origen: <strong>From local files</strong> (lo habitual sería un contenedor de Azure Storage o una URL web).</li>
+<li><strong>Datastore</strong> = representación del <strong>origen/ubicación</strong> de un data asset. Aquí: contenedor por defecto de <strong>Azure Blob Storage</strong> → datastore <strong>workspaceblobstore</strong>.</li>
+<li>Configuración del CSV: formato/delimitador, codificación, cabeceras, filas a saltar; selección de columnas (Include) y ajuste de <strong>tipos de datos</strong>.</li>
+<li><strong>Preprocesamiento por defecto</strong> de Azure ML: <strong>featurization</strong> (codificación de categóricas, normalización de numéricas, extracción de componentes temporales) e <strong>imputación de ausentes</strong> (<strong>media</strong> en numéricas, <strong>moda</strong> en categóricas). Para preprocesamiento personalizado → <strong>Pipelines</strong>.</li>
+</ul>
+<h3 id="3-creación-del-modelo-automated-ml-job">3. Creación del modelo (Automated ML job)</h3>
+<ul>
+<li><strong>New Automated ML job</strong>: el entrenamiento se asocia a un <strong>job</strong>, dentro de un <strong>experimento</strong> (nuevo o existente). El experimento agrupa jobs con un mismo propósito → registra cada configuración para elegir la mejor y conocer parámetros y datos usados (<strong>filosofía MLOps</strong>).</li>
+<li>Tipo de tarea: <strong>clasificación</strong>; datos; <strong>variable objetivo</strong>. Opción <strong>Enable deep learning</strong> (algoritmos basados en redes neuronales).</li>
+<li><strong>Additional configuration settings</strong>:</li>
+<li><strong>Métrica</strong> a optimizar.</li>
+<li><strong>Explicabilidad</strong> del mejor modelo (sección Explanations; puede requerir infraestructura adicional, 2025).</li>
+<li><strong>Ensemble stacking</strong> (modelo a partir de varios modelos).</li>
+<li><strong>Blocked models</strong> (modelos a excluir).</li>
+<li><strong>Clase positiva</strong> (<code>yes</code>): necesaria para métricas como <em>precision</em> o <em>recall</em>.</li>
+<li><strong>Limits</strong>: <strong>Max trials</strong> (nº máx. de combinaciones algoritmo+hiperparámetros) = <strong>4</strong> (mínimo si hay ensemble stacking); <strong>Max concurrent trials</strong> (depende de la potencia del compute: paralelizar en poca potencia puede alargar el tiempo).</li>
+<li><strong>Validación</strong>: Automatic (Azure decide), cross-validation o split de validación. Se elige <strong>Train-test split con 10%</strong> para test.</li>
+<li><strong>Compute</strong>: VM existente, cluster de VMs o <strong>serverless</strong>. En serverless Azure <strong>crea la infraestructura</strong> según configuración (CPU/GPU, dedicada/baja prioridad, perfil de VM, nº instancias) y <strong>la elimina</strong> al acabar el job. Con VM/cluster propio, <strong>la gestión es responsabilidad del usuario</strong>.</li>
+<li><strong>Submit training job</strong> → estado <em>Running</em> → <em>Completed</em>.</li>
+</ul>
+<h3 id="4-resultados">4. Resultados</h3>
+<ul>
+<li><strong>Best model summary</strong>: algoritmo + hiperparámetros del mejor modelo (aparece <strong>MaxAbsScaler</strong>, técnica de normalización/escalado). ⚠️ El nombre exacto del algoritmo ganador y sus métricas están en capturas no transcritas.</li>
+<li>Métrica por defecto de AutoML en clasificación para <strong>optimizar y comparar</strong>: <strong>AUC ponderado (AUC weighted)</strong> — área bajo ROC ponderada por nº de instancias de cada clase. "View all other metrics" muestra el resto.</li>
+<li><strong>Models + child jobs</strong>: todos los algoritmos/hiperparámetros probados hasta el <strong>champion model</strong>.</li>
+<li><strong>Data guardrails</strong>: análisis de <strong>calidad de datos</strong>; detecta <strong>class imbalance</strong> (muy pocos <code>yes</code>). AutoML lo compensa <strong>dando más peso a las instancias positivas</strong> y usando <strong>AUC weighted</strong>.</li>
+<li><strong>Edit and submit (preview)</strong>: relanzar un job similar cambiando parámetros (estudiar la influencia de un parámetro).</li>
+</ul>
+<h3 id="5-registro-del-modelo">5. Registro del modelo</h3>
+<ul>
+<li><strong>Los modelos resultantes de un job no pueden desplegarse directamente: hay que registrarlos primero.</strong></li>
+<li>Register model: formato <strong>MLflow</strong> o <strong>Triton</strong> (Nvidia) + ruta de ficheros. Se guarda en el <strong>artifact store</strong> (contenedor de la cuenta de almacenamiento del workspace).</li>
+<li><strong>Versionado</strong>: nueva versión de un modelo existente o nuevo modelo (v1). Aparece en <strong>Models</strong>.</li>
+</ul>
+<h3 id="6-despliegue">6. Despliegue</h3>
+<ul>
+<li>Use this model → <strong>Real-time endpoint</strong>.</li>
+<li><strong>Infraestructura de inferencia</strong>: nº y tipo de VMs, muestra <strong>coste por hora</strong>; se elige <strong>1 instancia</strong> (cuota).</li>
+<li>Endpoint nuevo o existente: <strong>en un endpoint pueden convivir varios modelos desplegados</strong>; con <strong>Update traffic</strong> se reparte el <strong>% de tráfico</strong> (despliegue <strong>Canary</strong> o <strong>A/B testing</strong>). Canary: probar un nuevo modelo con el <strong>5% de usuarios</strong> sin arriesgar la experiencia global.</li>
+<li>Se crea un <strong>environment</strong> (imagen <strong>Docker</strong>) para inferencia, mediante un job <strong>prepare_image</strong>.</li>
+<li>Detalles del endpoint: <strong>REST endpoint</strong>; <strong>Test deployment</strong>; sección <strong>Consume</strong>: URL, <strong>claves de autenticación</strong>, ejemplos en <strong>JavaScript, Python y C#</strong> y formato <strong>JSON</strong> para petición HTTP (<code>input_data</code> con <code>columns</code>, <code>index</code>, <code>data</code>). Si sale <em>Network error</em>, esperar a que el despliegue esté operativo.</li>
+<li>Petición programática con <code>curl</code>: cabecera <strong>Authorization: Bearer <API key></strong>, JSON, URL del endpoint.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ol>
+<li>¿Qué tres cosas debe especificar el usuario en Automated ML? → Datos de entrenamiento, variable objetivo y tipo de tarea.</li>
+<li>¿Por qué hay que crear un data asset aunque el CSV ya exista? → Abstrae los datos independientemente de origen/formato y permite usarlos uniformemente (y versionarlos).</li>
+<li>Diferencia entre data asset y datastore → el datastore representa la ubicación/conexión al almacenamiento (p. ej. workspaceblobstore en Blob Storage); el data asset representa el conjunto de datos.</li>
+<li>¿Qué preprocesamiento aplica Azure ML por defecto? → Featurization (codificar categóricas, normalizar numéricas, componentes temporales) e imputación (media/moda).</li>
+<li>¿Qué métrica usa AutoML por defecto en clasificación y por qué es adecuada aquí? → AUC weighted; tiene en cuenta el desequilibrio de clases.</li>
+<li>¿Qué son los Data guardrails? → Análisis de calidad de datos (aquí detecta class imbalance).</li>
+<li>¿Qué indica Max trials / Max concurrent trials? → Nº máximo de combinaciones algoritmo-hiperparámetros / cuántas en paralelo (depende de la potencia del compute).</li>
+<li>Ventaja del compute serverless en AutoML → Azure crea y elimina la infraestructura; con cluster propio la gestión es del usuario.</li>
+<li>¿Se puede desplegar directamente el modelo de un job? → No; hay que registrarlo (MLflow o Triton) antes.</li>
+<li>¿Para qué sirve repartir tráfico entre despliegues de un endpoint? → Canary / A/B testing (p. ej. 5% al modelo nuevo).</li>
+<li>Diferencia Log Analytics vs Application Insights → telemetría centralizada de toda la infraestructura vs trazas de código y rendimiento del software.</li>
+<li>¿Para qué sirve la clase positiva? → Para calcular métricas como precision o recall.</li>
+<li>¿Qué papel tiene el experimento respecto al job en la filosofía MLOps? → Agrupa jobs relacionados y registra cada configuración para elegir la mejor con trazabilidad.</li>
+<li>¿Qué se crea durante el despliegue y con qué job? → Un environment (imagen Docker) de inferencia, con el job prepare_image.</li>
+</ol></div></body></html>

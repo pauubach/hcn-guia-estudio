@@ -1,0 +1,117 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 005 PR-CRW</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 005 PR-CRW</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema-planteado">Problema planteado</a></li>
+<li><a href="#servicios-y-conceptos-usados">Servicios y conceptos usados</a></li>
+<li><a href="#pasos-clave">Pasos clave</a></li>
+<li><a href="#resultados-relevantes">Resultados relevantes</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="005-pr-crw-cómo-consumir-modelos-en-la-nube-para-orquestación-con-crewai">005 PR-CRW — Cómo consumir modelos en la nube para orquestación con CrewAI</h1>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/005 PR-CRW - Cómo consumir modelos en la nube para orquestación con Crew AI.md</code>. Relacionado con <strong>Tema 5</strong> (agentes, tools, orquestación y coordinación multiagente; modelo desplegado en Foundry) y <strong>Tema 1</strong> (Azure AI Foundry como proveedor de modelos). Las capturas (serper.dev, ejecución, <em>timeline</em>, informe) no están transcritas.</p>
+</blockquote>
+<h2 id="problema-planteado">Problema planteado</h2>
+<ul>
+<li>Diseñar un <strong>workflow</strong> que combine <strong>agentes de IA que consumen un modelo en la nube</strong> (Microsoft Foundry) con <strong>servicios externos</strong> (búsqueda en Google), usando el <em>framework</em> <strong>CrewAI</strong>.</li>
+<li>Objetivo del workflow: <strong>recopilar y resumir información sobre un tema dado</strong> (por defecto "AI Agents") y generar un informe en Markdown (<code>output/report.md</code>).</li>
+<li>El workflow se ejecuta <strong>en local</strong>; el LLM está en la nube.</li>
+</ul>
+<h2 id="servicios-y-conceptos-usados">Servicios y conceptos usados</h2>
+<ul>
+<li><strong>CrewAI</strong>: <em>framework</em> de <strong>orquestación de agentes</strong>; puede correr <strong>en local</strong> o <strong>en la nube</strong> con <strong>CrewAI AMP</strong>. Se instala con el gestor de paquetes <strong>uv</strong> (<code>uv tool install crewai</code>).</li>
+<li><strong>Microsoft Foundry</strong>: despliegue del modelo <strong>gpt-5.6-luna</strong> (sencillo y barato), Discover → Models → Deploy → Default settings.</li>
+<li><strong>serper.dev</strong>: API para hacer <strong>búsquedas en Google de forma programática</strong> y recibir resultados <strong>estructurados en JSON</strong> (requiere API key).</li>
+<li><strong>Flow app</strong>: aplicación CrewAI con <strong>lógica de control</strong> (pasos secuenciales, bucles, condicionales, variables). El Flow controla el <strong>proceso de alto nivel</strong>, el <strong>orden de los pasos</strong> y la <strong>lógica empresarial</strong> (p. ej. "si el cliente aprueba el presupuesto, paso B; si no, vuelve al A").</li>
+<li><strong>Crew</strong>: <strong>grupo de agentes</strong> con <strong>roles, tareas específicas y herramientas</strong>; se crea como parte de la Flow app.</li>
+<li><strong>Agente</strong> (fichero <code>researcher.jsonc</code>; <em>jsonc</em> = JSON con comentarios):</li>
+<li><strong>role</strong>: perfil profesional respecto a la tarea.</li>
+<li><strong>goal</strong>: la tarea que debe completar.</li>
+<li><strong>backstory</strong>: las <em>system instructions</em>.</li>
+<li><strong>llm</strong>: modelo a usar (<code>azure/gpt-5.6-luna</code>).</li>
+<li><strong>tools</strong>: herramientas disponibles (<strong>SerperDevTool</strong>). CrewAI ya aporta la implementación: <strong>no hay que integrar ni implementar la tool</strong>.</li>
+<li><strong>verbose</strong>: muestra el proceso de pensamiento y las acciones del agente.</li>
+<li>Variable <strong>{topic}</strong>: se sustituye por el valor pasado en <code>kickoff(inputs=...)</code>.</li>
+<li><strong>Crew</strong> (fichero <code>crew.jsonc</code>): <strong>name</strong>, <strong>agents</strong>, <strong>tasks</strong> y <strong>process: sequential</strong> (las tareas se ejecutan en secuencia). Cada tarea: <strong>name</strong>, <strong>description</strong>, <strong>expected_output</strong>, <strong>agent</strong> que la ejecuta, <strong>output_file</strong> y <strong>markdown</strong>.</li>
+<li><strong>State</strong> del Flow: clase <strong>Pydantic</strong> (<code>ResearchFlowState</code>: <em>topic</em> y <em>report</em>) con los datos que se guardan y <strong>comparten entre etapas</strong>.</li>
+<li>Decoradores del Flow: <strong>@start()</strong> (punto de entrada) y <strong>@listen(paso)</strong> (se ejecuta cuando termina el paso indicado).</li>
+<li><strong>.env</strong>: credenciales de Foundry (API key, <strong>AZURE_API_BASE</strong> = endpoint de Azure OpenAI sin <code>api/projects/...</code>, versión de API) y de serper.dev.</li>
+</ul>
+<h2 id="pasos-clave">Pasos clave</h2>
+<ol>
+<li>Crear cuenta y <strong>API key en serper.dev</strong>.</li>
+<li>Instalar <strong>uv</strong> y, con él, <strong>CrewAI</strong>.</li>
+<li><strong>Desplegar el modelo</strong> gpt-5.6-luna en Foundry.</li>
+<li>Crear la app: <code>crewai create flow latest-ai-flow</code>.</li>
+<li>Definir el <strong>agente</strong> <code>researcher</code> (role, goal, backstory, llm, tools = SerperDevTool).</li>
+<li>Definir el <strong>crew</strong> "Research Crew" con una tarea <code>research_task</code> (investigar {topic} con búsqueda web; informe Markdown de 800–1200 palabras con tendencias clave, herramientas/empresas destacadas e implicaciones) y proceso <strong>secuencial</strong>.</li>
+<li>Script de carga: <code>load_crew()</code> convierte el <em>jsonc</em> en un objeto crew con agentes y tareas instanciados; <code>crew.kickoff(inputs=...)</code> lo ejecuta (inputs de la función + <em>default_inputs</em> del jsonc).</li>
+<li>Script principal (<code>main.py</code>): Flow <code>LatestAiFlow</code> con tres pasos encadenados: <strong>prepare_topic</strong> (@start; toma <em>topic</em> del <em>payload</em> o usa "AI Agents") → <strong>run_research</strong> (@listen; lanza el crew y guarda el informe en el <em>state</em>) → <strong>summarize</strong> (@listen; imprime la ruta del informe). <code>plot()</code> / <code>crewai flow plot</code> dibuja el diagrama del workflow.</li>
+<li>Configurar <code>.env</code>, añadir el conector <code>crewai[azure-ai-inference]</code>, <code>crewai install</code> (dependencias en un <em>virtual env</em> <code>.venv</code> propio del Flow) y <strong><code>crewai run</code></strong>.</li>
+</ol>
+<h2 id="resultados-relevantes">Resultados relevantes</h2>
+<ul>
+<li>Ejecución completada con éxito; CrewAI ofrece revisar el <strong>timeline de ejecución</strong> en su web.</li>
+<li>Se genera el informe en <strong>output/report.md</strong>.</li>
+<li>Separación de responsabilidades: el <strong>Flow</strong> gestiona el control y el estado; el <strong>Crew</strong> (agentes + tareas + tools) hace el trabajo de IA; el <strong>LLM</strong> está en la nube (Foundry) y la <strong>tool</strong> consume un servicio externo (serper.dev → Google).</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ol>
+<li>¿Qué es CrewAI? → Un framework de orquestación de agentes, ejecutable en local o en la nube (CrewAI AMP).</li>
+<li>Diferencia entre Flow y Crew → Flow: lógica de control y orden de pasos (secuencias, bucles, condicionales, estado); Crew: grupo de agentes con roles, tareas y tools.</li>
+<li>¿Qué definen role, goal y backstory de un agente? → Perfil profesional, tarea a completar e instrucciones de sistema.</li>
+<li>¿Para qué sirve SerperDevTool y qué hay que implementar? → Búsquedas en Google desde el agente; nada, CrewAI ya aporta la implementación.</li>
+<li>¿Qué es serper.dev? → API para buscar en Google de forma programática con resultados en JSON.</li>
+<li>¿Qué significa process "sequential" en un crew? → Las tareas se ejecutan una detrás de otra.</li>
+<li>¿Qué elementos definen una tarea? → Descripción, resultado esperado, agente responsable, fichero de salida (y formato Markdown).</li>
+<li>¿Qué es el state de un Flow y para qué sirve? → Datos (modelo Pydantic) que se guardan y comparten entre las etapas del workflow.</li>
+<li>¿Qué indican @start y @listen? → Punto de entrada del workflow / paso que se ejecuta al terminar otro.</li>
+<li>¿Dónde se ejecuta el workflow y dónde el modelo? → Workflow en local; modelo desplegado en Microsoft Foundry (nube).</li>
+<li>¿Por qué se elige gpt-5.6-luna? → Es un modelo sencillo y barato, suficiente para la tarea.</li>
+<li>¿Cómo se pasan parámetros (p. ej. el tema) al crew? → Con <code>kickoff(inputs=...)</code>, que sustituye variables como {topic}.</li>
+</ol></div></body></html>

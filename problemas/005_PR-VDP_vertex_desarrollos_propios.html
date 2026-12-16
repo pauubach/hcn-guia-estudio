@@ -1,0 +1,139 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ficha del notebook 005 PR-VDP</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Ficha del notebook 005 PR-VDP</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#problema">Problema</a></li>
+<li><a href="#servicios-y-conceptos">Servicios y conceptos</a></li>
+<li><a href="#pasos-clave">Pasos clave</a></li>
+<li><a href="#resultados-relevantes">Resultados relevantes</a></li>
+<li><a href="#posibles-preguntas-de-examen">Posibles preguntas de examen</a></li>
+</ul>
+</div>
+</nav><h1 id="005-pr-vdp-cómo-construir-modelos-con-vertex-ai-a-través-de-desarrollos-propios">005 PR-VDP — Cómo construir modelos con Vertex AI a través de desarrollos propios</h1>
+<blockquote>
+<p>Fuente: <code>_raw/notebooks/005 PR-VDP - Cómo construir modelos con Vertex AI a través de desarrollos propios.md</code>. Lab de Google Skills (focus 73258). Tema relacionado: <strong>T03</strong> (3.3 AI Workbench y contenedores personalizados, 3.4 despliegue, 3.7 hiperparámetros).</p>
+</blockquote>
+<h2 id="problema">Problema</h2>
+<p>Integrar <strong>código propio</strong> de entrenamiento en Vertex AI para aprovechar la <strong>computación escalable</strong> de Google Cloud en el entrenamiento y la <strong>integración con los servicios de despliegue</strong> (modelo disponible nada más entrenar). Caso: <strong>Auto MPG Dataset</strong> → predecir el <strong>consumo de combustible (MPG)</strong> de un vehículo a partir de sus características (regresión con red neuronal).</p>
+<h2 id="servicios-y-conceptos">Servicios y conceptos</h2>
+<table>
+<thead>
+<tr>
+<th>Servicio / concepto</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>APIs</strong>: Compute Engine, Container Registry, Vertex AI (Enable all recommended APIs), Notebooks</td>
+<td>Infraestructura de entrenamiento/despliegue, imagen Docker, workflow de Vertex AI, Workbench</td>
+</tr>
+<tr>
+<td><strong>Vertex AI Workbench</strong> (JupyterLab)</td>
+<td>Instancia con nombre y región; GPU opcional <strong>NVIDIA T4</strong>; VM <strong>e2-standard-4</strong> (~<strong>0,20 $/h</strong>)</td>
+</tr>
+<tr>
+<td><strong>Docker / Dockerfile</strong></td>
+<td>Imagen de entrenamiento basada en imagen de Google <strong>tf2-cpu</strong> (TensorFlow 2); copia <code>trainer/</code> y datos; ENTRYPOINT ejecuta el script</td>
+</tr>
+<tr>
+<td><strong>Google Container Registry (gcr.io)</strong></td>
+<td>Registro Docker estándar de Google; Vertex AI descarga la imagen de aquí para entrenar</td>
+</tr>
+<tr>
+<td><strong>Cloud Storage</strong></td>
+<td>Bucket donde el script guarda el <strong>modelo entrenado</strong> (accesible luego para el despliegue)</td>
+</tr>
+<tr>
+<td><strong>Custom training (advanced)</strong> + <strong>Custom container</strong></td>
+<td>Método de entrenamiento (frente a AutoML) usando la imagen propia</td>
+</tr>
+<tr>
+<td><strong>Pre-built container</strong> (TensorFlow 2.11)</td>
+<td>Contenedor de <strong>inferencia</strong> (no hace falta uno personalizado)</td>
+</tr>
+<tr>
+<td><strong>Endpoint</strong></td>
+<td>Acceso Standard (REST desde Internet con autenticación), traffic split, máquina dedicada, monitorización</td>
+</tr>
+<tr>
+<td>SDK <code>google-cloud-aiplatform</code></td>
+<td><code>aiplatform.Endpoint(...).predict()</code> para pedir predicciones</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pasos-clave">Pasos clave</h2>
+<ol>
+<li>Activar APIs y crear instancia de <strong>Workbench</strong> (activar la API de Notebooks si la pide).</li>
+<li>En JupyterLab: carpeta <code>mpg</code>, subir <code>auto-mpg.data</code> (CSV descargado de Kaggle), crear <strong>Dockerfile</strong>.</li>
+<li>Crear bucket (si la región no está disponible, usar la región por defecto del proyecto).</li>
+<li>Script <code>trainer/train.py</code>: lectura con pandas, eliminar nulos, <strong>one-hot</strong> de <code>Origin</code> (USA/Europe/Japan), split <strong>80/20</strong>, <strong>estandarización</strong> con estadísticas de train, <strong>MLP</strong> (Dense 64-64-1, ReLU, RMSprop 0,001, loss MSE, métricas MAE/MSE), <strong>EarlyStopping</strong> (patience 10, máx. 1000 épocas), guardar el modelo en el bucket.</li>
+<li><code>docker build</code> (nombre de imagen con prefijo <strong>gcr.io</strong>), <code>docker run</code> de prueba (en un proyecto real <strong>no</strong> se haría: gasta tiempo de Workbench en algo que debe correr en infraestructura más potente), <code>docker push</code> al Container Registry.</li>
+<li><strong>Model Registry → Create → Custom training (advanced) → Train new model → Custom container</strong> (imagen en gcr.io) → <strong>Model directory</strong> = bucket <strong>y carpeta</strong> <code>mpg</code>.</li>
+<li>Opcional: <strong>ajuste de hiperparámetros</strong> → el código debe recibir los hiperparámetros como <strong>argumentos de línea de comandos</strong> (argparse) y reportar la métrica con <strong>cloud-ml-hypertune</strong>.</li>
+<li><strong>Compute and pricing</strong>: <strong>Deploy to new worker pool</strong> (Google asigna infraestructura dinámicamente) — VM e2-standard-4 (4 vCPU, 16 GB) + SSD 100 GB. La infraestructura indicada aquí y en el <strong>Inference container</strong> es solo <strong>referencia/recomendación</strong>; la real se elige al desplegar.</li>
+<li>Start training → sección <strong>Training</strong> (Status <strong>Finished</strong>) → modelo <code>mpg</code> en Model Registry.</li>
+<li><strong>Deploy to endpoint</strong>: Create new endpoint (similar a endpoints/deployments de <strong>Azure ML</strong>); acceso <strong>Standard</strong>; <strong>100 % del tráfico</strong> al modelo; <strong>dedicated machine</strong> (vs pool existente); nº de nodos y tipo de VM; opción de <strong>monitorización del modelo</strong> (concept drift, diferencia entre rendimiento en entrenamiento e inferencia).</li>
+<li>Predicción con el SDK: objeto <code>Endpoint</code> + <code>predict()</code> con las variables de entrada normalizadas → <code>response.predictions</code>.</li>
+</ol>
+<h2 id="resultados-relevantes">Resultados relevantes</h2>
+<ul>
+<li>El modelo propio se entrena en infraestructura gestionada y se despliega sin salir de Vertex AI → ciclo <strong>extremo a extremo</strong>.</li>
+<li>Diferencia clave con 004: AutoML → Vertex AI elige todo; <strong>Custom training</strong> → tú aportas código e imagen Docker, Vertex AI aporta cómputo, registro y despliegue.</li>
+</ul>
+<h2 id="posibles-preguntas-de-examen">Posibles preguntas de examen</h2>
+<ul>
+<li>¿Qué método de entrenamiento se elige en Vertex AI para usar código propio? → <strong>Custom training</strong> con <strong>custom container</strong>.</li>
+<li>¿Dónde debe estar la imagen Docker de entrenamiento? → En el <strong>Google Container Registry</strong> (gcr.io).</li>
+<li>¿Para qué sirve el bucket de GCS en este flujo? → Guardar el modelo entrenado para que lo use el servicio de despliegue.</li>
+<li>¿Por qué para inferencia se usa un <strong>pre-built container</strong>? → No hace falta un entorno personalizado; basta un contenedor con la versión de TensorFlow.</li>
+<li>¿La infraestructura indicada durante el entrenamiento es la que se usará en inferencia? → No, es orientativa; la real se fija al desplegar en el endpoint.</li>
+<li>¿Qué necesita el código para usar el ajuste de hiperparámetros de Vertex AI? → Recibir hiperparámetros por línea de comandos y reportar la métrica (cloud-ml-hypertune).</li>
+<li>¿Qué permite la monitorización del modelo en el endpoint? → Detectar concept drift o degradación entre entrenamiento e inferencia.</li>
+<li>¿Qué significa "Deploy to new worker pool"? → Google asigna infraestructura de forma dinámica según el perfil indicado.</li>
+<li>¿Qué indica el traffic split del 100 %? → Todo el tráfico del endpoint va a ese modelo; con varios modelos se repartiría.</li>
+<li>¿Por qué no se hace <code>docker run</code> en un proyecto real? → Consume recursos de Workbench en algo destinado a infraestructura de entrenamiento más potente.</li>
+</ul></div></body></html>
