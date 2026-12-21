@@ -2,26 +2,30 @@ KIT DE EXAMEN HCN: sábado 09/01/2027, 16:30, online, 95 min
 =========================================================================
 Solo se permiten PDFs locales: nada de navegador ni IA. Abre los PDFs con ACROBAT, no con Edge ni Chrome.
 
-EL PRINCIPAL: 00_KIT_Indice_Glosario_Guias.pdf (576 págs., todo en un solo PDF)
-  - Comparativas → Índice de localización → Glosario → las 10 guías completas.
-  - COMPARATIVAS (págs. «Comp-1…16»): escenarios «Necesito… → servicio», equivalencias Azure/Google/AWS/OpenAI,
+EL PRINCIPAL: 00_KIT_Indice_Glosario_Guias.pdf (592 págs., todo en un solo PDF)
+  - Índice A–Z → Preguntas elaboradas → Comparativas → Índice por tema → Glosario → las 10 guías.
+  - ÍNDICE A–Z (págs. «AZ-1…9»): todos los conceptos de los 10 temas por orden alfabético. Cada entrada enlaza a
+    la página de la guía (T5-23), a la pregunta elaborada (P B1-07) o a la comparativa (Equiv./Pares/Tabla).
+  - PREGUNTAS ELABORADAS (págs. «Preg-N»): 55 preguntas que NO están contestadas tal cual (combinar, deducir,
+    aplicar), con respuesta, página de la guía y qué buscar con Ctrl+F. Salen del debate examinador vs crítico.
+  - COMPARATIVAS (págs. «Comp-N»): escenarios «Necesito… → servicio», equivalencias Azure/Google/AWS/OpenAI,
     pares que se confunden entre temas, tipos de pregunta no directa y las TABLAS-IMAGEN de las guías transcritas.
   - Los NÚMEROS DE PÁGINA EN AZUL son enlaces: clic y saltas a esa página de la guía.
     Para volver: Alt+← (flecha izquierda).
-  - Marcadores (panel izquierdo): Comparativas › secciones · Índice › T1..T10 · Glosario › T1..T10 · Guías › T1..T10 › secciones.
+  - Marcadores (panel izquierdo): Índice A–Z › letras · Preguntas › temas · Comparativas › secciones · Índice › T1..T10 · Glosario › T1..T10 · Guías › T1..T10 › secciones.
   - Etiquetas de página: «T2-56» = guía del tema 2, página 56 (el número impreso en el pie).
     Se pueden escribir directamente en la casilla de página de Acrobat.
 
 ORDEN DE USO DURANTE EL EXAMEN
 1. Primera pasada SIN consultar: responde lo que sepas (unos 40 min).
-2. Para cada duda, Ctrl+F con el concepto en 00_KIT: el primer resultado será comparativas o índice → clic en la página → guía.
+2. Para cada duda, Ctrl+F con el concepto en 00_KIT: el primer resultado cae en el ÍNDICE A–Z → clic en T5-23 (guía), P (pregunta) o Equiv./Pares/Tabla.
    ¿Escenario («una empresa quiere…») o compara proveedores/temas? → marcador «Comparativas».
 3. Para buscar en TODO el kit a la vez: Mayús+Ctrl+F (Búsqueda avanzada) → «En todos los documentos PDF de» → Kit_examen.
 4. Respuestas libres: usa el Glosario (una línea por concepto, con el vocabulario de la guía).
 5. Ninguna pregunta de test en blanco: no restan.
 
 EL RESTO
-07_Comparativas_y_tablas_imagen.pdf  Las comparativas sueltas, sin enlaces (para imprimir)
+07_Indice_AZ_preguntas_comparativas.pdf  El bloque inicial suelto (A–Z, preguntas, comparativas), para imprimir
 01_Indice_localizacion.pdf / 02_Glosario_respuesta_libre.pdf  El índice y el glosario sueltos, sin enlaces (para imprimir)
 03_Trampas_y_estrategia.pdf      Tips del profesor (clase S11) y patrones o distractores típicos
 04_TEX_50_preguntas_resueltas.pdf  Las 50 preguntas del profesor con su respuesta y justificación
