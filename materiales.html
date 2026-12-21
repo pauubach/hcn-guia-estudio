@@ -1,0 +1,91 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>HCN · Material de consulta</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+.idx{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+.idx a{background:var(--az);color:#fff;text-decoration:none;padding:4px 10px;border-radius:14px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid #d5e0ea;border-radius:12px;padding:10px;text-align:center}
+.tile .ico{font-size:28px}.tile b{display:block;color:var(--az)}.tile small{color:#456}
+.split{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:12px 0;color:#fff;font-weight:700;font-size:13px}
+.split div{display:flex;align-items:center;justify-content:center}.split div:first-child{background:#2f6f8f}.split div:last-child{background:#c27c0e}
+.key{background:#e8f4ea;border-left:5px solid var(--ok);padding:10px 14px;margin:12px 0;font-size:16px;border-radius:0 8px 8px 0}
+.warn{background:#fff3f0;border-left:5px solid #d9534f;padding:8px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+.check{background:#fff;border:2px dashed var(--ok);padding:8px 14px;margin:12px 0;border-radius:8px}
+.timeline{display:flex;gap:4px;margin:10px 0}
+.timeline div{padding:10px;border-radius:8px;color:#fff;font-size:13px}.timeline b{display:block;font-size:16px}
+.p1{background:#2f6f8f}.p2{background:#123c6b}.p3{background:#c27c0e}
+.rules{list-style:none;padding:0}.rules li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
+.step{flex:1;min-width:150px;background:#fff;border:2px solid var(--az2);border-radius:10px;padding:8px 10px;position:relative}
+.step span{background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-right:6px}
+.step b{font-size:16px}.step small{display:block;color:#456;margin-top:4px}
+.step:not(:last-child):after{content:'➜';position:absolute;right:-16px;top:40%;color:var(--az2);font-size:16px}
+.kb td:first-child{width:55%}
+kbd{background:#fff;border:1px solid #aab;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:13px}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.traps div{background:#fff;border-left:5px solid #d9534f;border-radius:6px;padding:8px 10px}
+.chip{display:inline-block;background:#e8eff6;border-radius:12px;padding:1px 9px;margin:2px;font-size:13px}
+.chip.q{background:#fff4d6;font-family:Consolas,monospace}
+.st{color:#e3a008;letter-spacing:1px}.st .off{color:#ccd}
+.route td:first-child{width:220px}
+.pg{display:inline-block;background:#123c6b;color:#fff !important;border-radius:4px;padding:0 5px;font-size:12px;text-decoration:none;margin:1px;white-space:nowrap}
+.ficha{background:#fff;border:1px solid #d5e0ea;border-radius:10px;margin:10px 0;padding:6px 14px}
+.ficha summary{cursor:pointer;font-size:17px;color:var(--az);padding:4px 0}
+.ficha h4{margin:12px 0 4px;color:#1d4a6e}
+.ficha .cl td:last-child{width:110px}.nw{white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.two{grid-template-columns:1fr}.timeline{flex-direction:column}}
+.ficha ul{margin:4px 0;padding-left:18px}.ficha li{margin:3px 0}.tr li{color:#7a2b22}
+.mas{font-size:13px;border-top:1px solid #e3e9ef;padding-top:6px}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='index.html'>← Inicio de la guía</a><h1>HCN · Material de consulta</h1></header><div class='wrap'>
+<div class='cards'>
+  <div class='card'><h3>📕 PDFs del kit</h3><a href='pdf/00_KIT_sin_guias.pdf'><b>00_KIT sin guías</b>: todo en un PDF con marcadores</a><br><a href='pdf/01_Indice_localizacion.pdf'>01 Índice de localización</a><br><a href='pdf/02_Glosario_respuesta_libre.pdf'>02 Glosario (respuesta libre)</a><br><a href='pdf/03_Trampas_y_estrategia.pdf'>03 Trampas y estrategia</a><br><a href='pdf/04_TEX_50_preguntas_resueltas.pdf'>04 TEX: 50 preguntas resueltas</a><br><a href='pdf/05_Resumenes_T01-T10.pdf'>05 Resúmenes T1–T10</a><br><small>Las guías oficiales y el 00_KIT (índice enlazado a la guía) son de UNIR y no se publican: están en tu PC, en <code>HCN/Kit_examen</code>. <a href='pdf/LEEME.txt'>Cómo usar el kit</a></small></div>
+  <div class='card'><h3>📘 Resúmenes por tema</h3><a href='teoria/T01.html'>T1</a> <a href='teoria/T02.html'>T2</a> <a href='teoria/T03.html'>T3</a> <a href='teoria/T04.html'>T4</a> <a href='teoria/T05.html'>T5</a> <a href='teoria/T06.html'>T6</a> <a href='teoria/T07.html'>T7</a> <a href='teoria/T08.html'>T8</a> <a href='teoria/T09.html'>T9</a> <a href='teoria/T10.html'>T10</a></div>
+  <div class='card'><h3>❓ Preguntas del profesor</h3><a href='examen/tex.html'>50 TEX resueltas</a><br><a href='examen/tips.html'>Tips de examen (S11)</a> <a href='examen/patrones.html'>Patrones y trampas</a></div>
+  <div class='card'><h3>🔎 Kit por tema (índice y glosario)</h3><a href='kit/T01.html'>T1</a> <a href='kit/T02.html'>T2</a> <a href='kit/T03.html'>T3</a> <a href='kit/T04.html'>T4</a> <a href='kit/T05.html'>T5</a> <a href='kit/T06.html'>T6</a> <a href='kit/T07.html'>T7</a> <a href='kit/T08.html'>T8</a> <a href='kit/T09.html'>T9</a> <a href='kit/T10.html'>T10</a></div>
+  <div class='card'><h3>🎓 Apuntes de clase</h3><a href='clases/S01_Intro+PR-ENT.html'>S01 Intro + PR-ENT</a> <a href='clases/S02_PR-ADP.html'>S02 PR-ADP</a> <a href='clases/S03_PR-VAM.html'>S03 PR-VAM</a> <a href='clases/S04_PR-VDP.html'>S04 PR-VDP</a> <a href='clases/S05_PR-GLR.html'>S05 PR-GLR</a> <a href='clases/S06_PR-AVI.html'>S06 PR-AVI</a> <a href='clases/S07_PR-AAS.html'>S07 PR-AAS</a> <a href='clases/S08_Laboratorio.html'>S08 Laboratorio</a> <a href='clases/S08_PR-ASR.html'>S08 PR-ASR</a> <a href='clases/S09_PR-ASR.html'>S09 PR-ASR</a> <a href='clases/S10_PR-MCS.html'>S10 PR-AGR</a> <a href='clases/S11_PR-ALG.html'>S11 PR-ALG</a> <a href='clases/S12_PR-GLG.html'>S12 PR-GLG</a> <a href='clases/S13_PR-ACS.html'>S13 PR-ACS</a> <a href='clases/S14_PR-GVC.html'>S14 PR-GVC</a></div>
+  <div class='card'><h3>🧪 Fichas de los notebooks</h3><a href='problemas/000_PR-INT_presentacion_asignatura.html'>000 PR-INT</a> <a href='problemas/001_PR-ENT_entornos_laboratorio_nube.html'>001 PR-ENT</a> <a href='problemas/002_PR-ENT_automated_ml_studio.html'>002 PR-ENT</a> <a href='problemas/003_PR-ADP_sdk_desarrollos_propios.html'>003 PR-ADP</a> <a href='problemas/004_PR-VAM_vertex_automl.html'>004 PR-VAM</a> <a href='problemas/005_PR-AMR_model_router.html'>005 PR-AMR</a> <a href='problemas/005_PR-CRW_crewai.html'>005 PR-CRW</a> <a href='problemas/005_PR-VDP_vertex_desarrollos_propios.html'>005 PR-VDP</a> <a href='problemas/006_PR-GLR_text_to_speech.html'>006 PR-GLR</a> <a href='problemas/007_PR-AVI_vision_artificial_azure.html'>007 PR-AVI</a> <a href='problemas/008_PR-AAS_agentes_foundry_agent_service.html'>008 PR-AAS</a> <a href='problemas/009_PR-ASR_buscadores_azure_ai_search.html'>009 PR-ASR</a> <a href='problemas/010_PR-MCS_asistentes_copilot_studio.html'>010 PR-MCS</a> <a href='problemas/011_PR-ALG_azure_ai_language.html'>011 PR-ALG</a> <a href='problemas/012_PR-GLG_google_natural_language.html'>012 PR-GLG</a> <a href='problemas/013_PR-ACS_azure_content_safety.html'>013 PR-ACS</a> <a href='problemas/014_PR-GVC_ai_studio_vibe_coding.html'>014 PR-GVC</a> <a href='problemas/015_PR-TEN_tendencias_futuro_ia_nube.html'>015 PR-TEN</a> <a href='problemas/LAB01_agent_studio.html'>LAB01 agent</a> <a href='problemas/LAB02_document_ai.html'>LAB02 document</a></div>
+  <div class='card'><h3>📊 Contexto</h3><a href='examen/prioridades.html'>Prioridades por tema</a> <a href='examen/tendencias.html'>Tendencias</a></div>
+</div>
+<div class='note'><b>La guía oficial manda:</b> el examen sale de ella. Este material sirve para encontrar rápido lo que dice la guía, no para sustituirla.</div></div></body></html>
