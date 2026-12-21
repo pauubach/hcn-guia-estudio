@@ -1,0 +1,410 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Semana 15 - PR-MAF</title><style>
+:root{--az:#123c6b;--az2:#2f6f8f;--bg:#f6f8fb;--ok:#2e7d32;--hoy:#fff4d6}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:#172b3a;line-height:1.45;font-size:15px}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+header.top{background:var(--az);color:#fff;padding:14px 22px}
+header.top a{color:#cfe3f5;text-decoration:none;font-size:14px}
+h1{color:var(--az);font-size:26px;margin:10px 0}
+header.top h1{color:#fff;margin:4px 0}
+h2{color:var(--az);border-bottom:2px solid #d5e0ea;padding-bottom:4px;margin-top:30px}
+h3{color:#1d4a6e;margin:18px 0 6px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border:1px solid #c9d6e2;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eff6}
+tr:nth-child(even) td{background:#f9fbfd}
+code{background:#eef2f6;padding:1px 4px;border-radius:3px;font-size:.92em}
+pre{background:#eef2f6;padding:10px;overflow:auto;border-radius:6px}
+blockquote{border-left:4px solid var(--az2);margin:8px 0;padding:4px 12px;background:#eef6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:12px 14px}
+.card h3{margin-top:0}
+.card a{display:inline-block;margin:2px 6px 2px 0}
+.big{font-size:34px;font-weight:700;color:var(--az)}
+.bar{height:14px;background:#dfe7ef;border-radius:7px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.day{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+.day.hoy{background:var(--hoy);border-color:#e3b341;box-shadow:0 0 0 2px #e3b34155}
+.day.hecho{opacity:.6}
+.day h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day .h{font-weight:400;color:#557;font-size:14px}
+.day.rest{background:#f0f4f0;border-style:dashed}
+.day.comodin{background:#f3eefb;border:1px dashed #9b7fd1}
+#pend{margin-top:6px;color:#a33;font-size:14px}
+.task{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.task input{margin-top:4px;transform:scale(1.2)}
+.task.done span{text-decoration:line-through;color:#789}
+.tag{display:inline-block;background:#e3b341;color:#000;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.note{background:#fff;border-left:4px solid #e3b341;padding:8px 12px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:700;font-size:13px;line-height:24px}
+nav.toc{background:#fff;border:1px solid #d5e0ea;border-radius:8px;padding:8px 14px;margin:10px 0}
+nav.toc ul{margin:4px 0;padding-left:18px}
+.idx{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+.idx a{background:var(--az);color:#fff;text-decoration:none;padding:4px 10px;border-radius:14px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid #d5e0ea;border-radius:12px;padding:10px;text-align:center}
+.tile .ico{font-size:28px}.tile b{display:block;color:var(--az)}.tile small{color:#456}
+.split{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:12px 0;color:#fff;font-weight:700;font-size:13px}
+.split div{display:flex;align-items:center;justify-content:center}.split div:first-child{background:#2f6f8f}.split div:last-child{background:#c27c0e}
+.key{background:#e8f4ea;border-left:5px solid var(--ok);padding:10px 14px;margin:12px 0;font-size:16px;border-radius:0 8px 8px 0}
+.warn{background:#fff3f0;border-left:5px solid #d9534f;padding:8px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+.check{background:#fff;border:2px dashed var(--ok);padding:8px 14px;margin:12px 0;border-radius:8px}
+.timeline{display:flex;gap:4px;margin:10px 0}
+.timeline div{padding:10px;border-radius:8px;color:#fff;font-size:13px}.timeline b{display:block;font-size:16px}
+.p1{background:#2f6f8f}.p2{background:#123c6b}.p3{background:#c27c0e}
+.rules{list-style:none;padding:0}.rules li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
+.step{flex:1;min-width:150px;background:#fff;border:2px solid var(--az2);border-radius:10px;padding:8px 10px;position:relative}
+.step span{background:var(--az);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-right:6px}
+.step b{font-size:16px}.step small{display:block;color:#456;margin-top:4px}
+.step:not(:last-child):after{content:'➜';position:absolute;right:-16px;top:40%;color:var(--az2);font-size:16px}
+.kb td:first-child{width:55%}
+kbd{background:#fff;border:1px solid #aab;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:13px}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.traps div{background:#fff;border-left:5px solid #d9534f;border-radius:6px;padding:8px 10px}
+.chip{display:inline-block;background:#e8eff6;border-radius:12px;padding:1px 9px;margin:2px;font-size:13px}
+.chip.q{background:#fff4d6;font-family:Consolas,monospace}
+.st{color:#e3a008;letter-spacing:1px}.st .off{color:#ccd}
+.route td:first-child{width:220px}
+.pg{display:inline-block;background:#123c6b;color:#fff !important;border-radius:4px;padding:0 5px;font-size:12px;text-decoration:none;margin:1px;white-space:nowrap}
+.ficha{background:#fff;border:1px solid #d5e0ea;border-radius:10px;margin:10px 0;padding:6px 14px}
+.ficha summary{cursor:pointer;font-size:17px;color:var(--az);padding:4px 0}
+.ficha h4{margin:12px 0 4px;color:#1d4a6e}
+.ficha .cl td:last-child{width:110px}.nw{white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.two{grid-template-columns:1fr}.timeline{flex-direction:column}}
+.ficha ul{margin:4px 0;padding-left:18px}.ficha li{margin:3px 0}.tr li{color:#7a2b22}
+.mas{font-size:13px;border-top:1px solid #e3e9ef;padding-top:6px}
+.top3{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px;margin-top:6px}
+.top3>div{background:#fff;border:1px solid #d5e0ea;border-radius:12px;padding:8px 12px}
+.top3 small{display:block;color:#678;font-size:12px}.top3 b{font-size:22px;color:var(--az)}.top3 #hoy{font-size:16px}.top3 #hoy a{text-decoration:none}
+#pend{display:block;font-size:12px;color:#a33}#pend a{color:#a33}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stats div{background:var(--az);color:#fff;border-radius:14px;padding:14px 10px;text-align:center}
+.stats b{display:block;font-size:30px;line-height:1.1}.stats small{color:#cfe3f5;font-size:13px}
+.met{list-style:none;counter-reset:m;padding:0;margin:8px 0}
+.met li{counter-increment:m;display:grid;grid-template-columns:54px 150px 1fr;align-items:center;gap:10px;background:#fff;border:1px solid #d5e0ea;border-left:6px solid var(--az2);border-radius:10px;padding:10px 12px;margin:8px 0}
+.met li i{font-style:normal;font-size:30px;text-align:center;position:relative}
+.met li i:after{content:counter(m);position:absolute;top:-6px;left:-4px;background:var(--az);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:20px;font-weight:700}
+.met li b{font-size:19px;color:var(--az)}.met li span{font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.keys div{background:#fff;border:1px solid #d5e0ea;border-radius:10px;padding:10px;text-align:center}.keys small{display:block;color:#567;margin-top:4px}
+.keys kbd{font-size:15px}
+.tr5{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tr5 div{background:#fff;border:2px solid #f1c2bd;border-radius:12px;padding:10px;text-align:center}
+.tr5 i{font-style:normal;font-size:28px;display:block}.tr5 b{display:block;font-size:14px}.tr5 span{color:#c0392b;font-weight:700}
+#all{float:right;font-size:13px;border:1px solid var(--az2);background:#fff;color:var(--az);border-radius:14px;padding:3px 10px;cursor:pointer}
+.tema{background:#fff;border:1px solid #d5e0ea;border-top:6px solid var(--c);border-radius:12px;padding:10px 14px;margin:12px 0}
+.tema header{display:flex;align-items:center;gap:10px}.tema header b{background:var(--c);color:#fff;border-radius:8px;padding:2px 10px;font-size:18px}
+.tema .tt{font-weight:600;color:var(--az);flex:1}
+.pis{margin:8px 0 4px;font-size:13px;color:#456}.pi{display:inline-block;background:#eef2f6;border-radius:10px;padding:1px 8px;margin:0 3px}
+.regla{background:#fff8e1;border-radius:8px;padding:6px 10px;font-weight:600;margin:6px 0}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px}
+.fc{border:1px solid #c9d6e2;background:#f6f9fc;border-radius:10px;padding:10px;min-height:66px;text-align:left;font:inherit;cursor:pointer}
+.fc .f{display:block;font-weight:600;color:var(--az)}.fc .b{display:block;color:transparent;background:#e3eaf1;border-radius:4px;margin-top:6px;user-select:none}
+.fc.on{background:#eaf6ec;border-color:#9fd3a8}.fc.on .b{color:#1b5e20;background:none;font-weight:600}
+.more{display:inline-block;margin-top:8px;font-size:13px}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.plan .day{margin:0;padding:8px 10px}.plan .day h3{font-size:14px;margin:0 0 4px}.plan .task{font-size:13px;color:#567}
+.sinc{font-size:12px;color:#678}
+@media(max-width:800px){.stats,.keys{grid-template-columns:1fr 1fr}.tr5{grid-template-columns:1fr 1fr}.met li{grid-template-columns:44px 1fr}.met li span{grid-column:2}.top3{grid-template-columns:1fr}}
+@media print{header.top,.bar{display:none}.day{break-inside:avoid}}
+</style></head><body><header class='top'><a href='../index.html'>← Inicio de la guía</a><h1>Semana 15 - PR-MAF</h1></header><div class='wrap'><nav class='toc'><b>Contenido</b><div class="toc">
+<ul>
+<li><a href="#0-arranque-poco-repaso-y-un-último-framework">0. Arranque: poco repaso y un último framework</a></li>
+<li><a href="#1-de-semantic-kernel-y-autogen-a-agent-framework">1. De Semantic Kernel y AutoGen a Agent Framework</a></li>
+<li><a href="#2-entorno-jupyter-lab-local-azure-cli-y-foundry">2. Entorno: Jupyter Lab local, Azure CLI y Foundry</a></li>
+<li><a href="#3-programación-asíncrona-ejercicio-01">3. Programación asíncrona (ejercicio 01)</a></li>
+<li><a href="#4-agente-básico-ejercicio-02-fotograma-01140s">4. Agente básico (ejercicio 02, fotograma 01140s)</a></li>
+<li><a href="#5-tools-ejercicio-03-fotograma-01390s">5. Tools (ejercicio 03, fotograma 01390s)</a></li>
+<li><a href="#6-sesiones-múltiples-turnos-de-conversación-ejercicio-04-fotograma-01770s">6. Sesiones: múltiples turnos de conversación (ejercicio 04, fotograma 01770s)</a></li>
+<li><a href="#7-memoria-o-contexto-contextprovider-ejercicio-05-fotogramas-01980s-a-02300s">7. Memoria o contexto: ContextProvider (ejercicio 05, fotogramas 01980s a 02300s)</a></li>
+<li><a href="#8-workflows-secuenciales-ejercicio-06-fotogramas-02360s-y-02420s">8. Workflows secuenciales (ejercicio 06, fotogramas 02360s y 02420s)</a></li>
+<li><a href="#9-workflows-con-grafos-y-executors-deterministas-ejercicio-07-fotograma-02530s">9. Workflows con grafos y executors deterministas (ejercicio 07, fotograma 02530s)</a></li>
+<li><a href="#10-productizar-agente-en-azure-functions-con-emuladores-locales-ejercicio-08-fotogramas-02820s-a-03330s">10. Productizar: agente en Azure Functions con emuladores locales (ejercicio 08, fotogramas 02820s a 03330s)</a></li>
+<li><a href="#11-ejemplos-multiagente-avanzados">11. Ejemplos multiagente avanzados</a><ul>
+<li><a href="#111-agentes-con-un-paso-determinista-de-enriquecimiento-ejercicio-09-fotogramas-03370s-a-03630s">11.1 Agentes con un paso determinista de enriquecimiento (ejercicio 09, fotogramas 03370s a 03630s)</a></li>
+<li><a href="#112-concurrencia-de-agentes-con-un-agente-agregador-ejercicio-10-fotogramas-03640s-a-03780s">11.2 Concurrencia de agentes con un agente agregador (ejercicio 10, fotogramas 03640s a 03780s)</a></li>
+</ul>
+</li>
+<li><a href="#12-qué-dice-del-examen">12. ¿Qué dice del examen?</a></li>
+<li><a href="#13-dudas-de-alumnos">13. Dudas de alumnos</a></li>
+<li><a href="#14-para-el-examen">14. Para el examen</a></li>
+</ul>
+</div>
+</nav><h1 id="clase-semana-15-pr-maf-microsoft-agent-framework-última-clase-del-curso">Clase Semana 15 — PR-MAF (Microsoft Agent Framework). Última clase del curso</h1>
+<p><strong>Fecha:</strong> viernes 18/12/2026. Se deduce de varios datos: los logs de Azure Functions del fotograma 03290s tienen marcas <code>2026-12-18T16:5x</code>; el despliegue de <code>gpt-4.1-mini</code> en Foundry es del 17/12/26, según el fotograma 00730s; y se despide con "que tengáis muy buen fin de semana". · <strong>Duración:</strong> 1:04:51 · <strong>Notebook:</strong> <code>015 PR-MAF - Cómo utilizar Microsoft Agent Framework para diseñar y construir agentes.ipynb</code> (fotograma 00180s). Lo ejecuta en <strong>Jupyter Lab local</strong>, no en Colab, con el kernel <code>PRB-MAF</code>. ⚠️ <strong>No hay ficha en <code>problemas/</code></strong>: la <code><a href='../problemas/015_PR-TEN_tendencias_futuro_ia_nube.html'>015_PR-TEN_tendencias_futuro_ia_nube.md</a></code> es de otro notebook. La más cercana es <code><a href='../problemas/008_PR-AAS_agentes_foundry_agent_service.html'>problemas/008_PR-AAS_agentes_foundry_agent_service.md</a></code> (Agent Service), y para la orquestación, <code><a href='../problemas/005_PR-CRW_crewai.html'>problemas/005_PR-CRW_crewai.md</a></code>. · <strong>Temas relacionados:</strong> <strong>T5</strong> (Foundry Agent Service: threads, tools, Azure Functions, agentes conectados, Entra), <strong>T2</strong> (notebooks Jupyter y <em>serverless</em>), <strong>T1</strong> (Foundry Agent y orquestación multiagente) y <strong>T7</strong> (orquestación). Ninguna guía nombra Agent Framework, Semantic Kernel ni AutoGen: <code>teoria/</code> no da ninguna coincidencia.
+<strong>Fuente:</strong> transcripción completa (<code>timeline.md</code>), fotogramas (<code>frames/</code>, 69) y resumen oficial de UNIR (<code>Clases/Semana 15 - PR-MAF - Rafael San Miguel Carrasco.txt</code>). Sustituye a la clase de repaso: según la S14 (§9), <strong>no entra en el examen</strong> porque no está en las guías. Hoy no lo vuelve a decir, pero tampoco dice nada que lo contradiga (§12).</p>
+<p><strong>Estructura del notebook 015</strong> (fotogramas 00180s, 00500s, 00830s y 01680s):
+0. Requisitos previos.
+1. Conceptos clave: Microsoft Foundry Agent Service · Agent Service API · Semantic Kernel · AutoGen · Microsoft Agent Framework.
+2. Preparación del entorno: proyecto de Microsoft Foundry · creación de <em>kernel</em> · instalación de paquetes.
+3. Colección de ejercicios (189 celdas): introducción → 01 programación asíncrona → 02 agente básico → 03 <em>tools</em> → 04 múltiples turnos de conversación → 05 memoria → 06 <em>workflows</em> secuenciales → 07 <em>workflows</em> con grafos → 08 hospedaje local de agentes en Azure Functions → 09 secuencia de agentes con proceso de enriquecimiento → 10 concurrencia de agentes con agente agregador.</p>
+<h2 id="0-arranque-poco-repaso-y-un-último-framework">0. Arranque: poco repaso y un último framework</h2>
+<ul>
+<li>"Es una clase especial porque ya es la última" [0:00:07]. Dedica "muy muy poco tiempo" al repaso porque le sacaría "poco partido" [0:00:14]. Lo que dijo sobre cómo preparar el examen está en §12.</li>
+<li>Prefiere "invertir el tiempo en un último servicio, en un último framework", enfocado "al tema de moda, que es la IA agéntica", para <strong>redondear</strong> lo visto sobre agentes "con una de las plataformas más recientes para este propósito" [0:01:28–0:01:51].</li>
+</ul>
+<h2 id="1-de-semantic-kernel-y-autogen-a-agent-framework">1. De Semantic Kernel y AutoGen a Agent Framework</h2>
+<ul>
+<li><strong>Agent Service</strong>, visto en clase, "es lo más parecido": un servicio en la nube para <strong>desarrollar, hospedar y gestionar agentes</strong>, dentro de Microsoft Foundry [0:05:00]. Funcionalmente lo de hoy "va a ser muy parecido", pero la <strong>implementación por debajo es muy diferente</strong> [0:05:25].</li>
+<li><strong>APIs para acceder a Agent Service</strong> [0:05:45]:</li>
+<li><strong>Azure AI Projects</strong>: la que usaron en la clase de Agent Service. "Nos vale para todo", incluidas las capacidades de <em>machine learning</em> de Foundry.</li>
+<li><strong>Azure AI Agents</strong>: una versión más especializada que "solamente vale para agentes".</li>
+<li>Según él, ambas "forman parte de un paraguas más amplio, que es Agent Framework" [0:06:15].</li>
+<li><strong>Semantic Kernel</strong> y <strong>AutoGen</strong> [0:06:28–0:07:13] son <strong>SDKs de código abierto</strong> para crear y, sobre todo, <strong>orquestar</strong> agentes ("más orquestación que diseño de agentes"). En un framework de orquestación se integran agentes de distintas procedencias (locales, en la nube o en varias nubes) para que completen una tarea de forma conjunta.</li>
+<li>Semantic Kernel "fue un referente y tuvo mucho éxito, pero quedó desfasado cuando llegó, en 2026, este año, Agent Framework".</li>
+<li><strong>Repositorio de Semantic Kernel</strong> (fotograma 00450s): <em>"Semantic Kernel is now Microsoft Agent Framework! Microsoft Agent Framework (MAF) is the enterprise-ready successor to Semantic Kernel… now available at version 1.0 as a production-ready release: stable APIs, and a commitment to long-term support… enterprise-grade multi-agent orchestration, multi-provider model support, and cross-runtime interoperability via A2A and MCP."</em> Su matiz: no es que "ahora sea" Agent Framework, sino que "un proyecto ha sido sustituido por otro" [0:07:32].</li>
+<li><strong>AutoGen</strong> (fotogramas 00480s y 00490s): <em>"This repository was archived by the owner on Nov 20, 2026. It is now read-only"</em> y <em>"Project archived and no longer maintained"</em>. Remite a Microsoft Agent Framework y a una guía de migración.</li>
+<li><strong>Qué es Agent Framework</strong> (celda del notebook, fotograma 00500s): <em>"an open, multi-language framework for building production-grade AI agents and multi-agent workflows in .NET and Python. It converges Semantic Kernel and AutoGen into a single SDK"</em>.</li>
+<li>El notebook añade: <strong>"Microsoft Agent Framework actúa como la capa de orquestación, lógica y definición de flujos de trabajo multi-agente, mientras que Agent Service proporciona el <em>backend</em> gestionado en la nube."</strong></li>
+<li>De viva voz: "es la confluencia, no la suma, la combinación y evolución de Semantic Kernel y AutoGen". Esos dos proyectos "ya no se pueden tocar" porque son obsoletos [0:08:22–0:08:47].</li>
+<li><strong>¿Por qué Agent Framework, si ya existe Agent Service?</strong> [0:08:58–0:09:32]</li>
+<li>Es "un proyecto de GitHub que yo puedo <strong>ejecutar en cualquier parte</strong>".</li>
+<li>Sirve para "orquestar, integrar o jerarquizar" agentes que vienen de un entorno local, de un entorno privado, de la nube "o del propio Agent Service".</li>
+<li>"Agent Service puede hacer todo"; Agent Framework "solamente hace una parte".</li>
+<li>Enfoque de la clase: <strong>agentes desarrollados en local que usan modelos desplegados en Foundry</strong>.</li>
+</ul>
+<h2 id="2-entorno-jupyter-lab-local-azure-cli-y-foundry">2. Entorno: Jupyter Lab local, Azure CLI y Foundry</h2>
+<ul>
+<li><strong>Jupyter Lab local en vez de Colab</strong> [0:03:09], para aprovechar la <strong>autenticación local de Azure con la CLI</strong> (<code>az</code>). Deja las instrucciones de instalación para macOS; las de Windows y Linux están en la página de descarga.</li>
+<li><strong>Aislamiento máximo</strong> ("máxima higiene", "compartimentos estancos") [0:03:49–0:04:41]:</li>
+<li>un <strong>entorno virtual solo para Jupyter Lab</strong>;</li>
+<li>otro entorno virtual convertido en <strong>kernel de Jupyter</strong>, en el que se instalan todos los paquetes del notebook.</li>
+<li>Comandos (fotograma 00830s):
+    <code>python3 -m venv pykernel
+    source pykernel/bin/activate
+    pip install ipykernel
+    python3 -m ipykernel install --user --name=prb-maf --display-name="PRB-MAF"</code></li>
+<li>El último comando es "especialmente importante", porque convierte el entorno virtual en kernel.</li>
+<li>El notebook advierte: "IMPORTANTE: crear el entorno virtual en la misma carpeta donde ejecutamos este notebook".</li>
+<li>El kernel se elige en la esquina superior derecha (fotograma 00820s). Así lo que se instale "no perjudicará ni el entorno de Jupyter Lab, ni el Python de sistema, ni ningún otro entorno virtual" [0:13:41].</li>
+<li><strong>Jupyter Lab frente a Colab</strong> (a raíz de la duda de Koldo) [0:15:31–0:15:55]: Jupyter Lab es "como el estándar de facto", sobre todo en empresa. Colab "es más un entorno de experimentación y pruebas", y en él "no podemos trabajar en proyectos demasiado serios, críticos".</li>
+<li><strong>Foundry</strong> (fotogramas 00630s a 00740s):
+  1. <strong>Crear un proyecto</strong> (<em>Create new project</em>). No hace falta cambiar grupo de recursos ni región; quizá solo el nombre, que "no admite puntos ni guiones" [0:10:39].
+  2. Copiar el <strong>Project endpoint</strong> de la página de inicio a la variable del notebook [0:11:02].
+  3. <strong>No se usa la API key</strong>: en un terminal de Jupyter Lab se hace <strong><code>az login</code></strong> (fotograma 00700s), y desde entonces todo lo que se haga en el cuaderno "va a ir vinculado a mi cuenta de usuario" [0:11:44].
+  4. <strong>Modelo</strong>: Models → Deploy → <em>Deploy a base model</em> → <strong>gpt-4.1-mini</strong>, "que no es precisamente el más novedoso, pero nos vale", con los <strong>default settings</strong> [0:11:58–0:12:39]. En pantalla (fotograma 00730s) aparecen la versión 2025-04-14, el tipo de despliegue <strong>Global Standard</strong> y el método de autenticación <em>Entra ID authentication</em>.</li>
+<li>En el carrusel de modelos de la portada salen claude-fable-5-2, Kimi-K3.1-Pro, gpt-6.2-sol y Microsoft-Decision-1.1 (fotograma 00660s). No los comenta.</li>
+<li><strong>Paquete</strong>: "un paquete que se llama Agent Framework" [0:14:06].</li>
+</ul>
+<h2 id="3-programación-asíncrona-ejercicio-01">3. Programación asíncrona (ejercicio 01)</h2>
+<ul>
+<li>Es un "concepto importante y previo": aparecerá <strong><code>await</code></strong> cada vez que se lance un agente con <strong><code>run()</code></strong> [0:16:00–0:16:19]. Ya salió en la <strong>Actividad 3</strong>.</li>
+<li><code>async</code>/<code>await</code> [0:16:34–0:17:46]: la función se define como asíncrona. Ante una petición lenta, como una petición a la red, <strong>la función espera, pero el hilo principal de Python continúa</strong>.</li>
+<li>Ejemplo en un servidor: una API que atiende a varios usuarios no deja de atender a otro mientras espera la respuesta de uno.</li>
+<li>Ejemplo en una aplicación de negocio: que <strong>la interfaz no se congele</strong>, porque eso es "una experiencia de usuario muy, muy mediocre".</li>
+<li><strong>Dos agentes en paralelo</strong> [0:17:58–0:18:47]: <code>c1</code> y <code>c2</code> son ejecuciones pendientes de dos agentes y se lanzan a la vez. La transcripción dice "cráter"; probablemente sea <code>asyncio.gather</code>, pero no se ve en los fotogramas. Mientras tanto se libera el hilo principal y se recogen los resultados a medida que terminan. "Esta idea la tenemos que tener superclara."</li>
+</ul>
+<h2 id="4-agente-básico-ejercicio-02-fotograma-01140s">4. Agente básico (ejercicio 02, fotograma 01140s)</h2>
+<pre><code class="language-python">from agent_framework import Agent
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+client = FoundryChatClient(project_endpoint=ENDPOINT_URL, model=MODEL_NAME,
+                           credential=AzureCliCredential())
+agent = Agent(client=client, name=&quot;HelloAgent&quot;,
+              instructions=&quot;You are a friendly assistant. Keep your answers brief.&quot;)
+result = await agent.run(&quot;What is the capital of France?&quot;)   # → The capital of France is Paris.
+async for chunk in agent.run(&quot;Tell me a one-sentence fun fact.&quot;, stream=True):
+    if chunk.text: print(chunk.text, end=&quot;&quot;, flush=True)
+</code></pre>
+<ul>
+<li><strong><code>FoundryChatClient</code></strong> da acceso al modelo de Foundry con tres datos: el <em>endpoint</em>, el modelo y las credenciales.</li>
+<li><strong><code>AzureCliCredential()</code></strong>: como ya hay sesión autenticada con la CLI, "no aparece clave API, no aparece ningún dato". Ese es "el objetivo de esta autenticación más robusta": que ninguna información sensible, como una clave API o una contraseña, quede en el código [0:19:35–0:20:35].</li>
+<li><strong><code>Agent</code></strong> recibe el cliente, porque "el agente local va a tener que acceder al modelo en la nube", además de un nombre y unas instrucciones.</li>
+<li><strong>Streaming token a token</strong>: <code>async for … stream=True</code> "consigue lo mismo que el await": itera esperando el siguiente fragmento sin bloquear el hilo principal [0:21:43–0:22:23].</li>
+<li>⚠️ Lo que recalca: "<strong>ejecuto en local el agente, pero el agente tira del modelo en la nube</strong>" [0:22:41].</li>
+</ul>
+<h2 id="5-tools-ejercicio-03-fotograma-01390s">5. Tools (ejercicio 03, fotograma 01390s)</h2>
+<pre><code class="language-python">@tool(approval_mode=&quot;never_require&quot;)
+def get_weather(location: Annotated[str, Field(description=&quot;The location to get the weather for.&quot;)]) -&gt; str:
+    conditions = [&quot;sunny&quot;, &quot;cloudy&quot;, &quot;rainy&quot;, &quot;stormy&quot;]
+    return f&quot;The weather in {location} is {conditions[randint(0, 3)]} with a high of {randint(10, 30)}°C.&quot;
+
+agent = Agent(client=client, name=&quot;WeatherAgent&quot;,
+              instructions=&quot;You are a helpful weather agent. Use the get_weather tool to answer questions.&quot;,
+              tools=[get_weather])
+result = await agent.run(&quot;What's the weather like in Seattle?&quot;)  # → rainy, high of 27°C
+</code></pre>
+<ul>
+<li>El decorador <strong><code>@tool</code></strong> convierte la función en una <strong>definición JSON de <em>tool</em></strong> para el agente [0:23:11].</li>
+<li>Recuerda cómo funcionan las tools: al agente "no se le daba la herramienta, se le daba <strong>la descripción</strong> de la herramienta para que supiera cuándo tenía que utilizarla" [0:23:28].</li>
+<li>La descripción del <strong>parámetro</strong> le dice al agente qué información debe pasar. En general hay que describir <strong>qué hace la función</strong> "para que el agente sepa cuándo tiene que utilizarla" [0:24:28–0:24:48].</li>
+<li><strong><code>approval_mode="never_require"</code></strong>: algunos agentes piden <strong>confirmación al usuario</strong> antes de ejecutar ciertas funciones, para evitar "que se ejecute una tool indeseada". Aquí no hace falta y se desactiva [0:25:03–0:25:37].</li>
+<li>⚠️ <strong>El flujo es lo importante, no la respuesta, que es aleatoria</strong> [0:26:32–0:27:27]:
+  1. El agente local recibe el prompt y lo envía al modelo en Foundry.
+  2. El modelo detecta que hay que ejecutar una función y devuelve esa petición.
+  3. <strong>El agente en local ejecuta la función</strong> y devuelve el resultado al modelo.
+  4. El modelo construye la respuesta definitiva y el agente nos la entrega.</li>
+<li>Hay "una interacción constante entre el agente local y el modelo en la nube".</li>
+<li><strong>Igual que en Agent Service</strong>, donde el agente estaba hospedado en la nube, pero "tenía que volver a local para que la función no tuviese que salir a la nube". Así se controla "el código, la propiedad intelectual de la empresa", y se tiene más acotado "para que no se descontrolen los agentes" [0:27:28–0:28:15].</li>
+</ul>
+<h2 id="6-sesiones-múltiples-turnos-de-conversación-ejercicio-04-fotograma-01770s">6. Sesiones: múltiples turnos de conversación (ejercicio 04, fotograma 01770s)</h2>
+<ul>
+<li>Es el histórico de mensajes que ya vieron en Agent Service, "implementado de una manera <strong>mucho más elegante</strong>" [0:28:18–0:28:45].</li>
+<li><strong><code>session = agent.create_session()</code></strong> es la estructura de datos que <strong>va recopilando el histórico de mensajes</strong>. Se pasa como argumento en cada llamada (<code>agent.run(..., session=session)</code>) para que el agente lo tenga y lo actualice [0:29:18].</li>
+<li>Demo:</li>
+<li>"My name is Alice and I love hiking." → "Nice to meet you, Alice!…"</li>
+<li>"What do you remember about me?" → "I remember that your name is Alice and you love hiking."</li>
+<li>Sin sesión no recordaría nada, "porque esa sería para él la primera interacción".</li>
+<li>"Esto aplica a la interacción con el usuario o a la interacción con otros agentes" [0:30:48].</li>
+</ul>
+<h2 id="7-memoria-o-contexto-contextprovider-ejercicio-05-fotogramas-01980s-a-02300s">7. Memoria o contexto: <code>ContextProvider</code> (ejercicio 05, fotogramas 01980s a 02300s)</h2>
+<ul>
+<li><strong>Terminología</strong>: lo anterior es mejor llamarlo <strong>sesión o conversación</strong>, y esto, <strong>memoria o contexto</strong> [0:31:08]. No consiste en guardar el histórico, que ya lo hace la sesión, sino en <strong>capturar dentro de la sesión elementos que dirigen el comportamiento del agente</strong>:</li>
+<li>el nombre del usuario, sus preferencias y el idioma de respuesta;</li>
+<li><strong>la hora</strong>, que un agente no conoce: sirve para saber si "me apetece comer algo" se refiere al desayuno, la comida o la cena, o para lanzar un proceso de negocio solo en la franja horaria que permita la política de la empresa [0:31:21–0:32:22].</li>
+<li><strong>Manejadores</strong> (<em>handlers</em>, <em>triggers</em>, como en JavaScript): <strong><code>before_run()</code></strong> se ejecuta antes de cada <code>run()</code> y <strong><code>after_run()</code></strong>, después [0:32:40–0:33:25].</li>
+<li><strong><code>class UserMemoryProvider(ContextProvider)</code></strong> con <code>DEFAULT_SOURCE_ID = "user_memory"</code>, el identificador del proveedor de contexto, porque un agente puede tener varios.</li>
+<li><strong><code>before_run</code></strong>: si el <code>state</code> ya tiene <code>user_name</code>, añade a las instrucciones de sistema, con <code>context.extend_instructions(...)</code>, <em>"The user's name is {user_name}. Always address them by name."</em>. Si no lo tiene: <em>"You don't know the user's name yet. Ask for it politely."</em></li>
+<li><strong><code>after_run</code></strong>: si ya tiene el nombre, no hace nada. Si no, recorre <code>context.input_messages</code> buscando "my name is" y lo guarda en <code>state["user_name"]</code>.</li>
+<li>El notebook avisa (<strong>IMPORTANTE</strong>): <em>"context solo dura una interacción, por eso tenemos que reconstruirlo con <code>extend_instructions()</code> cada vez. state en cambio es persistente entre interacciones. Por eso, una vez que disponemos del nombre, ya no tenemos que volver a capturarlo."</em></li>
+<li>El agente se crea con <strong><code>context_providers=[UserMemoryProvider()]</code></strong> y una sesión, porque la memoria se apoya en el histórico para recuperar el nombre y guardar el estado [0:36:22–0:36:57].</li>
+<li>Demo (fotogramas 02190s y 02300s):</li>
+<li>"Hello! What's the square root of 9?" → "The square root of 9 is 3. By the way, may I know your name?" Lo pregunta por la instrucción que se inyectó en <code>before_run</code>.</li>
+<li>"My name is Alice" → <code>after_run</code> captura el nombre.</li>
+<li>"What is 2 + 2?" → "Hi Alice! 2 + 2 equals 4."</li>
+<li><code>session.state.get("user_memory", {})</code> → <code>Stored user name: Alice</code>.</li>
+<li>"Hay una amplia variedad de escenarios en los que esto tiene interés" [0:38:48].</li>
+</ul>
+<h2 id="8-workflows-secuenciales-ejercicio-06-fotogramas-02360s-y-02420s">8. Workflows secuenciales (ejercicio 06, fotogramas 02360s y 02420s)</h2>
+<ul>
+<li>"No hemos venido aquí para reproducir lo que más o menos ya sabíamos con Agent Service, sino para extenderlo" [0:39:06].</li>
+<li>Recuerda <strong>CrewAI</strong> (la transcripción dice "crio y Yai"), un ejemplo de orquestación "muy sencillo". Aquí hay "<strong>orquestación real de agentes</strong>, porque hay varios agentes" [0:39:15].</li>
+<li>Hay dos agentes: <strong>WriterAgent</strong> (<em>"Write a short poem (4 lines max) about the given topic."</em>) y <strong>ReviewerAgent</strong> (<em>"Review the given poem in one sentence. Is it good?"</em>). El segundo trabaja sobre la salida del primero.</li>
+</ul>
+<pre><code class="language-python">@workflow
+async def poem_workflow(topic: str) -&gt; str:
+    poem = (await writer.run(f&quot;Write a poem about: {topic}&quot;)).text
+    review = (await reviewer.run(f&quot;Review this poem: {poem}&quot;)).text
+    return f&quot;Poem:\n{poem}\n\nReview: {review}&quot;
+wf = poem_workflow.build()                       # &quot;armar&quot; el workflow
+result = await wf.run(&quot;a cat learning to code&quot;); print(result.get_outputs()[0])
+</code></pre>
+<ul>
+<li>El decorador <strong><code>@workflow</code></strong> hace que el framework convierta la función en un workflow.</li>
+<li>"Siempre que definimos un workflow, lo siguiente que tenemos que hacer es <strong>armarlo</strong>" con <strong><code>build()</code></strong> [0:41:09].</li>
+</ul>
+<h2 id="9-workflows-con-grafos-y-executors-deterministas-ejercicio-07-fotograma-02530s">9. Workflows con grafos y <em>executors</em> deterministas (ejercicio 07, fotograma 02530s)</h2>
+<ul>
+<li>En un sistema multiagente, unas cosas las resuelven agentes y otras son <strong>reglas deterministas o de negocio</strong>, como enviar un correo, llamar a una API o aplicar una regla: "para eso no necesito un agente" [0:42:14].</li>
+<li><strong>Cada nodo del workflow contiene un <em>executor</em></strong>, que ejecuta una tarea y pasa al siguiente nodo del grafo [0:42:37].</li>
+<li>El grafo anterior era dirigido, unidireccional, sin bifurcaciones y acíclico. Ahora se puede definir <strong>"un grafo con la topología que quiera"</strong> [0:42:57–0:43:20].</li>
+<li>El notebook lo resume así: <em>"Un executor puede definirse como la pieza que hace algo en cada uno de los nodos del grafo. En este ejemplo los executors realizan tareas deterministas, pero pueden utilizarse para hacer llamadas a agentes o modelos."</em></li>
+<li>Ejemplo trivial: pasar la cadena a <strong>mayúsculas</strong> y después <strong>invertirla</strong>.</li>
+<li><strong><code>class UpperCase(Executor)</code></strong> define un executor como clase. Con <strong><code>@handler</code></strong> se marca el método que hace la tarea, y con <strong><code>await ctx.send_message(text.upper())</code></strong> se pasa el resultado al siguiente nodo.</li>
+<li><strong><code>@executor(id="reverse_text")</code></strong> define un executor como función. Al ser <strong>el último nodo</strong>, llama a <strong><code>ctx.yield_output(text[::-1])</code></strong> en lugar de <code>send_message</code>: "tiene que generar una salida" [0:44:50–0:45:17].</li>
+<li><strong><code>WorkflowBuilder(start_executor=upper).add_edge(upper, reverse_text).build()</code></strong>. Con <strong><code>add_edge</code></strong> los nodos se conectan "de forma arbitraria, incluso cíclica" [0:45:30–0:45:58].</li>
+<li>Con "Hello World" sale la cadena invertida y en mayúsculas, y el estado del workflow es <strong>idle</strong> ("inactivo, que ha terminado") [0:46:25–0:46:40].</li>
+</ul>
+<h2 id="10-productizar-agente-en-azure-functions-con-emuladores-locales-ejercicio-08-fotogramas-02820s-a-03330s">10. Productizar: agente en Azure Functions con emuladores locales (ejercicio 08, fotogramas 02820s a 03330s)</h2>
+<ul>
+<li><strong>Productizar</strong> un agente en la nube es convertirlo en "una especie de función en la nube o API en la nube". Es como las <strong>funciones Lambda de AWS</strong>; en Azure se llaman <strong>Azure Functions</strong>, "el mismo concepto y muy, muy similar en implementación" [0:47:02–0:47:32].</li>
+<li>Es una infraestructura "totalmente <strong>serverless</strong>, que <strong>escala bajo demanda</strong>, que funciona en concurrencia y que cumple con todos los requisitos de seguridad" [0:47:46].</li>
+<li><strong>"Bonus" de la última clase: emuladores.</strong> En vez de probar en Azure Functions y pagar por las pruebas, se instala un <strong>emulador local</strong>, se prueba todo y, cuando funciona, se sube. "Esa es la forma normal de trabajar" [0:48:09–0:48:39].</li>
+<li>Pasos (subapartados del fotograma 02820s):
+  1. <strong>Requisitos previos</strong>: tres comandos de Homebrew. Añadir el origen de paquetes de Azure Functions (<em>tap</em>), confiar en ese origen ("lo he hecho y sé lo que estoy haciendo") e instalar el emulador. "Tarda un rato", porque tiene muchas dependencias [0:48:44–0:49:30]. En el fotograma 03290s aparece <em>Azure Functions Core Tools 4.17.0</em>.
+  2. <strong>Código fuente</strong> con <code>%%writefile azfnc/function_app.py</code> (fotogramas 02990s y 03020s). Es lo mismo de antes, encapsulado: <code>_create_agent()</code> devuelve un <code>Agent</code> (<code>FoundryChatClient</code> + <code>AzureCliCredential</code>, nombre <code>HostedAgent</code>, <em>"You are a helpful assistant hosted in Azure Functions."</em>).<ul>
+<li><code>app = AgentFunctionApp(agents=[_create_agent()], enable_health_check=True, max_poll_retries=50)</code>, de <code>agent_framework.azure</code>.</li>
+<li>Según los comentarios del código, <code>enable_health_check</code> publica <code>/api/health</code> para que la monitorización compruebe si la función está levantada, y <code>max_poll_retries</code> indica cuántas veces se puede consultar el estado de una petición.
+  3. <strong>Estructura del proyecto</strong>: como en React, Node.js o Next.js, una función no es un solo fichero, sino una colección con configuración y <em>boilerplate</em> [0:51:25].</li>
+<li>Se crea con <code>func init ./azfnc --worker-runtime python --model V2</code> (fotograma 03090s). V2 es la versión del modelo de programación, y el comando genera <code>host.json</code> y <code>local.settings.json</code>.</li>
+<li>Si ya existe una implementación, se la salta en lugar de poner una de ejemplo.
+  4. <strong>Entorno virtual con Python 3.11</strong> (fotograma 03150s): ⚠️ <strong>Azure Functions no soporta Python 3.13</strong>. Se instala <code>python@3.11</code> y se crea <code>python311</code>, con <code>pip3 install agent-framework-foundry</code> y <code>agent-framework-azurefunctions --pre</code> (<code>--pre</code> permite versiones preliminares).</li>
+<li>"Ya llevamos tres" entornos virtuales. Es "un ejemplo que me viene muy bien" de por qué aislar dependencias: "¿te imaginas que tuviéramos que hacer un <em>downgrade</em> a 3.11? Cuántas cosas se podrían estropear" [0:52:25–0:53:36].
+  5. <strong>Azurite</strong>: Azure Functions <strong>necesita una cuenta de almacenamiento en Azure Blob Storage</strong> "para guardar ficheros, logs o artefactos". Se instala <strong>Azurite</strong>, el emulador de Blob Storage, para seguir "en local sin tener que incurrir en costes" [0:53:42–0:54:28].
+  6. <strong><code>func start</code></strong> en un terminal con el entorno de 3.11 (fotograma 03290s). Publica:</li>
+<li><code>health_check: [GET] http://localhost:7071/api/health</code>;</li>
+<li><code>http-HostedAgent: [POST] http://localhost:7071/api/agents/HostedAgent/run</code>;</li>
+<li><code>dafx-HostedAgent: entityTrigger</code>.
+  7. <strong>Llamada</strong> (fotograma 03330s): <code>curl -X POST http://localhost:7071/api/agents/HostedAgent/run -H "Content-Type: application/json" -d '{"message": "Hola, ¿quién eres?"}'</code> → "¡Hola! Soy un asistente virtual creado para ayudarte con tus preguntas y tareas…", con <code>session_id</code>, <code>status: success</code>, <code>correlation_id</code> y <code>message_count</code>.</li>
+<li>La cadena completa: la Azure Function local llama al agente, que a su vez llama al modelo de Foundry [0:55:27].</li>
+</ul>
+</li>
+</ul>
+<h2 id="11-ejemplos-multiagente-avanzados">11. Ejemplos multiagente avanzados</h2>
+<h3 id="111-agentes-con-un-paso-determinista-de-enriquecimiento-ejercicio-09-fotogramas-03370s-a-03630s">11.1 Agentes con un paso determinista de enriquecimiento (ejercicio 09, fotogramas 03370s a 03630s)</h3>
+<ul>
+<li>Combina <strong>executors que llaman a agentes con executors deterministas</strong> [0:56:01]. Lo explica "con un poco menos de detalle en la sintaxis" por la hora.</li>
+<li>Caso: recomendaciones de <strong>seguridad y bienestar de los empleados</strong> (pantallas, silla, qué hacer en un incendio). Proceso, según el fotograma 03370s:
+  1. el usuario pide recomendaciones sobre una temática;
+  2. el primer agente genera un borrador;
+  3. un paso determinista consulta información adicional sobre la temática en una fuente externa;
+  4. el segundo agente construye el texto definitivo.</li>
+<li>La fuente externa es simulada: un diccionario <code>EXTERNAL_REFERENCES</code> con <em>workspace</em>, <em>travel</em> y <em>wellness</em>. "Somos ingenieros… aquí puede haber un buscador de <strong>Azure AI Search</strong>, una base de datos de <strong>Cosmos</strong>, un <strong>SQL Server</strong> o un <strong>MongoDB</strong>" [0:57:28–0:57:52].</li>
+<li><code>research_agent</code>: <em>"Produce a short, bullet-style briefing with two actionable ideas. Label the section as 'Initial Draft'."</em></li>
+<li><strong><code>@executor(id="enrich_with_references")</code></strong>: recibe la respuesta del agente previo (<code>AgentExecutorResponse</code>) y su histórico (<code>full_conversation</code>).</li>
+<li>Saca el prompt original, busca la nota externa y añade un <em>follow-up</em> de usuario: <em>"Please update the prior assistant answer so it weaves this note into the guidance."</em></li>
+<li>Lo envía con <code>ctx.send_message(AgentExecutorRequest(messages=conversation))</code>.</li>
+<li>Nota del notebook: <em>"Microsoft Agent Framework está diseñado de forma nativa para ser asíncrono"</em>, y por eso se define con <code>async def</code>.</li>
+<li><code>final_editor_agent</code>: <em>"…Merge the draft and extra note into a concise recommendation under 150 words."</em></li>
+<li>Workflow: <code>WorkflowBuilder(start_executor=research_agent, output_from=[final_editor_agent]).add_edge(research_agent, enrich_with_references).add_edge(enrich_with_references, final_editor_agent).build()</code>.</li>
+<li>Se ejecuta con <code>stream=True</code> y se imprimen los eventos <code>executor_completed</code>. Salen el borrador inicial, "enrich_with_references: enriching data…" y la respuesta final, que incorpora la nota ("reduce neck strain by up to 30%", "reminder every 45 minutes") (fotograma 03630s).</li>
+</ul>
+<h3 id="112-concurrencia-de-agentes-con-un-agente-agregador-ejercicio-10-fotogramas-03640s-a-03780s">11.2 Concurrencia de agentes con un agente agregador (ejercicio 10, fotogramas 03640s a 03780s)</h3>
+<ul>
+<li>"Siempre decíamos que la mejor forma de orquestar agentes es que haya un agente que <strong>recoja toda la información del resto de agentes especializados</strong>, cada uno en una de las tareas" [1:00:37–1:00:49].</li>
+<li>Caso: lanzar un producto nuevo y pedir <em>feedback</em> a investigación de mercado, marketing y legal, "sustituidos por agentes".</li>
+<li><code>researcher</code>: oportunidades y riesgos.</li>
+<li><code>marketer</code>: propuesta de valor.</li>
+<li><code>legal</code>: <em>constraints, disclaimers, policy concerns</em>.</li>
+<li><code>from agent_framework.orchestrations import ConcurrentBuilder</code>. Con <code>workflow = ConcurrentBuilder(participants=[researcher, marketer, legal]).build()</code> los tres agentes "<strong>trabajen en paralelo</strong>", según el notebook.</li>
+<li><strong><code>agent = workflow.as_agent()</code></strong> convierte el workflow en el <strong>agente agregador</strong>, "solamente para ilustrar que podemos convertir un workflow en un agente" [1:01:39–1:01:55].</li>
+<li>Prompt: <em>"We are launching a new budget-friendly electric bike for urban commuters."</em> Se imprime <code>message.author_name: message.text</code>. La respuesta trae las aportaciones de researcher, marketer y legal; la de legal incluye cumplimiento de seguridad, responsabilidad de producto, publicidad, garantía, privacidad (GDPR/CCPA), <em>greenwashing</em> y público objetivo.</li>
+<li>Alternativa: "podríamos crear el agregador al final, como en el ejemplo previo", para ver "diferentes opciones de construir workflows multiagente" [1:02:35–1:02:51].</li>
+<li>Cierre del contenido: "es un buen redondeo de todo lo que hemos estado viendo" [1:03:15].</li>
+</ul>
+<h2 id="12-qué-dice-del-examen">12. ¿Qué dice del examen?</h2>
+<p><strong>Citas literales</strong> (transcripción automática, con mínima limpieza)
+- [0:00:14–0:00:38] "vamos a invertir muy muy poco tiempo en el tema de repaso… lo que tenemos que hacer, y ya lo comentamos en su momento, era <strong>trabajar sobre las guías de estudio, no leerlas, y no hace falta memorizar</strong>. Y bueno, pues ver los resultados de los ejercicios, entender lo que estamos leyendo."
+- [0:00:51] "Y tener <strong>una referencia de dónde está cada cosa</strong> para luego en el examen poder acudir a la sección correspondiente y evaluar el contenido que tenemos delante con la pregunta que nos están haciendo para ver cuál puede ser la respuesta correcta."
+- [0:01:06] "Hicimos además <strong>una clase de simulación del examen con preguntas muy parecidas a las que os vais a encontrar, del mismo estilo</strong>." Es la de la semana 11: <code><a href='../examen/tips.html'>examen/04_tips_examen_clase_S11.md</a></code>.
+- [0:01:15] "Con eso pues ya tenemos foco suficiente para abordar el examen con garantías y para saber cómo estudiarlo."
+- [0:02:00–0:02:49] <strong>Pregunta de Koldo: ¿sirven las preguntas de cada tema del temario para estudiar el examen?</strong>
+  - "Sí, sirven, pero <strong>yo no me enfocaría mucho en baterías de preguntas</strong>… porque <strong>no van a ser las mismas</strong> y porque en el examen, como vimos en la sesión de recomendaciones del examen, <strong>van a ser más elaboradas</strong>."
+  - "Los ejemplos eran bastante más elaborados que los que aparecen en los test."
+  - "Como recapitulación o como prueba, sí, pero como réplica o simulacro del examen, o como preguntas que pueden caer en el examen, <strong>para ese propósito no vale</strong>."
+- [1:03:25] "¿Alguna cosa que queráis comentar de la clase de hoy, de <strong>logística del examen</strong>?" Nadie pregunta nada.
+- [1:04:00–1:04:06] "<strong>Los foros siguen activos.</strong> Preguntadme ahí cualquier duda, tanto de pruebas que hagáis como de dudas que surjan, no administrativas, del examen, o lo que sea."
+- [1:04:11] "Que no os esforcéis demasiado; si os sobran horas, dedicadlas a la otra asignatura mejor que a esta. <strong>Seguro que leyendo las guías de estudio y echándole un vistazo no vais a tener ningún problema.</strong>"
+- [1:04:28] "Que tengáis muy buenos exámenes."</p>
+<p><strong>¿Entra Agent Framework?</strong>
+- <strong>Hoy no lo dice de forma explícita.</strong> Presenta la clase como alternativa al repaso, para "redondear" la IA agéntica.
+- La respuesta sigue siendo la de la S14 (§9): "no entra en el examen todo lo que vemos en clase. Esto no… porque <strong>no está en las guías de estudio</strong>".
+- Hoy insiste en que se estudie <strong>sobre las guías</strong>. Agent Framework, Semantic Kernel y AutoGen <strong>no aparecen en ninguna guía</strong> (<code>teoria/</code>).</p>
+<p><strong>Lo nuevo frente a lo que ya sabíamos</strong>
+- Nada cambia el formato ni la fuente del examen. Reafirma tres cosas: las <strong>guías como fuente</strong>, <strong>saber dónde está cada cosa</strong> y que <strong>no hace falta memorizar</strong>.
+- El matiz nuevo es sobre los <strong>tests de tema</strong>: sirven para repasar, pero las preguntas del examen "no van a ser las mismas" y serán "más elaboradas", del estilo de la clase de simulación (TEX). Encaja con <code><a href='../examen/tendencias.html'>examen/03_tendencias.md</a></code> §6: en 2025 el 56 % era copia literal de los tests de tema; para 2027 se espera una repetición literal ≈ 0 %.
+- Canal de dudas hasta el examen: <strong>los foros</strong>.</p>
+<p><strong>Relación con conceptos de las guías.</strong> No es materia examinable, pero sirve de refuerzo de T5.
+- <strong>T5 · thread</strong>, el histórico persistente e independiente de mensajes ≈ <strong>sesión</strong> (<code>create_session</code>) de hoy. El profesor lo enlaza con "el histórico de mensajes" de Agent Service, aquí "más elegante".
+- <strong>T5 · tools</strong>: se le da al agente <strong>la descripción</strong> de la tool (nombre, descripción y parámetros) para que decida cuándo usarla. La guía dice lo mismo de <strong>AzureFunctionTool</strong>: el agente usa <em>description</em> para decidir cuándo invocarla. Hoy recalcó además que <strong>la función se ejecuta en local</strong>, no en la nube, como en la práctica de Agent Service.
+- ⚠️ <strong>T5 · Azure Functions</strong>: en la guía es una <strong>tool</strong> del agente, código en la nube que se ejecuta ante un evento con escalado automático. Hoy es al revés: <strong>el agente se hospeda dentro</strong> de una Azure Function para productizarlo. Las propiedades que cita ("serverless, escala bajo demanda") coinciden con las de la guía.
+- <strong>T5 · delegación en agentes especializados / <em>connected agents</em></strong>: la guía prefiere varios agentes sencillos en vez de un superagente, por mantenimiento y reutilización. Es el mismo principio que el <strong>agente agregador</strong> y los agentes especializados del ejercicio 10. También coincide con las decisiones de un <em>run</em>: generar texto, invocar una tool o <strong>delegar en otro agente</strong>.
+- <strong>T5 · seguridad con Microsoft Entra</strong>: hoy no usa claves en el código (<code>AzureCliCredential</code> tras <code>az login</code>), y en el despliegue aparece <em>Entra ID authentication</em>. Encaja con "autenticación con Microsoft Entra" de la guía.
+- <strong>T5 · tipos de despliegue</strong>: el <code>gpt-4.1-mini</code> se desplegó como <strong>Global Standard</strong> (fotograma 00730s), uno de los cuatro tipos de la guía.
+- <strong>T5 · MCP</strong> aparece en el README de Semantic Kernel como vía de interoperabilidad (fotograma 00450s). En la guía, MCP es un estándar abierto para conectar agentes con herramientas.
+- <strong>T1 · Azure AI Foundry Agent</strong>: orquestación de flujos <strong>multiagente</strong>. Es la misma idea de orquestación que motiva Agent Framework.
+- <strong>T2 · notebooks</strong>: Jupyter (JupyterLab o Colab) y <em>serverless</em> con pago por uso, mismo vocabulario que hoy.
+- <strong>Actividad 3 (P9)</strong>: <code>async def</code> y <code>await</code> para no bloquear el hilo principal; hoy lo repite como requisito previo.</p>
+<h2 id="13-dudas-de-alumnos">13. Dudas de alumnos</h2>
+<ul>
+<li><strong>Koldo: ¿sirven las preguntas de cada tema para el examen?</strong> → Para repasar, sí; como simulacro, no. Las del examen serán distintas y más elaboradas (§12).</li>
+<li><strong>Koldo: ¿qué entorno de desarrollo usabais para programar desde cero?</strong> → Colab o Visual Studio Code, según los alumnos. Jupyter Lab es el estándar de facto en empresa; Colab sirve para experimentar.</li>
+<li><strong>Pregunta del profesor: ¿habéis trabajado con Jupyter Lab en otras asignaturas?</strong> → No hay respuesta clara en la transcripción.</li>
+<li>Al final pregunta por dudas de la clase o de la logística del examen, y no hay ninguna.</li>
+</ul>
+<h2 id="14-para-el-examen">14. Para el examen</h2>
+<ul>
+<li><strong>Prioridad cero</strong>: Agent Framework, Semantic Kernel y AutoGen no están en las guías. No hay que estudiarlos.</li>
+<li>Lo útil de esta clase es el <strong>refuerzo de T5</strong>: thread/sesión, tools con descripción, Azure Functions (como tool en la guía), delegación en agentes especializados frente a un superagente, Entra y Global Standard.</li>
+<li><strong>Método</strong> que repitió: trabajar las guías, ver los resultados de los ejercicios, <strong>saber dónde está cada cosa</strong> y no memorizar. Usar los tests de tema solo para repasar, porque el examen se parecerá a la simulación de la S11 (TEX).</li>
+</ul>
+<p><strong>Posibles preguntas de respuesta libre (conceptos de T5 que la clase ilustra)</strong>
+- ¿Qué elemento de Agent Service guarda el histórico de una conversación? → El <em>thread</em>: el histórico persistente de mensajes, independiente de otros <em>threads</em>.
+- ¿Qué necesita el agente para decidir cuándo usar una tool? → Su descripción (nombre, descripción y parámetros), no el código de la función.
+- ¿Por qué repartir capacidades entre agentes especializados en vez de crear un superagente? → Porque facilita el mantenimiento y la reutilización.
+- ¿Para qué sirve Azure Functions como tool de un agente? → Para ejecutar código propio en la nube ante un evento, con escalado automático; por ejemplo, para desencadenar acciones.</p></div></body></html>
