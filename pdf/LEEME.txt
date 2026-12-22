@@ -6,8 +6,9 @@ EL PRINCIPAL: 00_KIT_Indice_Glosario_Guias.pdf (592 págs., todo en un solo PDF)
   - Índice A–Z → Preguntas elaboradas → Comparativas → Índice por tema → Glosario → las 10 guías.
   - ÍNDICE A–Z (págs. «AZ-1…9»): todos los conceptos de los 10 temas por orden alfabético. Cada entrada enlaza a
     la página de la guía (T5-23), a la pregunta elaborada (P B1-07) o a la comparativa (Equiv./Pares/Tabla).
-  - PREGUNTAS ELABORADAS (págs. «Preg-N»): 55 preguntas que NO están contestadas tal cual (combinar, deducir,
-    aplicar), con respuesta, página de la guía y qué buscar con Ctrl+F. Salen del debate examinador vs crítico.
+  - PREGUNTAS ELABORADAS (págs. «Preg-N»): 116 preguntas que NO están contestadas tal cual (combinar, deducir,
+    aplicar), con respuesta, página de la guía y qué buscar con Ctrl+F. Salen de dos rondas de debate
+    examinador vs crítico (la 2.ª repasa cada apartado de las 10 guías).
   - COMPARATIVAS (págs. «Comp-N»): escenarios «Necesito… → servicio», equivalencias Azure/Google/AWS/OpenAI,
     pares que se confunden entre temas, tipos de pregunta no directa y las TABLAS-IMAGEN de las guías transcritas.
   - Los NÚMEROS DE PÁGINA EN AZUL son enlaces: clic y saltas a esa página de la guía.
@@ -36,6 +37,8 @@ guias/                           Las 10 guías por separado
 OJO
 - Muchas TABLAS de las guías son IMÁGENES: el Ctrl+F del PDF de la guía no las encuentra.
   Están TRANSCRITAS al principio del 00_KIT (Comparativas › Proveedores y mercado / Tablas imagen del resto de temas).
+- Si Ctrl+F no encuentra un nombre de la guía, prueba otra forma de escribirlo: en T3 pone «Big Query Data
+  Transfer» (con espacio) y el título de la p. 6 dice «Transfer tolos». Busca también un trozo de la palabra.
 - TEX 3.5 (evaluar PCA): la clave del profesor dice B, pero la guía (T3-36) respalda la A,
   ML.EVALUATE → total_explained_variance_ratio. En el examen, sigue la guía.
 
