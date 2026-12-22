@@ -2,18 +2,20 @@ KIT DE EXAMEN HCN: sábado 09/01/2027, 16:30, online, 95 min
 =========================================================================
 Solo se permiten PDFs locales: nada de navegador ni IA. Abre los PDFs con ACROBAT, no con Edge ni Chrome.
 
-EL PRINCIPAL: 00_KIT_Indice_Glosario_Guias.pdf (592 págs., todo en un solo PDF)
-  - Índice A–Z → Preguntas elaboradas → Comparativas → Índice por tema → Glosario → las 10 guías.
-  - ÍNDICE A–Z (págs. «AZ-1…9»): todos los conceptos de los 10 temas por orden alfabético. Cada entrada enlaza a
+EL PRINCIPAL: 00_KIT_Indice_Glosario_Guias.pdf (todo en un solo PDF)
+  - Índice A–Z → Preguntas elaboradas → Comparativas → Entender los temas → Índice por tema → Glosario → las 10 guías.
+  - ÍNDICE A–Z (págs. «AZ-N»): todos los conceptos de los 10 temas por orden alfabético. Cada entrada enlaza a
     la página de la guía (T5-23), a la pregunta elaborada (P B1-07) o a la comparativa (Equiv./Pares/Tabla).
   - PREGUNTAS ELABORADAS (págs. «Preg-N»): 116 preguntas que NO están contestadas tal cual (combinar, deducir,
     aplicar), con respuesta, página de la guía y qué buscar con Ctrl+F. Salen de dos rondas de debate
     examinador vs crítico (la 2.ª repasa cada apartado de las 10 guías).
   - COMPARATIVAS (págs. «Comp-N»): escenarios «Necesito… → servicio», equivalencias Azure/Google/AWS/OpenAI,
     pares que se confunden entre temas, tipos de pregunta no directa y las TABLAS-IMAGEN de las guías transcritas.
+  - ENTENDER LOS TEMAS (págs. «Ent-N»): para ESTUDIAR. Por tema: la historia en 7 pasos, el vocabulario que la guía
+    da por sabido y cada fila de la ficha explicada (qué es · ejemplo · por qué no lo otro). Revisado contra la guía.
   - Los NÚMEROS DE PÁGINA EN AZUL son enlaces: clic y saltas a esa página de la guía.
     Para volver: Alt+← (flecha izquierda).
-  - Marcadores (panel izquierdo): Índice A–Z › letras · Preguntas › temas · Comparativas › secciones · Índice › T1..T10 · Glosario › T1..T10 · Guías › T1..T10 › secciones.
+  - Marcadores (panel izquierdo): Índice A–Z › letras · Preguntas › temas · Comparativas › secciones · Entender › temas · Índice › T1..T10 · Glosario › T1..T10 · Guías › T1..T10 › secciones.
   - Etiquetas de página: «T2-56» = guía del tema 2, página 56 (el número impreso en el pie).
     Se pueden escribir directamente en la casilla de página de Acrobat.
 
